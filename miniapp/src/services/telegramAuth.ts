@@ -21,10 +21,18 @@ export function getRawInitData(): string | null {
 }
 
 /** UNVERIFIED user info for display only (never for access control). */
-export function getUnsafeUser(): { id: number; firstName: string; username?: string } | null {
-  const u = WebApp.initDataUnsafe?.user;
+export function getUnsafeUser(): { id: number; firstName: string; lastName?: string; username?: string; photoUrl?: string } | null {
+  const u = WebApp.initDataUnsafe?.user as
+    | { id: number; first_name: string; last_name?: string; username?: string; photo_url?: string }
+    | undefined;
   if (!u) return null;
-  return { id: u.id, firstName: u.first_name, ...(u.username ? { username: u.username } : {}) };
+  return {
+    id: u.id,
+    firstName: u.first_name,
+    ...(u.last_name ? { lastName: u.last_name } : {}),
+    ...(u.username ? { username: u.username } : {}),
+    ...(u.photo_url ? { photoUrl: u.photo_url } : {}),
+  };
 }
 
 /** Example request to a future backend that verifies initData server-side. */

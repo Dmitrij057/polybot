@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { GlassCard } from "../components/GlassCard";
 import { t } from "../i18n";
 import type { AppData, GroupStats, Horizon } from "../types";
 import { dec, int, marketCategory, pct, pp } from "../utils/format";
@@ -9,7 +10,16 @@ import type { InfoPage } from "./ProfileScreen";
 const HORIZONS: Horizon[] = ["h1", "h6", "h24", "close"];
 
 function Prose({ children }: { children: ReactNode }) {
-  return <div className="max-w-prose space-y-3 text-[14px] leading-relaxed [&_h2]:mt-5 [&_h2]:font-semibold [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-1">{children}</div>;
+  return (
+    <GlassCard
+      radius="hero"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="max-w-prose space-y-3 p-5 text-[14.5px] leading-relaxed text-ink/90 [&_h1]:text-[24px] [&_h1]:leading-tight [&_h1]:tracking-[-0.03em] [&_h2]:mt-6 [&_h2]:text-[16px] [&_h2]:font-semibold [&_h2]:text-ink [&_li]:ml-4 [&_li]:list-disc [&_li]:marker:text-phosphor [&_ul]:space-y-1.5"
+    >
+      {children}
+    </GlassCard>
+  );
 }
 
 function WeightTable({ weights, labels }: { weights: Record<string, number> | undefined; labels: Record<string, string> }) {
@@ -18,12 +28,20 @@ function WeightTable({ weights, labels }: { weights: Record<string, number> | un
   return (
     <table className="w-full text-[13px]">
       <tbody>
-        {Object.entries(weights).map(([k, v]) => (
-          <tr key={k} className="border-b border-line last:border-0">
-            <td className="py-1.5">{labels[k] ?? k}</td>
-            <td className="num py-1.5 text-right font-semibold">{Math.round((v / total) * 100)}%</td>
-          </tr>
-        ))}
+        {Object.entries(weights).map(([k, v]) => {
+          const share = v / total;
+          return (
+            <tr key={k} className="border-b border-line last:border-0">
+              <td className="py-2 pr-3">
+                {labels[k] ?? k}
+                <span className="mt-1 block h-1 overflow-hidden rounded-full bg-line" aria-hidden>
+                  <span className="block h-full rounded-full bg-mint" style={{ width: `${share * 100}%` }} />
+                </span>
+              </td>
+              <td className="num w-12 py-2 text-right font-semibold">{Math.round(share * 100)}%</td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );
@@ -32,7 +50,7 @@ function WeightTable({ weights, labels }: { weights: Record<string, number> | un
 function StatsTable({ title, rows }: { title: string; rows: Record<Horizon, GroupStats> | undefined }) {
   if (!rows) return null;
   return (
-    <section className="rounded-xl bg-surface p-4">
+    <section className="glass rounded-[20px] p-4">
       <h2 className="font-semibold">{title}</h2>
       <table className="mt-2 w-full text-[13px]">
         <thead>
@@ -69,7 +87,7 @@ export function InfoScreen({ page, data }: { page: InfoPage; data: AppData }) {
     const m = t.info.smartMoney;
     return (
       <Prose>
-        <h1 className="text-[20px] font-semibold">{m.title}</h1>
+        <h1 className="font-semibold">{m.title}</h1>
         <p>{m.intro}</p>
         <h2>{m.scoreTitle}</h2>
         <WeightTable weights={cfg?.walletWeights} labels={m.weights} />
@@ -87,7 +105,7 @@ export function InfoScreen({ page, data }: { page: InfoPage; data: AppData }) {
     const c = t.info.consensus;
     return (
       <Prose>
-        <h1 className="text-[20px] font-semibold">{c.title}</h1>
+        <h1 className="font-semibold">{c.title}</h1>
         <p>{c.intro(cfg?.minConsensusWallets ?? 2, cfg?.consensusWindowHours ?? 24)}</p>
         <ul>
           {c.rules.map((line) => (
@@ -108,7 +126,7 @@ export function InfoScreen({ page, data }: { page: InfoPage; data: AppData }) {
     const g = t.info.signalScore;
     return (
       <Prose>
-        <h1 className="text-[20px] font-semibold">{g.title}</h1>
+        <h1 className="font-semibold">{g.title}</h1>
         <p>{g.intro}</p>
         <WeightTable weights={cfg?.signalWeights} labels={g.weights} />
         <ul>
@@ -126,10 +144,10 @@ export function InfoScreen({ page, data }: { page: InfoPage; data: AppData }) {
     const P = t.info.performance;
     return (
       <div className="space-y-3">
-        <h1 className="text-[20px] font-semibold">{P.title}</h1>
-        <p className="max-w-prose text-[13px] text-muted">{P.intro(s?.minSample ?? 10)}</p>
+        <h1 className="px-1 pt-1 text-[26px] font-semibold leading-tight tracking-[-0.03em]">{P.title}</h1>
+        <p className="max-w-prose px-1 text-[13px] leading-relaxed text-muted">{P.intro(s?.minSample ?? 10)}</p>
         {!s ? (
-          <p className="text-[14px]">{P.empty}</p>
+          <p className="glass rounded-[20px] p-4 text-[14px]">{P.empty}</p>
         ) : (
           <>
             <StatsTable title={P.all} rows={s.horizons} />
@@ -144,7 +162,7 @@ export function InfoScreen({ page, data }: { page: InfoPage; data: AppData }) {
             {Object.entries(s.byMarketCategory).map(([c, rows]) => (
               <StatsTable key={c} title={P.byMarket(marketCategory(c))} rows={rows} />
             ))}
-            <p className="text-[12px] text-muted">{P.footer(s.resolvedSignals, s.unavailableObservations)}</p>
+            <p className="px-1 text-[12px] text-muted">{P.footer(s.resolvedSignals, s.unavailableObservations)}</p>
           </>
         )}
       </div>
@@ -153,7 +171,7 @@ export function InfoScreen({ page, data }: { page: InfoPage; data: AppData }) {
   const d = t.info.disclaimer;
   return (
     <Prose>
-      <h1 className="text-[20px] font-semibold">{d.title}</h1>
+      <h1 className="font-semibold">{d.title}</h1>
       {d.paragraphs.map((line) => (
         <p key={line}>{line}</p>
       ))}

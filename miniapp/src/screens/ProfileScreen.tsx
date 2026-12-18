@@ -1,6 +1,11 @@
+import { motion } from "motion/react";
 import { BarChart3, BookOpen, ChevronRight, Scale, ShieldAlert, Sigma, Star, Users } from "lucide-react";
 import { CategoryBadge } from "../components/CategoryBadge";
 import { Chips } from "../components/Chips";
+import { GlassCard } from "../components/GlassCard";
+import { SectionTitle } from "../components/States";
+import { Range, Toggle } from "../components/Toggle";
+import { WalletAvatar } from "../components/WalletAvatar";
 import type { Settings } from "../hooks/useSettings";
 import { getUnsafeUser } from "../services/telegramAuth";
 import type { AppData } from "../types";
@@ -28,91 +33,111 @@ interface Props {
 
 export function ProfileScreen({ data, settings, update, favorites, onOpenWallet, onOpenPage }: Props) {
   const user = getUnsafeUser();
+  const fullName = user ? [user.firstName, user.lastName].filter(Boolean).join(" ") : null;
   return (
-    <div className="space-y-4">
-      <header>
-        <h1 className="text-[22px] font-semibold leading-tight">{user ? t.profile.greeting(user.firstName) : t.profile.title}</h1>
-        <p className="text-[12px] text-muted">{t.profile.subtitle}</p>
-      </header>
-
-      <section className="space-y-4 rounded-xl bg-surface p-4" aria-label={t.profile.feedSettings}>
-        <h2 className="font-semibold">{t.profile.defaultFilters}</h2>
-        <label className="block">
-          <span className="flex justify-between text-[13px]">
-            <span>{t.signals.minTradeSize}</span>
-            <span className="num font-semibold">${int(settings.minVolume)}</span>
-          </span>
-          <input type="range" min={0} max={100000} step={1000} value={settings.minVolume} onChange={(e) => update({ minVolume: Number(e.target.value) })} className="mt-2 w-full" />
-        </label>
-        <label className="block">
-          <span className="flex justify-between text-[13px]">
-            <span>{t.signals.minSignalScore}</span>
-            <span className="num font-semibold">{settings.minScore}</span>
-          </span>
-          <input type="range" min={0} max={95} step={5} value={settings.minScore} onChange={(e) => update({ minScore: Number(e.target.value) })} className="mt-2 w-full" />
-        </label>
-        <div>
-          <span className="text-[13px]">{t.profile.theme}</span>
-          <div className="mt-2">
-            <Chips
-              label={t.profile.theme}
-              value={settings.theme}
-              onChange={(theme) => update({ theme })}
-              options={[
-                { value: "system", label: t.profile.themes.system },
-                { value: "dark", label: t.profile.themes.dark },
-                { value: "light", label: t.profile.themes.light },
-              ]}
-            />
+    <div className="space-y-3">
+      <GlassCard radius="hero" className="relative overflow-hidden p-5" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+        <div aria-hidden className="pointer-events-none absolute -left-16 -top-24 h-52 w-52 rounded-full bg-phosphor/10 blur-3xl" />
+        <div className="flex items-center gap-3.5">
+          {user?.photoUrl ? (
+            <img src={user.photoUrl} alt="" className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-phosphor/40" />
+          ) : (
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-br from-emerald/45 to-bg-2 text-[18px] font-semibold text-mint ring-2 ring-line-strong">
+              {user ? `${user.firstName[0] ?? ""}${user.lastName?.[0] ?? ""}`.toUpperCase() : <span className="num">01</span>}
+            </span>
+          )}
+          <div className="min-w-0">
+            <h1 className="truncate text-[24px] font-semibold leading-tight tracking-[-0.03em]">{fullName ? t.profile.greeting(user!.firstName) : t.profile.title}</h1>
+            <p className="mt-0.5 truncate text-[12.5px] text-muted">
+              {user?.username ? `@${user.username}` : user ? t.profile.telegramUser : t.header.guest}
+            </p>
           </div>
         </div>
-        <label className="flex items-center justify-between gap-4 text-[13px]">
-          <span>
-            {t.profile.notifications}
-            <span className="block text-[12px] text-muted">{t.profile.notificationsHint}</span>
-          </span>
-          <input type="checkbox" checked={settings.notifications} onChange={(e) => update({ notifications: e.target.checked })} className="h-5 w-5 shrink-0 accent-[var(--c-accent)]" />
-        </label>
-      </section>
+        <p className="mt-4 border-t border-line pt-3 text-[12.5px] text-muted">{user ? t.profile.subtitle : t.profile.browserUser}</p>
+      </GlassCard>
 
-      <section className="rounded-xl bg-surface p-4">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <Star size={16} className="text-accent" aria-hidden /> {t.profile.favoriteWallets}
-        </h2>
+      <GlassCard className="space-y-5 p-4" aria-label={t.profile.feedSettings}>
+        <SectionTitle>{t.profile.defaultFilters}</SectionTitle>
+        <Range
+          label={t.signals.minTradeSize}
+          value={settings.minVolume}
+          display={`$${int(settings.minVolume)}`}
+          min={0}
+          max={100000}
+          step={1000}
+          onChange={(v) => update({ minVolume: v })}
+        />
+        <Range label={t.signals.minSignalScore} value={settings.minScore} display={String(settings.minScore)} min={0} max={95} step={5} onChange={(v) => update({ minScore: v })} />
+      </GlassCard>
+
+      <GlassCard className="space-y-5 p-4">
+        <div className="space-y-2.5">
+          <SectionTitle>{t.profile.theme}</SectionTitle>
+          <Chips
+            label={t.profile.theme}
+            variant="segmented"
+            value={settings.theme}
+            onChange={(theme) => update({ theme })}
+            options={[
+              { value: "system", label: t.profile.themes.system },
+              { value: "dark", label: t.profile.themes.dark },
+              { value: "light", label: t.profile.themes.light },
+            ]}
+          />
+        </div>
+        <Toggle label={t.profile.ambient} hint={t.profile.ambientHint} checked={settings.ambient} onChange={(ambient) => update({ ambient })} />
+        <Toggle label={t.profile.notifications} hint={t.profile.notificationsHint} checked={settings.notifications} onChange={(notifications) => update({ notifications })} />
+      </GlassCard>
+
+      <GlassCard className="p-4">
+        <SectionTitle aside={favorites.length > 0 ? favorites.length : undefined}>
+          <span className="inline-flex items-center gap-2">
+            <Star size={16} className="text-phosphor" aria-hidden /> {t.profile.favoriteWallets}
+          </span>
+        </SectionTitle>
         {favorites.length === 0 ? (
-          <p className="mt-1 text-[13px] text-muted">{t.profile.noFavorites}</p>
+          <p className="mt-2 text-[13px] leading-relaxed text-muted">{t.profile.noFavorites}</p>
         ) : (
           <ul className="mt-2 divide-y divide-line">
             {favorites.map((a) => {
               const w = data.wallets.find((x) => x.address === a);
               return (
                 <li key={a}>
-                  <button onClick={() => onOpenWallet(a)} className="flex w-full items-center justify-between py-2 text-left">
-                    <span className="flex items-center gap-2 text-[14px]">
-                      {w && <CategoryBadge category={w.category} />}
-                      {walletName(w?.name ?? null, a)}
-                    </span>
-                    <ChevronRight size={16} className="text-muted" aria-hidden />
-                  </button>
+                  <motion.button whileTap={{ scale: 0.985 }} onClick={() => onOpenWallet(a)} className="flex min-h-12 w-full items-center gap-3 py-2 text-left">
+                    <WalletAvatar address={a} image={w?.profileImage} category={w?.category} size={32} />
+                    <span className="min-w-0 flex-1 truncate text-[14px] font-medium">{walletName(w?.name ?? null, a)}</span>
+                    {w && <CategoryBadge category={w.category} />}
+                    <ChevronRight size={16} className="shrink-0 text-muted" aria-hidden />
+                  </motion.button>
                 </li>
               );
             })}
           </ul>
         )}
-      </section>
+      </GlassCard>
 
-      <nav className="overflow-hidden rounded-xl bg-surface" aria-label={t.profile.methodology}>
-        {PAGES.map(({ id, title, Icon }) => (
-          <button key={id} onClick={() => onOpenPage(id)} className="flex w-full items-center gap-3 border-b border-line px-4 py-3 text-left last:border-0">
-            <Icon size={18} className="text-muted" aria-hidden />
-            <span className="flex-1 text-[14px]">{title}</span>
-            <ChevronRight size={16} className="text-muted" aria-hidden />
-          </button>
-        ))}
-      </nav>
+      <GlassCard className="overflow-hidden p-0">
+        <nav aria-label={t.profile.methodology}>
+          <h2 className="px-4 pb-1 pt-4 text-[17px] font-semibold">{t.profile.methodology}</h2>
+          {PAGES.map(({ id, title, Icon }) => (
+            <motion.button
+              key={id}
+              whileTap={{ scale: 0.99 }}
+              onClick={() => onOpenPage(id)}
+              className="flex min-h-12 w-full items-center gap-3 border-b border-line px-4 py-3 text-left transition-colors last:border-0 hover:bg-raised"
+            >
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] border border-line bg-raised text-mint">
+                <Icon size={16} aria-hidden />
+              </span>
+              <span className="flex-1 text-[14px]">{title}</span>
+              <ChevronRight size={16} className="text-muted" aria-hidden />
+            </motion.button>
+          ))}
+        </nav>
+      </GlassCard>
 
       {data.status && (
-        <p className="text-[11px] text-muted">
+        <p className="px-1 text-[11.5px] leading-relaxed text-muted">
           {t.profile.engine(data.status.trackedWallets, data.status.qualifiedWallets, data.status.baselineCompleted)}
         </p>
       )}

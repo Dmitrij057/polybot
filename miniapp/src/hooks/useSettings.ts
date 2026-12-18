@@ -7,9 +7,11 @@ export interface Settings {
   minScore: number;
   notifications: boolean;
   theme: "system" | "dark" | "light";
+  /** Ambient Matrix background (still respects prefers-reduced-motion). */
+  ambient: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { minVolume: 0, minScore: 0, notifications: true, theme: "system" };
+export const DEFAULT_SETTINGS: Settings = { minVolume: 0, minScore: 0, notifications: true, theme: "system", ambient: true };
 
 export function useSettings() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
