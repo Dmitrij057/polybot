@@ -1,12 +1,13 @@
 import { motion } from "motion/react";
-import { Activity, UserRound, Wallet } from "lucide-react";
+import { Activity, Bitcoin, UserRound, Wallet } from "lucide-react";
 import { t } from "../i18n";
 
-export type Tab = "signals" | "wallets" | "profile";
+export type Tab = "signals" | "wallets" | "crypto" | "profile";
 
 const TABS: Array<{ id: Tab; label: string; Icon: typeof Activity }> = [
   { id: "signals", label: t.nav.signals, Icon: Activity },
   { id: "wallets", label: t.nav.wallets, Icon: Wallet },
+  { id: "crypto", label: t.nav.crypto, Icon: Bitcoin },
   { id: "profile", label: t.nav.profile, Icon: UserRound },
 ];
 

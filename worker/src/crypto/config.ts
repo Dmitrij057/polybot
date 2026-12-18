@@ -111,6 +111,8 @@ const CryptoConfigSchema = z.object({
   SM_FILL_MAX_PAGES: int(5),
   SM_MIN_CLOSED_TRADES: int(30),
   SM_MIN_HISTORY_DAYS: int(90),
+  /** Days actually covered by the fetched fills (Hyperliquid serves only the last 10 000 fills). */
+  SM_MIN_FILL_COVERAGE_DAYS: int(30),
   SM_MIN_MONTHS: int(3),
   SM_MIN_REALIZED_PNL: num(10_000),
   SM_MIN_PROFIT_FACTOR: num(1.3),

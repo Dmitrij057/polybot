@@ -13,8 +13,8 @@ import type { AssetMarketData, CandidateRejection, ConsensusEntry, WalletRecord 
 export const LIMITATIONS = [
   "liquidations: Binance отдаёт ликвидации только через WebSocket-поток (REST-эндпоинт отключён), Hyperliquid публичной ленты ликвидаций не имеет. Worker запускается раз в ~5 минут и не держит постоянное соединение, поэтому массовые ликвидации не отслеживаются.",
   "binance_geo: Binance отвечает HTTP 451 на запросы из ряда юрисдикций, включая облачные IP США (раннеры GitHub Actions). В этом случае данные берутся из следующего источника (Hyperliquid), и это указано у каждого показателя.",
-  "hyperliquid_oi: у Hyperliquid нет истории Open Interest; изменение OI считается по собственным снимкам Worker каждые ~5 минут, поэтому после включения нужен час накопления.",
-  "smart_money_discovery: бесплатного официального API для поиска прибыльных кошельков нет. Список адресов ведётся вручную (data/crypto-watchlist.json или переменная CRYPTO_WATCH_WALLETS); статус Smart Money присваивается только после проверки истории.",
+  "hyperliquid_oi: У Hyperliquid нет истории Open Interest; изменение OI считается по собственным снимкам Worker каждые ~5 минут, поэтому после включения нужен час накопления.",
+  "smart_money_discovery: Бесплатного официального API для поиска прибыльных кошельков нет. Список адресов ведётся вручную (data/crypto-watchlist.json или переменная CRYPTO_WATCH_WALLETS); статус Smart Money присваивается только после проверки истории.",
   "fills_limit: Hyperliquid отдаёт не более 10 000 последних сделок адреса; для очень активных кошельков статистика считается по доступной части истории (отмечено как «история усечена»).",
 ];
 
@@ -62,7 +62,8 @@ export function assetOverview(data: AssetMarketData, evals: readonly Evaluation[
     asset: data.asset,
     price,
     priceSource: d?.markPrice != null ? (data.derivatives?.source ?? null) : (data.candles["5m"]?.source ?? hourly?.source ?? null),
-    change24h: lastC && base && price !== null ? price / base.close - 1 : null,
+    // Same-venue change: latest candle close vs. 24h earlier (never mixes exchanges).
+    change24h: base && (fresh5m ?? lastC) ? (fresh5m ?? (lastC as NonNullable<typeof lastC>)).close / base.close - 1 : null,
     volume24hUsd: last24.length === 24 ? last24.reduce((s, c) => s + (c.quoteVolume ?? c.volume * c.close), 0) : null,
     candleSource: data.candles["5m"]?.source ?? hourly?.source ?? null,
     lastCandleAt: fresh5m?.closeTime ?? lastC?.closeTime ?? null,
@@ -88,8 +89,12 @@ export function assetOverview(data: AssetMarketData, evals: readonly Evaluation[
 
 export const rejectionKey = (r: CandidateRejection): string => `${r.asset}:${r.timeframe}`;
 
+const PUBLIC_POSITIONS = 50;
+
+/** Public view of a wallet: the largest positions only (market makers hold hundreds), no raw error text. */
 function publicWallet(w: WalletRecord) {
-  return { ...w, error: w.error ? "unavailable" : null };
+  const account = w.account ? { ...w.account, positionsTotal: w.account.positions.length, positions: [...w.account.positions].sort((a, b) => b.positionValue - a.positionValue).slice(0, PUBLIC_POSITIONS) } : null;
+  return { ...w, account, patterns: w.patterns.slice(0, 20), error: w.error ? "unavailable" : null };
 }
 
 export async function writeCryptoPublic(
@@ -132,6 +137,7 @@ export async function writeCryptoPublic(
     consensus,
     criteria: {
       minClosedTrades: cfg.SM_MIN_CLOSED_TRADES,
+      minFillCoverageDays: cfg.SM_MIN_FILL_COVERAGE_DAYS,
       minHistoryDays: cfg.SM_MIN_HISTORY_DAYS,
       minMonths: cfg.SM_MIN_MONTHS,
       minRealizedPnl: cfg.SM_MIN_REALIZED_PNL,

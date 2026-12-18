@@ -15,6 +15,7 @@ function stats(over: Partial<TraderStats> = {}): TraderStats {
     lookbackDays: 180,
     fillsAnalyzed: 400,
     fillsTruncated: false,
+    fillCoverageDays: 180,
     closedTrades: 120,
     wins: 70,
     losses: 50,
@@ -111,6 +112,8 @@ describe("qualification", () => {
     expect(q.status).toBe("INSUFFICIENT_HISTORY");
     expect(q.checks.find((c) => c.code === "closedTrades")).toMatchObject({ ok: false, value: 5, threshold: 30 });
     expect(qualify(stats({ historyDays: 20 }), cfg).status).toBe("INSUFFICIENT_HISTORY");
+    // Very active trader: the API served only one day of fills → no verdict on one day of trading.
+    expect(qualify(stats({ fillsTruncated: true, fillCoverageDays: 1 }), cfg).status).toBe("INSUFFICIENT_HISTORY");
     expect(qualify(stats({ months: [] , positiveMonths: 0 }), cfg).status).toBe("INSUFFICIENT_HISTORY");
   });
 

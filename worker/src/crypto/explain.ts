@@ -48,7 +48,9 @@ export function explainFactor(f: FactorResult, tf: Timeframe): string {
 }
 
 export function summaryLine(asset: string, direction: Direction, tf: Timeframe, supporting: number, score: number): string {
-  return `${asset}: ${DIRECTION_NAMES[direction]} сигнал на интервале ${TF_NAMES[tf]} — совпали ${supporting} фактор(а), оценка ${Math.round(score)} из 100.`;
+  const n = supporting % 10 === 1 && supporting % 100 !== 11 ? "фактор" : [2, 3, 4].includes(supporting % 10) && ![12, 13, 14].includes(supporting % 100) ? "фактора" : "факторов";
+  const verb = supporting % 10 === 1 && supporting % 100 !== 11 ? "совпал" : "совпали";
+  return `${asset}: ${DIRECTION_NAMES[direction]} сигнал на интервале ${TF_NAMES[tf]} — ${verb} ${supporting} ${n}, оценка ${Math.round(score)} из 100.`;
 }
 
 export const UNAVAILABLE_LINE = (names: string[]): string => `Нет актуальных данных для: ${names.join(", ")} — эти факторы не учтены, максимальная оценка снижена.`;

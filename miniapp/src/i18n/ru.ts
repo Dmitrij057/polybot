@@ -1,3 +1,4 @@
+import { cryptoRu } from "./crypto-ru";
 import { count } from "./plural";
 
 const WALLETS = ["кошелёк", "кошелька", "кошельков"] as const;
@@ -12,7 +13,9 @@ export const ru = {
   locale: "ru-RU",
   appTitle: "Сигналы умных денег",
 
-  nav: { label: "Основная навигация", signals: "Сигналы", wallets: "Умные деньги", profile: "Профиль", back: "‹ Назад" },
+  nav: { label: "Основная навигация", signals: "Сигналы", wallets: "Умные деньги", crypto: "Крипто", profile: "Профиль", back: "‹ Назад" },
+
+  crypto: cryptoRu,
 
   header: {
     guest: "Гость",

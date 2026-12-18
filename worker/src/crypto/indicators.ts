@@ -194,7 +194,8 @@ export function oiChangeFactor(points: Sourcedish<OiPoint[]> | null, spec: Timef
   const thr = spec.tf === "1h" ? cfg.CRYPTO_OI_CHANGE_1H : cfg.CRYPTO_OI_CHANGE_4H;
   const f = base("OI_CHANGE", thr, points?.source ?? null);
   if (!points) return { ...f, note: "no_data" };
-  const tol = Math.max(5 * 60_000, spec.ms / 8);
+  // Scheduled GitHub Actions runs drift by several minutes: accept the snapshot closest to one period back within ±¼ period.
+  const tol = Math.max(5 * 60_000, spec.ms / 4);
   const ch = oiChange(points.value, spec.ms, nowMs, tol);
   if (!ch) return { ...f, note: "no_data" };
   let strength = strengthOf(Math.abs(ch.change), thr, cfg.CRYPTO_FACTOR_CAP_MULT);

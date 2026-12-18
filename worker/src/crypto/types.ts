@@ -219,6 +219,8 @@ export interface TraderStats {
   lookbackDays: number;
   fillsAnalyzed: number;
   fillsTruncated: boolean;
+  /** Days covered by the analysed fills: the lookback, or less when the API cut the history. */
+  fillCoverageDays: number;
   closedTrades: number;
   wins: number;
   losses: number;
@@ -243,7 +245,7 @@ export interface TraderStats {
 export type QualificationStatus = "SMART_MONEY" | "NOT_QUALIFIED" | "INSUFFICIENT_HISTORY" | "NO_DATA";
 
 export interface CriterionCheck {
-  code: "closedTrades" | "historyDays" | "months" | "realizedPnl" | "profitFactor" | "maxDrawdown" | "positiveMonths";
+  code: "closedTrades" | "fillCoverageDays" | "historyDays" | "months" | "realizedPnl" | "profitFactor" | "maxDrawdown" | "positiveMonths";
   kind: "sample" | "performance";
   ok: boolean;
   value: number | null;

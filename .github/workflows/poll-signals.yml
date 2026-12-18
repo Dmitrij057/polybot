@@ -67,6 +67,14 @@ jobs:
           WALLET_WEIGHTS: ${{ vars.WALLET_WEIGHTS }}
           SIGNAL_WEIGHTS: ${{ vars.SIGNAL_WEIGHTS }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || vars.DRY_RUN }}
+          # Crypto module: off unless the repository variable CRYPTO_ENABLED is "true".
+          CRYPTO_ENABLED: ${{ vars.CRYPTO_ENABLED }}
+          CRYPTO_ASSETS: ${{ vars.CRYPTO_ASSETS }}
+          CRYPTO_WATCH_WALLETS: ${{ vars.CRYPTO_WATCH_WALLETS }}
+          CRYPTO_MIN_SIGNAL_SCORE: ${{ vars.CRYPTO_MIN_SIGNAL_SCORE }}
+          CRYPTO_FACTOR_WEIGHTS: ${{ vars.CRYPTO_FACTOR_WEIGHTS }}
+          CRYPTO_CANDLE_SOURCES: ${{ vars.CRYPTO_CANDLE_SOURCES }}
+          CRYPTO_DERIVATIVES_SOURCES: ${{ vars.CRYPTO_DERIVATIVES_SOURCES }}
         run: npm run start -w worker
 
       # Runs even if the worker failed or timed out: alerts may already have been sent and the

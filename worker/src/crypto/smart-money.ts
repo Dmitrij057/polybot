@@ -44,7 +44,8 @@ export function maxDrawdown(pnl: readonly SeriesPoint[], accountValue: readonly 
     const dd = (peak[1] - p[1]) / base;
     if (dd > worst) worst = dd;
   }
-  return Math.min(worst, 10);
+  // Deposits/withdrawals can push the ratio past 100%; a drawdown above the whole capital is not meaningful.
+  return Math.min(worst, 1);
 }
 
 /** Calendar-month PnL from a cumulative PnL series (needs a point in the previous month as the base). */
@@ -100,6 +101,7 @@ export function computeTraderStats(fills: readonly PerpFill[], truncated: boolea
     lookbackDays,
     fillsAnalyzed: fills.length,
     fillsTruncated: truncated,
+    fillCoverageDays: truncated && fills.length > 0 ? Math.floor(((fills[fills.length - 1] as PerpFill).time - (fills[0] as PerpFill).time) / DAY) : lookbackDays,
     closedTrades: results.length,
     wins: wins.length,
     losses: losses.length,
@@ -137,6 +139,14 @@ export function qualify(stats: TraderStats | null, cfg: CryptoConfig): Qualifica
   const posShare = months ? stats.positiveMonths / months : null;
   const checks: CriterionCheck[] = [
     { code: "closedTrades", kind: "sample", op: "min", value: stats.closedTrades, threshold: cfg.SM_MIN_CLOSED_TRADES, ok: stats.closedTrades >= cfg.SM_MIN_CLOSED_TRADES },
+    {
+      code: "fillCoverageDays",
+      kind: "sample",
+      op: "min",
+      value: stats.fillCoverageDays ?? stats.lookbackDays,
+      threshold: cfg.SM_MIN_FILL_COVERAGE_DAYS,
+      ok: (stats.fillCoverageDays ?? stats.lookbackDays) >= cfg.SM_MIN_FILL_COVERAGE_DAYS,
+    },
     { code: "historyDays", kind: "sample", op: "min", value: stats.historyDays, threshold: cfg.SM_MIN_HISTORY_DAYS, ok: (stats.historyDays ?? 0) >= cfg.SM_MIN_HISTORY_DAYS },
     { code: "months", kind: "sample", op: "min", value: months, threshold: cfg.SM_MIN_MONTHS, ok: months >= cfg.SM_MIN_MONTHS },
     { code: "realizedPnl", kind: "performance", op: "min", value: stats.realizedPnl, threshold: cfg.SM_MIN_REALIZED_PNL, ok: stats.realizedPnl >= cfg.SM_MIN_REALIZED_PNL },
