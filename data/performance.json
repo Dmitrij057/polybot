@@ -1,6 +1,51 @@
 {
-  "updatedAt": 1797587153704,
-  "records": [],
+  "updatedAt": 1797587561511,
+  "records": [
+    {
+      "signalId": "sig_c905a673ea1f85d8",
+      "conditionId": "0x01956e2858b68aa08388968f490ca2ed9a000000000000000000000000000000",
+      "tokenId": "716333341073834190726171001315029366620319144194899470347155547459793453057",
+      "outcome": "Marat Sharipov",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.9,
+      "referencePrice": 0.915,
+      "entryTs": 1797587561,
+      "tradeTs": 1797587470,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 2024.8,
+      "signalScore": 75.3,
+      "signalTier": "STRONG",
+      "consensusScore": 67,
+      "consensusLevel": "STRONG",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_d72386d9aade55ad",
+      "conditionId": "0x01e07f02d23fa58116797805f3ac4e7274000000000000000000000000000000",
+      "tokenId": "848963188941324116351584237630675254441714038186373420993094990987748442112",
+      "outcome": "Ognjen Milic",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.8399999999,
+      "referencePrice": 0.955,
+      "entryTs": 1797587561,
+      "tradeTs": 1797587343,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3527.34,
+      "signalScore": 55.2,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    }
+  ],
   "summary": {
     "minSample": 10,
     "horizons": {
@@ -37,9 +82,148 @@
         "sufficient": false
       }
     },
-    "byTier": {},
-    "byWalletCategory": {},
-    "byMarketCategory": {},
+    "byTier": {
+      "STRONG": {
+        "h1": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h6": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h24": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "close": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        }
+      },
+      "MODERATE": {
+        "h1": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h6": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h24": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "close": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        }
+      }
+    },
+    "byWalletCategory": {
+      "EXPERT": {
+        "h1": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h6": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h24": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "close": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        }
+      }
+    },
+    "byMarketCategory": {
+      "Sports": {
+        "h1": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h6": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h24": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "close": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        }
+      }
+    },
     "consensus": {
       "h1": {
         "count": 0,

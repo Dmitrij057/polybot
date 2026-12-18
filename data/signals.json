@@ -1,4 +1,289 @@
 {
-  "updatedAt": null,
-  "signals": []
+  "updatedAt": 1797587561511,
+  "signals": [
+    {
+      "id": "sig_c905a673ea1f85d8",
+      "kind": "CONSENSUS",
+      "createdAt": 1797587561,
+      "tradeKey": "tx:0x4236972f3f869a9488687db76fda2c39e77daf7cc453ac15668ddc65695c385f:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:716333341073834190726171001315029366620319144194899470347155547459793453057:BUY",
+      "txHash": "0x4236972f3f869a9488687db76fda2c39e77daf7cc453ac15668ddc65695c385f",
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "walletName": "keeptheblueflagflyinghigh",
+      "walletCategory": "EXPERT",
+      "walletScore": 93.5,
+      "walletStats": {
+        "realizedPnl": 1564406.42,
+        "winRate": 0.9090909090909091,
+        "closedMarkets": 851,
+        "roi": 0.4032866340085301,
+        "leaderboardPnl": 1709025.118385
+      },
+      "market": {
+        "conditionId": "0x01956e2858b68aa08388968f490ca2ed9a000000000000000000000000000000",
+        "marketId": "7857518",
+        "question": "Nonthaburi 4: Luca Castelnuovo vs Marat Sharipov",
+        "slug": "atp-casteln-sharipo-2026-12-17",
+        "eventSlug": "atp-casteln-sharipo-2026-12-17",
+        "category": "Sports",
+        "endDate": "2026-12-25T04:00:00Z",
+        "url": "https://polymarket.com/event/atp-casteln-sharipo-2026-12-17"
+      },
+      "outcome": "Marat Sharipov",
+      "outcomeIndex": 1,
+      "tokenId": "716333341073834190726171001315029366620319144194899470347155547459793453057",
+      "side": "BUY",
+      "entryPrice": 0.9,
+      "sizeShares": 2249.78,
+      "usd": 2024.8,
+      "tradeTimestamp": 1797587470,
+      "context": {
+        "midpoint": 0.915,
+        "bestBid": 0.91,
+        "bestAsk": 0.92,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 331500.51301292
+      },
+      "score": 75.3,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 93.5,
+          "normalized": 0.935,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2024.8020000000001,
+          "normalized": 0.14079490455659055,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 8.290882328428356,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.9,
+          "normalized": 0.19999999999999996,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 331500.51301292,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 67,
+          "normalized": 0.67,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 1.5166666666666666,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.015000000000000013,
+          "normalized": 0.9444444444444443,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01956e2858b68aa08388968f490ca2ed9a000000000000000000000000000000:i1",
+        "conditionId": "0x01956e2858b68aa08388968f490ca2ed9a000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Marat Sharipov",
+        "participants": [
+          {
+            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+            "name": "keeptheblueflagflyinghigh",
+            "category": "EXPERT",
+            "walletScore": 93.5,
+            "usd": 2024.8020000000001,
+            "trades": 1,
+            "avgPrice": 0.9,
+            "firstTs": 1797587470,
+            "lastTs": 1797587470
+          },
+          {
+            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
+            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
+            "category": "EXPERT",
+            "walletScore": 83.2,
+            "usd": 368.6592,
+            "trades": 1,
+            "avgPrice": 0.91,
+            "firstTs": 1797587196,
+            "lastTs": 1797587196
+          },
+          {
+            "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+            "name": "RN1",
+            "category": "EXPERT",
+            "walletScore": 92.1,
+            "usd": 15.070405000000001,
+            "trades": 2,
+            "avgPrice": 0.7848318907156112,
+            "firstTs": 1797580573,
+            "lastTs": 1797582384
+          }
+        ],
+        "uniqueWallets": 3,
+        "combinedUsd": 2408.53,
+        "avgWalletScore": 89.6,
+        "spanSec": 6897,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 67,
+        "level": "STRONG",
+        "components": {
+          "count": 0.667,
+          "quality": 0.896,
+          "volume": 0,
+          "timing": 0.972,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true
+    },
+    {
+      "id": "sig_d72386d9aade55ad",
+      "kind": "TRADE",
+      "createdAt": 1797587561,
+      "tradeKey": "tx:0x0ca73eda6830e990504c86e442f847831bd36d7c355157964096a1d81104f221:0x821dab0565ebf5b327f51db06223fdcfe01acf16:848963188941324116351584237630675254441714038186373420993094990987748442112:BUY",
+      "txHash": "0x0ca73eda6830e990504c86e442f847831bd36d7c355157964096a1d81104f221",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "EXPERT",
+      "walletScore": 64.9,
+      "walletStats": {
+        "realizedPnl": 43867.33,
+        "winRate": 0.5955734406438632,
+        "closedMarkets": 699,
+        "roi": 0.06254504171882695,
+        "leaderboardPnl": 4851479.249084
+      },
+      "market": {
+        "conditionId": "0x01e07f02d23fa58116797805f3ac4e7274000000000000000000000000000000",
+        "marketId": "7878539",
+        "question": "Nonthaburi 4: Ognjen Milic vs Jie Cui",
+        "slug": "atp-milic-cui-2026-12-17",
+        "eventSlug": "atp-milic-cui-2026-12-17",
+        "category": "Sports",
+        "endDate": "2026-12-25T04:00:00Z",
+        "url": "https://polymarket.com/event/atp-milic-cui-2026-12-17"
+      },
+      "outcome": "Ognjen Milic",
+      "outcomeIndex": 0,
+      "tokenId": "848963188941324116351584237630675254441714038186373420993094990987748442112",
+      "side": "BUY",
+      "entryPrice": 0.8399999999,
+      "sizeShares": 4199.214286,
+      "usd": 3527.34,
+      "tradeTimestamp": 1797587343,
+      "context": {
+        "midpoint": 0.955,
+        "bestBid": 0.95,
+        "bestAsk": 0.96,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 369646.7519
+      },
+      "score": 55.2,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 64.9,
+          "normalized": 0.649,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3527.339999820079,
+          "normalized": 0.25157369710147404,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 24.524134887197654,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.8399999999,
+          "normalized": 0.4400000004000002,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 369646.7519,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 3.6333333333333333,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.1150000001,
+          "normalized": 0,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01e07f02d23fa58116797805f3ac4e7274000000000000000000000000000000:i0",
+        "conditionId": "0x01e07f02d23fa58116797805f3ac4e7274000000000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Ognjen Milic",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "EXPERT",
+            "walletScore": 64.9,
+            "usd": 3809.6755818200786,
+            "trades": 5,
+            "avgPrice": 0.819990262764549,
+            "firstTs": 1797585970,
+            "lastTs": 1797587343
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3809.68,
+        "avgWalletScore": 64.9,
+        "spanSec": 1373,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.649,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    }
+  ]
 }
