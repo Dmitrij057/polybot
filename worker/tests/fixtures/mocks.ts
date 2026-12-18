@@ -11,6 +11,7 @@ export const W = {
   b: "0x2222222222222222222222222222222222222222",
   c: "0x3333333333333333333333333333333333333333",
   d: "0x4444444444444444444444444444444444444444",
+  e: "0x5555555555555555555555555555555555555555",
   noob: "0x9999999999999999999999999999999999999999",
 };
 export const COND = "0xabc0000000000000000000000000000000000000000000000000000000000001";
@@ -116,6 +117,8 @@ export class MockProvider implements MarketDataProvider {
   books = new Map<string, BookSnapshot | null>();
   mids = new Map<string, number>();
   failGlobalTrades = false;
+  /** Fail global-trades pages from this page index on (null = never). */
+  failGlobalTradesFromPage: number | null = null;
   failMarkets = false;
   calls: string[] = [];
 
@@ -130,6 +133,7 @@ export class MockProvider implements MarketDataProvider {
     this.calls.push("trades");
     if (this.failGlobalTrades) throw new Error("HTTP 503: unavailable");
     const offset = cursor ? Number(cursor) : 0;
+    if (this.failGlobalTradesFromPage !== null && offset / limit >= this.failGlobalTradesFromPage) throw new Error("HTTP 502: bad gateway");
     const all = this.globalTrades
       .map((r) => normalizeTrade(r, "trades"))
       .filter((t): t is NormalizedTrade => t !== null && t.usd >= minCash)

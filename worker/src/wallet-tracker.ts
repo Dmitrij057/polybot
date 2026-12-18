@@ -1,4 +1,5 @@
 import type { Config } from "./config.js";
+import { HEDGE_SHARE } from "./consensus.js";
 import type { MarketDataProvider } from "./polymarket.js";
 import { mergeFills } from "./polymarket.js";
 import { computeWalletStats, scoreWallet } from "./scoring.js";
@@ -151,6 +152,11 @@ export async function collectTrades(
   const globalSince = baseline || state.checkpoints.globalTradesTs === null ? defaultSince : state.checkpoints.globalTradesTs - overlap;
   let newestGlobalTs: number | null = null;
   let globalFeedOk = false;
+  // The checkpoint may only advance when the feed was read back to the previous checkpoint
+  // (or past the alert age limit); otherwise trades in the unread gap would be skipped forever.
+  let globalComplete = false;
+  let oldestSeen = Number.POSITIVE_INFINITY;
+  let feedError = false;
   const silentKeys = new Set<string>();
   const globalKeys = new Set<string>();
 
@@ -162,7 +168,10 @@ export async function collectTrades(
       const res: Awaited<ReturnType<MarketDataProvider["recentLargeTrades"]>> = await provider.recentLargeTrades(cfg.MIN_TRADE_USD, pageSize, cursor);
       globalFeedOk = true;
       const rows = res.rows;
-      if (rows.length === 0) break;
+      if (rows.length === 0) {
+        globalComplete = true;
+        break;
+      }
       for (const t of rows) {
         newestGlobalTs = Math.max(newestGlobalTs ?? 0, t.timestamp);
         if (t.timestamp >= globalSince && trackedSet.has(t.wallet)) {
@@ -171,11 +180,29 @@ export async function collectTrades(
         }
       }
       const oldest = Math.min(...rows.map((t) => t.timestamp));
+      oldestSeen = Math.min(oldestSeen, oldest);
       cursor = res.nextCursor;
-      if (oldest < globalSince || !cursor) break;
+      if (oldest < globalSince || !cursor) {
+        globalComplete = true;
+        break;
+      }
     } catch (err) {
       errors.push(`global trades: ${errorMessage(err)}`);
+      feedError = true;
       break;
+    }
+  }
+
+  if (globalFeedOk && !globalComplete && oldestSeen > nowSec - cfg.MAX_TRADE_AGE_MINUTES * 60) {
+    const readBack = new Date(oldestSeen * 1000).toISOString();
+    if (feedError) {
+      // Transient API error mid-pagination: re-read from the old checkpoint next run.
+      errors.push(`global trades: feed read only back to ${readBack}, checkpoint kept`);
+      newestGlobalTs = null;
+    } else {
+      // Page limit: the gap cannot be read on a later run either (the feed restarts from the
+      // newest trade), so the checkpoint advances and the gap is reported.
+      errors.push(`global trades: page limit reached, trades before ${readBack} may be missed (raise GLOBAL_TRADES_MAX_PAGES or MIN_TRADE_USD)`);
     }
   }
 
@@ -245,7 +272,7 @@ export type FilterReason =
  * within the window (bought another outcome, or sold this one) for a
  * meaningful amount. That is hedging / market making, not a directional bet.
  */
-export function isHedged(t: NormalizedTrade, recent: readonly NormalizedTrade[], windowSec: number, minShare = 0.25): boolean {
+export function isHedged(t: NormalizedTrade, recent: readonly NormalizedTrade[], windowSec: number, minShare = HEDGE_SHARE): boolean {
   const same = (x: NormalizedTrade) => (t.outcomeIndex !== null && x.outcomeIndex !== null ? x.outcomeIndex === t.outcomeIndex : x.asset === t.asset);
   let opposite = 0;
   for (const x of recent) {

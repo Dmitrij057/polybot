@@ -21,9 +21,11 @@ permissions:
   id-token: write
   deployments: read
 
+# Queue instead of cancelling: a cancelled deploy could drop a data update whose
+# follow-up run decides there is nothing new to deploy.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   decide:

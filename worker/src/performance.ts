@@ -78,6 +78,24 @@ export function resolutionPrice(market: MarketInfo, rec: Pick<PerformanceRecord,
   return p <= 0.02 || p >= 0.98 ? Math.round(p) : null;
 }
 
+/**
+ * How late an observation may be taken and still count for its horizon
+ * (GitHub cron runs are often delayed). A later measurement would describe a
+ * different holding period, so it is recorded as UNAVAILABLE instead.
+ */
+export function horizonTolerance(h: Exclude<Horizon, "close">): number {
+  return Math.max(1800, HORIZON_SECONDS[h] / 2);
+}
+
+function isLate(rec: PerformanceRecord, h: Exclude<Horizon, "close">, nowSec: number): boolean {
+  return nowSec - (rec.entryTs + HORIZON_SECONDS[h]) > horizonTolerance(h);
+}
+
+/** True for a closed market whose prices are not final yet (resolution pending). */
+export function awaitingResolution(market: MarketInfo): boolean {
+  return market.closed && !(market.outcomePrices ?? []).some((p) => p >= 0.98);
+}
+
 export function dueHorizons(rec: PerformanceRecord, nowSec: number): Array<Exclude<Horizon, "close">> {
   return TIMED.filter((h) => rec.observations[h] === undefined && nowSec >= rec.entryTs + HORIZON_SECONDS[h]);
 }
@@ -99,9 +117,12 @@ export async function updatePerformance(records: PerformanceRecord[], deps: Perf
     if (!market?.closed) continue;
     const final = resolutionPrice(market, rec);
     if (final !== null) {
-      // After resolution the token's value is final, so every later horizon equals it.
+      // After resolution the token's value is final, so every horizon still ahead equals it.
+      // A horizon that passed long ago (missed runs) cannot be reconstructed: the market may
+      // have resolved only after it.
       for (const h of TIMED) {
-        if (rec.observations[h] === undefined) rec.observations[h] = observation(rec, final, "OK", "resolution", nowSec);
+        if (rec.observations[h] !== undefined) continue;
+        rec.observations[h] = isLate(rec, h, nowSec) ? observation(rec, null, "UNAVAILABLE", "none", nowSec) : observation(rec, final, "OK", "resolution", nowSec);
       }
       rec.observations.close = observation(rec, final, "OK", "resolution", nowSec);
       rec.status = "RESOLVED";
@@ -141,7 +162,9 @@ export async function updatePerformance(records: PerformanceRecord[], deps: Perf
       else if (book) obs = observation(rec, book.lastTradePrice, "NO_LIQUIDITY", "last_trade", nowSec);
       else obs = observation(rec, null, "UNAVAILABLE", "none", nowSec);
     }
-    for (const h of dueHorizons(rec, nowSec)) rec.observations[h] = obs;
+    for (const h of dueHorizons(rec, nowSec)) {
+      rec.observations[h] = isLate(rec, h, nowSec) ? { ...obs, status: "UNAVAILABLE", changePp: null, returnPct: null } : obs;
+    }
     updates++;
   }
   return updates;

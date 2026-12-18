@@ -58,6 +58,32 @@ describe("wallet score", () => {
     expect(score.reasons.join(" ")).toMatch(/concentrated/);
   });
 
+  it("one big winning market cannot lift a mediocre wallet to Expert or Elite", () => {
+    const big = (pnl: number) => [
+      ...closedHistory(W.c, 40, { winEvery: 2, win: 300, loss: 250 }),
+      { wallet: W.c, conditionId: "0xbig", asset: "x", outcome: "Yes", avgPrice: 0.3, totalBought: 200_000, realizedPnl: pnl, timestamp: NOW_SEC - 5 * 86400, title: null },
+    ];
+    for (const pnl of [20_000, 60_000, 140_000]) {
+      const { score, stats } = walletScoreFor(big(pnl));
+      expect(stats.topMarketShare).toBeGreaterThan(0.7);
+      expect(["ELITE", "EXPERT"]).not.toContain(score.category);
+    }
+  });
+
+  it("uses only realized results: open positions never enter the statistics", () => {
+    const s = computeWalletStats(closedHistory(W.a, 30), NOW_SEC, false);
+    const withLifetime = scoreWallet({ stats: s.stats, stability: s.stability, topMarketShare: s.topMarketShare, lastActivityTs: NOW_SEC, lifetimeRealizedPnl: 12_345 }, cfg, NOW_SEC);
+    expect(withLifetime.components.realizedPnl?.value).toBe(12_345);
+    expect(s.stats.all.realizedPnl).toBe(closedHistory(W.a, 30).reduce((acc, p) => acc + p.realizedPnl, 0));
+  });
+
+  it("less history means lower confidence for the same quality of results", () => {
+    const small = walletScoreFor(closedHistory(W.a, 12, { win: 4000, loss: 2000 })).score;
+    const large = walletScoreFor(closedHistory(W.a, 150, { win: 4000, loss: 2000 })).score;
+    expect(small.category).toBe("UNVERIFIED");
+    expect(small.score).toBeLessThan(large.score);
+  });
+
   it("marks wallets with too few closed markets as UNVERIFIED", () => {
     const { score } = walletScoreFor(closedHistory(W.c, 10, { win: 50_000 }));
     expect(score.category).toBe("UNVERIFIED");

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeChange, createPerformanceRecord, groupStats, resolutionPrice, summarizePerformance, updatePerformance } from "../src/performance.js";
+import { awaitingResolution, computeChange, createPerformanceRecord, groupStats, resolutionPrice, summarizePerformance, updatePerformance } from "../src/performance.js";
 import type { PerformanceRecord, Signal } from "../src/types.js";
 import { book, COND, market, MockProvider, NOW_SEC, TOKEN_NO, TOKEN_YES, W } from "./fixtures/mocks.js";
 
@@ -76,8 +76,8 @@ describe("performance tracking", () => {
   it("marks missing liquidity / unavailable prices explicitly", async () => {
     const provider = new MockProvider();
     provider.books.set(TOKEN_NO, book({ tokenId: TOKEN_NO, midpoint: null, bestBid: null, bestAsk: null, lastTradePrice: 0.4 }));
-    const r1 = createPerformanceRecord(signal({ createdAt: NOW_SEC - 2 * 3600 }));
-    const r2 = createPerformanceRecord(signal({ id: "sig_2", tokenId: "missing", createdAt: NOW_SEC - 2 * 3600 }));
+    const r1 = createPerformanceRecord(signal({ createdAt: NOW_SEC - 3700 }));
+    const r2 = createPerformanceRecord(signal({ id: "sig_2", tokenId: "missing", createdAt: NOW_SEC - 3700 }));
     await updatePerformance([r1, r2], { provider, getMarket: () => market() }, NOW_SEC);
     expect(r1.observations.h1?.status).toBe("NO_LIQUIDITY");
     expect(r1.observations.h1?.changePp).toBeNull();
@@ -98,5 +98,61 @@ describe("performance tracking", () => {
     const summary = summarizePerformance(recs, 10);
     expect(summary.byTier.STRONG?.h1.sufficient).toBe(false);
     expect(summary.byTier.STRONG?.h1.avgChangePp).toBeNull();
+  });
+});
+
+describe("performance horizons under delayed runs", () => {
+  it("measures each horizon once and never overwrites it", async () => {
+    const provider = new MockProvider();
+    provider.mids.set(TOKEN_NO, 0.45);
+    const rec = createPerformanceRecord(signal({ createdAt: NOW_SEC - 3700 }));
+    await updatePerformance([rec], { provider, getMarket: () => market() }, NOW_SEC);
+    expect(rec.observations.h1?.status).toBe("OK");
+    expect(rec.observations.h1?.changePp).toBe(8); // NO token: 0.37 → 0.45
+    provider.mids.set(TOKEN_NO, 0.9);
+    await updatePerformance([rec], { provider, getMarket: () => market() }, NOW_SEC + 600);
+    expect(rec.observations.h1?.price).toBe(0.45);
+    expect(rec.observations.h6).toBeUndefined();
+  });
+
+  it("a YES signal is measured on the YES token", async () => {
+    const provider = new MockProvider();
+    provider.mids.set(TOKEN_YES, 0.7);
+    provider.mids.set(TOKEN_NO, 0.3);
+    const rec = createPerformanceRecord(signal({ tokenId: TOKEN_YES, outcome: "Yes", outcomeIndex: 0, context: { midpoint: 0.64, bestBid: 0.63, bestAsk: 0.65, spread: 0.02, liquidityUsd: 1000 }, createdAt: NOW_SEC - 3700 }));
+    await updatePerformance([rec], { provider, getMarket: () => market() }, NOW_SEC);
+    expect(rec.observations.h1?.changePp).toBe(6);
+  });
+
+  it("records a horizon missed by a long outage as unavailable, not as a later price", async () => {
+    const provider = new MockProvider();
+    provider.mids.set(TOKEN_NO, 0.6);
+    const rec = createPerformanceRecord(signal({ createdAt: NOW_SEC - 30 * 3600 }));
+    await updatePerformance([rec], { provider, getMarket: () => market() }, NOW_SEC);
+    expect(rec.observations.h1?.status).toBe("UNAVAILABLE");
+    expect(rec.observations.h6?.status).toBe("UNAVAILABLE");
+    expect(rec.observations.h24?.status).toBe("OK"); // 6 h late, within the 12 h tolerance
+    expect(groupStats([rec], "h1", 1).count).toBe(0);
+  });
+
+  it("does not back-fill long-passed horizons with the resolution price", async () => {
+    const closed = market({ closed: true, outcomePrices: '["0", "1"]' });
+    const rec = createPerformanceRecord(signal({ createdAt: NOW_SEC - 10 * 3600 }));
+    await updatePerformance([rec], { provider: new MockProvider(), getMarket: () => closed }, NOW_SEC);
+    expect(rec.status).toBe("RESOLVED");
+    expect(rec.observations.h1?.status).toBe("UNAVAILABLE");
+    expect(rec.observations.h6?.status).toBe("UNAVAILABLE"); // 4 h late > 3 h tolerance
+    expect(rec.observations.h24?.price).toBe(1); // still ahead: the final value is locked
+    expect(rec.observations.close?.changePp).toBe(63);
+  });
+
+  it("keeps waiting for final prices of a closed market that is not resolved yet", async () => {
+    const pending = market({ closed: true, outcomePrices: '["0.5", "0.5"]' });
+    expect(awaitingResolution(pending)).toBe(true);
+    expect(awaitingResolution(market({ closed: true, outcomePrices: '["0", "1"]' }))).toBe(false);
+    const rec = createPerformanceRecord(signal({ createdAt: NOW_SEC - 120 }));
+    await updatePerformance([rec], { provider: new MockProvider(), getMarket: () => pending }, NOW_SEC);
+    expect(rec.status).toBe("OPEN");
+    expect(rec.observations.close).toBeUndefined();
   });
 });

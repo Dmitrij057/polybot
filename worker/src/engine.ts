@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { alertCategories, type Config } from "./config.js";
 import { type computeConsensus, levelRank, type WalletQuality } from "./consensus.js";
 import { leaderboardIsStale, refreshLeaderboard } from "./leaderboard.js";
-import { createPerformanceRecord, summarizePerformance, updatePerformance } from "./performance.js";
+import { awaitingResolution, createPerformanceRecord, summarizePerformance, updatePerformance } from "./performance.js";
 import type { MarketDataProvider } from "./polymarket.js";
 import { writePublicData } from "./publish.js";
 import { defaultScoringEngine, type ScoringEngine } from "./scoring.js";
@@ -11,7 +11,7 @@ import { handleCommands, polymarketUrl, type NotificationProvider, type Telegram
 import type { BookSnapshot, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
 import { mapLimit } from "./utils/concurrency.js";
 import { createLogger, errorMessage } from "./utils/logger.js";
-import { collectTrades, filterTrade, isHedged, markProcessed, pruneProcessed, refreshWalletProfiles } from "./wallet-tracker.js";
+import { collectTrades, filterTrade, isHedged, isProcessed, markProcessed, pruneProcessed, refreshWalletProfiles } from "./wallet-tracker.js";
 
 const log = createLogger("engine");
 const MARKET_TTL_MS = 30 * 60_000;
@@ -75,7 +75,8 @@ function mergeRecentTrades(state: WorkerState, trades: readonly NormalizedTrade[
 async function ensureMarkets(provider: MarketDataProvider, state: WorkerState, ids: readonly string[], nowMs: number, errors: string[]): Promise<void> {
   const stale = [...new Set(ids)].filter((id) => {
     const m = state.marketCache[id];
-    return !m || (!m.closed && nowMs - m.fetchedAt > MARKET_TTL_MS) || (m.closed && !m.outcomePrices);
+    // Open markets and closed ones still awaiting final prices are re-read after the TTL.
+    return !m || ((!m.closed || awaitingResolution(m)) && nowMs - m.fetchedAt > MARKET_TTL_MS);
   });
   if (stale.length === 0) return;
   try {
@@ -223,7 +224,11 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     filtered[r] = (filtered[r] ?? 0) + 1;
   };
   const allowed = alertCategories(cfg);
-  for (const t of collected.trades) {
+  // Trades deferred by an earlier run (market metadata unavailable) stay unprocessed in
+  // recentTrades; re-evaluate them even if they have left the API overlap window.
+  const collectedKeys = new Set(collected.trades.map((t) => t.key));
+  const deferred = baseline ? [] : state.recentTrades.filter((t) => !collectedKeys.has(t.key) && trackedSet.has(t.wallet) && !isProcessed(state, t));
+  for (const t of [...collected.trades, ...deferred]) {
     const reason = filterTrade(t, { tracked: trackedSet, state, nowSec }, cfg);
     if (reason === "duplicate") continue;
     newTrades++;
@@ -286,9 +291,11 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
   const signals = collapseSignals(fresh).sort((a, b) => b.score - a.score);
   for (const s of signals) {
     const c = s.consensus;
-    if (s.kind === "TRADE" && c && c.level !== "NONE") {
+    if (c && c.level !== "NONE") {
+      // A consensus alert only when the level is new or higher than the last one sent for
+      // this market direction; otherwise it is an ordinary trade alert (with per-wallet dedup).
       const prev = state.consensusAlerts[c.groupKey];
-      if (!prev || levelRank(c.level) > levelRank(prev.level)) s.kind = "CONSENSUS";
+      s.kind = !prev || levelRank(c.level) > levelRank(prev.level) ? "CONSENSUS" : "TRADE";
     }
   }
 
@@ -298,7 +305,13 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     ...(cfg.ALLOW_SUBSCRIBERS_IN_STORAGE ? state.telegram.subscribers : []),
   ]);
   deps.notifier?.setDmRecipients?.([...dmTargets]);
-  for (const s of signals) {
+  // Alerts that could not be delivered earlier (Telegram error, per-run cap) are retried
+  // while the underlying trade is still fresh.
+  const newIds = new Set(signals.map((s) => s.id));
+  const retry = data.signals.signals.filter(
+    (s) => !newIds.has(s.id) && !s.notified && s.score >= cfg.MIN_SIGNAL_SCORE && state.sentSignals[s.id] === undefined && nowSec - s.tradeTimestamp <= cfg.MAX_TRADE_AGE_MINUTES * 60,
+  );
+  for (const s of [...signals, ...retry].sort((a, b) => b.score - a.score)) {
     if (deps.notifier === null) break;
     if (s.score < cfg.MIN_SIGNAL_SCORE) continue;
     if (alertsSent >= cfg.TELEGRAM_MAX_ALERTS_PER_RUN) break;

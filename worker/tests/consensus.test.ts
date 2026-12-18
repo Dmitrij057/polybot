@@ -59,6 +59,32 @@ describe("smart money consensus", () => {
     expect(c.opposing.uniqueWallets).toBe(1);
   });
 
+  it("a wallet holding both YES and NO is a hedge and votes for neither side", () => {
+    const trades = [yes(W.a, 10_000, 30), yes(W.b, 10_000, 20), yes(W.c, 8_000, 15), no(W.c, 6_000, 10)];
+    const c = computeConsensus(trades[0]!, trades, wallets, cfg, NOW_SEC);
+    expect(c.uniqueWallets).toBe(2);
+    expect(c.participants.map((p) => p.wallet)).not.toContain(W.c);
+    expect(c.opposing.uniqueWallets).toBe(0);
+  });
+
+  it("several wallets on opposite sides never form strong consensus", () => {
+    const trades = [yes(W.a, 20_000, 30), yes(W.b, 20_000, 25), yes(W.c, 20_000, 20), no(W.d, 20_000, 15), no(W.noob, 50_000, 10)];
+    const strongOpp = new Map(wallets).set(W.d, q(90, "ELITE")).set(W.e, q(85));
+    const c = computeConsensus(trades[0]!, [...trades, no(W.e, 20_000, 5)], strongOpp, cfg, NOW_SEC);
+    expect(c.uniqueWallets).toBe(3);
+    expect(c.opposing.uniqueWallets).toBe(2);
+    expect(["NONE", "EMERGING"]).toContain(c.level);
+  });
+
+  it("many buys of one wallet are one vote and no consensus", () => {
+    const trades = [1, 2, 3, 4, 5].map((i) => yes(W.a, 30_000, i * 5, `0xrep${i}`));
+    const c = computeConsensus(trades[0]!, trades, wallets, cfg, NOW_SEC);
+    expect(c.uniqueWallets).toBe(1);
+    expect(c.participants[0]?.trades).toBe(5);
+    expect(c.level).toBe("NONE");
+    expect(c.score).toBe(0);
+  });
+
   it("huge volume from two wallets is not 'very strong'", () => {
     const trades = [yes(W.a, 900_000, 20), yes(W.b, 800_000, 10)];
     const c = computeConsensus(trades[0]!, trades, wallets, cfg, NOW_SEC);

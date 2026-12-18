@@ -180,3 +180,114 @@ describe("baseline safety", () => {
     await expect(fs.readdir(path.join(dir, "data"))).rejects.toThrow();
   });
 });
+
+describe("delivery and checkpoint guarantees", () => {
+  async function baselined(provider: MockProvider, notifier: NotificationProvider, overrides = {}) {
+    const storage = new JsonFileStorage(path.join(dir, "data"));
+    const deps = { cfg: testConfig({ MIN_SIGNAL_SCORE: 60, ...overrides }), provider, storage, notifier, telegram: null, publicDir: null, dryRun: false };
+    await runOnce({ ...deps, now: () => NOW_MS });
+    return { deps, storage };
+  }
+
+  it("alerts a deferred trade even after it has left the API overlap window", async () => {
+    const provider = setupProvider();
+    const notifier = new RecordingNotifier();
+    const { deps } = await baselined(provider, notifier);
+    const t = NOW_SEC + 300;
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 60_000, price: 0.6, ts: t - 60, tx: "0xlate" }));
+    provider.failMarkets = true;
+    await runOnce({ ...deps, now: () => t * 1000 });
+    // The feed no longer returns the trade (e.g. it moved beyond the overlap window).
+    provider.globalTrades = provider.globalTrades.filter((r) => r.transaction_hash !== "0xlate");
+    provider.failMarkets = false;
+    const r = await runOnce({ ...deps, now: () => (t + 600) * 1000 });
+    expect(r.alertsSent).toBe(1);
+    expect(notifier.sent.map((s) => s.txHash)).toEqual(["0xlate"]);
+    await runOnce({ ...deps, now: () => (t + 900) * 1000 });
+    expect(notifier.sent).toHaveLength(1);
+  });
+
+  it("retries an alert that Telegram failed to deliver, and sends it only once", async () => {
+    const provider = setupProvider();
+    let fail = true;
+    const sent: Signal[] = [];
+    const notifier: NotificationProvider = {
+      async sendSignal(s) {
+        if (fail) return { delivered: 0, failed: 1 };
+        sent.push(s);
+        return { delivered: 1, failed: 0 };
+      },
+      async sendText() {
+        return true;
+      },
+    };
+    const { deps } = await baselined(provider, notifier);
+    const t = NOW_SEC + 300;
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 60_000, price: 0.6, ts: t - 60, tx: "0xtg" }));
+    const r1 = await runOnce({ ...deps, now: () => t * 1000 });
+    expect(r1.alertsSent).toBe(0);
+    expect(r1.errors.some((e) => e.startsWith("notification"))).toBe(true);
+    fail = false;
+    const r2 = await runOnce({ ...deps, now: () => (t + 300) * 1000 });
+    expect(r2.alertsSent).toBe(1);
+    expect(sent.map((s) => s.txHash)).toEqual(["0xtg"]);
+    await runOnce({ ...deps, now: () => (t + 600) * 1000 });
+    expect(sent).toHaveLength(1);
+  });
+
+  it("sends one alert for repeated buys of one wallet and does not repeat a consensus at the same level", async () => {
+    const provider = setupProvider();
+    const notifier = new RecordingNotifier();
+    const { deps } = await baselined(provider, notifier);
+    const t = NOW_SEC + 300;
+    provider.globalTrades.push(
+      rawTrade({ wallet: W.a, size: 40_000, price: 0.6, ts: t - 200, tx: "0xa1" }),
+      rawTrade({ wallet: W.a, size: 40_000, price: 0.61, ts: t - 100, tx: "0xa2" }),
+    );
+    await runOnce({ ...deps, now: () => t * 1000 });
+    expect(notifier.sent).toHaveLength(1);
+    expect(notifier.sent[0]?.consensus?.uniqueWallets ?? 1).toBe(1);
+
+    // Two more wallets join → consensus alert.
+    const t2 = t + 300;
+    provider.globalTrades.push(
+      rawTrade({ wallet: W.b, size: 40_000, price: 0.62, ts: t2 - 100, tx: "0xb1" }),
+      rawTrade({ wallet: W.c, size: 40_000, price: 0.62, ts: t2 - 90, tx: "0xc1" }),
+    );
+    await runOnce({ ...deps, now: () => t2 * 1000 });
+    const consensusAlerts = () => notifier.sent.filter((s) => s.kind === "CONSENSUS");
+    expect(consensusAlerts()).toHaveLength(1);
+    const level = consensusAlerts()[0]!.consensus!.level;
+
+    // The same wallets add to their positions: no new consensus alert at the same level.
+    const t3 = t2 + 300;
+    provider.globalTrades.push(
+      rawTrade({ wallet: W.b, size: 30_000, price: 0.63, ts: t3 - 100, tx: "0xb2" }),
+      rawTrade({ wallet: W.c, size: 30_000, price: 0.63, ts: t3 - 90, tx: "0xc2" }),
+    );
+    await runOnce({ ...deps, now: () => t3 * 1000 });
+    expect(consensusAlerts()).toHaveLength(1);
+    expect(notifier.sent.filter((s) => s.consensus?.level === level && s.kind === "CONSENSUS")).toHaveLength(1);
+    expect(notifier.sent.filter((s) => s.wallet === W.b || s.wallet === W.c).length).toBeLessThanOrEqual(1);
+  });
+
+  it("keeps the trade checkpoint when the feed fails mid-pagination, advances it at the page limit", async () => {
+    const provider = setupProvider();
+    const { deps, storage } = await baselined(provider, new RecordingNotifier(), { GLOBAL_TRADES_MAX_PAGES: 1 });
+    const before = (await loadAll(storage)).data.state.checkpoints.globalTradesTs;
+    const t = NOW_SEC + 3600;
+    // More than one page (500 rows) of large trades since the last checkpoint.
+    for (let i = 0; i < 600; i++) provider.globalTrades.push(rawTrade({ wallet: W.noob, size: 10_000, price: 0.5, ts: t - 3000 + i * 4, tx: `0xbulk${i}` }));
+
+    provider.failGlobalTradesFromPage = 1;
+    const deps2 = { ...deps, cfg: testConfig({ MIN_SIGNAL_SCORE: 60, GLOBAL_TRADES_MAX_PAGES: 5 }) };
+    const r1 = await runOnce({ ...deps2, now: () => t * 1000 });
+    expect(r1.errors.some((e) => e.includes("checkpoint kept"))).toBe(true);
+    expect((await loadAll(storage)).data.state.checkpoints.globalTradesTs).toBe(before);
+
+    provider.failGlobalTradesFromPage = null;
+    const r2 = await runOnce({ ...deps, now: () => (t + 60) * 1000 });
+    expect(r2.errors.some((e) => e.includes("page limit reached"))).toBe(true);
+    expect((await loadAll(storage)).data.state.checkpoints.globalTradesTs).toBeGreaterThan(before ?? 0);
+  });
+});

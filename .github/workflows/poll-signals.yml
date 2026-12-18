@@ -42,6 +42,8 @@ jobs:
         run: npm run build -w worker
 
       - name: Run worker
+        # Leaves time for the commit step within the job timeout.
+        timeout-minutes: 11
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
@@ -67,8 +69,10 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && 'true' || vars.DRY_RUN }}
         run: npm run start -w worker
 
+      # Runs even if the worker failed or timed out: alerts may already have been sent and the
+      # dedup state checkpoint (written atomically right after sending) must not be lost.
       - name: Commit updated data
-        if: ${{ !inputs.dry_run }}
+        if: ${{ always() && !inputs.dry_run }}
         run: |
           git config user.name "smart-money-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

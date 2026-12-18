@@ -8,6 +8,9 @@ export interface WalletQuality {
   name: string | null;
 }
 
+/** Same threshold as the per-trade hedge filter (wallet-tracker isHedged). */
+export const HEDGE_SHARE = 0.25;
+
 type ConsensusCfg = Pick<Config, "MIN_CONSENSUS_WALLETS" | "CONSENSUS_WINDOW_HOURS" | "CONSENSUS_MIN_WALLET_SCORE">;
 
 /** Identifier of a market direction: condition id + outcome (index if known, else token id). */
@@ -80,11 +83,16 @@ export function computeConsensus(
     }
   }
 
-  // Wallets on both sides: keep them on the dominant side only.
+  // Wallets on both sides: a meaningful position on each side (the smaller one at least
+  // HEDGE_SHARE of the larger) is a hedge, not a vote either way; otherwise the wallet
+  // counts only on its dominant side.
   for (const [wallet, o] of oppose) {
     const s = support.get(wallet);
     if (!s) continue;
-    if (s.usd >= o.usd) oppose.delete(wallet);
+    if (Math.min(s.usd, o.usd) >= HEDGE_SHARE * Math.max(s.usd, o.usd)) {
+      support.delete(wallet);
+      oppose.delete(wallet);
+    } else if (s.usd >= o.usd) oppose.delete(wallet);
     else support.delete(wallet);
   }
 
