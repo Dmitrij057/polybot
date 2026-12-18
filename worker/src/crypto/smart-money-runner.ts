@@ -1,6 +1,7 @@
 import { mapLimit } from "../utils/concurrency.js";
 import { errorMessage } from "../utils/logger.js";
 import type { CryptoConfig } from "./config.js";
+import { parseFundingPayments, parseLedger, tradingPerformance, walletRole } from "./forecast/ext/smartmoney.js";
 import { computeTraderStats, detectPatterns, diffPositions, positionOpenedAt, qualify } from "./smart-money.js";
 import type { HyperliquidClient } from "./sources/hyperliquid.js";
 import type { CryptoState, CryptoWalletsFile, PerpFill, PositionEvent, WalletRecord, WatchedWallet } from "./types.js";
@@ -92,10 +93,31 @@ export async function refreshSmartMoney(
     const rec = records[addr] as WalletRecord;
     try {
       const since = nowMs - cfg.SM_FILL_LOOKBACK_DAYS * 86_400_000;
-      const [{ fills, truncated }, portfolio] = await Promise.all([client.fillsSince(addr, since, cfg.SM_FILL_MAX_PAGES), client.portfolio(addr)]);
+      const [{ fills, truncated }, portfolio, ledgerRaw, fundingRaw] = await Promise.all([
+        client.fillsSince(addr, since, cfg.SM_FILL_MAX_PAGES),
+        client.portfolio(addr),
+        client.ledgerUpdates(addr, since).catch(() => null),
+        client.fundingPayments(addr, since).catch(() => null),
+      ]);
       rec.stats = computeTraderStats(fills, truncated, portfolio, rec.account, nowMs, cfg.SM_FILL_LOOKBACK_DAYS);
       rec.statsUpdatedAt = nowMs;
-      rec.qualification = qualify(rec.stats, cfg);
+      // Trading-only performance needs both funding and ledger flows; otherwise it stays unknown.
+      if (ledgerRaw && fundingRaw) {
+        const p = tradingPerformance(fills, parseFundingPayments(fundingRaw), parseLedger(ledgerRaw, addr), rec.account, nowMs);
+        rec.performance = {
+          realizedPnl: p.realizedPnl,
+          fees: p.fees,
+          funding: p.funding,
+          unrealizedPnl: p.unrealizedPnl,
+          netTradingPnl: p.netTradingPnl,
+          deposits: p.deposits,
+          withdrawals: p.withdrawals,
+          tradingDrawdown: p.tradingDrawdown,
+        };
+      }
+      const role = walletRole(fills);
+      rec.role = { role: role.role, reasons: role.reasons };
+      rec.qualification = qualify(rec.stats, cfg, { performance: rec.performance ?? null, role: rec.role });
       fillCache.set(addr, fills);
       report.statsRefreshed++;
     } catch (err) {
@@ -122,7 +144,7 @@ export async function refreshSmartMoney(
   }
 
   // Re-qualify everyone (config may have changed) without refetching.
-  for (const rec of Object.values(records)) if (rec.stats) rec.qualification = qualify(rec.stats, cfg);
+  for (const rec of Object.values(records)) if (rec.stats) rec.qualification = qualify(rec.stats, cfg, { performance: rec.performance ?? null, role: rec.role ?? null });
 
   file.wallets = records;
   file.events = [...newEvents, ...file.events].slice(0, cfg.SM_MAX_EVENTS);

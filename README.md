@@ -431,7 +431,7 @@ Mini App, сообщения о сигналах, ответы бота и ув�
 2. (Необязательно) добавить адреса в `data/crypto-watchlist.json` или переменную `CRYPTO_WATCH_WALLETS`.
 3. Следующий запуск «Poll Signals» создаст `data/crypto-*.json` и `miniapp/public/data/crypto-*.json`; Mini App покажет данные после ближайшего деплоя (не реже раза в 30 минут). Отключение — `CRYPTO_ENABLED=false`, данные сохраняются.
 
-Проверка источников без записи данных: `npm run build -w worker && npm run crypto -w worker` (флаги: `--wallet 0x…`, `--assets BTC,ETH`, `--persist`).
+Проверка источников без записи данных: `npm run build -w worker && npm run crypto -w worker` (флаги: `--wallet 0x…`, `--assets BTC,ETH`, `--accumulate` — сохранить только историю в `data/crypto-*.json` без файлов Mini App, `--persist` — также файлы Mini App для локального просмотра).
 
 ---
 

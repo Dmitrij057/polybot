@@ -11,6 +11,8 @@ export interface Bar {
   v: number;
   /** Taker-buy base volume (NaN when the venue does not report it). */
   tb: number;
+  /** Number of trades (NaN when unknown, e.g. bars cached before trade counts were stored). */
+  n?: number;
 }
 
 export const TF_MS = {
@@ -23,7 +25,7 @@ export const TF_MS = {
 export type BarTf = keyof typeof TF_MS;
 
 export function barsFromCandles(candles: readonly Candle[]): Bar[] {
-  return candles.map((c) => ({ t: c.openTime, o: c.open, h: c.high, l: c.low, c: c.close, v: c.volume, tb: c.takerBuyVolume ?? Number.NaN }));
+  return candles.map((c) => ({ t: c.openTime, o: c.open, h: c.high, l: c.low, c: c.close, v: c.volume, tb: c.takerBuyVolume ?? Number.NaN, n: c.trades ?? Number.NaN }));
 }
 
 /** Sorts by time and drops duplicate / non-positive bars (keeps the last copy of a duplicate). */
@@ -57,7 +59,7 @@ export function aggregateBars(bars: readonly Bar[], fromMs: number, toMs: number
     if (k !== bucket) {
       flush();
       bucket = k;
-      cur = { t: k, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, tb: b.tb };
+      cur = { t: k, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v, tb: b.tb, n: b.n ?? Number.NaN };
       n = 1;
       continue;
     }
@@ -67,6 +69,7 @@ export function aggregateBars(bars: readonly Bar[], fromMs: number, toMs: number
     cur.c = b.c;
     cur.v += b.v;
     cur.tb += b.tb;
+    cur.n = (cur.n ?? Number.NaN) + (b.n ?? Number.NaN);
     n++;
   }
   flush();

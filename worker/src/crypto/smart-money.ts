@@ -12,6 +12,8 @@ import type {
   SeriesPoint,
   TraderStats,
   TradingPattern,
+  WalletPerformance,
+  WalletRecord,
 } from "./types.js";
 
 const DAY = 86_400_000;
@@ -133,7 +135,7 @@ export function computeTraderStats(fills: readonly PerpFill[], truncated: boolea
  * trades, history and months (sample), and positive, stable, not too risky
  * results (performance). Position size is never part of this decision.
  */
-export function qualify(stats: TraderStats | null, cfg: CryptoConfig): Qualification {
+export function qualify(stats: TraderStats | null, cfg: CryptoConfig, extra?: { performance?: WalletPerformance | null; role?: WalletRecord["role"] }): Qualification {
   if (!stats) return { status: "NO_DATA", score: 0, checks: [], components: {} };
   const months = stats.months.length;
   const posShare = months ? stats.positiveMonths / months : null;
@@ -161,6 +163,10 @@ export function qualify(stats: TraderStats | null, cfg: CryptoConfig): Qualifica
     { code: "maxDrawdown", kind: "performance", op: "max", value: stats.maxDrawdown, threshold: cfg.SM_MAX_DRAWDOWN, ok: stats.maxDrawdown !== null && stats.maxDrawdown <= cfg.SM_MAX_DRAWDOWN },
     { code: "positiveMonths", kind: "performance", op: "min", value: posShare, threshold: cfg.SM_MIN_POSITIVE_MONTH_SHARE, ok: posShare !== null && posShare >= cfg.SM_MIN_POSITIVE_MONTH_SHARE },
   ];
+  // Trading-only result (fees and funding included, deposits/withdrawals excluded) must be positive.
+  if (extra?.performance) checks.push({ code: "netTradingPnl", kind: "performance", op: "min", value: extra.performance.netTradingPnl, threshold: 0, ok: extra.performance.netTradingPnl > 0 });
+  // Market makers / technical accounts are not smart money (only on strong evidence, see walletRole).
+  if (extra?.role) checks.push({ code: "role", kind: "performance", op: "min", value: extra.role.role === "market_maker" ? 0 : 1, threshold: 1, ok: extra.role.role !== "market_maker" });
 
   const components = {
     realizedPnl: logScale(stats.realizedPnl, cfg.SM_MIN_REALIZED_PNL / 10, 2_000_000),

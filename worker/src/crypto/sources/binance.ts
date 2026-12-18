@@ -28,7 +28,7 @@ export function parseBinanceKlines(raw: unknown): Candle[] {
     const closeTime = toNumber(row[6]);
     if (openTime === null || open === null || high === null || low === null || close === null || volume === null || closeTime === null) continue;
     if (close <= 0) continue;
-    out.push({ openTime, closeTime, open, high, low, close, volume, quoteVolume: toNumber(row[7]), takerBuyVolume: toNumber(row[9]) });
+    out.push({ openTime, closeTime, open, high, low, close, volume, quoteVolume: toNumber(row[7]), takerBuyVolume: toNumber(row[9]), trades: toNumber(row[8]) });
   }
   return out.sort((a, b) => a.openTime - b.openTime);
 }

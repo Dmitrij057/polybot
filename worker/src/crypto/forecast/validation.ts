@@ -31,6 +31,8 @@ export interface ForecastRecord {
   regime: Regime;
   engineVersion: string;
   modelTrainedAt: string | null;
+  /** Additional layers that entered p (multi-source model); absent for the base forecast. */
+  layers?: string[] | undefined;
   outcome?: { price: number; r: number; y: 0 | 1 | 2; resolvedAt: number } | undefined;
   /** Set when no price for the target time could be obtained (counted, never silently dropped). */
   expired?: boolean | undefined;
@@ -55,6 +57,8 @@ export interface SeriesStats {
   all: Accum;
   byRegime: Partial<Record<Regime, Accum>>;
   byBasis: Partial<Record<Decision, Accum>>;
+  /** Split by engine: base model, climatology or multi-source model (optional for older files). */
+  byEngine?: Partial<Record<"model" | "baseline" | "multi_source", Accum>>;
   expired: number;
   firstResolved: number | null;
   lastResolved: number | null;
@@ -146,6 +150,7 @@ export function recordForecasts(file: ForecastsFile, forecasts: readonly Horizon
       regime: f.regime,
       engineVersion,
       modelTrainedAt: f.modelTrainedAt,
+      ...(f.analysis?.layers.length ? { layers: f.analysis.layers } : {}),
     });
     known.add(id);
     added++;
@@ -212,6 +217,7 @@ export function resolvePending(file: ForecastsFile, priceAt: (asset: string, tar
     addToAccum(st.all, rec);
     addToAccum((st.byRegime[rec.regime] ??= emptyAccum()), rec);
     addToAccum((st.byBasis[rec.basis] ??= emptyAccum()), rec);
+    addToAccum(((st.byEngine ??= {})[rec.layers?.length ? "multi_source" : rec.basis] ??= emptyAccum()), rec);
     st.firstResolved ??= rec.target;
     st.lastResolved = Math.max(st.lastResolved ?? 0, rec.target);
     pushRecent(file, rec);

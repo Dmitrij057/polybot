@@ -32,6 +32,34 @@ export const brief = (m: MetricSummary): MetricBrief => ({
 
 export type Decision = "model" | "baseline";
 
+/**
+ * Multi-source extension of a horizon model (A + selected layers, "G"). Present only
+ * when G beat the current production forecast on the untouched test period
+ * (Holm-corrected) — see experiment-report.ts. Live forecasts fall back to the base
+ * decision whenever any input of a layer is missing.
+ */
+export interface ExtModel {
+  extVersion: string;
+  layers: string[];
+  /** Base feature ids followed by the layer feature ids. */
+  featureIds: string[];
+  model: Pick<LogisticModel, "scaler" | "w" | "lambda">;
+  trainN: number;
+  trainedAt: string;
+  decisionReason: string;
+  test: {
+    n: number;
+    /** Log-loss gain against the current production forecast and against the base model A. */
+    gainVsProduction: number;
+    pValue: number;
+    holmPass: boolean;
+    brierGain: number;
+    gainVsBase: number;
+    directionalAccuracy: number | null;
+    baseDirectionalAccuracy: number | null;
+  };
+}
+
 export interface HorizonModel {
   asset: string;
   horizon: HorizonId;
@@ -40,6 +68,8 @@ export interface HorizonModel {
   decision: Decision;
   decisionReason: string;
   model: Pick<LogisticModel, "scaler" | "w" | "lambda"> | null;
+  /** Multi-source model (optional, see ExtModel). */
+  ext?: ExtModel | undefined;
   climatology: [number, number, number];
   zq: [number, number, number];
   train: { from: number; to: number; n: number };

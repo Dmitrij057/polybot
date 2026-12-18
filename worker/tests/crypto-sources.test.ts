@@ -175,6 +175,19 @@ describe("runCrypto end-to-end", () => {
     expect(JSON.parse(await fs.readFile(path.join(dataDir, "signals.json"), "utf8"))).toEqual({ updatedAt: 1, signals: [{ id: "poly" }] });
   });
 
+  it("history-only run (no public dir): writes only crypto-*.json, leaves Polymarket data and the Mini App untouched", async () => {
+    const polyFiles = ["state.json", "leaderboard.json", "wallets.json", "performance.json"];
+    for (const f of polyFiles) await fs.writeFile(path.join(dataDir, f), JSON.stringify({ poly: f }));
+    await runCrypto(deps(new FakeHttp({ futuresBlocked: true, pump: true }), { publicDir: null }));
+    await expect(fs.access(publicDir)).rejects.toThrow();
+    const files = await fs.readdir(dataDir);
+    const other = files.filter((f) => !f.startsWith("crypto-"));
+    expect(other.sort()).toEqual(["signals.json", ...polyFiles].sort());
+    expect(files.some((f) => /^crypto-snapshots-\d{4}-\d{2}\.json$/.test(f))).toBe(true);
+    for (const f of polyFiles) expect(JSON.parse(await fs.readFile(path.join(dataDir, f), "utf8"))).toEqual({ poly: f });
+    expect(JSON.parse(await fs.readFile(path.join(dataDir, "signals.json"), "utf8"))).toEqual({ updatedAt: 1, signals: [{ id: "poly" }] });
+  });
+
   it("calm market → no signal", async () => {
     const r = await runCrypto(deps(new FakeHttp({})));
     expect(r.signalsCreated).toBe(0);
