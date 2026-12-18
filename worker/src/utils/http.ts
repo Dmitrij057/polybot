@@ -24,6 +24,8 @@ export interface HttpRequest {
   body?: unknown;
   /** Overrides the default timeout. */
   timeoutMs?: number;
+  /** "text" returns the raw body (CSV, RSS); default parses JSON. */
+  responseType?: "json" | "text";
 }
 
 /** Minimal transport abstraction so tests can inject mocked responses. */
@@ -116,7 +118,7 @@ export class FetchHttpClient implements HttpClient {
       const init: RequestInit = {
         method: req.method ?? "GET",
         headers: {
-          accept: "application/json",
+          accept: req.responseType === "text" ? "*/*" : "application/json",
           "user-agent": this.opts.userAgent,
           ...(req.body !== undefined ? { "content-type": "application/json" } : {}),
         },
@@ -140,6 +142,7 @@ export class FetchHttpClient implements HttpClient {
         throw new HttpError(`HTTP ${res.status}: ${body.slice(0, 200)}`, res.status, url, retryable);
       }
       const text = await res.text();
+      if (req.responseType === "text") return text;
       if (text.trim() === "") return null;
       try {
         return JSON.parse(text) as unknown;

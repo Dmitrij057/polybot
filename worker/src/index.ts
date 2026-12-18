@@ -2,6 +2,8 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadConfig } from "./config.js";
+import { loadCryptoConfig } from "./crypto/config.js";
+import { runCrypto } from "./crypto/runner.js";
 import { runOnce } from "./engine.js";
 import { PolymarketProvider } from "./polymarket.js";
 import { JsonFileStorage, SupabaseStorage, type StorageAdapter } from "./storage.js";
@@ -48,6 +50,27 @@ async function main(): Promise<number> {
 
   const report = await runOnce({ cfg, provider, storage, notifier, telegram, publicDir, dryRun, persist: !dryRun || args.has("--persist") });
   log.info(`HTTP requests: ${http.requestCount}`);
+
+  // Crypto module: fully isolated from Polymarket. Off unless CRYPTO_ENABLED=true;
+  // any failure here is logged and never changes the Polymarket result or exit code.
+  try {
+    const cryptoCfg = loadCryptoConfig(process.env);
+    if (cryptoCfg.CRYPTO_ENABLED) {
+      const cryptoHttp = new FetchHttpClient({
+        timeoutMs: cryptoCfg.CRYPTO_HTTP_TIMEOUT_MS,
+        retries: cryptoCfg.CRYPTO_HTTP_RETRIES,
+        baseDelayMs: 500,
+        maxDelayMs: 8000,
+        concurrency: cryptoCfg.CRYPTO_HTTP_CONCURRENCY,
+        userAgent: "polybot-crypto-signals/1.0",
+      });
+      const cryptoReport = await runCrypto({ cfg: cryptoCfg, http: cryptoHttp, storage, dataDir, publicDir, persist: !dryRun || args.has("--persist") });
+      log.info(`crypto: ${cryptoReport.signalsCreated} new signals, ${cryptoReport.errors.length} errors, ${cryptoHttp.requestCount} requests`);
+      if (dryRun) console.log(JSON.stringify({ crypto: { ...cryptoReport, overview: undefined } }, null, 2));
+    }
+  } catch (err) {
+    log.error(`crypto run failed: ${errorMessage(err)}`);
+  }
   if (dryRun) {
     console.log("\n===== DRY RUN REPORT =====");
     console.log(JSON.stringify({ ...report, httpRequests: http.requestCount }, null, 2));

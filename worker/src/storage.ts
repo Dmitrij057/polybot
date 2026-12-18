@@ -17,6 +17,9 @@ const execFileAsync = promisify(execFile);
 
 export type DataFileName = "state" | "signals" | "leaderboard" | "wallets" | "performance";
 export const DATA_FILES: readonly DataFileName[] = ["state", "signals", "leaderboard", "wallets", "performance"];
+/** Files of the crypto module: separate from the Polymarket files, never overwrite them. */
+export type CryptoDataFileName = "crypto-state" | "crypto-signals" | "crypto-wallets" | "crypto-forecasts" | "crypto-context";
+export type StorageKey = DataFileName | CryptoDataFileName;
 
 export interface LoadResult<T> {
   value: T;
@@ -27,8 +30,8 @@ export interface LoadResult<T> {
 /** Persistence abstraction: JSON files in the repo (default) or Supabase. */
 export interface StorageAdapter {
   readonly kind: string;
-  load<T>(name: DataFileName, validate: (raw: unknown) => T | null, fallback: () => T): Promise<LoadResult<T>>;
-  save(name: DataFileName, value: unknown): Promise<void>;
+  load<T>(name: StorageKey, validate: (raw: unknown) => T | null, fallback: () => T): Promise<LoadResult<T>>;
+  save(name: StorageKey, value: unknown): Promise<void>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -76,15 +79,15 @@ export class JsonFileStorage implements StorageAdapter {
     private readonly opts: JsonFileStorageOptions = {},
   ) {}
 
-  fileOf(name: DataFileName): string {
+  fileOf(name: StorageKey): string {
     return path.join(this.dir, `${name}.json`);
   }
 
-  private backupOf(name: DataFileName): string {
+  private backupOf(name: StorageKey): string {
     return path.join(this.dir, ".backup", `${name}.json.bak`);
   }
 
-  async load<T>(name: DataFileName, validate: (raw: unknown) => T | null, fallback: () => T): Promise<LoadResult<T>> {
+  async load<T>(name: StorageKey, validate: (raw: unknown) => T | null, fallback: () => T): Promise<LoadResult<T>> {
     const attempt = (text: string | null): T | null => {
       if (text === null || text.trim() === "") return null;
       const parsed = safeJsonParse(text);
@@ -113,7 +116,7 @@ export class JsonFileStorage implements StorageAdapter {
     return { value: fallback(), source: "default" };
   }
 
-  private async recoverFromGit<T>(name: DataFileName, attempt: (text: string | null) => T | null): Promise<T | null> {
+  private async recoverFromGit<T>(name: StorageKey, attempt: (text: string | null) => T | null): Promise<T | null> {
     const file = this.fileOf(name);
     try {
       const cwd = path.dirname(file);
@@ -138,7 +141,7 @@ export class JsonFileStorage implements StorageAdapter {
     return null;
   }
 
-  async save(name: DataFileName, value: unknown): Promise<void> {
+  async save(name: StorageKey, value: unknown): Promise<void> {
     const file = this.fileOf(name);
     // Keep the previous valid version as a local backup before replacing it.
     const current = await readText(file);
@@ -171,7 +174,7 @@ export class SupabaseStorage implements StorageAdapter {
     return { apikey: this.key, authorization: `Bearer ${this.key}`, "content-type": "application/json" };
   }
 
-  async load<T>(name: DataFileName, validate: (raw: unknown) => T | null, fallback: () => T): Promise<LoadResult<T>> {
+  async load<T>(name: StorageKey, validate: (raw: unknown) => T | null, fallback: () => T): Promise<LoadResult<T>> {
     try {
       const res = await this.fetchImpl(
         `${this.url.replace(/\/$/, "")}/rest/v1/${encodeURIComponent(this.table)}?key=eq.${encodeURIComponent(name)}&select=value`,
@@ -188,7 +191,7 @@ export class SupabaseStorage implements StorageAdapter {
     return { value: fallback(), source: "default" };
   }
 
-  async save(name: DataFileName, value: unknown): Promise<void> {
+  async save(name: StorageKey, value: unknown): Promise<void> {
     const res = await this.fetchImpl(`${this.url.replace(/\/$/, "")}/rest/v1/${encodeURIComponent(this.table)}`, {
       method: "POST",
       headers: { ...this.headers(), prefer: "resolution=merge-duplicates,return=minimal" },
