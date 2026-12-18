@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "lastRunAt": 1797602714250,
+  "lastSuccessAt": 1797602714250,
+  "oiSnapshots": {
+    "BTC": [
+      {
+        "ts": 1797602714250,
+        "oi": 47802.23086,
+        "source": "hyperliquid"
+      }
+    ],
+    "ETH": [
+      {
+        "ts": 1797602714250,
+        "oi": 735964.9735999999,
+        "source": "hyperliquid"
+      }
+    ],
+    "SOL": [
+      {
+        "ts": 1797602714250,
+        "oi": 4835052.34,
+        "source": "hyperliquid"
+      }
+    ]
+  },
+  "sources": {
+    "binance-vision": {
+      "lastOkAt": 1797602714250,
+      "lastErrorAt": null,
+      "lastError": null
+    },
+    "hyperliquid": {
+      "lastOkAt": 1797602714250,
+      "lastErrorAt": null,
+      "lastError": null
+    },
+    "binance-futures": {
+      "lastOkAt": null,
+      "lastErrorAt": 1797602714250,
+      "lastError": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you "
+    },
+    "binance-spot": {
+      "lastOkAt": null,
+      "lastErrorAt": 1797602714250,
+      "lastError": "HTTP 451: {\n  \"code\": 0,\n  \"msg\": \"Service unavailable from a restricted location according to 'b. Eligibility' in https://www.binance.com/en/terms. Please contact customer service if you believe you "
+    }
+  },
+  "consensusSeen": {},
+  "statsCursor": 0,
+  "counters": {
+    "runs": 1,
+    "signalsCreated": 0
+  }
+}
