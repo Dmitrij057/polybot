@@ -329,6 +329,25 @@ export interface RunError {
   message: string;
 }
 
+/**
+ * A stretch of the global /v2/trades feed that has not been read yet.
+ * The feed is keyset-paginated newest → oldest, so `cursor` resumes right after the
+ * oldest row already read (`upperTs`) and reading continues until a row older than `lowerTs`.
+ */
+export interface GlobalTradesGap {
+  cursor: string;
+  /** Oldest trade timestamp already read (epoch s): the gap lies below it. */
+  upperTs: number;
+  /** Read down to this timestamp (epoch s, inclusive). */
+  lowerTs: number;
+  /** When the gap was opened (epoch s). */
+  createdAt: number;
+  /** Consecutive runs whose resume attempt failed with a transient API error. */
+  failures: number;
+  /** Opened during baseline: its trades are history only and never alerted. */
+  silent: boolean;
+}
+
 export interface WorkerState {
   version: 1;
   baselineCompleted: boolean;
@@ -337,6 +356,11 @@ export interface WorkerState {
   lastSuccessAt: number | null;
   checkpoints: {
     globalTradesTs: number | null;
+    /**
+     * Unread stretches of the global trade feed left by a run that hit its page or time budget.
+     * Newest first; each is resumed from its saved cursor on later runs.
+     */
+    globalTradesGaps: GlobalTradesGap[];
     leaderboardAt: number | null;
     walletActivity: Record<string, number>;
   };

@@ -271,23 +271,60 @@ describe("delivery and checkpoint guarantees", () => {
     expect(notifier.sent.filter((s) => s.wallet === W.b || s.wallet === W.c).length).toBeLessThanOrEqual(1);
   });
 
-  it("keeps the trade checkpoint when the feed fails mid-pagination, advances it at the page limit", async () => {
+  it("resumes the global feed where the page limit stopped it: no missed trade, one alert, no duplicates", async () => {
     const provider = setupProvider();
-    const { deps, storage } = await baselined(provider, new RecordingNotifier(), { GLOBAL_TRADES_MAX_PAGES: 1 });
+    const notifier = new RecordingNotifier();
+    provider.globalTrades.push(rawTrade({ wallet: W.e, size: 10_000, price: 0.5, ts: NOW_SEC - 60, tx: "0xbase" }));
+    const { deps, storage } = await baselined(provider, notifier, { GLOBAL_TRADES_PAGE_SIZE: 100, GLOBAL_TRADES_MAX_PAGES: 2 });
+    const before = (await loadAll(storage)).data.state.checkpoints.globalTradesTs ?? 0;
+    expect(before).toBe(NOW_SEC - 60);
+    const t = NOW_SEC + 3600;
+    // 450 large trades of an untracked wallet since the checkpoint: more than 2 pages × 100.
+    for (let i = 0; i < 450; i++) provider.globalTrades.push(rawTrade({ wallet: W.e, size: 10_000, price: 0.5, ts: t - 3000 + i * 6, tx: `0xbulk${i}` }));
+    // A smart-money trade deep below the page limit.
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 60_000, price: 0.6, ts: t - 3100, tx: "0xdeep" }));
+
+    const r1 = await runOnce({ ...deps, now: () => t * 1000 });
+    expect(r1.alertsSent).toBe(0);
+    const s1 = (await loadAll(storage)).data.state;
+    expect(s1.checkpoints.globalTradesTs).toBeGreaterThan(before);
+    expect(s1.checkpoints.globalTradesGaps).toHaveLength(1);
+    expect(r1.errors.some((e) => e.includes("missed"))).toBe(false);
+
+    // Next run with a larger budget: the head re-reads only the overlap window, the rest of the
+    // budget resumes the saved cursor, closes the gap and the deep trade is alerted.
+    const more = { ...deps, cfg: testConfig({ MIN_SIGNAL_SCORE: 60, GLOBAL_TRADES_PAGE_SIZE: 100, GLOBAL_TRADES_MAX_PAGES: 10 }) };
+    const r2 = await runOnce({ ...more, now: () => (t + 300) * 1000 });
+    expect(r2.alertsSent).toBe(1);
+    expect(notifier.sent.map((s) => s.txHash)).toEqual(["0xdeep"]);
+    expect((await loadAll(storage)).data.state.checkpoints.globalTradesGaps).toHaveLength(0);
+
+    await runOnce({ ...more, now: () => (t + 600) * 1000 });
+    expect(notifier.sent).toHaveLength(1);
+  });
+
+  it("keeps the trade checkpoint when the feed does not answer, saves the rest when it fails mid-pagination", async () => {
+    const provider = setupProvider();
+    const { deps, storage } = await baselined(provider, new RecordingNotifier(), { GLOBAL_TRADES_PAGE_SIZE: 100 });
     const before = (await loadAll(storage)).data.state.checkpoints.globalTradesTs;
     const t = NOW_SEC + 3600;
-    // More than one page (500 rows) of large trades since the last checkpoint.
-    for (let i = 0; i < 600; i++) provider.globalTrades.push(rawTrade({ wallet: W.noob, size: 10_000, price: 0.5, ts: t - 3000 + i * 4, tx: `0xbulk${i}` }));
+    for (let i = 0; i < 250; i++) provider.globalTrades.push(rawTrade({ wallet: W.e, size: 10_000, price: 0.5, ts: t - 3000 + i * 4, tx: `0xbulk${i}` }));
 
-    provider.failGlobalTradesFromPage = 1;
-    const deps2 = { ...deps, cfg: testConfig({ MIN_SIGNAL_SCORE: 60, GLOBAL_TRADES_MAX_PAGES: 5 }) };
-    const r1 = await runOnce({ ...deps2, now: () => t * 1000 });
-    expect(r1.errors.some((e) => e.includes("checkpoint kept"))).toBe(true);
+    provider.failGlobalTrades = true;
+    const r0 = await runOnce({ ...deps, now: () => t * 1000 });
+    expect(r0.errors.some((e) => e.startsWith("global trades: HTTP 503"))).toBe(true);
     expect((await loadAll(storage)).data.state.checkpoints.globalTradesTs).toBe(before);
 
+    provider.failGlobalTrades = false;
+    provider.failGlobalTradesFromPage = 1;
+    const r1 = await runOnce({ ...deps, now: () => (t + 60) * 1000 });
+    expect(r1.errors.some((e) => e.includes("unread part saved"))).toBe(true);
+    const s1 = (await loadAll(storage)).data.state;
+    expect(s1.checkpoints.globalTradesTs).toBeGreaterThan(before ?? 0);
+    expect(s1.checkpoints.globalTradesGaps).toHaveLength(1);
+
     provider.failGlobalTradesFromPage = null;
-    const r2 = await runOnce({ ...deps, now: () => (t + 60) * 1000 });
-    expect(r2.errors.some((e) => e.includes("page limit reached"))).toBe(true);
-    expect((await loadAll(storage)).data.state.checkpoints.globalTradesTs).toBeGreaterThan(before ?? 0);
+    await runOnce({ ...deps, now: () => (t + 120) * 1000 });
+    expect((await loadAll(storage)).data.state.checkpoints.globalTradesGaps).toHaveLength(0);
   });
 });

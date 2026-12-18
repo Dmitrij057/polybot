@@ -289,6 +289,8 @@ crontab -e
 | Переменная | По умолчанию | Смысл |
 |---|---|---|
 | `MIN_TRADE_USD` | 2000 | минимальная сумма сделки в долларах (не в shares) |
+| `GLOBAL_TRADES_MAX_PAGES` | 40 | страниц глобальной ленты сделок за запуск (по 1000 строк); недочитанное продолжается в следующем запуске, см. [docs/global-trades.md](docs/global-trades.md) |
+| `GLOBAL_TRADES_TIME_BUDGET_SEC` | 240 | лимит времени на чтение ленты за запуск |
 | `MIN_ENTRY_PRICE` / `MAX_ENTRY_PRICE` | 0.05 / 0.95 | диапазон цены входа |
 | `TOP_WALLETS_LIMIT` | 300 | размер отслеживаемого списка кошельков |
 | `MIN_CLOSED_MARKETS` | 20 | минимум закрытых рынков, иначе Unverified |

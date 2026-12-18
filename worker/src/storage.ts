@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import type {
+  GlobalTradesGap,
   LeaderboardFile,
   PerformanceFile,
   SignalsFile,
@@ -212,7 +213,7 @@ export function defaultState(): WorkerState {
     baselineAt: null,
     lastRunAt: null,
     lastSuccessAt: null,
-    checkpoints: { globalTradesTs: null, leaderboardAt: null, walletActivity: {} },
+    checkpoints: { globalTradesTs: null, globalTradesGaps: [], leaderboardAt: null, walletActivity: {} },
     processedTrades: {},
     sentSignals: {},
     consensusAlerts: {},
@@ -229,6 +230,16 @@ export function defaultState(): WorkerState {
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const numOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
+const isGap = (v: unknown): v is GlobalTradesGap =>
+  isObj(v) &&
+  typeof v.cursor === "string" &&
+  v.cursor !== "" &&
+  numOrNull(v.upperTs) !== null &&
+  numOrNull(v.lowerTs) !== null &&
+  numOrNull(v.createdAt) !== null &&
+  numOrNull(v.failures) !== null &&
+  typeof v.silent === "boolean";
+
 /** Validates state and fills missing fields with defaults (forward compatible). */
 export function validateState(raw: unknown): WorkerState | null {
   if (!isObj(raw) || raw.version !== 1 || typeof raw.baselineCompleted !== "boolean") return null;
@@ -244,6 +255,7 @@ export function validateState(raw: unknown): WorkerState | null {
     lastSuccessAt: numOrNull(raw.lastSuccessAt),
     checkpoints: {
       globalTradesTs: numOrNull(cp.globalTradesTs),
+      globalTradesGaps: Array.isArray(cp.globalTradesGaps) ? cp.globalTradesGaps.filter(isGap) : [],
       leaderboardAt: numOrNull(cp.leaderboardAt),
       walletActivity: isObj(cp.walletActivity) ? (cp.walletActivity as Record<string, number>) : {},
     },

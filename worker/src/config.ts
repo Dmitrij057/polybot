@@ -113,7 +113,19 @@ const ConfigSchema = z.object({
   TRADE_LOOKBACK_OVERLAP_SEC: int(1800),
   /** Ignore trades older than this when not in baseline (prevents stale alerts). */
   MAX_TRADE_AGE_MINUTES: int(120),
-  GLOBAL_TRADES_MAX_PAGES: int(6),
+  /**
+   * Global /v2/trades feed budget per run (head + resumed gaps together). 40 pages × 1000 rows
+   * covers ~14 h at the observed peak of ~48 trades ≥ $2000 per minute; see docs/global-trades.md.
+   */
+  GLOBAL_TRADES_MAX_PAGES: int(40),
+  /** Rows per page; the API maximum is 1000. */
+  GLOBAL_TRADES_PAGE_SIZE: int(1000),
+  /** Wall-clock budget for reading the global feed; the rest is resumed on the next run. */
+  GLOBAL_TRADES_TIME_BUDGET_SEC: int(240),
+  /** Unread feed gaps are resumed while younger than this; older parts are dropped and reported. */
+  GLOBAL_TRADES_BACKFILL_MAX_HOURS: num(24),
+  /** At most this many unread gaps are kept; the oldest is dropped and reported beyond it. */
+  GLOBAL_TRADES_MAX_GAPS: int(5),
   /** Which wallet categories may produce alerts. */
   ALERT_WALLET_CATEGORIES: str("ELITE,EXPERT,PROFESSIONAL"),
 
