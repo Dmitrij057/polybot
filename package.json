@@ -1,0 +1,21 @@
+{
+  "name": "polymarket-smart-money",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Polymarket Smart Money Signals: Telegram bot + Telegram Mini App (signal-only)",
+  "workspaces": [
+    "worker",
+    "miniapp"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck -w worker && npm run typecheck -w miniapp",
+    "test": "npm run test -w worker",
+    "build": "npm run build -w worker && npm run build -w miniapp",
+    "worker": "npm run start -w worker",
+    "worker:dry": "npm run dry-run -w worker",
+    "miniapp:dev": "npm run dev -w miniapp"
+  }
+}

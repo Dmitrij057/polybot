@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root,
+:root[data-theme="dark"] {
+  --c-bg: #121820;
+  --c-surface: #1a222d;
+  --c-raised: #222c39;
+  --c-line: #2a3644;
+  --c-text: #e6ebf1;
+  --c-muted: #8593a3;
+  --c-yes: #4cc38a;
+  --c-no: #e5677a;
+  --c-accent: #f2b544;
+  --c-accent-ink: #1b1406;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --c-bg: var(--tg-bg, #f3f5f8);
+  --c-surface: var(--tg-surface, #ffffff);
+  --c-raised: #eaeef3;
+  --c-line: #dde3ea;
+  --c-text: var(--tg-text, #17202b);
+  --c-muted: var(--tg-muted, #66778a);
+  --c-yes: #1f9d63;
+  --c-no: #cf3f57;
+  --c-accent: #c98a0c;
+  --c-accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-raised);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-text);
+  --color-muted: var(--c-muted);
+  --color-yes: var(--c-yes);
+  --color-no: var(--c-no);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--c-bg);
+  color: var(--c-text);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.pt-safe {
+  padding-top: calc(var(--safe-top, 0px) + env(safe-area-inset-top, 0px));
+}
+.pb-safe {
+  padding-bottom: calc(var(--safe-bottom, 0px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* One deliberate motion: the score gauge fills when a card first appears. */
+@keyframes gauge-fill {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.gauge-seg {
+  transform-origin: bottom;
+  animation: gauge-fill 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gauge-seg {
+    animation: none;
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--c-accent);
+}
