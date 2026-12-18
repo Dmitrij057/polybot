@@ -1,0 +1,44 @@
+{
+  "generatedAt": 1797586370502,
+  "lastRunAt": 1797586370502,
+  "lastSuccessAt": 1797586370502,
+  "baselineCompleted": true,
+  "trackedWallets": 300,
+  "scoredWallets": 75,
+  "qualifiedWallets": 37,
+  "totalSignals": 0,
+  "config": {
+    "minTradeUsd": 2000,
+    "minEntryPrice": 0.05,
+    "maxEntryPrice": 0.95,
+    "minSignalScore": 65,
+    "minClosedMarkets": 20,
+    "minConsensusWallets": 2,
+    "consensusWindowHours": 24,
+    "walletWeights": {
+      "realizedPnl": 20,
+      "winRate": 20,
+      "roi": 15,
+      "closedMarkets": 15,
+      "stability": 15,
+      "recent90d": 10,
+      "activity": 5
+    },
+    "signalWeights": {
+      "walletQuality": 30,
+      "tradeSize": 12,
+      "relativeSize": 8,
+      "priceZone": 8,
+      "spread": 8,
+      "liquidity": 9,
+      "consensus": 15,
+      "freshness": 5,
+      "priceDrift": 5
+    },
+    "tiers": {
+      "moderate": 50,
+      "strong": 65,
+      "veryStrong": 80
+    }
+  }
+}
