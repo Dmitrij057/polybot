@@ -133,7 +133,9 @@ async function main(): Promise<void> {
     const { markdown, json } = renderReport(stage, pairs, pre, decisions);
     if (argv.includes("--write")) {
       writeFileSync(path.resolve(repoRoot, `docs/crypto-forecast/ensemble-${stage}.md`), markdown);
-      writeFileSync(path.join(dataDir, `crypto-ensemble-${stage}.json`), `${JSON.stringify(json, null, 1)}\n`);
+      // Compact, 5 significant digits: the full tables are in the markdown report.
+      const round = (_k: string, v: unknown) => (typeof v === "number" && !Number.isInteger(v) ? Number(v.toPrecision(5)) : v);
+      writeFileSync(path.join(dataDir, `crypto-ensemble-${stage}.json`), `${JSON.stringify(json, round)}\n`);
       if (stage === "holdout" && decisions) {
         // Mini App contract file: decision per pair + example view; the app keeps showing production forecasts.
         const views = pairs.map((p) => {

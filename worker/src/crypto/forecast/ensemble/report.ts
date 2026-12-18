@@ -126,8 +126,11 @@ export function decide(pairs: readonly PairSummary[], pre: Prereg): PairDecision
     const badRegimes = Object.entries(c.vsProd.byTrend).filter(([, v]) => v && v.n >= R.regimeMinN && v.worseP < R.regimeWorseAlpha);
     add("R7 режимы", badRegimes.length === 0, badRegimes.length ? `значимо хуже в режимах: ${badRegimes.map(([k]) => k).join(", ")}` : "ни в одном режиме не хуже значимо");
     const accepted = checks.every((x) => x.pass);
-    const tr = c.trading.find((t) => t.cost === "base" && t.filter === "all");
-    return { asset: r.p.asset, horizon: r.p.horizon, candidate: pre.primary, production: r.ho.production, pHolm: adj[i] ?? null, checks, accepted, tradingEdge: (tr?.sim.totalNetPct ?? 0) > 0 };
+    // Trading (reported only): ≥ 30 trades, positive after base costs and better than production with the same rule.
+    const tr = c.trading.find((t) => t.cost === "base" && t.filter === "all")?.sim;
+    const prodTr = r.ho.candidates.find((x) => x.id === r.ho?.production)?.trading.find((t) => t.cost === "base" && t.filter === "all")?.sim;
+    const tradingEdge = Boolean(tr && tr.trades >= 30 && tr.totalNetPct > 0 && tr.totalNetPct > (prodTr?.totalNetPct ?? 0));
+    return { asset: r.p.asset, horizon: r.p.horizon, candidate: pre.primary, production: r.ho.production, pHolm: adj[i] ?? null, checks, accepted, tradingEdge };
   });
 }
 
@@ -135,6 +138,24 @@ export function decide(pairs: readonly PairSummary[], pre: Prereg): PairDecision
 
 const HORIZON_ORDER = ["5m", "15m", "1h", "4h", "24h", "7d"];
 const sortPairs = (p: readonly PairSummary[]) => [...p].sort((a, b) => HORIZON_ORDER.indexOf(a.horizon) - HORIZON_ORDER.indexOf(b.horizon) || a.asset.localeCompare(b.asset));
+
+/**
+ * One-sided p-value from the normal approximation of the bootstrap distribution
+ * (sd from the 90% interval). Used only for the descriptive family-wide Holm table:
+ * the resampling p-value cannot go below 1/2001, which × ~360 tests makes every
+ * family-wide test non-significant by construction. Added after the holdout run
+ * (descriptive statistics only; the pre-registered decision uses the bootstrap p).
+ */
+export function normalP(t: { meanDiff: number; ci90: readonly [number, number] | number[] }): number {
+  const sd = ((t.ci90[1] as number) - (t.ci90[0] as number)) / (2 * 1.6449);
+  if (!(sd > 0)) return t.meanDiff > 0 ? 0 : 1;
+  const z = t.meanDiff / sd;
+  // 1 − Φ(z), Abramowitz–Stegun 7.1.26 via erfc.
+  const x = Math.abs(z) / Math.SQRT2;
+  const k = 1 / (1 + 0.3275911 * x);
+  const erfc = k * (0.254829592 + k * (-0.284496736 + k * (1.421413741 + k * (-1.453152027 + k * 1.061405429)))) * Math.exp(-x * x);
+  return z >= 0 ? erfc / 2 : 1 - erfc / 2;
+}
 
 /** Holm over the whole family of (candidate × pair) tests of a segment: adjusted p per key. */
 function familyHolm(pairs: readonly PairSummary[], seg: "dev" | "holdout"): Map<string, number> {
@@ -144,7 +165,7 @@ function familyHolm(pairs: readonly PairSummary[], seg: "dev" | "holdout"): Map<
     for (const c of p.segments[seg]?.candidates ?? []) {
       if (c.id === p.segments[seg]?.production) continue;
       keys.push(`${p.asset}:${p.horizon}:${c.id}`);
-      ps.push(c.vsProd.gain.pValue);
+      ps.push(normalP(c.vsProd.gain));
     }
   const order = ps.map((p, i) => ({ p, i })).sort((a, b) => a.p - b.p);
   const out = new Map<string, number>();
@@ -171,7 +192,7 @@ export function renderReport(stage: "dev" | "holdout", pairsIn: readonly PairSum
   const ids = [...new Set(pairs.flatMap((p) => p.segments[seg]?.candidates.map((c) => c.id) ?? []))];
   L.push("## Сводка кандидатов против production");
   L.push("");
-  L.push("Выигрыш Log Loss = Log Loss production − Log Loss кандидата (> 0 — кандидат лучше). «Значимо» — p < 0,05 после поправки Холма по всему семейству (все кандидаты × все пары этапа).");
+  L.push("Выигрыш Log Loss = Log Loss production − Log Loss кандидата (> 0 — кандидат лучше). «Значимо лучше» — p < 0,05 после поправки Холма по всему семейству (все кандидаты × все пары этапа); для этой описательной таблицы p берётся из нормальной аппроксимации бутстрэп-распределения (у бутстрэпа минимальное p = 1/2001, что при ~360 тестах делает поправку бессодержательной; изменение внесено после просмотра holdout и на решения не влияет). «Значимо хуже» — одностороннее p < 0,05 без поправки (строже к кандидату).");
   L.push("");
   L.push("| Кандидат | Пар | Средний выигрыш | Лучше | Значимо лучше | Значимо хуже (p<0,05) | Средняя DA | Средний ECE |");
   L.push("|---|---|---|---|---|---|---|---|");
@@ -200,16 +221,16 @@ export function renderReport(stage: "dev" | "holdout", pairsIn: readonly PairSum
   if (decisions) {
     L.push("## Решения по парам (правила предрегистрации)");
     L.push("");
-    L.push("| Пара | Production | Решение | p_Холм | Не выполнено | Торговое преимущество после издержек |");
+    L.push("| Пара | Production | Решение | p_Холм | Не выполнено | Торговое преимущество после издержек (≥ 30 сделок, > 0 и лучше production; не критерий допуска) |");
     L.push("|---|---|---|---|---|---|");
-    for (const d of decisions)
+    for (const d of [...decisions].sort((a, b) => HORIZON_ORDER.indexOf(a.horizon) - HORIZON_ORDER.indexOf(b.horizon) || a.asset.localeCompare(b.asset)))
       L.push(
         `| ${d.asset} ${d.horizon} | ${d.production === "base" ? "модель" : "климатология"} | ${d.accepted ? "**кандидат допускается**" : "оставить baseline"} | ${fmt(d.pHolm, 4)} | ${
           d.checks
             .filter((c) => !c.pass)
             .map((c) => c.rule)
             .join("; ") || "—"
-        } | ${d.tradingEdge ? "есть (база издержек)" : "нет"} |`,
+        } | ${d.tradingEdge ? "есть" : "нет"} |`,
       );
     L.push("");
   }

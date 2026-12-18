@@ -1,0 +1,3528 @@
+{
+ "version": 1,
+ "status": "experimental",
+ "generatedAt": "2026-12-18T17:19:28.461Z",
+ "primary": "ens_wpool_all",
+ "detector": "hmm",
+ "pairs": [
+  {
+   "asset": "BTC",
+   "horizon": "15m",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "BTC",
+    "horizon": "15m",
+    "origin": 1797551100000,
+    "price": 44829.36,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Боковик, расширение волатильности",
+     "trend": "sideways",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.6920722393191489,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2778529116175619,
+       0.3985945453809789,
+       0.3235525430014591
+      ],
+      "edge": 0.045699631383897155,
+      "direction": "up",
+      "weight": 0.028150158465580426,
+      "contributionPct": 2.501639147635566,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.26917892634985574,
+       0.40222917191004154,
+       0.3285919017401028
+      ],
+      "edge": 0.059412975390247036,
+      "direction": "up",
+      "weight": 0.036260651738733135,
+      "contributionPct": 4.189363373720254,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.26065822086441875,
+       0.3826412898101329,
+       0.3567004893254484
+      ],
+      "edge": 0.09604226846102965,
+      "direction": "up",
+      "weight": 0.03329957479361164,
+      "contributionPct": 6.21916702696909,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.38053889661139484,
+       0.21337244404821612,
+       0.406088659340389
+      ],
+      "edge": 0.025549762728994174,
+      "direction": "up",
+      "weight": 0.4863810019212342,
+      "contributionPct": 24.16543392084681,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.29726595282466944,
+       0.37159454846659645,
+       0.33113949870873405
+      ],
+      "edge": 0.033873545884064604,
+      "direction": "up",
+      "weight": 0.0313639851415976,
+      "contributionPct": 2.065965305101459,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.3122346952168089,
+       0.31810606879880904,
+       0.369659235984382
+      ],
+      "edge": 0.057424540767573085,
+      "direction": "up",
+      "weight": 0.19076610206226563,
+      "contributionPct": 21.302464981587267,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.2931724069883056,
+       0.41119208758801906,
+       0.29563550542367534
+      ],
+      "edge": 0.002463098435369737,
+      "direction": "neutral",
+      "weight": 0.025598872250666208,
+      "contributionPct": 0.1226122112709601,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.30086706296987736,
+       0.2776903548493876,
+       0.42144258218073505
+      ],
+      "edge": 0.12057551921085768,
+      "direction": "up",
+      "weight": 0.16817965362630993,
+      "contributionPct": 39.43335403286861,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.33834074661539015,
+      0.2718941490039822,
+      0.38976510438062634
+     ],
+     "direction": "up",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.30086706296987736,
+      0.2776903548493876,
+      0.42144258218073505
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 1,
+     "dispersion": 0.03565476851340209,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -0.30043945187864607,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.10413192080629667,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.2843691538656545,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.2989687385355362,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": false,
+     "reasons": []
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "horizon": "15m",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "ETH",
+    "horizon": "15m",
+    "origin": 1797551100000,
+    "price": 1436.94,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Боковик, расширение волатильности",
+     "trend": "sideways",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.6434610709383602,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2558395900400939,
+       0.3750477262124028,
+       0.3691126837475033
+      ],
+      "edge": 0.1132730937074094,
+      "direction": "up",
+      "weight": 0.0288258412773832,
+      "contributionPct": 5.730812089057784,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.2340735344260774,
+       0.3833579765951205,
+       0.3825684889788021
+      ],
+      "edge": 0.14849495455272468,
+      "direction": "up",
+      "weight": 0.03950299700733299,
+      "contributionPct": 10.295540680109744,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.2518782969197996,
+       0.36650977144679225,
+       0.3816119316334081
+      ],
+      "edge": 0.1297336347136085,
+      "direction": "up",
+      "weight": 0.03823358343917809,
+      "contributionPct": 8.705726219627836,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.33659075441785535,
+       0.3130198603441957,
+       0.3503893852379488
+      ],
+      "edge": 0.013798630820093472,
+      "direction": "neutral",
+      "weight": 0.5165642824507529,
+      "contributionPct": 12.510301732635895,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.28681027153240113,
+       0.3912698555431025,
+       0.32191987292449625
+      ],
+      "edge": 0.035109601392095124,
+      "direction": "up",
+      "weight": 0.03411455855377364,
+      "contributionPct": 2.1021953445134827,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.3306407022527523,
+       0.3228805576800896,
+       0.34647874006715806
+      ],
+      "edge": 0.015838037814405737,
+      "direction": "neutral",
+      "weight": 0.12139985690721815,
+      "contributionPct": 3.3746362369934966,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.28354117221159697,
+       0.43071270267589834,
+       0.28574612511250463
+      ],
+      "edge": 0.002204952900907664,
+      "direction": "neutral",
+      "weight": 0.02650761043230221,
+      "contributionPct": 0.10258345259662885,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2797046677409449,
+       0.2733969849590815,
+       0.4468983472999737
+      ],
+      "edge": 0.1671936795590288,
+      "direction": "up",
+      "weight": 0.19485126993205587,
+      "contributionPct": 57.178204244465135,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.31206331735506626,
+      0.3188972828522222,
+      0.3690393997927086
+     ],
+     "direction": "up",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2797046677409449,
+      0.2733969849590815,
+      0.4468983472999737
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 1,
+     "dispersion": 0.06365500087426257,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": 0.4879020671601608,
+      "effect": "up"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.243782904268603,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.28682314943104714,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.2090737157981628,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": false,
+     "reasons": []
+    }
+   }
+  },
+  {
+   "asset": "SOL",
+   "horizon": "15m",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "SOL",
+    "horizon": "15m",
+    "origin": 1797551100000,
+    "price": 56.06,
+    "regime": {
+     "method": "hmm",
+     "state": 4,
+     "title": "Боковик, расширение волатильности",
+     "trend": "sideways",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.9828662136505221,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2740368259174371,
+       0.3652385473224773,
+       0.36072462676008554
+      ],
+      "edge": 0.08668780084264843,
+      "direction": "up",
+      "weight": 0.04542305373631142,
+      "contributionPct": 7.300332532478838,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.25657992923704454,
+       0.3622693956856699,
+       0.38115067507728556
+      ],
+      "edge": 0.12457074584024103,
+      "direction": "up",
+      "weight": 0.061349730039066144,
+      "contributionPct": 14.168929845542706,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.27462630669724125,
+       0.3533198083870371,
+       0.37205388491572167
+      ],
+      "edge": 0.09742757821848042,
+      "direction": "up",
+      "weight": 0.05554662928326758,
+      "contributionPct": 10.033395841075398,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.3522362701747955,
+       0.26779463613702664,
+       0.37996909368817794
+      ],
+      "edge": 0.027732823513382465,
+      "direction": "up",
+      "weight": 0.4227155534890226,
+      "contributionPct": 21.73454959872876,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.2907604607172761,
+       0.38548701556904236,
+       0.3237525237136815
+      ],
+      "edge": 0.03299206299640539,
+      "direction": "up",
+      "weight": 0.04525682508797948,
+      "contributionPct": 2.7682281819265953,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.35767619750197455,
+       0.2748984424153798,
+       0.36742536008264565
+      ],
+      "edge": 0.0097491625806711,
+      "direction": "neutral",
+      "weight": 0.14550852529140998,
+      "contributionPct": 2.630050462910082,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.301113524481496,
+       0.39519798357185815,
+       0.3036884919466458
+      ],
+      "edge": 0.0025749674651498466,
+      "direction": "neutral",
+      "weight": 0.048902183244029465,
+      "contributionPct": 0.23345776528562417,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2948464103981753,
+       0.28375028568744814,
+       0.4214033039143766
+      ],
+      "edge": 0.1265568935162013,
+      "direction": "up",
+      "weight": 0.1752974998289086,
+      "contributionPct": 41.131055772051994,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.3239537930882152,
+      0.29815480730441024,
+      0.37789139960736995
+     ],
+     "direction": "up",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2948464103981753,
+      0.28375028568744814,
+      0.4214033039143766
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 1,
+     "dispersion": 0.04770428318718473,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -0.07260726921335602,
+      "effect": "neutral"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.18181022269234648,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.3433850828045975,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.3745763886817026,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": false,
+     "reasons": []
+    }
+   }
+  },
+  {
+   "asset": "BTC",
+   "horizon": "1h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "BTC",
+    "horizon": "1h",
+    "origin": 1797548400000,
+    "price": 45737.48,
+    "regime": {
+     "method": "hmm",
+     "state": 6,
+     "title": "Слабый восходящий тренд",
+     "trend": "weak_up",
+     "tags": [],
+     "confidence": 0.99377676043693,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.28460207398978243,
+       0.45768620971711105,
+       0.25771171629310646
+      ],
+      "edge": -0.02689035769667597,
+      "direction": "down",
+      "weight": 0.014375480482505185,
+      "contributionPct": -2.4427273795816484,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.2659473539846956,
+       0.4508991170596356,
+       0.28315352895566887
+      ],
+      "edge": 0.017206174970973265,
+      "direction": "neutral",
+      "weight": 0.01672153360633842,
+      "contributionPct": 1.8180946658332973,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.27484837872472556,
+       0.4580060672776896,
+       0.26714555399758483
+      ],
+      "edge": -0.0077028247271407335,
+      "direction": "neutral",
+      "weight": 0.014321815654662395,
+      "contributionPct": -0.6971145492885097,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.2551659381949566,
+       0.4704157034629863,
+       0.2744183583420571
+      ],
+      "edge": 0.01925242014710049,
+      "direction": "neutral",
+      "weight": 0.5462070685447844,
+      "contributionPct": 66.45056815220697,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.28012737555922396,
+       0.4545820930365031,
+       0.26529053140427306
+      ],
+      "edge": -0.014836844154950901,
+      "direction": "neutral",
+      "weight": 0.024226831840982312,
+      "contributionPct": -2.271403085703742,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.23337956576392208,
+       0.5307885407978006,
+       0.23583189343827732
+      ],
+      "edge": 0.0024523276743552425,
+      "direction": "neutral",
+      "weight": 0.14231191850625463,
+      "contributionPct": 2.2053413686669794,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.27062281206592714,
+       0.44923099114741605,
+       0.28014619678665675
+      ],
+      "edge": 0.00952338472072961,
+      "direction": "neutral",
+      "weight": 0.010036476708217104,
+      "contributionPct": 0.603988489028641,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.24521468283422065,
+       0.4935197362911692,
+       0.26126558087461005
+      ],
+      "edge": 0.016050898040389394,
+      "direction": "neutral",
+      "weight": 0.2317988746562579,
+      "contributionPct": 23.510762309690207,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2514039857300425,
+      0.4830796801242935,
+      0.26551633414566633
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.24521468283422065,
+      0.4935197362911692,
+      0.26126558087461005
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.9536770281982261,
+     "dispersion": 0.015792691041593566,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": 0.8331583259090862,
+      "effect": "up"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": -0.17944617241138974,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.11835926195943978,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -0.2505007656393624,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "horizon": "1h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "ETH",
+    "horizon": "1h",
+    "origin": 1797548400000,
+    "price": 1474.13,
+    "regime": {
+     "method": "hmm",
+     "state": 6,
+     "title": "Слабый восходящий тренд",
+     "trend": "weak_up",
+     "tags": [],
+     "confidence": 0.9998785005544509,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.28691458989179014,
+       0.46922934307364006,
+       0.2438560670345697
+      ],
+      "edge": -0.04305852285722045,
+      "direction": "down",
+      "weight": 0.027184516251092198,
+      "contributionPct": -8.978881603494276,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.27140139896284204,
+       0.44716178277482654,
+       0.28143681826233147
+      ],
+      "edge": 0.010035419299489423,
+      "direction": "neutral",
+      "weight": 0.03443662076953179,
+      "contributionPct": 2.650925725028461,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.2803635885680915,
+       0.4597051854960394,
+       0.25993122593586915
+      ],
+      "edge": -0.020432362632222367,
+      "direction": "down",
+      "weight": 0.03099785702898433,
+      "contributionPct": -4.85838321182525,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.27933003652086325,
+       0.43121923803024226,
+       0.28945072544889444
+      ],
+      "edge": 0.010120688928031196,
+      "direction": "neutral",
+      "weight": 0.485263713462852,
+      "contributionPct": 37.67293033952316,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.2836528569371444,
+       0.4494672233934297,
+       0.26687991966942565
+      ],
+      "edge": -0.01677293726771878,
+      "direction": "neutral",
+      "weight": 0.028580699863282124,
+      "contributionPct": -3.677252828557209,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.271213918412423,
+       0.4672999105394258,
+       0.26148617104815114
+      ],
+      "edge": -0.009727747364271844,
+      "direction": "neutral",
+      "weight": 0.1546031691914716,
+      "contributionPct": -11.536449893741214,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.2710567805457126,
+       0.4498764428440009,
+       0.27906677661028645
+      ],
+      "edge": 0.008009996064573865,
+      "direction": "neutral",
+      "weight": 0.022414818246768997,
+      "contributionPct": 1.3772381145722437,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2877899626020465,
+       0.4068101083609216,
+       0.3053999290370319
+      ],
+      "edge": 0.017609966434985413,
+      "direction": "neutral",
+      "weight": 0.21651860518601881,
+      "contributionPct": 29.247938283258193,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2798102808668864,
+      0.4349174286971929,
+      0.2852722904359225
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2877899626020465,
+      0.4068101083609216,
+      0.3053999290370319
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.8945747637019619,
+     "dispersion": 0.019301913661940912,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": 1.2650013510777907,
+      "effect": "up"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": -0.053241366468397854,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.04527591239117959,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -0.21913899426449085,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "SOL",
+   "horizon": "1h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "SOL",
+    "horizon": "1h",
+    "origin": 1797548400000,
+    "price": 57.41,
+    "regime": {
+     "method": "hmm",
+     "state": 4,
+     "title": "Слабый восходящий тренд",
+     "trend": "weak_up",
+     "tags": [],
+     "confidence": 0.6727818467512311,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.3055135255557767,
+       0.4043322429876625,
+       0.2901542314565608
+      ],
+      "edge": -0.015359294099215937,
+      "direction": "neutral",
+      "weight": 0.045972287855478,
+      "contributionPct": -6.857479197901438,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.29650009507415265,
+       0.401930909506216,
+       0.3015689954196314
+      ],
+      "edge": 0.005068900345478744,
+      "direction": "neutral",
+      "weight": 0.05411203520004091,
+      "contributionPct": 2.6638192110384598,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.30385942458312387,
+       0.40430327279626194,
+       0.29183730262061425
+      ],
+      "edge": -0.012022121962509624,
+      "direction": "neutral",
+      "weight": 0.05116630713089633,
+      "contributionPct": -5.973960243330352,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.32643270370202343,
+       0.34716326556584365,
+       0.3264040307321329
+      ],
+      "edge": -0.000028672969890508604,
+      "direction": "neutral",
+      "weight": 0.38589741738545313,
+      "contributionPct": -0.107458723149455,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.31719527135086817,
+       0.3934308869603068,
+       0.289373841688825
+      ],
+      "edge": -0.02782142966204315,
+      "direction": "down",
+      "weight": 0.05369415954243933,
+      "contributionPct": -14.507868731677666,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.3027044063148234,
+       0.39268287988160916,
+       0.3046127138035674
+      ],
+      "edge": 0.0019083074887439877,
+      "direction": "neutral",
+      "weight": 0.18660989946159498,
+      "contributionPct": 3.4584393077491256,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.28757896103208075,
+       0.4163468661896882,
+       0.29607417277823117
+      ],
+      "edge": 0.008495211746150422,
+      "direction": "neutral",
+      "weight": 0.043553904199056734,
+      "contributionPct": 3.593340935574869,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.303173923326505,
+       0.35750415534887636,
+       0.3393219213246185
+      ],
+      "edge": 0.036147997998113524,
+      "direction": "up",
+      "weight": 0.17899398922503887,
+      "contributionPct": 62.83763364957864,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.3119169500923439,
+      0.3715215708123375,
+      0.3165614790953169
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.303173923326505,
+      0.35750415534887636,
+      0.3393219213246185
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.5426909509758276,
+     "dispersion": 0.0178921207027927,
+     "level": "низкая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": 0.8153998987055419,
+      "effect": "up"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": -0.16870243538350807,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.03889667875893964,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -0.32864847240284417,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны",
+      "модели противоречат друг другу"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "BTC",
+   "horizon": "24h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "BTC",
+    "horizon": "24h",
+    "origin": 1797465600000,
+    "price": 44038.03,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд, высокая волатильность",
+     "trend": "strong_down",
+     "tags": [
+      {
+       "id": "high_vol",
+       "title": "Высокая волатильность"
+      }
+     ],
+     "confidence": 0.9999999999997949,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.26937453846597903,
+       0.4694766708828923,
+       0.2611487906511287
+      ],
+      "edge": -0.008225747814850304,
+      "direction": "neutral",
+      "weight": 0.10694064331024573,
+      "contributionPct": -2.937830678446595,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.26363717477628856,
+       0.4573827430110511,
+       0.2789800822126602
+      ],
+      "edge": 0.015342907436371622,
+      "direction": "neutral",
+      "weight": 0.09297490015048515,
+      "contributionPct": 4.764112014916968,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.26757438487808827,
+       0.4617372997972532,
+       0.27068831532465853
+      ],
+      "edge": 0.0031139304465702677,
+      "direction": "neutral",
+      "weight": 0.10620924435476017,
+      "contributionPct": 1.104535822146915,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.24188392772245518,
+       0.44771496312658,
+       0.31040110915096486
+      ],
+      "edge": 0.06851718142850968,
+      "direction": "up",
+      "weight": 0.15651745799427702,
+      "contributionPct": 35.815486410574366,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.29129996055167356,
+       0.4338572385048142,
+       0.27484280094351243
+      ],
+      "edge": -0.01645715960816113,
+      "direction": "neutral",
+      "weight": 0.11121119193745653,
+      "contributionPct": -6.112402647452296,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.2544058547704185,
+       0.4632170405689722,
+       0.28237710466060945
+      ],
+      "edge": 0.027971249890190952,
+      "direction": "up",
+      "weight": 0.1636070800614661,
+      "contributionPct": 15.283490294420265,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.25529380362023213,
+       0.4341722497269288,
+       0.3105339466528391
+      ],
+      "edge": 0.05524014303260699,
+      "direction": "up",
+      "weight": 0.10310676762404868,
+      "contributionPct": 19.021753307967074,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.26346278559462777,
+       0.5011712289273862,
+       0.23536598547798604
+      ],
+      "edge": -0.02809680011664173,
+      "direction": "down",
+      "weight": 0.159432714567261,
+      "contributionPct": -14.960388824075514,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.26194217801346525,
+      0.4605517845211492,
+      0.27750603746538605
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2557093425605536,
+      0.4629757785467128,
+      0.28131487889273354
+     ],
+     "basis": "baseline"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.6560413447720356,
+     "dispersion": 0.03197359948934242,
+     "level": "средняя"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.9292345935824764,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.4588570436064744,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.035674093995946295,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -2.113582780000981,
+      "effect": "down"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "horizon": "24h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "ETH",
+    "horizon": "24h",
+    "origin": 1797465600000,
+    "price": 1360.46,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд",
+     "trend": "strong_down",
+     "tags": [],
+     "confidence": 0.999999999996159,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.271443464485841,
+       0.4459032829887147,
+       0.28265325252544427
+      ],
+      "edge": 0.011209788039603263,
+      "direction": "neutral",
+      "weight": 0.049620775419835575,
+      "contributionPct": 1.075499983027068,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.2693941721022098,
+       0.43356866602461075,
+       0.29703716187317936
+      ],
+      "edge": 0.027642989770969573,
+      "direction": "up",
+      "weight": 0.07567756143160742,
+      "contributionPct": 4.044842380837557,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.38522641264549556,
+       0.32901611273693615,
+       0.28575747461756823
+      ],
+      "edge": -0.09946893802792733,
+      "direction": "down",
+      "weight": 0.1213495257561314,
+      "contributionPct": -23.33861205650658,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.24837047178044067,
+       0.4154846346917411,
+       0.33614489352781823
+      ],
+      "edge": 0.08777442174737757,
+      "direction": "up",
+      "weight": 0.2795685374666396,
+      "contributionPct": 47.44666941407642,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.3084614541930845,
+       0.3951386100586551,
+       0.2963999357482604
+      ],
+      "edge": -0.012061518444824115,
+      "direction": "neutral",
+      "weight": 0.07169886109352613,
+      "contributionPct": -1.6721056056485164,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.26799005184954455,
+       0.43450479423419436,
+       0.2975051539162611
+      ],
+      "edge": 0.029515102066716536,
+      "direction": "up",
+      "weight": 0.15347262559838395,
+      "contributionPct": 8.75839792513417,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.2658361192191049,
+       0.4541052772243243,
+       0.28005860355657086
+      ],
+      "edge": 0.01422248433746598,
+      "direction": "neutral",
+      "weight": 0.08939166744633124,
+      "contributionPct": 2.45822687814882,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.29379777975611426,
+       0.4488033684761436,
+       0.2573988517677421
+      ],
+      "edge": -0.03639892798837219,
+      "direction": "down",
+      "weight": 0.1592204457875448,
+      "contributionPct": -11.205645756620884,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2838275605049504,
+      0.41808734717790813,
+      0.29808509231714153
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.27162629757785467,
+      0.4356401384083045,
+      0.2927335640138408
+     ],
+     "basis": "baseline"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.6477311673627978,
+     "dispersion": 0.051197017818951966,
+     "level": "средняя"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -2.0162156315594353,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.12954608896663036,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.0681798264943304,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -2.213951427444489,
+      "effect": "down"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "SOL",
+   "horizon": "24h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "SOL",
+    "horizon": "24h",
+    "origin": 1797465600000,
+    "price": 54.21,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд",
+     "trend": "strong_down",
+     "tags": [],
+     "confidence": 0.9999935649700344,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.28101759758781625,
+       0.4233274413083226,
+       0.2956549611038611
+      ],
+      "edge": 0.014637363516044832,
+      "direction": "neutral",
+      "weight": 0.10526882286549927,
+      "contributionPct": 9.492364600528656,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.3065966645644834,
+       0.39295782125855716,
+       0.3004455141769594
+      ],
+      "edge": -0.006151150387524007,
+      "direction": "neutral",
+      "weight": 0.07452902945440912,
+      "contributionPct": -2.8241879564273202,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.26112483453017116,
+       0.40419609403462287,
+       0.334679071435206
+      ],
+      "edge": 0.07355423690503482,
+      "direction": "up",
+      "weight": 0.13898922323780108,
+      "contributionPct": 62.97970294783946,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.2739244585098285,
+       0.45028284391847156,
+       0.2757926975716999
+      ],
+      "edge": 0.0018682390618713907,
+      "direction": "neutral",
+      "weight": 0.3243345302164288,
+      "contributionPct": 3.7328232143569333,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.3142867334225961,
+       0.38975423432526246,
+       0.2959590322521413
+      ],
+      "edge": -0.01832770117045479,
+      "direction": "neutral",
+      "weight": 0.10230315372259141,
+      "contributionPct": -11.550713264507216,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.3083212860789747,
+       0.39924550269649944,
+       0.292433211224526
+      ],
+      "edge": -0.015888074854448708,
+      "direction": "neutral",
+      "weight": 0.06019527209295323,
+      "contributionPct": -5.891765391503791,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.30350414729029707,
+       0.392414418335899,
+       0.30408143437380397
+      ],
+      "edge": 0.0005772870835069055,
+      "direction": "neutral",
+      "weight": 0.07741870431064163,
+      "contributionPct": 0.27532745794144564,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.30353603723649925,
+       0.3974427991582212,
+       0.2990211636052794
+      ],
+      "edge": -0.004514873631219829,
+      "direction": "neutral",
+      "weight": 0.1169612640996756,
+      "contributionPct": -3.2531151668951956,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2872803061925168,
+      0.4168425292927011,
+      0.2958771645147822
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.3027763226820325,
+      0.39601885804085907,
+      0.30120481927710846
+     ],
+     "basis": "baseline"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.6005019292035607,
+     "dispersion": 0.02741615469155609,
+     "level": "средняя"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -2.029469321362299,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.13835386548659528,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.1485709470465264,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.9878245850368221,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "BTC",
+   "horizon": "4h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "BTC",
+    "horizon": "4h",
+    "origin": 1797537600000,
+    "price": 45890.08,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Боковик",
+     "trend": "sideways",
+     "tags": [],
+     "confidence": 0.746105213502089,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2637517806305377,
+       0.4666384424796204,
+       0.26960977688984195
+      ],
+      "edge": 0.005857996259304221,
+      "direction": "neutral",
+      "weight": 0.02568086416391092,
+      "contributionPct": 0.899491108470831,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.2607497311913723,
+       0.47567396158962766,
+       0.263576307219
+      ],
+      "edge": 0.002826576027627703,
+      "direction": "neutral",
+      "weight": 0.026302759019652802,
+      "contributionPct": 0.44452903051985154,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.2649689916951488,
+       0.47430286321069287,
+       0.2607281450941583
+      ],
+      "edge": -0.0042408466009905,
+      "direction": "neutral",
+      "weight": 0.055818254033819875,
+      "contributionPct": -1.4153601455308218,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.2508747751945972,
+       0.4792163071498558,
+       0.2699089176555469
+      ],
+      "edge": 0.0190341424609497,
+      "direction": "neutral",
+      "weight": 0.358200034790659,
+      "contributionPct": 40.765905191209015,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.26448980600356337,
+       0.45692765764317356,
+       0.2785825363532631
+      ],
+      "edge": 0.014092730349699711,
+      "direction": "neutral",
+      "weight": 0.03331078907751805,
+      "contributionPct": 2.8068435980229554,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.284685732687083,
+       0.45960523801899145,
+       0.25570902929392547
+      ],
+      "edge": -0.028976703393157555,
+      "direction": "down",
+      "weight": 0.18068228104527376,
+      "contributionPct": -31.304205871457125,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.27827352016709606,
+       0.4455616672864511,
+       0.2761648125464529
+      ],
+      "edge": -0.0021087076206431354,
+      "direction": "neutral",
+      "weight": 0.027156858867779844,
+      "contributionPct": -0.3424002347677785,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2790942796269973,
+       0.45438799331594326,
+       0.26651772705705945
+      ],
+      "edge": -0.012576552569937838,
+      "direction": "neutral",
+      "weight": 0.29284815900138655,
+      "contributionPct": -22.021264820021624,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2678225830819448,
+      0.4660551578829484,
+      0.2661222590351076
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2790942796269973,
+      0.45438799331594326,
+      0.26651772705705945
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.5474079212171307,
+     "dispersion": 0.014225073070422485,
+     "level": "низкая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -0.22924095836183578,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.10172119251687668,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.12896494868106462,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -0.8867483931188149,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны",
+      "модели противоречат друг другу"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "horizon": "4h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "ETH",
+    "horizon": "4h",
+    "origin": 1797537600000,
+    "price": 1488.8,
+    "regime": {
+     "method": "hmm",
+     "state": 6,
+     "title": "Боковик",
+     "trend": "sideways",
+     "tags": [],
+     "confidence": 0.9760423817492319,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2631026373277618,
+       0.48839131424792065,
+       0.2485060484243177
+      ],
+      "edge": -0.014596588903444091,
+      "direction": "neutral",
+      "weight": 0.04025481033874827,
+      "contributionPct": -3.730110398200866,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.2609897844937471,
+       0.4741515323261047,
+       0.2648586831801483
+      ],
+      "edge": 0.003868898686401223,
+      "direction": "neutral",
+      "weight": 0.03990684760587026,
+      "contributionPct": 0.9801381728313581,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.25408127939297187,
+       0.5123121001079147,
+       0.23360662049911338
+      ],
+      "edge": -0.020474658893858494,
+      "direction": "down",
+      "weight": 0.06326801498131882,
+      "contributionPct": -8.223437726399649,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.27231328891799356,
+       0.4490571333207883,
+       0.27862957776121816
+      ],
+      "edge": 0.0063162888432246045,
+      "direction": "neutral",
+      "weight": 0.39971576451895,
+      "contributionPct": 16.02749990304742,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.26146856884321695,
+       0.4825434078363266,
+       0.2559880233204565
+      ],
+      "edge": -0.005480545522760449,
+      "direction": "neutral",
+      "weight": 0.04559153888710595,
+      "contributionPct": -1.5862095672707477,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.28175356884807357,
+       0.4247180137546817,
+       0.29352841739724467
+      ],
+      "edge": 0.011774848549171102,
+      "direction": "neutral",
+      "weight": 0.1749566267765836,
+      "contributionPct": 13.07790717931158,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.2621127568681778,
+       0.4645260004049642,
+       0.273361242726858
+      ],
+      "edge": 0.011248485858680213,
+      "direction": "neutral",
+      "weight": 0.04244543962797221,
+      "contributionPct": 3.0309420071698807,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.30143584751290264,
+       0.4404734746104584,
+       0.2580906778766391
+      ],
+      "edge": -0.04334516963626356,
+      "direction": "down",
+      "weight": 0.19386095726345162,
+      "contributionPct": -53.343755045768496,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2767071005432022,
+      0.45190492495532586,
+      0.27138797450147273
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.30143584751290264,
+      0.4404734746104584,
+      0.2580906778766391
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.5776844549400344,
+     "dispersion": 0.017818483353353454,
+     "level": "низкая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": 0.09277216009322373,
+      "effect": "neutral"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.16122557527761888,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.0771446632125668,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -0.1107159610039418,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны",
+      "модели противоречат друг другу"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "SOL",
+   "horizon": "4h",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "SOL",
+    "horizon": "4h",
+    "origin": 1797537600000,
+    "price": 57.72,
+    "regime": {
+     "method": "hmm",
+     "state": 4,
+     "title": "Слабый нисходящий тренд",
+     "trend": "weak_down",
+     "tags": [],
+     "confidence": 0.9904912105404211,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.3030751059482246,
+       0.4145572667496162,
+       0.28236762730215914
+      ],
+      "edge": -0.02070747864606548,
+      "direction": "down",
+      "weight": 0.05219190303104072,
+      "contributionPct": -8.830170616804212,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.3009115648420619,
+       0.4122858084510444,
+       0.2868026267068937
+      ],
+      "edge": -0.01410893813516817,
+      "direction": "neutral",
+      "weight": 0.04907967612449544,
+      "contributionPct": -5.657632812827893,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.31010865004579785,
+       0.42565499874602136,
+       0.26423635120818073
+      ],
+      "edge": -0.04587229883761712,
+      "direction": "down",
+      "weight": 0.07207940137511325,
+      "contributionPct": -27.01471663383326,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.3027789554837649,
+       0.38889990004778785,
+       0.3083211444684472
+      ],
+      "edge": 0.005542188984682339,
+      "direction": "neutral",
+      "weight": 0.3505243101433205,
+      "contributionPct": 15.872239738086247,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.2949224484927647,
+       0.44109739167552964,
+       0.2639801598317059
+      ],
+      "edge": -0.030942288661058803,
+      "direction": "down",
+      "weight": 0.06813554571739272,
+      "contributionPct": -17.22522535664355,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.28043265233426434,
+       0.43758814979230254,
+       0.2819791978734332
+      ],
+      "edge": 0.001546545539168831,
+      "direction": "neutral",
+      "weight": 0.1868567099389408,
+      "contributionPct": 2.361077001433841,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.29626833626700083,
+       0.4054902488641284,
+       0.29824141486887085
+      ],
+      "edge": 0.0019730786018700153,
+      "direction": "neutral",
+      "weight": 0.060679819377051705,
+      "contributionPct": 0.9781994324092212,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2896768843718544,
+       0.4374743067910064,
+       0.27284880883713913
+      ],
+      "edge": -0.01682807553471527,
+      "direction": "neutral",
+      "weight": 0.16045263429264534,
+      "contributionPct": -22.06073840796178,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.29602289210871,
+      0.4154908867924929,
+      0.28848622109879757
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2896768843718544,
+      0.4374743067910064,
+      0.27284880883713913
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 1,
+     "dispersion": 0.016687481277260833,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -0.5276332089038165,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": -0.06360632853577346,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": -0.08281652051162942,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -0.7562141639697039,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "BTC",
+   "horizon": "5m",
+   "accepted": true,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "BTC",
+    "horizon": "5m",
+    "origin": 1797551700000,
+    "price": 44849.4,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Слабый нисходящий тренд, расширение волатильности",
+     "trend": "weak_down",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.9999952018452749,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2730410557038172,
+       0.38476916864597216,
+       0.34218977565021075
+      ],
+      "edge": 0.06914871994639354,
+      "direction": "up",
+      "weight": 0.05150687736113961,
+      "contributionPct": 17.751123023272413,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.28943293933736136,
+       0.37986628483878004,
+       0.3307007758238586
+      ],
+      "edge": 0.041267836486497234,
+      "direction": "up",
+      "weight": 0.06055217230173524,
+      "contributionPct": 12.454259101627907,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.27389729302844495,
+       0.390016658785025,
+       0.33608604818653
+      ],
+      "edge": 0.06218875515808503,
+      "direction": "up",
+      "weight": 0.05363603462293087,
+      "contributionPct": 16.624362243380734,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.32789493151726035,
+       0.3494809760486284,
+       0.3226240924341113
+      ],
+      "edge": -0.00527083908314907,
+      "direction": "neutral",
+      "weight": 0.34960645806550866,
+      "contributionPct": -9.184080285632525,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.2962927727797853,
+       0.37516557476340506,
+       0.3285416524568097
+      ],
+      "edge": 0.032248879677024445,
+      "direction": "up",
+      "weight": 0.06274058918714068,
+      "contributionPct": 10.084159173943512,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.32132730249639835,
+       0.34960647890180696,
+       0.32906621860179475
+      ],
+      "edge": 0.007738916105396398,
+      "direction": "neutral",
+      "weight": 0.19868850740823896,
+      "contributionPct": 7.663538675172907,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.29342137035499466,
+       0.4170740783556291,
+       0.28950455128937624
+      ],
+      "edge": -0.003916819065618415,
+      "direction": "neutral",
+      "weight": 0.042315057042717985,
+      "contributionPct": -0.8260472853746404,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.308799763975237,
+       0.35422307873437103,
+       0.3369771572903919
+      ],
+      "edge": 0.028177393315154897,
+      "direction": "up",
+      "weight": 0.18095430401059273,
+      "contributionPct": 25.41243021159536,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.3116426493521476,
+      0.3606673430948881,
+      0.32769000755296895
+     ],
+     "direction": "neutral",
+     "accepted": true
+    },
+    "production": {
+     "p": [
+      0.308799763975237,
+      0.35422307873437103,
+      0.3369771572903919
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "ensemble",
+    "agreement": {
+     "share": 1,
+     "dispersion": 0.026422443632124152,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.435146522242942,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.1950248373981712,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.3572781937386035,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.5810807485104237,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "horizon": "5m",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "ETH",
+    "horizon": "5m",
+    "origin": 1797551700000,
+    "price": 1436.45,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд, расширение волатильности",
+     "trend": "strong_down",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.9999998608126336,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.24625126153367521,
+       0.38199595304901846,
+       0.37175278541730644
+      ],
+      "edge": 0.12550152388363123,
+      "direction": "up",
+      "weight": 0.04920076388798229,
+      "contributionPct": 16.492101704175997,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.25745687368440434,
+       0.3809220315042908,
+       0.36162109481130483
+      ],
+      "edge": 0.10416422112690049,
+      "direction": "up",
+      "weight": 0.06162309240484166,
+      "contributionPct": 17.144199780609945,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.24787068301700638,
+       0.3997374268541889,
+       0.3523918901288046
+      ],
+      "edge": 0.10452120711179824,
+      "direction": "up",
+      "weight": 0.054875527209952216,
+      "contributionPct": 15.319277454502222,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.3006745312962821,
+       0.40564320869357523,
+       0.2936822600101428
+      ],
+      "edge": -0.006992271286139273,
+      "direction": "neutral",
+      "weight": 0.4180970010636576,
+      "contributionPct": -7.80819195977848,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.28968696993431337,
+       0.376190816729195,
+       0.3341222133364916
+      ],
+      "edge": 0.04443524340217825,
+      "direction": "up",
+      "weight": 0.0543522010925306,
+      "contributionPct": 6.450596242738489,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.32997279337189295,
+       0.36291856317476745,
+       0.3071086434533395
+      ],
+      "edge": -0.022864149918553456,
+      "direction": "down",
+      "weight": 0.12856370860129124,
+      "contributionPct": -7.851065676443627,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.29034017180966437,
+       0.4238807051614994,
+       0.2857791230288363
+      ],
+      "edge": -0.004561048780828081,
+      "direction": "neutral",
+      "weight": 0.036978117931958494,
+      "contributionPct": -0.4504687617967005,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2948668107550473,
+       0.3559406189464485,
+       0.34919257029850415
+      ],
+      "edge": 0.054325759543456864,
+      "direction": "up",
+      "weight": 0.19630958780778415,
+      "contributionPct": 28.48409841995455,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2940832588230533,
+      0.3864559195553522,
+      0.31946082162159284
+     ],
+     "direction": "up",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2948668107550473,
+      0.3559406189464485,
+      0.34919257029850415
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.7640707681316952,
+     "dispersion": 0.05384053437593666,
+     "level": "средняя"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.728494019221544,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.08965294259478532,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.25711173250128094,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -2.121970237320872,
+      "effect": "down"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "SOL",
+   "horizon": "5m",
+   "accepted": true,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "SOL",
+    "horizon": "5m",
+    "origin": 1797551700000,
+    "price": 56.06,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд, расширение волатильности",
+     "trend": "strong_down",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.9999999987557533,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.26814463202022054,
+       0.3674123934665849,
+       0.3644429745131944
+      ],
+      "edge": 0.09629834249297387,
+      "direction": "up",
+      "weight": 0.06440649171434411,
+      "contributionPct": 17.27410502353258,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.2819233771865223,
+       0.36322038767124265,
+       0.35485623514223497
+      ],
+      "edge": 0.0729328579557127,
+      "direction": "up",
+      "weight": 0.07400173101538017,
+      "contributionPct": 15.031842310811246,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.26614514618543894,
+       0.37350223387797665,
+       0.36035261993658446
+      ],
+      "edge": 0.09420747375114552,
+      "direction": "up",
+      "weight": 0.0686617752819576,
+      "contributionPct": 18.015548387723708,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.3114900095901525,
+       0.3851482715260463,
+       0.30336171888380126
+      ],
+      "edge": -0.008128290706351238,
+      "direction": "neutral",
+      "weight": 0.33254547344482854,
+      "contributionPct": -7.528307825041186,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.29583053772734075,
+       0.3608282757502812,
+       0.3433411865223781
+      ],
+      "edge": 0.04751064879503736,
+      "direction": "up",
+      "weight": 0.06961062739273449,
+      "contributionPct": 9.211144798836314,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.3218216054566935,
+       0.3666443435781938,
+       0.31153405096511266
+      ],
+      "edge": -0.010287554491580864,
+      "direction": "neutral",
+      "weight": 0.14733678279853404,
+      "contributionPct": -4.221535361283675,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.307600359083274,
+       0.390908593536738,
+       0.30149104737998805
+      ],
+      "edge": -0.006109311703285936,
+      "direction": "neutral",
+      "weight": 0.05732262784742741,
+      "contributionPct": -0.9753612010357188,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.29739409015861595,
+       0.35169221372736903,
+       0.35091369611401496
+      ],
+      "edge": 0.05351960595539901,
+      "direction": "up",
+      "weight": 0.18611449050479542,
+      "contributionPct": 27.742155091735583,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.30098258367287267,
+      0.37126792712637524,
+      0.32774948920075375
+     ],
+     "direction": "up",
+     "accepted": true
+    },
+    "production": {
+     "p": [
+      0.29739409015861595,
+      0.35169221372736903,
+      0.35091369611401496
+     ],
+     "basis": "model"
+    },
+    "shownForecast": "ensemble",
+    "agreement": {
+     "share": 0.7585165058398159,
+     "dispersion": 0.04235746123020508,
+     "level": "средняя"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.7480311303272718,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.15986127966801675,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.27082505141003993,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -2.0281230502040946,
+      "effect": "down"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "BTC",
+   "horizon": "7d",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "BTC",
+    "horizon": "7d",
+    "origin": 1796947200000,
+    "price": 46920.25,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд, высокая волатильность, расширение волатильности",
+     "trend": "strong_down",
+     "tags": [
+      {
+       "id": "high_vol",
+       "title": "Высокая волатильность"
+      },
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.9999999999961245,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.25764756322922416,
+       0.4520220431142161,
+       0.29033039365655966
+      ],
+      "edge": 0.032682830427335496,
+      "direction": "up",
+      "weight": 0.119392993240749,
+      "contributionPct": 6.513702655452228,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.25431497968760963,
+       0.4361350898044136,
+       0.3095499305079768
+      ],
+      "edge": 0.05523495082036717,
+      "direction": "up",
+      "weight": 0.04891192088895258,
+      "contributionPct": 4.509808690749447,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.25071041682145706,
+       0.4474891415287603,
+       0.3018004416497825
+      ],
+      "edge": 0.05109002482832542,
+      "direction": "up",
+      "weight": 0.06385677050796733,
+      "contributionPct": 5.445935496112975,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.20854270510287312,
+       0.5982618623950837,
+       0.19319543250204313
+      ],
+      "edge": -0.015347272600829992,
+      "direction": "neutral",
+      "weight": 0.020713627219401638,
+      "contributionPct": -0.5306605365703136,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.2613076562040131,
+       0.47660782111756383,
+       0.2620845226784232
+      ],
+      "edge": 0.0007768664744101095,
+      "direction": "neutral",
+      "weight": 0.13557605025186445,
+      "contributionPct": 0.17581615818943405,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.25101858954542133,
+       0.4310574506215641,
+       0.3179239598330147
+      ],
+      "edge": 0.06690537028759336,
+      "direction": "up",
+      "weight": 0.14056906342238001,
+      "contributionPct": 15.699295298574274,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.23850941241575077,
+       0.3923828413809268,
+       0.3691077462033224
+      ],
+      "edge": 0.1305983337875716,
+      "direction": "up",
+      "weight": 0.2789997105085755,
+      "contributionPct": 60.82341736635163,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.26533073471294655,
+       0.4496755456887103,
+       0.28499371959834313
+      ],
+      "edge": 0.019662984885396584,
+      "direction": "neutral",
+      "weight": 0.19197986396010874,
+      "contributionPct": 6.3013637979996995,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2517243046811403,
+      0.43728115162295667,
+      0.31099454369590235
+     ],
+     "direction": "up",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.25938803894297635,
+      0.422461752433936,
+      0.3181502086230876
+     ],
+     "basis": "baseline"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.97603765232854,
+     "dispersion": 0.04227531382590109,
+     "level": "высокая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.5949476663120878,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.5436768068009368,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.34564441093730797,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.764623271913268,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": false,
+     "reasons": []
+    }
+   }
+  },
+  {
+   "asset": "ETH",
+   "horizon": "7d",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "ETH",
+    "horizon": "7d",
+    "origin": 1796947200000,
+    "price": 1449.36,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд",
+     "trend": "strong_down",
+     "tags": [],
+     "confidence": 0.9999999898664632,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.2805295355158404,
+       0.4116030436254457,
+       0.3078674208587139
+      ],
+      "edge": 0.027337885342873458,
+      "direction": "up",
+      "weight": 0.09124581824590233,
+      "contributionPct": 11.201397168031061,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.27423768349344424,
+       0.4070126621818119,
+       0.31874965432474384
+      ],
+      "edge": 0.044511970831299597,
+      "direction": "up",
+      "weight": 0.054233630405119124,
+      "contributionPct": 10.840262761134028,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.28111012750784703,
+       0.4146357723620915,
+       0.3042541001300614
+      ],
+      "edge": 0.023143972622214348,
+      "direction": "up",
+      "weight": 0.029854488206470683,
+      "contributionPct": 3.10271471869446,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.26598577445466354,
+       0.4747668349919228,
+       0.2592473905534136
+      ],
+      "edge": -0.0067383839012499225,
+      "direction": "neutral",
+      "weight": 0.08573531583987448,
+      "contributionPct": -2.594237965226253,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.3155092991544177,
+       0.39241133426431307,
+       0.29207936658126926
+      ],
+      "edge": -0.02342993257314846,
+      "direction": "down",
+      "weight": 0.16662151916384346,
+      "contributionPct": -17.53058614033659,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.2737992867548681,
+       0.3950155560208174,
+       0.3311851572243144
+      ],
+      "edge": 0.05738587046944632,
+      "direction": "up",
+      "weight": 0.18689678339056592,
+      "contributionPct": 48.16162248838032,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.30358688035406356,
+       0.398307655954678,
+       0.29810546369125845
+      ],
+      "edge": -0.005481416662805105,
+      "direction": "neutral",
+      "weight": 0.18459302429530963,
+      "contributionPct": -4.5436242558728965,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.2907997288126095,
+       0.4161543656873842,
+       0.29304590550000637
+      ],
+      "edge": 0.0022461766873968503,
+      "direction": "neutral",
+      "weight": 0.20081942045291437,
+      "contributionPct": 2.0255545023243857,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.2898479236617044,
+      0.4090218569340723,
+      0.30113021940422324
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.282336578581363,
+      0.3949930458970793,
+      0.3226703755215577
+     ],
+     "basis": "baseline"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.6849374801756891,
+     "dispersion": 0.026022827952067323,
+     "level": "средняя"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.7817114760345731,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.19202415431953018,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.21706549443117046,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.842993051039366,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны"
+     ]
+    }
+   }
+  },
+  {
+   "asset": "SOL",
+   "horizon": "7d",
+   "accepted": false,
+   "example": {
+    "version": 1,
+    "status": "experimental",
+    "asset": "SOL",
+    "horizon": "7d",
+    "origin": 1796947200000,
+    "price": 57.99,
+    "regime": {
+     "method": "hmm",
+     "state": 2,
+     "title": "Сильный нисходящий тренд, расширение волатильности",
+     "trend": "strong_down",
+     "tags": [
+      {
+       "id": "vol_expansion",
+       "title": "Расширение волатильности"
+      }
+     ],
+     "confidence": 0.9999915796547679,
+     "transitional": false
+    },
+    "members": [
+     {
+      "id": "trend",
+      "title": "Тренд",
+      "p": [
+       0.27061217313803015,
+       0.43523380660829697,
+       0.29415402025367293
+      ],
+      "edge": 0.023541847115642778,
+      "direction": "up",
+      "weight": 0.10906398131228828,
+      "contributionPct": 9.462811802576283,
+      "accepted": false
+     },
+     {
+      "id": "momentum",
+      "title": "Импульс",
+      "p": [
+       0.26573659438336705,
+       0.47246524766878994,
+       0.261798157947843
+      ],
+      "edge": -0.003938436435524051,
+      "direction": "neutral",
+      "weight": 0.09606491477367506,
+      "contributionPct": -1.3943986798898849,
+      "accepted": false
+     },
+     {
+      "id": "meanrev",
+      "title": "Возврат к среднему",
+      "p": [
+       0.275836511970901,
+       0.44199581508087465,
+       0.28216767294822437
+      ],
+      "edge": 0.006331160977323391,
+      "direction": "neutral",
+      "weight": 0.11606312510130254,
+      "contributionPct": 2.7081700873726025,
+      "accepted": false
+     },
+     {
+      "id": "volatility",
+      "title": "Волатильность",
+      "p": [
+       0.24881560315404597,
+       0.5687925544289731,
+       0.1823918424169809
+      ],
+      "edge": -0.06642376073706507,
+      "direction": "down",
+      "weight": 0.19639173599079104,
+      "contributionPct": -48.077844693347664,
+      "accepted": false
+     },
+     {
+      "id": "regime",
+      "title": "Рыночный режим",
+      "p": [
+       0.2805705640351719,
+       0.4251976090576299,
+       0.2942318269071983
+      ],
+      "edge": 0.013661262872026403,
+      "direction": "neutral",
+      "weight": 0.22205620732048922,
+      "contributionPct": 11.180264719648893,
+      "accepted": false
+     },
+     {
+      "id": "orderflow",
+      "title": "Поток ордеров",
+      "p": [
+       0.30812460183616397,
+       0.35298807116846387,
+       0.3388873269953722
+      ],
+      "edge": 0.03076272515920825,
+      "direction": "up",
+      "weight": 0.10105685570609074,
+      "contributionPct": 11.457474713605404,
+      "accepted": false
+     },
+     {
+      "id": "derivatives",
+      "title": "Деривативы",
+      "p": [
+       0.2977869092143351,
+       0.3600109034498362,
+       0.34220218733582863
+      ],
+      "edge": 0.04441527812149354,
+      "direction": "up",
+      "weight": 0.043199639593899206,
+      "contributionPct": 7.071488348349229,
+      "accepted": false
+     },
+     {
+      "id": "base",
+      "title": "Базовая модель",
+      "p": [
+       0.31273859884763267,
+       0.3947320034225803,
+       0.2925293977297869
+      ],
+      "edge": -0.020209201117845743,
+      "direction": "down",
+      "weight": 0.11610354020146377,
+      "contributionPct": -8.647546955210037,
+      "accepted": false
+     }
+    ],
+    "ensemble": {
+     "method": "ens_wpool_all",
+     "title": "Ансамбль: Взвешенное среднее (веса по Log Loss на прошлых блоках) (специалисты + база)",
+     "p": [
+      0.27853666452746373,
+      0.44733299557436024,
+      0.27413033989817587
+     ],
+     "direction": "neutral",
+     "accepted": false
+    },
+    "production": {
+     "p": [
+      0.2986807387862797,
+      0.36675461741424803,
+      0.3345646437994723
+     ],
+     "basis": "baseline"
+    },
+    "shownForecast": "production",
+    "agreement": {
+     "share": 0.3966320569939651,
+     "dispersion": 0.03247507684251533,
+     "level": "низкая"
+    },
+    "factors": [
+     {
+      "id": "trend",
+      "title": "Тренд за 64 свечи (в единицах волатильности)",
+      "value": -1.8749777162697259,
+      "effect": "down"
+     },
+     {
+      "id": "volLvl",
+      "title": "Уровень волатильности относительно истории",
+      "value": 0.23321379449176172,
+      "effect": "neutral"
+     },
+     {
+      "id": "volChg",
+      "title": "Расширение (+) / сжатие (−) волатильности",
+      "value": 0.2715962112132607,
+      "effect": "neutral"
+     },
+     {
+      "id": "drawdown",
+      "title": "Просадка от максимума 48 свечей",
+      "value": -1.7702494196529173,
+      "effect": "neutral"
+     }
+    ],
+    "uncertainty": {
+     "uncertain": true,
+     "reasons": [
+      "вероятности роста и падения почти равны",
+      "модели противоречат друг другу"
+     ]
+    }
+   }
+  }
+ ]
+}
