@@ -78,6 +78,21 @@ describe("regime detectors", () => {
     });
   }
 
+  it("hmm fit uses only bars before the cut-off; past labels ignore later data", () => {
+    // Alter every bar after the training cut-off: the fitted detector and every label up to the cut-off must not change.
+    const altered = bars.map((b, i) => (i >= 4000 ? { ...b, c: b.c * (1 + 0.3 * Math.sin(i)), h: b.h * 1.4, l: b.l * 0.6 } : b));
+    const sa = regimeSeries(altered, H);
+    const d1 = fitDetector("hmm", s, { endExclusive: 4000, k: 3 })!;
+    const d2 = fitDetector("hmm", sa, { endExclusive: 4000, k: 3 })!;
+    expect(d2.states).toEqual(d1.states);
+    const l1 = d1.label(s);
+    const l2 = d2.label(sa);
+    for (let i = 0; i < 4000; i++) {
+      expect(l2.state[i]).toBe(l1.state[i]);
+      if (l1.state[i]! >= 0) expect(l2.post[i * 3]).toBe(l1.post[i * 3]);
+    }
+  });
+
   it("gmm separates calm and volatile stretches", () => {
     const det = fitDetector("gmm", s, { endExclusive: 6000, k: 2 })!;
     const lab = det.label(s);
@@ -253,5 +268,22 @@ describe("pre-registered decision rules", () => {
     const d = decide([pair(0.01, 0.001), pair(0.01, 0.04), pair(-0.01, 0.9)], pre);
     expect(d.map((x) => x.accepted)).toEqual([true, false, false]);
     expect(d[1]!.checks.find((c) => c.rule.startsWith("R2"))!.pass).toBe(false);
+  });
+
+  it("decisions do not depend on the trading result (reported only)", () => {
+    const withTrades = (gain: number, p: number, total: number): PairSummary => {
+      const ps = pair(gain, p);
+      const c = (ps.segments.holdout!.candidates[0] as unknown as { trading: unknown[] });
+      c.trading = [{ cost: "base", filter: "all", sim: { margin: 0.1, trades: 100, hitRate: 0.5, avgNetPct: total / 100, totalNetPct: total, maxDrawdownPct: 1, alwaysLongTotalPct: 0 } }];
+      return ps;
+    };
+    const a = decide([withTrades(0.01, 0.001, 50)], pre);
+    const b = decide([withTrades(0.01, 0.001, -50)], pre);
+    expect(a[0]!.accepted).toBe(true);
+    expect(b[0]!.accepted).toBe(true);
+    expect(a[0]!.tradingEdge).toBe(true);
+    expect(b[0]!.tradingEdge).toBe(false);
+    // p_Holm comes from the bootstrap p-value, not from the normal approximation.
+    expect(a[0]!.pHolm).toBeCloseTo(0.001, 9);
   });
 });

@@ -186,6 +186,11 @@ export function renderReport(stage: "dev" | "holdout", pairsIn: readonly PairSum
   L.push("");
   L.push("Файл сгенерирован командой `npm run crypto:ensemble -w worker -- report --stage " + stage + " --write`. Описание методики — `05-regime-ensemble.md`.");
   L.push("");
+  if (stage === "holdout")
+    L.push(
+      "**Ограничение независимости:** период holdout (блоки 5–6) пересекается с тестовым периодом PR #6, на котором ранее оценивалась базовая (production-тип) модель. Новые модели на нём не настраивались, но это **не полностью независимое подтверждение**; окончательная проверка — теневой прогон на будущих данных (Validation Engine).",
+      "",
+    );
   if (pre) L.push(`Предрегистрация: ${pre.registeredAt}; детектор режимов — **${pre.detector}**; основной кандидат — **${candidateTitle(pre.primary)}** (\`${pre.primary}\`).`);
   L.push("");
   // Overview: every candidate, mean gain over pairs and count of positive / significant pairs.
