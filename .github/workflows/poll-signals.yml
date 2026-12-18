@@ -1,0 +1,87 @@
+name: Poll Signals
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: compute signals, send nothing, commit nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# One run at a time: runs queue instead of overwriting each other's state.
+concurrency:
+  group: poll-signals
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 20 # history is used to restore a corrupted JSON file
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build worker
+        run: npm run build -w worker
+
+      - name: Run worker
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          TELEGRAM_DM_CHAT_IDS: ${{ secrets.TELEGRAM_DM_CHAT_IDS }}
+          MINIAPP_URL: ${{ secrets.MINIAPP_URL || vars.MINIAPP_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          # Thresholds: optional repository variables (Settings → Variables). Empty = default.
+          MIN_TRADE_USD: ${{ vars.MIN_TRADE_USD }}
+          MIN_ENTRY_PRICE: ${{ vars.MIN_ENTRY_PRICE }}
+          MAX_ENTRY_PRICE: ${{ vars.MAX_ENTRY_PRICE }}
+          TOP_WALLETS_LIMIT: ${{ vars.TOP_WALLETS_LIMIT }}
+          MIN_CLOSED_MARKETS: ${{ vars.MIN_CLOSED_MARKETS }}
+          MIN_SIGNAL_SCORE: ${{ vars.MIN_SIGNAL_SCORE }}
+          MIN_CONSENSUS_WALLETS: ${{ vars.MIN_CONSENSUS_WALLETS }}
+          CONSENSUS_WINDOW_HOURS: ${{ vars.CONSENSUS_WINDOW_HOURS }}
+          TELEGRAM_MAX_ALERTS_PER_RUN: ${{ vars.TELEGRAM_MAX_ALERTS_PER_RUN }}
+          ALLOW_SUBSCRIBERS_IN_STORAGE: ${{ vars.ALLOW_SUBSCRIBERS_IN_STORAGE }}
+          WALLET_WEIGHTS: ${{ vars.WALLET_WEIGHTS }}
+          SIGNAL_WEIGHTS: ${{ vars.SIGNAL_WEIGHTS }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || vars.DRY_RUN }}
+        run: npm run start -w worker
+
+      - name: Commit updated data
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "smart-money-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json miniapp/public/data/*.json
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "data: update signals $(date -u +'%Y-%m-%dT%H:%MZ') [skip ci]"
+          # Someone may have pushed code meanwhile: rebase our data commit on top and retry.
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1

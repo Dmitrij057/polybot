@@ -1,0 +1,97 @@
+name: Deploy Mini App
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "miniapp/**"
+      - "package-lock.json"
+      - ".github/workflows/deploy-pages.yml"
+  # Commits made with GITHUB_TOKEN by the poll workflow do not trigger `push`
+  # workflows, so data updates are deployed through workflow_run instead.
+  workflow_run:
+    workflows: ["Poll Signals"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  deployments: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 50
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_STARTED: ${{ github.event.workflow_run.run_started_at }}
+        run: |
+          if [ "$EVENT" != "workflow_run" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$CONCLUSION" != "success" ]; then echo "Poll run did not succeed"; echo "deploy=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          started=$(date -d "$RUN_STARTED" +%s)
+          signals=$(git log -1 --format=%ct -- miniapp/public/data/signals.json || echo 0)
+          data=$(git log -1 --format=%ct -- miniapp/public/data || echo 0)
+          last_deploy=$(gh api "repos/${GITHUB_REPOSITORY}/deployments?environment=github-pages&per_page=1" --jq '.[0].created_at // empty' 2>/dev/null || true)
+          last=$([ -n "$last_deploy" ] && date -d "$last_deploy" +%s || echo 0)
+          now=$(date +%s)
+          # New signals → deploy now. Other data (leaderboard, performance) → at most every 30 minutes.
+          if [ "${signals:-0}" -ge "$started" ]; then deploy=true
+          elif [ "${data:-0}" -gt "$last" ] && [ $((now - last)) -ge 1800 ]; then deploy=true
+          else deploy=false; fi
+          echo "signals=$signals data=$data last_deploy=$last started=$started -> deploy=$deploy"
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: decide
+    if: needs.decide.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build Mini App
+        env:
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          # User/organisation sites (<name>.github.io) are served from "/", project sites from "/<repo>/".
+          case "$REPO" in *.github.io) export VITE_BASE="/" ;; *) export VITE_BASE="/$REPO/" ;; esac
+          npm run build -w miniapp
+          cp miniapp/dist/index.html miniapp/dist/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: miniapp/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

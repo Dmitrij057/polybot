@@ -1,3 +1,4 @@
+import { computeConsensus } from "./consensus.js";
 import type { Config, SignalScoreKey, WalletScoreKey } from "./config.js";
 import type {
   BookSnapshot,
@@ -323,3 +324,15 @@ export function scoreSignal(input: SignalScoreInput, cfg: SignalCfg, nowSec: num
   const score = round(100 * value * (0.75 + 0.25 * completeness), 1);
   return { score, tier: tierFor(score, cfg), components, dataCompleteness: round(completeness, 3) };
 }
+
+/* ------------------------------------------------------------------ */
+/* Pluggable scoring engine (swap models without touching the engine) */
+/* ------------------------------------------------------------------ */
+
+export interface ScoringEngine {
+  scoreWallet: typeof scoreWallet;
+  scoreSignal: typeof scoreSignal;
+  computeConsensus: typeof computeConsensus;
+}
+
+export const defaultScoringEngine: ScoringEngine = { scoreWallet, scoreSignal, computeConsensus };

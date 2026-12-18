@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { alertCategories, type Config } from "./config.js";
-import { computeConsensus, groupKeyOf, levelRank, type WalletQuality } from "./consensus.js";
+import { type computeConsensus, levelRank, type WalletQuality } from "./consensus.js";
 import { leaderboardIsStale, refreshLeaderboard } from "./leaderboard.js";
 import { createPerformanceRecord, summarizePerformance, updatePerformance } from "./performance.js";
 import type { MarketDataProvider } from "./polymarket.js";
 import { writePublicData } from "./publish.js";
-import { scoreSignal } from "./scoring.js";
+import { defaultScoringEngine, type ScoringEngine } from "./scoring.js";
 import { type DataBundle, type DataFileName, loadAll, saveAll, type StorageAdapter } from "./storage.js";
 import { handleCommands, polymarketUrl, type NotificationProvider, type TelegramClient } from "./telegram.js";
 import type { BookSnapshot, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
@@ -30,6 +30,8 @@ export interface EngineDeps {
   dryRun: boolean;
   /** Write data files (default true). Dry runs are read-only unless --persist is passed. */
   persist?: boolean;
+  /** Scoring models (defaults to the built-in deterministic engine). */
+  scoring?: ScoringEngine;
   now?: () => number;
 }
 
@@ -88,7 +90,7 @@ function buildSignal(
   wallet: WalletProfile,
   book: BookSnapshot | null,
   consensus: ReturnType<typeof computeConsensus>,
-  scored: ReturnType<typeof scoreSignal>,
+  scored: ReturnType<ScoringEngine["scoreSignal"]>,
   nowMs: number,
 ): Signal | null {
   if (!scored.tier) return null;
@@ -173,6 +175,7 @@ export function collapseSignals(signals: Signal[]): Signal[] {
 
 export async function runOnce(deps: EngineDeps): Promise<RunReport> {
   const { cfg, provider, storage } = deps;
+  const scoring = deps.scoring ?? defaultScoringEngine;
   const now = deps.now ?? Date.now;
   const nowMs = now();
   const nowSec = Math.floor(nowMs / 1000);
@@ -253,9 +256,9 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     if (reason !== null || !market) continue;
     candidates.push(t);
     const wallet = data.wallets.wallets[t.wallet] as WalletProfile;
-    const consensus = computeConsensus(t, state.recentTrades, qualities, cfg, nowSec);
+    const consensus = scoring.computeConsensus(t, state.recentTrades, qualities, cfg, nowSec);
     const book = books.get(t.asset) ?? null;
-    const scored = scoreSignal(
+    const scored = scoring.scoreSignal(
       { trade: t, walletScore: wallet.score.score, walletMedianPositionUsd: wallet.medianPositionUsd, book, consensus },
       cfg,
       nowSec,
