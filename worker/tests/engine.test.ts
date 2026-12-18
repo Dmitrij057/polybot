@@ -154,3 +154,29 @@ describe("recovery after errors", () => {
     expect(s?.processedTrades).toEqual({ a: 1 });
   });
 });
+
+describe("baseline safety", () => {
+  it("does not complete the baseline when the API is down, so history is never alerted later", async () => {
+    const provider = setupProvider();
+    provider.failGlobalTrades = true;
+    const storage = new JsonFileStorage(path.join(dir, "data"));
+    const notifier = new RecordingNotifier();
+    const deps = { cfg, provider, storage, notifier, telegram: null, publicDir: null, dryRun: false };
+    const r1 = await runOnce({ ...deps, now: () => NOW_MS });
+    expect(r1.baseline).toBe(true);
+    expect((await loadAll(storage)).data.state.baselineCompleted).toBe(false);
+
+    provider.failGlobalTrades = false;
+    provider.globalTrades = [rawTrade({ wallet: W.a, size: 60_000, price: 0.6, ts: NOW_SEC - 60, tx: "0xold" })];
+    const r2 = await runOnce({ ...deps, now: () => NOW_MS + 300_000 });
+    expect(r2.baseline).toBe(true);
+    expect(notifier.sent).toHaveLength(0);
+  });
+
+  it("dry run does not write data files", async () => {
+    const provider = setupProvider();
+    const storage = new JsonFileStorage(path.join(dir, "data"));
+    await runOnce({ cfg, provider, storage, notifier: new RecordingNotifier(), telegram: null, publicDir: path.join(dir, "pub"), dryRun: true, now: () => NOW_MS });
+    await expect(fs.readdir(path.join(dir, "data"))).rejects.toThrow();
+  });
+});

@@ -114,6 +114,14 @@ export async function refreshWalletProfiles(
 export interface CollectResult {
   trades: NormalizedTrade[];
   newestGlobalTs: number | null;
+  /** True when the global feed answered (even with zero rows). */
+  globalFeedOk: boolean;
+  /**
+   * Keys of trades seen for the first time only because a wallet was swept for
+   * the first time (e.g. it just entered the universe). They predate the global
+   * checkpoint, so they are recorded as history and never alerted.
+   */
+  silentKeys: Set<string>;
   errors: string[];
 }
 
@@ -138,16 +146,23 @@ export async function collectTrades(
   const defaultSince = nowSec - Math.max(cfg.CONSENSUS_WINDOW_HOURS * 3600, 2 * 3600);
   const globalSince = baseline || state.checkpoints.globalTradesTs === null ? defaultSince : state.checkpoints.globalTradesTs - overlap;
   let newestGlobalTs: number | null = null;
+  let globalFeedOk = false;
+  const silentKeys = new Set<string>();
+  const globalKeys = new Set<string>();
 
   // 1) Global large-trade feed.
   const pageSize = 500;
   for (let page = 0; page < cfg.GLOBAL_TRADES_MAX_PAGES; page++) {
     try {
       const rows = await provider.recentLargeTrades(cfg.MIN_TRADE_USD, pageSize, page * pageSize);
+      globalFeedOk = true;
       if (rows.length === 0) break;
       for (const t of rows) {
         newestGlobalTs = Math.max(newestGlobalTs ?? 0, t.timestamp);
-        if (t.timestamp >= globalSince && trackedSet.has(t.wallet)) collected.push(t);
+        if (t.timestamp >= globalSince && trackedSet.has(t.wallet)) {
+          collected.push(t);
+          globalKeys.add(t.key);
+        }
       }
       const oldest = Math.min(...rows.map((t) => t.timestamp));
       if (oldest < globalSince || rows.length < pageSize) break;
@@ -166,15 +181,19 @@ export async function collectTrades(
     const cp = state.checkpoints.walletActivity[wallet];
     const since = baseline || cp === undefined ? defaultSince : cp - overlap;
     try {
-      const rows = await provider.walletActivity(wallet, since, 100);
-      collected.push(...rows.filter((t) => t.wallet === wallet && t.timestamp >= since));
+      const rows = (await provider.walletActivity(wallet, since, 100)).filter((t) => t.wallet === wallet && t.timestamp >= since);
+      collected.push(...rows);
+      if (!baseline && cp === undefined) {
+        const covered = state.checkpoints.globalTradesTs ?? nowSec;
+        for (const t of rows) if (t.timestamp < covered && !globalKeys.has(t.key)) silentKeys.add(t.key);
+      }
       state.checkpoints.walletActivity[wallet] = Math.max(cp ?? 0, nowSec);
     } catch (err) {
       errors.push(`activity ${wallet}: ${errorMessage(err)}`);
     }
   });
 
-  return { trades: mergeFills(collected), newestGlobalTs, errors };
+  return { trades: mergeFills(collected), newestGlobalTs, globalFeedOk, silentKeys, errors };
 }
 
 /* ------------------------------------------------------------------ */

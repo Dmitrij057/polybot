@@ -28,6 +28,8 @@ export interface EngineDeps {
   /** Directory of the Mini App public data (null to skip). */
   publicDir: string | null;
   dryRun: boolean;
+  /** Write data files (default true). Dry runs are read-only unless --persist is passed. */
+  persist?: boolean;
   now?: () => number;
 }
 
@@ -217,7 +219,7 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     if (reason === "duplicate") continue;
     newTrades++;
     const wallet = data.wallets.wallets[t.wallet];
-    if (baseline || reason !== null || !wallet || !allowed.has(wallet.score.category)) {
+    if (baseline || reason !== null || !wallet || !allowed.has(wallet.score.category) || collected.silentKeys.has(t.key)) {
       // Baseline: history is recorded but never alerted. Non-qualifying trades are done.
       markProcessed(state, t, nowSec);
       continue;
@@ -298,7 +300,8 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
       errors.push(`notification for ${s.id} failed`);
     }
   }
-  if (alertsSent > 0 && !deps.dryRun) {
+  const persist = deps.persist ?? !deps.dryRun;
+  if (alertsSent > 0 && persist) {
     // Persist dedup state right after sending so a later crash cannot cause re-sends.
     await storage.save("state", state).catch((err: unknown) => errors.push(`state checkpoint: ${errorMessage(err)}`));
   }
@@ -353,9 +356,15 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     state.checkpoints.globalTradesTs = Math.max(state.checkpoints.globalTradesTs ?? 0, collected.newestGlobalTs);
   }
   if (baseline) {
-    state.baselineCompleted = true;
-    state.baselineAt = nowMs;
-    log.info(`baseline complete: ${newTrades} historical trades recorded, no alerts sent`);
+    // Baseline is complete only when the universe and the trade feed were actually loaded;
+    // otherwise the next run must repeat it (never alert history after an outage).
+    if (entries.length > 0 && collected.globalFeedOk) {
+      state.baselineCompleted = true;
+      state.baselineAt = nowMs;
+      log.info(`baseline complete: ${newTrades} historical trades recorded, no alerts sent`);
+    } else {
+      log.warn("baseline incomplete (API data unavailable); it will be retried on the next run");
+    }
   }
   pruneProcessed(state, cfg.PROCESSED_TRADES_RETENTION_DAYS, nowSec);
   for (const [k, ts] of Object.entries(state.sentSignals)) if (ts < nowSec - cfg.PROCESSED_TRADES_RETENTION_DAYS * 86400) delete state.sentSignals[k];
@@ -376,8 +385,12 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
   }
 
   const bundle: DataBundle = data;
-  await saveAll(storage, bundle);
-  if (deps.publicDir) await writePublicData(deps.publicDir, bundle, cfg, nowMs);
+  if (persist) {
+    await saveAll(storage, bundle);
+    if (deps.publicDir) await writePublicData(deps.publicDir, bundle, cfg, nowMs);
+  } else {
+    log.info("dry run: data files were not modified (pass --persist to write them)");
+  }
 
   const report: RunReport = {
     baseline,

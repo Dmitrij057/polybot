@@ -46,7 +46,7 @@ async function main(): Promise<number> {
     log.warn("TELEGRAM_BOT_TOKEN is not set: signals are computed and stored, but not sent");
   }
 
-  const report = await runOnce({ cfg, provider, storage, notifier, telegram, publicDir, dryRun });
+  const report = await runOnce({ cfg, provider, storage, notifier, telegram, publicDir, dryRun, persist: !dryRun || args.has("--persist") });
   log.info(`HTTP requests: ${http.requestCount}`);
   if (dryRun) {
     console.log("\n===== DRY RUN REPORT =====");
