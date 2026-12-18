@@ -123,6 +123,16 @@ function rssSummary(text: string): Summary {
   return { items, ...span(dates) };
 }
 
+/** HTTP 200 with an error envelope (CoinGlass "401", Etherscan "NOTOK", OKX/Bybit codes). */
+function bodyError(data: unknown): string | null {
+  const o = obj(data);
+  if (typeof o.code === "string" && o.code !== "0" && o.code !== "") return `code ${o.code}: ${String(o.msg ?? "")}`;
+  if (typeof o.retCode === "number" && o.retCode !== 0) return `retCode ${o.retCode}: ${String(o.retMsg ?? "")}`;
+  if (o.status === "0" && o.message === "NOTOK") return `NOTOK: ${String(o.result ?? "")}`;
+  if (o.error && typeof o.error === "object") return `error: ${JSON.stringify(o.error).slice(0, 120)}`;
+  return null;
+}
+
 async function run(p: Probe) {
   const started = Date.now();
   const ctrl = new AbortController();
@@ -149,9 +159,10 @@ async function run(p: Probe) {
         summary = { summarizeError: String(err) };
       }
     }
-    if (!res.ok) summary = { body: text.replace(/\s+/g, " ").slice(0, 160) };
+    const apiError = res.ok ? bodyError(data) : null;
+    if (!res.ok || apiError) summary = { body: (apiError ?? text).replace(/\s+/g, " ").slice(0, 160) };
     if (p.method === "HEAD") summary = { contentLength: num(res.headers.get("content-length")), lastModified: res.headers.get("last-modified") };
-    return { id: p.id, group: p.group, ok: res.ok, status: res.status, ms: Date.now() - started, bytes: text.length, summary };
+    return { id: p.id, group: p.group, ok: res.ok && !apiError, status: res.status, ms: Date.now() - started, bytes: text.length, summary };
   } catch (err) {
     return { id: p.id, group: p.group, ok: false, status: null, ms: Date.now() - started, bytes: 0, summary: { error: (err instanceof Error ? `${err.message} ${String((err as { cause?: unknown }).cause ?? "")}` : String(err)).slice(0, 200) } };
   } finally {
