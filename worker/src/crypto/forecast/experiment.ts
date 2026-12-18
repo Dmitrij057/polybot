@@ -1,5 +1,5 @@
 import { buildDataset, type Sample } from "./dataset.js";
-import { EXT_FEATURES, featuresOfLayer, LAYER_IDS, LAYERS, type ExtCtx, type ExtFeatureDef, type LayerId, type LayerLoadResult, type PeerBars } from "./ext/layers.js";
+import { EXT_FEATURES, featuresOfLayer, LAYER_IDS, LAYERS, persistenceBlock, type ExtCtx, type ExtFeatureDef, type LayerId, type LayerLoadResult, type PeerBars } from "./ext/layers.js";
 import { barStats } from "./features.js";
 import type { HorizonSpec } from "./horizons.js";
 import { predict } from "./logistic.js";
@@ -135,7 +135,7 @@ export interface Comparison {
 type RefKind = "model" | "climatology";
 
 /** Paired comparison on the rows both prediction sets cover in the given folds. */
-export function compare(model: Map<number, PredRec>, ref: Map<number, PredRec>, folds: readonly number[], horizonMs: number, tfMs: number, refKind: RefKind = "model"): Comparison | null {
+export function compare(model: Map<number, PredRec>, ref: Map<number, PredRec>, folds: readonly number[], horizonMs: number, tfMs: number, refKind: RefKind = "model", minBlock = 0): Comparison | null {
   const pm: PredRec[] = [];
   const pr: Probs[] = [];
   for (const [t, m] of model) {
@@ -150,7 +150,7 @@ export function compare(model: Map<number, PredRec>, ref: Map<number, PredRec>, 
   const M = order.map((k) => pm[k] as PredRec);
   const R = order.map((k) => pr[k] as Probs);
   const diffs = M.map((m, k) => logLoss(R[k] as Probs, m.y) - logLoss(m.p, m.y));
-  const block = 2 * Math.max(1, Math.round(horizonMs / tfMs));
+  const block = Math.max(2 * Math.max(1, Math.round(horizonMs / tfMs)), minBlock);
   const gain = blockBootstrapTest(diffs, block);
   const worse = blockBootstrapTest(
     diffs.map((d) => -d),
@@ -351,6 +351,12 @@ export interface VariantResult {
   /** Test period against the current production forecast (model or climatology, per crypto-models.json). */
   testVsProduction: Comparison | null;
   allFolds: Comparison | null;
+  /**
+   * Control for the shorter history of a layer: base features retrained on exactly the
+   * rows where the layer is available (A′). Null when the rows are the same as A's (A′ = A).
+   * Separates the contribution of the new features from the effect of a shorter, more recent training window.
+   */
+  sameRows: { rows: number; validation: Comparison | null; test: Comparison | null } | null;
   trading: { model: TradeSim[]; ref: TradeSim[] } | null;
 }
 
@@ -421,29 +427,45 @@ function runVariant(p: Prepared, id: string, layers: LayerId[]): { result: Varia
   const ext = layers.map((l) => (p.data[l] as LayerData).x);
   const rows = toRows(p.samples, ext);
   const { recs, fits } = walkForwardRows(rows, p.bounds, p.input.spec.ms);
-  return { result: variantResult(p, id, layers, rows.length, fits, recs), recs };
+  const result = variantResult(p, id, layers, rows.length, fits, recs);
+  if (rows.length < p.samples.length) {
+    const dim = p.baseIds.length;
+    const { recs: same } = walkForwardRows(
+      rows.map((r) => ({ ...r, x: r.x.slice(0, dim) })),
+      p.bounds,
+      p.input.spec.ms,
+    );
+    const h = p.input.spec.ms;
+    const mb = persistenceBlock(layers, p.tfMs);
+    result.sameRows = { rows: rows.length, validation: compare(recs, same, VALIDATION_FOLDS, h, p.tfMs, "model", mb), test: compare(recs, same, TEST_FOLDS, h, p.tfMs, "model", mb) };
+  }
+  return { result, recs };
 }
 
 function variantResult(p: Prepared, id: string, layers: LayerId[], nRows: number, fits: FoldFit[], recs: Map<number, PredRec>): VariantResult {
   const h = p.input.spec.ms;
   const prodKind: RefKind = p.input.productionDecision === "model" ? "model" : "climatology";
+  const mb = persistenceBlock(layers, p.tfMs);
   return {
     id,
     layers,
     featureIds: [...p.baseIds, ...layers.flatMap((l) => (p.data[l] as LayerData).featureIds)],
     rows: nRows,
     fits,
-    validation: compare(recs, p.baseRecs, VALIDATION_FOLDS, h, p.tfMs),
-    test: compare(recs, p.baseRecs, TEST_FOLDS, h, p.tfMs),
-    testVsClimatology: compare(recs, p.baseRecs, TEST_FOLDS, h, p.tfMs, "climatology"),
-    testVsProduction: compare(recs, p.baseRecs, TEST_FOLDS, h, p.tfMs, prodKind),
+    validation: compare(recs, p.baseRecs, VALIDATION_FOLDS, h, p.tfMs, "model", mb),
+    test: compare(recs, p.baseRecs, TEST_FOLDS, h, p.tfMs, "model", mb),
+    testVsClimatology: compare(recs, p.baseRecs, TEST_FOLDS, h, p.tfMs, "climatology", mb),
+    testVsProduction: compare(recs, p.baseRecs, TEST_FOLDS, h, p.tfMs, prodKind, mb),
     allFolds: compare(
       recs,
       p.baseRecs,
       p.bounds.map((b) => b.fold),
       h,
       p.tfMs,
+      "model",
+      mb,
     ),
+    sameRows: null,
     trading: (() => {
       const common = new Map([...recs].filter(([t, r]) => TEST_FOLDS.includes(r.fold) && p.baseRecs.has(t)));
       const ref = new Map([...p.baseRecs].filter(([t]) => common.has(t)));
@@ -481,6 +503,15 @@ export function screen(v: VariantResult | null | undefined): { pass: boolean; re
   if (c.gain.meanDiff <= 0) return { pass: false, reason: `на валидации Log Loss не лучше (${c.gain.meanDiff.toExponential(2)})` };
   if (c.gain.pValue >= SCREEN_ALPHA) return { pass: false, reason: `улучшение на валидации не значимо (p = ${c.gain.pValue.toFixed(3)})` };
   if (c.brierGain <= 0) return { pass: false, reason: "на валидации Brier не лучше" };
+  // The layer covers less history than A: the gain must come from its features, not from a shorter training window.
+  if (v.sameRows) {
+    const s = v.sameRows.validation;
+    if (!s || s.gain.meanDiff <= 0 || s.gain.pValue >= SCREEN_ALPHA)
+      return {
+        pass: false,
+        reason: `выигрыш объясняется более коротким окном обучения: против A на тех же наблюдениях ${s ? `${s.gain.meanDiff.toExponential(2)}, p = ${s.gain.pValue.toFixed(3)}` : "нет данных"}`,
+      };
+  }
   return { pass: true, reason: `валидация: выигрыш ${c.gain.meanDiff.toExponential(2)}, p = ${c.gain.pValue.toFixed(3)}` };
 }
 
@@ -514,7 +545,7 @@ export function finishPair(p: Prepared, exclude: Partial<Record<LayerId, string>
               `G-${l}`,
               selected.filter((x) => x !== l),
             ).recs;
-            return { layer: l, test: compare(gRun.recs, without, TEST_FOLDS, spec.ms, p.tfMs) };
+            return { layer: l, test: compare(gRun.recs, without, TEST_FOLDS, spec.ms, p.tfMs, "model", persistenceBlock(selected, p.tfMs)) };
           })
         : [];
     // Correlated pairs among the final features (double-counting check), on the early rows.

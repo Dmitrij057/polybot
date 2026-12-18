@@ -197,7 +197,7 @@ function AnalysisCard({ f }: { f: HorizonForecast }) {
                   <li key={m.id} className="flex items-baseline justify-between gap-2">
                     <span className="truncate">{F().analysisModule[m.id] ?? m.id}</span>
                     <span className={`shrink-0 text-[11.5px] ${m.use === "used" ? "text-yes" : "text-muted"}`}>
-                      {m.use === "used" ? F().analysisUse.used : v ? F().analysisVerdict[v.verdict] : F().analysisUse[m.use]}
+                      {m.use === "used" || m.use === "research_only" || !v ? F().analysisUse[m.use] : F().analysisVerdict[v.verdict]}
                     </span>
                   </li>
                 );

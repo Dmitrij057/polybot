@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookStats, cvdFromBars, parseFredCsv, parseHlContexts, parseOkxLiquidations, parseRss, snapshot, emptyContext, tradeStats, correlation } from "../src/crypto/forecast/context.js";
+import { bookStats, cvdFromBars, monthSnapshots, type ContextSnapshot, parseFredCsv, parseHlContexts, parseOkxLiquidations, parseRss, snapshot, emptyContext, tradeStats, correlation } from "../src/crypto/forecast/context.js";
 import { forecastAsset, type LiveBars } from "../src/crypto/forecast/engine.js";
 import { ENGINE_VERSION, type ModelsFile } from "../src/crypto/forecast/model-file.js";
 import { HORIZON_IDS } from "../src/crypto/forecast/horizons.js";
@@ -9,6 +9,9 @@ import { keyLevels, marketStructure, volumeProfile } from "../src/crypto/forecas
 import { closeAt, emptyForecasts, recordForecasts, resolvePending, seriesKey } from "../src/crypto/forecast/validation.js";
 import { featureIdsForSpec } from "../src/crypto/forecast/dataset.js";
 import { horizonSpec } from "../src/crypto/forecast/horizons.js";
+import { EXT_VERSION } from "../src/crypto/forecast/ext/layers.js";
+import { forecastLimitations } from "../src/crypto/forecast/publish.js";
+import { makeSeries } from "../src/crypto/forecast/ext/pit.js";
 
 const NOW = Date.UTC(2026, 11, 18, 12, 1, 0);
 
@@ -74,6 +77,58 @@ describe("live engine", () => {
     expect(fcs[4]?.origin).toBe(Date.UTC(2026, 11, 18)); // daily bar closed 12h ago
     expect(fcs[4]?.onTime).toBe(false); // later than 25% of the 24h horizon
     expect(fcs[4]?.nextIssueAt).toBe(Date.UTC(2026, 11, 19));
+  });
+
+  it("multi-source model: used only with every layer input available, otherwise the base forecast", () => {
+    const file = models("model");
+    const entry = file.models["BTC:1h"]!;
+    const ids = [...entry.featureIds, "m_us10y_7"];
+    const w0 = new Array<number>(ids.length + 1).fill(0);
+    const w2 = new Array<number>(ids.length + 1).fill(0);
+    w2[ids.length] = 2; // strong "up" weight on the macro feature
+    entry.ext = {
+      extVersion: EXT_VERSION,
+      layers: ["macro"],
+      featureIds: ids,
+      model: { scaler: { mean: ids.map(() => 0), std: ids.map(() => 1) }, w: [w0, w2], lambda: 0.01 },
+      trainN: 1000,
+      trainedAt: "2026-12-10T00:00:00Z",
+      decisionReason: "test",
+      test: { n: 1, gainVsProduction: 0.01, pValue: 0.01, holmPass: true, brierGain: 0.001, gainVsBase: 0.01, directionalAccuracy: null, baseDirectionalAccuracy: null },
+    };
+    const bars = liveBars(7);
+    const day = 86_400_000;
+    // Observed two days ago, available one day ago (before the forecast origin).
+    const y7 = makeSeries("fred.y7", "test", [{ t: NOW - 2 * day, a: NOW - day, v: 1.5 }]);
+    const withData = forecastAsset({ asset: "BTC", bars, models: file, now: NOW, ext: { series: { BTC: { "fred.y7": y7 } }, errors: {} } })[2]!;
+    expect(withData.horizon).toBe("1h");
+    expect(withData.analysis?.engine).toBe("multi_source");
+    expect(withData.analysis?.layers).toEqual(["macro"]);
+    expect(withData.p![2]).toBeGreaterThan(withData.analysis!.pCore![2]);
+    expect(withData.factors?.some((f) => f.id === "m_us10y_7" && f.group === "macro")).toBe(true);
+    expect(withData.modelTrainedAt).toBe("2026-12-10T00:00:00Z");
+
+    // A value published after the origin must not be visible: fall back to the base model.
+    const late = makeSeries("fred.y7", "test", [{ t: NOW - 2 * day, a: NOW + day, v: 1.5 }]);
+    for (const ext of [undefined, { series: { BTC: { "fred.y7": late } }, errors: { BTC: { macro: ["FRED недоступен"] } } }]) {
+      const f = forecastAsset({ asset: "BTC", bars, models: file, now: NOW, ext })[2]!;
+      expect(f.analysis?.engine).not.toBe("multi_source");
+      expect(f.p).toEqual(f.analysis?.pCore);
+      expect(f.analysis?.missing.length).toBeGreaterThan(0);
+      expect(f.analysis?.modules.find((m) => m.id === "macro")?.use).toBe("missing_data");
+      if (ext) expect(f.analysis?.missing).toContain("FRED недоступен");
+    }
+  });
+
+  it("limitations follow the models file", () => {
+    const m = models("model");
+    m.models["BTC:24h"]!.decision = "baseline";
+    m.models["ETH:24h"]!.decision = "baseline";
+    m.models["BTC:7d"]!.decision = "baseline";
+    const lim = forecastLimitations(m);
+    expect(lim.some((l) => l.includes("24h, 7d (BTC)"))).toBe(true);
+    expect(lim.some((l) => l.startsWith("Дополнительные слои"))).toBe(false);
+    expect(forecastLimitations(models("model")).some((l) => l.includes("не превзошла"))).toBe(false);
   });
 
   it("uses the baseline (and shows no model factors) when the model was not validated", () => {
@@ -194,6 +249,17 @@ describe("context parsers", () => {
     expect(f.history).toHaveLength(1);
     snapshot(f, ["BTC"], NOW + 100 * 86_400_000);
     expect(f.history).toHaveLength(1);
+  });
+
+  it("monthly snapshot archive keeps archived points and adds only the month's new hours", () => {
+    const snap = (t: number, asset: string) => ({ t, asset, price: 1 }) as ContextSnapshot;
+    const dec = Date.UTC(2026, 11, 1);
+    const old = [snap(dec, "BTC")];
+    const history = [snap(dec - 3_600_000, "BTC"), snap(dec, "BTC"), snap(dec + 3_600_000, "ETH")];
+    const out = monthSnapshots(old, history, "2026-12");
+    expect(out.map((h) => `${h.asset}@${h.t}`)).toEqual([`BTC@${dec}`, `ETH@${dec + 3_600_000}`]);
+    // A rolling history that lost the month's first hours does not erase them from the archive.
+    expect(monthSnapshots(out, [], "2026-12")).toHaveLength(2);
   });
 
   it("correlation", () => {

@@ -17,14 +17,41 @@ export interface ModuleInfo {
   error: string | null;
 }
 
-export const FORECAST_LIMITATIONS = [
-  "Вероятности рассчитываются только по ценам и объёмам Binance spot и движению BTC; модель используется лишь там, где она статистически значимо лучше базового прогноза на данных, не участвовавших в обучении.",
-  "На горизонтах 24h и 7d модель не превзошла базовый прогноз — показываются исторические частоты исходов.",
-  "Модель в основном предсказывает размах движения (вероятность выйти из боковика); преимущество в угадывании направления небольшое.",
-  "Деривативы, стакан, on-chain, макро и новости — контекст: в вероятностях не участвуют, пока не накоплена история для проверки.",
-  "Потоки на биржи, история ликвидаций и календарь разблокировок бесплатно недоступны.",
-  "Это аналитика, а не торговая рекомендация. Исторические результаты не гарантируют будущих.",
-];
+/**
+ * Limitations shown in the app. They follow the models file: an additional source is
+ * described as part of the probabilities only where an experiment accepted it.
+ */
+export function forecastLimitations(models: ModelsFile | null): string[] {
+  const accepted = Object.entries(models?.models ?? {}).filter(([, m]) => m.ext && m.ext.extVersion === EXT_VERSION);
+  // Horizons where the base forecast is the historical frequency (model not better), with the assets when not all.
+  const entries = Object.values(models?.models ?? {});
+  const baselineParts = HORIZON_IDS.flatMap((h) => {
+    const all = entries.filter((m) => m.horizon === h);
+    const base = all.filter((m) => m.decision !== "model" && !(m.ext && m.ext.extVersion === EXT_VERSION));
+    if (base.length === 0) return [];
+    return [base.length === all.length ? h : `${h} (${base.map((m) => m.asset).join(", ")})`];
+  });
+  const out = [
+    accepted.length
+      ? "Базовые вероятности рассчитываются по ценам и объёмам Binance spot и движению BTC; дополнительные источники добавлены только там, где на независимых данных доказано улучшение."
+      : "Вероятности рассчитываются только по ценам и объёмам Binance spot и движению BTC; модель используется лишь там, где она статистически значимо лучше базового прогноза на данных, не участвовавших в обучении.",
+  ];
+  if (accepted.length) {
+    const layers = [...new Set(accepted.flatMap(([, m]) => m.ext!.layers))];
+    out.push(`Дополнительные слои (${layers.join(", ")}) используются в: ${accepted.map(([k]) => k.replace(":", " ")).join(", ")}. Если данные слоя недоступны, прогноз считается базовой моделью.`);
+  }
+  if (baselineParts.length) out.push(`На горизонтах ${baselineParts.join(", ")} модель не превзошла базовый прогноз — показываются исторические частоты исходов.`);
+  out.push(
+    "Модель в основном предсказывает размах движения (вероятность выйти из боковика); преимущество в угадывании направления небольшое.",
+    "Остальные модули (деривативы, стакан, on-chain, макро, новости) показаны как контекст: не прошедшие проверку слои в вероятностях не участвуют.",
+  );
+  if (!accepted.some(([, m]) => m.ext!.layers.includes("smartmoney"))) out.push("Smart Money не влияет на прогноз: нет доказанного улучшения на проверенных независимых адресах.");
+  out.push(
+    "Потоки на биржи, история ликвидаций, история стакана и календарь разблокировок бесплатно недоступны — стакан накапливается снимками.",
+    "Это аналитика, а не торговая рекомендация. Исторические результаты не гарантируют будущих.",
+  );
+  return out;
+}
 
 export function moduleInfo(ctx: ContextFile, now: number, models: ModelsFile | null = null): ModuleInfo[] {
   const deployed = new Set(Object.values(models?.models ?? {}).flatMap((m) => (m.ext && m.ext.extVersion === EXT_VERSION ? m.ext.layers : [])));
@@ -63,7 +90,9 @@ export function multiSourceQuality(exp: ExperimentsFile | null, asset: string, h
       status: l.status,
       deployable: l.deployable,
       selected: p.combined?.selected.includes(l.layer) ?? false,
-      verdict: l.status !== "ok" ? "no_data" : l.test && l.test.pAdj !== undefined && l.test.pAdj < 0.05 && l.test.gain > 0 ? "improves" : l.test && l.test.worseP < 0.05 ? "worsens" : "no_effect",
+      // "improves" only for a layer of an accepted model: a layer that looks good on the test period alone but did not
+      // pass the selection rules is "not accepted", not presented as an improvement.
+      verdict: l.status !== "ok" ? "no_data" : p.decision === "multi_source" && p.combined?.selected.includes(l.layer) ? "improves" : l.test && l.test.worseP < 0.05 ? "worsens" : "no_effect",
       testGain: l.test?.gain ?? null,
       pAdj: l.test?.pAdj ?? null,
       reason: l.reason ?? l.screen?.reason ?? null,
@@ -109,7 +138,7 @@ export async function writeForecastPublic(dir: string, input: { views: AssetFore
     },
     modules: moduleInfo(context, now, models),
     experiments: experiments ? { generatedAt: experiments.generatedAt, accepted: experiments.pairs.filter((p) => p.decision === "multi_source").map((p) => `${p.asset}:${p.horizon}`) } : null,
-    limitations: FORECAST_LIMITATIONS,
+    limitations: forecastLimitations(models),
   });
   const assets = [...new Set(views.map((v) => v.asset))];
   await atomicWriteJson(path.join(dir, "crypto-forecast-validation.json"), {

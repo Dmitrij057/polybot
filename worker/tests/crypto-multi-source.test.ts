@@ -1,10 +1,11 @@
+import { multiSourceQuality } from "../src/crypto/forecast/publish.js";
 import { deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { buildDataset } from "../src/crypto/forecast/dataset.js";
 import { crossAssetExclusions, finishPair, foldBounds, prepareAndScreen, screen } from "../src/crypto/forecast/experiment.js";
-import { decideExperiments, holmAdjusted } from "../src/crypto/forecast/experiment-report.js";
+import { decideExperiments, holmAdjusted, type ExperimentsFile } from "../src/crypto/forecast/experiment-report.js";
 import { archiveCsv, csvRows, parseTime, unzipFirst } from "../src/crypto/forecast/ext/archive.js";
-import { EXT_FEATURES, featuresOfLayer, LAYERS, type LayerLoadResult } from "../src/crypto/forecast/ext/layers.js";
+import { EXT_FEATURES, featuresOfLayer, LAYERS, persistenceBlock, type LayerLoadResult } from "../src/crypto/forecast/ext/layers.js";
 import { asOf, asOfAt, changeOver, makeSeries, rolling, rollingZ, windowValues } from "../src/crypto/forecast/ext/pit.js";
 import { addBusinessDays, binanceMetrics, weeklyH10Availability } from "../src/crypto/forecast/ext/sources.js";
 import { horizonSpec } from "../src/crypto/forecast/horizons.js";
@@ -127,6 +128,17 @@ describe("layer catalogue", () => {
   });
 });
 
+describe("bootstrap block length", () => {
+  it("covers the persistence of slow layers", () => {
+    const h5 = 5 * 60_000;
+    expect(persistenceBlock([], h5)).toBe(0);
+    expect(persistenceBlock(["orderflow"], h5)).toBe(32);
+    expect(persistenceBlock(["derivatives"], h5)).toBe(288);
+    expect(persistenceBlock(["orderflow", "macro"], h5)).toBe(2016);
+    expect(persistenceBlock(["macro"], 86_400_000)).toBe(48);
+  });
+});
+
 describe("Holm adjustment", () => {
   it("matches the step-down definition and is monotone", () => {
     const adj = holmAdjusted([0.01, 0.04, 0.03, 0.2]);
@@ -235,5 +247,62 @@ describe("multi-source experiment engine", () => {
     const s = samples[100];
     expect(s?.t).toBe((bars[s?.i as number] as Bar).t + TF_MS["1h"]);
     expect(D).toBeGreaterThan(0);
+  });
+});
+
+describe("shorter layer history control (A′)", () => {
+  it("rejects a layer whose gain comes from a more recent training window, not from its features", () => {
+    // Returns are mean-reverting in the first half and trending in the second half: a model
+    // trained only on recent rows beats A (trained on everything) whatever its extra features are.
+    const rand = rng(21);
+    const n = 6000;
+    const start = Date.UTC(2025, 0, 1);
+    let c = 100;
+    let prev = 0;
+    const bars: Bar[] = Array.from({ length: n }, (_, i) => {
+      const phi = i < n / 2 ? -0.5 : 0.5;
+      const r = phi * prev + (rand() - 0.5) * 0.02;
+      prev = r;
+      const o = c;
+      c = o * Math.exp(r);
+      const v = 100 + rand() * 50;
+      return { t: start + i * H, o, h: Math.max(o, c) * 1.001, l: Math.min(o, c) * 0.999, c, v, tb: v * rand(), n: Math.round(50 + rand() * 50) };
+    });
+    const now = (bars[n - 1] as Bar).t + H;
+    const from = n / 2;
+    const late = makeSeries(
+      "llama:st7",
+      "synthetic",
+      bars.slice(from).map((b) => ({ t: b.t + H, a: b.t + H, v: rand() })),
+    );
+    const spec = horizonSpec("1h");
+    const p = prepareAndScreen({ asset: "BTC", spec, bars, peers: { BTC: bars }, layers: { onchain: { series: { "llama.st7": late }, errors: [] } }, now, productionDecision: "model" });
+    const r = finishPair(p, {});
+    const layer = r.layers.find((l) => l.layer === "onchain");
+    const v = layer?.variant;
+    expect(v?.sameRows?.rows).toBe(v?.rows);
+    expect(v?.rows ?? 0).toBeLessThan(r.samples);
+    // Against A the recent-only model looks better on validation…
+    expect(v?.validation?.gain.meanDiff ?? 0).toBeGreaterThan(0);
+    // …but against A′ (same rows, base features only) almost all of that gain disappears.
+    expect(Math.abs(v?.sameRows?.validation?.gain.meanDiff ?? 1)).toBeLessThan(0.1 * (v?.validation?.gain.meanDiff ?? 0));
+    // The screen requires a significant gain against A′ as well.
+    const weak = { ...v!, sameRows: { ...v!.sameRows!, validation: { ...v!.sameRows!.validation!, gain: { ...v!.sameRows!.validation!.gain, pValue: 0.4 } } } };
+    const s = screen(weak);
+    expect(s.pass).toBe(false);
+    expect(s.reason).toContain("коротким окном");
+  });
+});
+
+describe("published multi-source quality", () => {
+  it("calls a layer an improvement only when it is part of an accepted model", () => {
+    const layer = (id: string, pAdj: number, worseP: number) => ({ layer: id, status: "ok", deployable: true, reason: null, screen: null, test: { gain: pAdj < 0.05 ? 0.002 : -0.001, pAdj, worseP } });
+    const pair = (decision: string, selected: string[]) =>
+      ({ pairs: [{ asset: "BTC", horizon: "1h", decision, decisionReason: "x", combined: { selected, vsProduction: null }, layers: [layer("orderflow", 0.01, 0.9), layer("derivatives", 1, 0.01)] }] }) as unknown as ExperimentsFile;
+    const rejected = multiSourceQuality(pair("unchanged", ["orderflow"]), "BTC", "1h");
+    expect(rejected?.layers.map((l) => l.verdict)).toEqual(["no_effect", "worsens"]);
+    const accepted = multiSourceQuality(pair("multi_source", ["orderflow"]), "BTC", "1h");
+    expect(accepted?.layers.map((l) => l.verdict)).toEqual(["improves", "worsens"]);
+    expect(multiSourceQuality(null, "BTC", "1h")).toBeNull();
   });
 });

@@ -168,6 +168,11 @@ export interface ContextSnapshot {
   btcDominance: number | null;
   fearGreed: number | null;
   stablecoinsUsd: number | null;
+  /** Binance spot book depth within ±1% of mid (bid + ask, USD). Optional: absent in older snapshots. */
+  bookDepthUsd1?: number | null;
+  /** Large spot trades in the sampled window: buy − sell (USD). */
+  largeTradeNetUsd?: number | null;
+  totalMarketCapUsd?: number | null;
 }
 
 export interface ContextFile {
@@ -673,8 +678,23 @@ export function snapshot(file: ContextFile, assets: string[], now: number): void
       btcDominance: file.macro?.btcDominance ?? null,
       fearGreed: file.macro?.fearGreed?.value ?? null,
       stablecoinsUsd: file.onchain?.stablecoinsUsd ?? null,
+      bookDepthUsd1: of ? of.bidUsd1 + of.askUsd1 : null,
+      largeTradeNetUsd: of?.trades ? of.trades.largeBuyUsd - of.trades.largeSellUsd : null,
+      totalMarketCapUsd: file.macro?.totalMarketCapUsd ?? null,
     });
   }
   const cutoff = now - HISTORY_DAYS * 86_400_000;
   file.history = file.history.filter((h) => h.t >= cutoff);
+}
+
+/**
+ * Long-term archive of the hourly snapshots: one file per calendar month (the rolling context
+ * keeps only HISTORY_DAYS). Merges the month's snapshots into the existing archive without
+ * dropping archived points; snapshots are observations taken at their hour, never backfilled.
+ */
+export function monthSnapshots(existing: readonly ContextSnapshot[], history: readonly ContextSnapshot[], month: string): ContextSnapshot[] {
+  const key = (h: ContextSnapshot) => `${h.asset}:${h.t}`;
+  const out = new Map(existing.map((h) => [key(h), h]));
+  for (const h of history) if (new Date(h.t).toISOString().slice(0, 7) === month) out.set(key(h), h);
+  return [...out.values()].sort((a, b) => a.t - b.t || a.asset.localeCompare(b.asset));
 }

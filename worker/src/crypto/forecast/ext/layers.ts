@@ -36,6 +36,12 @@ export interface LayerSpec {
   /** Can the live Worker (GitHub Actions, US IP) obtain these inputs in time? Only deployable layers may enter production. */
   deployable: boolean;
   note: string;
+  /**
+   * How long a value of the layer's features stays about the same (rolling windows, daily or
+   * weekly publication). Loss differences are correlated over this span, so the bootstrap
+   * blocks of a comparison involving the layer are at least this long.
+   */
+  persistence: { ms: number; bars: number };
 }
 
 export const LAYERS: Record<LayerId, LayerSpec> = {
@@ -45,6 +51,7 @@ export const LAYERS: Record<LayerId, LayerSpec> = {
     title: "Деривативы",
     deployable: true,
     note: "Hyperliquid funding, OKX basis (перпетуал против индекса) — живые API; Binance Futures OI, long/short, taker — только из архива с задержкой публикации (~1 сутки).",
+    persistence: { ms: 86_400_000, bars: 0 },
   },
   orderflow: {
     id: "orderflow",
@@ -52,6 +59,7 @@ export const LAYERS: Record<LayerId, LayerSpec> = {
     title: "Order Flow",
     deployable: true,
     note: "Binance spot: CVD по taker-объёму, дивергенция цены и CVD, поглощение, размер и число сделок по свечам. Стакан — только снимки (истории нет), в модели не участвует.",
+    persistence: { ms: 0, bars: 32 },
   },
   smartmoney: {
     id: "smartmoney",
@@ -59,6 +67,7 @@ export const LAYERS: Record<LayerId, LayerSpec> = {
     title: "Smart Money",
     deployable: true,
     note: "Позиции проверенных независимых трейдеров Hyperliquid, восстановленные по сделкам с квалификацией на момент прогноза.",
+    persistence: { ms: 86_400_000, bars: 0 },
   },
   onchain: {
     id: "onchain",
@@ -66,6 +75,7 @@ export const LAYERS: Record<LayerId, LayerSpec> = {
     title: "On-chain",
     deployable: true,
     note: "DefiLlama: стейблкоины, TVL сети, объём DEX; BTC: число транзакций (blockchain.info), хешрейт (mempool.space). Потоков на биржи нет.",
+    persistence: { ms: 7 * 86_400_000, bars: 0 },
   },
   macro: {
     id: "macro",
@@ -73,6 +83,7 @@ export const LAYERS: Record<LayerId, LayerSpec> = {
     title: "Макро и корреляции",
     deployable: true,
     note: "ETH/BTC и корреляция с BTC (Binance spot), доходность 10Y и индекс доллара (FRED) — по дате публикации.",
+    persistence: { ms: 7 * 86_400_000, bars: 48 },
   },
   derivatives_rt: {
     id: "derivatives_rt",
@@ -80,8 +91,14 @@ export const LAYERS: Record<LayerId, LayerSpec> = {
     title: "Деривативы Binance в реальном времени (исследование)",
     deployable: false,
     note: "Binance Futures OI, long/short, taker, funding, basis с доступностью «как в реальном времени». Worker их получить не может (HTTP 451) — верхняя оценка пользы, в production не включается.",
+    persistence: { ms: 8 * 3_600_000, bars: 32 },
   },
 };
+
+/** Minimum bootstrap block (in samples, one per bar) for a comparison involving these layers. */
+export function persistenceBlock(layers: readonly LayerId[], tfMs: number): number {
+  return Math.max(0, ...layers.map((l) => Math.max(Math.ceil(LAYERS[l].persistence.ms / tfMs), LAYERS[l].persistence.bars)));
+}
 
 export interface PeerBars {
   bars: readonly Bar[];

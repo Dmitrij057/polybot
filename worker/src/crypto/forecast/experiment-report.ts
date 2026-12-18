@@ -86,6 +86,8 @@ export interface LayerSummary {
   loadErrors: string[];
   validation: CompBrief | null;
   test: CompBrief | null;
+  /** Against A retrained on the same (shorter) rows; null when the layer covers all of A's rows. */
+  sameRows: { rows: number; validation: CompBrief | null; test: CompBrief | null } | null;
   screen: { pass: boolean; reason: string } | null;
 }
 
@@ -103,6 +105,8 @@ export interface PairSummary {
     featureIds: string[];
     rows: number;
     vsBase: CompBrief | null;
+    /** Against A retrained on the same rows (null when G uses all of A's rows). */
+    vsSameRows: CompBrief | null;
     vsProduction: CompBrief | null;
     vsClimatology: CompBrief | null;
     allFolds: CompBrief | null;
@@ -123,7 +127,7 @@ export interface ExperimentsFile {
   testFolds: number[];
   pairs: PairSummary[];
   /** Sources: earliest observation seen per layer and asset. */
-  depth: Array<{ layer: LayerId; asset: string; from: number | null; to: number | null; rows: number; sources: string[] }>;
+  depth: Array<{ layer: LayerId; asset: string; horizon: string; from: number | null; to: number | null; rows: number; sources: string[] }>;
 }
 
 export function decideExperiments(results: PairResult[], models: ModelsFile | null, generatedAt: number): { summary: ExperimentsFile; report: string; models: ModelsFile | null } {
@@ -160,6 +164,7 @@ export function decideExperiments(results: PairResult[], models: ModelsFile | nu
         loadErrors: l.loadErrors,
         validation: cb(l.variant?.validation),
         test,
+        sameRows: l.variant?.sameRows ? { rows: l.variant.sameRows.rows, validation: cb(l.variant.sameRows.validation), test: cb(l.variant.sameRows.test) } : null,
         screen: l.screen,
       };
     });
@@ -175,6 +180,7 @@ export function decideExperiments(results: PairResult[], models: ModelsFile | nu
         featureIds: g.featureIds,
         rows: g.rows,
         vsBase: cb(g.test),
+        vsSameRows: g.sameRows ? cb(g.sameRows.test) : null,
         vsProduction: vsProd,
         vsClimatology: cb(g.testVsClimatology),
         allFolds: cb(g.allFolds),
@@ -188,7 +194,11 @@ export function decideExperiments(results: PairResult[], models: ModelsFile | nu
       else if (vsProd.gain <= 0) reason = `на тестовом периоде комбинированная модель не лучше текущего прогноза (выигрыш ${vsProd.gain.toExponential(2)})`;
       else if (adj >= ALPHA) reason = `улучшение на тестовом периоде не значимо после поправки Холма (p = ${vsProd.p.toFixed(3)}, p_Холм = ${adj.toFixed(3)})`;
       else if (vsProd.brierGain <= 0) reason = "по Brier score комбинированная модель не лучше";
+      // Direction (P(up) vs P(down) given a move) must not get significantly worse: users read it in the app.
+      else if (vsProd.dirGain < 0 && 1 - vsProd.dirP < ALPHA)
+        reason = `общий Log Loss лучше (p_Холм = ${adj.toFixed(4)}), но вероятность направления значимо хуже (выигрыш ${vsProd.dirGain.toExponential(2)}, p ухудшения = ${(1 - vsProd.dirP).toFixed(3)}; точность ${pct(vsProd.dirAcc)} против ${pct(vsProd.refDirAcc)}) — улучшение только в оценке размаха`;
       else if ((combined.vsBase?.gain ?? 0) < 0) reason = "комбинированная модель хуже базовой модели A";
+      else if (g.sameRows && (combined.vsSameRows?.gain ?? 0) <= 0) reason = "выигрыш объясняется более коротким окном обучения, а не новыми признаками (не лучше A на тех же наблюдениях)";
       else if (testFolds.length < TEST_FOLDS.length || testFolds.some((f) => f.gain <= 0)) reason = "улучшение нестабильно: не во всех тестовых блоках";
       else if (!r.finalModel) reason = "финальная модель не обучена";
       else {
@@ -252,7 +262,7 @@ export function decideExperiments(results: PairResult[], models: ModelsFile | nu
     for (const l of r.layers) {
       if (depth.some((d) => d.layer === l.layer && d.asset === r.asset && (d.from ?? Infinity) <= (l.coverage.from ?? Infinity))) continue;
       const k = depth.findIndex((d) => d.layer === l.layer && d.asset === r.asset);
-      const row = { layer: l.layer, asset: r.asset, from: l.coverage.from, to: l.coverage.to, rows: l.rowsAvailable, sources: l.sources };
+      const row = { layer: l.layer, asset: r.asset, horizon: r.horizon, from: l.coverage.from, to: l.coverage.to, rows: l.rowsAvailable, sources: l.sources };
       if (k >= 0) depth[k] = row;
       else depth.push(row);
     }
@@ -287,16 +297,25 @@ export function renderExperimentReport(s: ExperimentsFile): string {
     `Блоки ${s.validationFolds.join(", ")} — валидация (отбор слоёв), блоки ${s.testFolds.join(", ")} — тест (итоговое решение; при отборе не используются).`,
     "Каждая модель в блоке обучается только на наблюдениях, исход которых известен до начала блока (очистка перекрытия горизонтов).",
     "Сравнения **парные**: модель со слоем и базовая модель A оцениваются на одних и тех же наблюдениях теста.",
+    "Если слой покрывает меньше истории, чем A, дополнительно сравнивается с A′ — моделью A, обученной на тех же наблюдениях:",
+    "слой проходит отбор, только если выигрыш даёт сам признак, а не более короткое и свежее окно обучения.",
     "Значения внешних источников берутся только после фактического времени их публикации (см. `ext/sources.ts`).",
-    "Выигрыш — среднее улучшение Log Loss (A − модель; > 0 — лучше), p — односторонний блочный бутстрэп; «Холм» — p с поправкой Холма",
+    "Выигрыш — среднее улучшение Log Loss (A − модель; > 0 — лучше), p — односторонний блочный бутстрэп",
+    "(блок ≥ 2 горизонта и ≥ «памяти» признаков слоя: деривативы и Smart Money — сутки, on-chain и макро — неделя, order flow — 32 свечи);",
+    "«Холм» — p с поправкой Холма",
     `на все проверки этой таблицы. ✅ — значимо лучше после поправки (α = ${s.alpha}); ⚠️ — значимо хуже (одностороннее p < 0.05 без поправки).`,
     "",
   );
 
-  L.push("## Глубина истории источников (наблюдения, где слой доступен, в окне обучения)", "");
-  L.push("| Слой | Актив | С | По | Наблюдений | Источники |", "|---|---|---|---|---|---|");
+  L.push(
+    "## Глубина истории источников",
+    "",
+    "Самое раннее наблюдение, где слой доступен, среди всех горизонтов (начало ограничено и окном обучения горизонта); «Наблюдений» — число наблюдений этого горизонта со слоем.",
+    "",
+  );
+  L.push("| Слой | Актив | С | По | Горизонт | Наблюдений | Источники |", "|---|---|---|---|---|---|---|");
   for (const d of [...s.depth].sort((a, b) => LAYER_IDS.indexOf(a.layer) - LAYER_IDS.indexOf(b.layer) || a.asset.localeCompare(b.asset))) {
-    L.push(`| ${LAYERS[d.layer].letter} ${LAYERS[d.layer].title} | ${d.asset} | ${date(d.from)} | ${date(d.to)} | ${d.rows} | ${d.sources.join("; ") || "—"} |`);
+    L.push(`| ${LAYERS[d.layer].letter} ${LAYERS[d.layer].title} | ${d.asset} | ${date(d.from)} | ${date(d.to)} | ${d.horizon ?? "—"} | ${d.rows} | ${d.sources.join("; ") || "—"} |`);
   }
   L.push("");
 
@@ -325,9 +344,21 @@ export function renderExperimentReport(s: ExperimentsFile): string {
 
   const accepted = pairs.filter((p) => p.decision === "multi_source");
   L.push("## Итог", "");
-  if (accepted.length === 0) L.push("Ни одна комбинированная модель не прошла все условия на тестовом периоде: production-модель не меняется.", "");
+  if (accepted.length === 0) L.push("Ни одна комбинированная модель не прошла все условия на тестовом периоде: production-модель не меняется.");
   else for (const p of accepted) L.push(`* **${p.asset} ${p.horizon}** — ${p.decisionReason}.`);
-  L.push("");
+  const near = pairs.filter((p) => p.decision !== "multi_source" && p.combined?.vsProduction && (p.combined.vsProduction.pAdj ?? 1) < s.alpha);
+  if (near.length) {
+    L.push("", "Значимы по Log Loss после поправки, но отклонены другими условиями:");
+    for (const p of near) L.push(`* ${p.asset} ${p.horizon} (${p.combined!.selected.map((l) => LAYERS[l].title).join(" + ")}): ${p.decisionReason}.`);
+  }
+  L.push(
+    "",
+    "Условия принятия G: выигрыш Log Loss против текущего production-прогноза значим после поправки Холма по всем G (α = 0.05); Brier лучше;",
+    "G не хуже A; G лучше A′ (если слои короче истории A); выигрыш положителен в каждом тестовом блоке;",
+    "вероятность направления значимо не хуже (одностороннее p < 0.05). Последнее условие введено после просмотра результатов",
+    "первого прогона (см. `04-multi-source.md`); оно только ужесточает отбор и не может создать ложное улучшение.",
+    "",
+  );
 
   L.push("## Подробности по парам", "");
   for (const p of pairs) {
@@ -337,13 +368,13 @@ export function renderExperimentReport(s: ExperimentsFile): string {
       "",
     );
     if (p.baseVsClimatology) L.push(`A против климатологии на тесте: ${cell(p.baseVsClimatology)}.`, "");
-    L.push("| Слой | Признаки | Наблюдений | Валидация: выигрыш (p) | Тест: выигрыш (90% ДИ) | Тест p / Холм | Brier | Точность направления слой / A | ECE слой / A | Отбор |");
-    L.push("|---|---|---|---|---|---|---|---|---|---|");
+    L.push("| Слой | Признаки | Наблюдений | Валидация: выигрыш (p) | Тест: выигрыш (90% ДИ) | Тест p / Холм | Brier | Точность направления слой / A | ECE слой / A | Против A′ на тех же наблюдениях: вал. / тест | Отбор |");
+    L.push("|---|---|---|---|---|---|---|---|---|---|---|");
     for (const l of p.layers) {
       const v = l.validation;
       const t = l.test;
       L.push(
-        `| ${l.letter} ${LAYERS[l.layer].title} | ${l.featureIds.join(", ") || "—"} | ${l.rows || "—"} | ${v ? `${g4(v.gain)} (${p3(v.p)})` : (l.reason ?? "—")} | ${t ? `${g4(t.gain)} (${g4(t.ci90[0])}…${g4(t.ci90[1])})` : "—"} | ${t ? `${p3(t.p)} / ${p3(t.pAdj)}` : "—"} | ${t ? g4(t.brierGain) : "—"} | ${t ? `${pct(t.dirAcc)} / ${pct(t.refDirAcc)}` : "—"} | ${t ? `${t.ece.toFixed(3)} / ${t.refEce.toFixed(3)}` : "—"} | ${l.screen ? (l.screen.pass ? "✔ " : "✘ ") + l.screen.reason : "—"} |`,
+        `| ${l.letter} ${LAYERS[l.layer].title} | ${l.featureIds.join(", ") || "—"} | ${l.rows || "—"} | ${v ? `${g4(v.gain)} (${p3(v.p)})` : (l.reason ?? "—")} | ${t ? `${g4(t.gain)} (${g4(t.ci90[0])}…${g4(t.ci90[1])})` : "—"} | ${t ? `${p3(t.p)} / ${p3(t.pAdj)}` : "—"} | ${t ? g4(t.brierGain) : "—"} | ${t ? `${pct(t.dirAcc)} / ${pct(t.refDirAcc)}` : "—"} | ${t ? `${t.ece.toFixed(3)} / ${t.refEce.toFixed(3)}` : "—"} | ${l.sameRows ? `${l.sameRows.validation ? `${g4(l.sameRows.validation.gain)} (${p3(l.sameRows.validation.p)})` : "—"} / ${l.sameRows.test ? `${g4(l.sameRows.test.gain)} (${p3(l.sameRows.test.p)})` : "—"}` : t ? "A′ = A" : "—"} | ${l.screen ? (l.screen.pass ? "✔ " : "✘ ") + l.screen.reason : "—"} |`,
       );
     }
     const dropped = p.layers.flatMap((l) => l.dropped.map((d) => `\`${d.id}\`: ${d.reason}`));
@@ -353,10 +384,11 @@ export function renderExperimentReport(s: ExperimentsFile): string {
     const c = p.combined;
     if (c) {
       L.push("", `**G = A + ${c.selected.map((l) => LAYERS[l].title).join(" + ")}** (${c.featureIds.length} признаков, ${c.rows} наблюдений).`, "");
-      L.push("| Сравнение на тесте | n | Выигрыш (90% ДИ) | p | Brier | Точность направления G / эталон | ECE G / эталон |", "|---|---|---|---|---|---|---|");
+      L.push("| Сравнение на тесте | n | Выигрыш (90% ДИ) | p | Brier | Направление: выигрыш (p лучше) | Точность направления G / эталон | ECE G / эталон |", "|---|---|---|---|---|---|---|---|");
       const row = (name: string, x: CompBrief | null) =>
-        x && L.push(`| ${name} | ${x.n} | ${g4(x.gain)} (${g4(x.ci90[0])}…${g4(x.ci90[1])}) | ${p3(x.p)}${x.pAdj !== undefined ? ` (Холм ${p3(x.pAdj)})` : ""} | ${g4(x.brierGain)} | ${pct(x.dirAcc)} / ${pct(x.refDirAcc)} | ${x.ece.toFixed(3)} / ${x.refEce.toFixed(3)} |`);
+        x && L.push(`| ${name} | ${x.n} | ${g4(x.gain)} (${g4(x.ci90[0])}…${g4(x.ci90[1])}) | ${p3(x.p)}${x.pAdj !== undefined ? ` (Холм ${p3(x.pAdj)})` : ""} | ${g4(x.brierGain)} | ${g4(x.dirGain)} (${p3(x.dirP)}) | ${pct(x.dirAcc)} / ${pct(x.refDirAcc)} | ${x.ece.toFixed(3)} / ${x.refEce.toFixed(3)} |`);
       row("G против A", c.vsBase);
+      row("G против A′ (A на тех же наблюдениях)", c.vsSameRows);
       row("G против текущего прогноза", c.vsProduction);
       row("G против климатологии", c.vsClimatology);
       if (c.allFolds) L.push("", `Стабильность по блокам (G против A): ${c.allFolds.perFold.map((f) => `${f.fold}: ${g4(f.gain)}`).join(" · ")}.`);

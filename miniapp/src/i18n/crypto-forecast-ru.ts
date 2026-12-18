@@ -65,10 +65,10 @@ export const forecastRu = {
     no_data: "нет истории",
   } as Record<string, string>,
   analysisVerdict: {
-    improves: "значимо улучшает",
+    improves: "улучшает (доказано)",
     worsens: "ухудшает",
-    no_effect: "эффекта нет",
-    no_data: "мало истории",
+    no_effect: "проверен — не принят",
+    no_data: "нет данных",
   } as Record<string, string>,
   analysisSources: "Источники",
   analysisSourceOf: {
@@ -85,7 +85,7 @@ export const forecastRu = {
   analysisDeltaNote: "Разница с прогнозом базовой модели в процентных пунктах.",
   analysisQuality: "Проверка на истории (тестовый период)",
   analysisQualityCombined: (gain: string, p: string) => `Log Loss лучше на ${gain}, p (Холм) = ${p}`,
-  analysisQualityNone: "Дополнительные источники не улучшили прогноз этого горизонта на независимых данных — используется текущая модель.",
+  analysisQualityNone: "Дополнительные источники не прошли проверку на независимых данных для этого горизонта — используется текущая модель.",
   analysisDirection: "Точность направления: с источниками / без",
   factor: {
     ret_1: "Импульс последней свечи",

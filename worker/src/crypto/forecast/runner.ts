@@ -1,10 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import type { StorageAdapter } from "../../storage.js";
+import { atomicWriteJson, type StorageAdapter } from "../../storage.js";
 import type { HttpClient } from "../../utils/http.js";
 import { createLogger, errorMessage } from "../../utils/logger.js";
 import { parseBinanceKlines, symbolOf } from "../sources/binance.js";
-import { emptyContext, refreshContext, validateContextFile, type ContextFile } from "./context.js";
+import { emptyContext, monthSnapshots, refreshContext, validateContextFile, type ContextFile, type ContextSnapshot } from "./context.js";
 import { forecastAsset, horizonBars, type ExtLive, type HorizonForecast, type LiveBars } from "./engine.js";
 import type { ExperimentsFile } from "./experiment-report.js";
 import { loadExtLive } from "./ext/live.js";
@@ -244,10 +244,26 @@ export async function runForecast(deps: ForecastDeps): Promise<ForecastRunReport
   if (deps.persist) {
     await deps.storage.save("crypto-forecasts", forecasts);
     await deps.storage.save("crypto-context", context);
+    await archiveSnapshots(deps.dataDir, context, now).catch((err) => log.warn(`snapshot archive: ${errorMessage(err)}`));
     if (deps.publicDir) await writeForecastPublic(deps.publicDir, { views, forecasts, context, models, now, experiments: loadExperiments(deps.dataDir) });
   }
   log.info(`forecast: ${all.filter((f) => f.status === "ok").length} forecasts, ${recorded} recorded, ${res.resolved} resolved, ${res.expired} expired; context: ${contextRefreshed.join(",") || "cached"}`);
   return { assets: views, recorded, resolved: res.resolved, expired: res.expired, requests: 0, contextRefreshed, errors };
+}
+
+/** Monthly archive `crypto-snapshots-YYYY-MM.json` next to the other data files (history for later experiments). */
+async function archiveSnapshots(dataDir: string, context: ContextFile, now: number): Promise<void> {
+  const month = new Date(now).toISOString().slice(0, 7);
+  const file = path.join(dataDir, `crypto-snapshots-${month}.json`);
+  let existing: ContextSnapshot[] = [];
+  if (existsSync(file)) {
+    const raw = JSON.parse(readFileSync(file, "utf8")) as { snapshots?: unknown };
+    if (!Array.isArray(raw.snapshots)) throw new Error(`${path.basename(file)}: invalid structure, not overwritten`);
+    existing = raw.snapshots as ContextSnapshot[];
+  }
+  const snapshots = monthSnapshots(existing, context.history, month);
+  if (snapshots.length === existing.length && existing.length > 0) return;
+  await atomicWriteJson(file, { version: 1, month, note: "hourly observations at their hour; never backfilled", snapshots });
 }
 
 function tryValidate<T>(raw: unknown, f: (raw: unknown) => T): T | null {
