@@ -91,8 +91,6 @@ const ConfigSchema = z.object({
   GAMMA_API_URL: str("https://gamma-api.polymarket.com"),
   DATA_API_URL: str("https://data-api.polymarket.com"),
   CLOB_API_URL: str("https://clob.polymarket.com"),
-  /** Tried in order; the first path that answers is used. */
-  LEADERBOARD_PATHS: str("/v1/leaderboard,/v2/leaderboard"),
   HTTP_TIMEOUT_MS: int(15000),
   HTTP_RETRIES: int(4),
   HTTP_CONCURRENCY: int(6),
@@ -103,7 +101,7 @@ const ConfigSchema = z.object({
   LEADERBOARD_REFRESH_HOURS: num(6),
   WALLET_REFRESH_PER_RUN: int(25),
   WALLET_STATS_TTL_HOURS: num(12),
-  WALLET_HISTORY_MAX_POSITIONS: int(500),
+  WALLET_HISTORY_MAX_POSITIONS: int(1000),
   WALLET_ACTIVITY_SWEEP_PER_RUN: int(40),
   PUBLIC_TOP_WALLETS: int(100),
 

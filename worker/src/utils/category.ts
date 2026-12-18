@@ -17,10 +17,21 @@ const KEYWORD_RULES: Array<{ category: MarketCategory; re: RegExp }> = [
 ];
 
 /** Deterministic category classification from Gamma tags with a keyword fallback. */
+const TAG_PATTERNS: Array<{ category: MarketCategory; re: RegExp }> = [
+  { category: "Sports", re: /sport|league|nba|nfl|nhl|mlb|soccer|tennis|esport|cricket|ufc|f1|racing/ },
+  { category: "Crypto", re: /crypto|bitcoin|ethereum|solana|token/ },
+  { category: "Politics", re: /election|primar|politic|congress|senate|president|geopolit|parliament/ },
+  { category: "Macro / Finance", re: /econom|financ|fed|rates|inflation|stock|earning|ipo|commodit/ },
+  { category: "Culture", re: /culture|movie|music|award|celebr|entertain|oscar|grammy|tv|gaming/ },
+];
+
 export function classifyMarket(tags: readonly string[], text: string): MarketCategory {
   const normalized = tags.map((t) => t.toLowerCase().trim().replace(/\s+/g, "-"));
   for (const rule of TAG_RULES) {
     if (normalized.some((t) => rule.tags.includes(t))) return rule.category;
+  }
+  for (const rule of TAG_PATTERNS) {
+    if (normalized.some((t) => rule.re.test(t))) return rule.category;
   }
   for (const rule of KEYWORD_RULES) {
     if (rule.re.test(text)) return rule.category;

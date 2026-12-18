@@ -11,7 +11,7 @@ import { handleCommands, polymarketUrl, type NotificationProvider, type Telegram
 import type { BookSnapshot, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
 import { mapLimit } from "./utils/concurrency.js";
 import { createLogger, errorMessage } from "./utils/logger.js";
-import { collectTrades, filterTrade, markProcessed, pruneProcessed, refreshWalletProfiles } from "./wallet-tracker.js";
+import { collectTrades, filterTrade, isHedged, markProcessed, pruneProcessed, refreshWalletProfiles } from "./wallet-tracker.js";
 
 const log = createLogger("engine");
 const MARKET_TTL_MS = 30 * 60_000;
@@ -45,6 +45,8 @@ export interface RunReport {
   signalsCreated: number;
   alertsSent: number;
   performanceUpdates: number;
+  /** Why new trades did not become candidates (diagnostics). */
+  filtered: Record<string, number>;
   errors: string[];
   sources: Record<DataFileName, string>;
   requests?: number;
@@ -216,6 +218,10 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
 
   let newTrades = 0;
   let candidates: NormalizedTrade[] = [];
+  const filtered: Record<string, number> = {};
+  const countReason = (r: string) => {
+    filtered[r] = (filtered[r] ?? 0) + 1;
+  };
   const allowed = alertCategories(cfg);
   for (const t of collected.trades) {
     const reason = filterTrade(t, { tracked: trackedSet, state, nowSec }, cfg);
@@ -223,6 +229,7 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     newTrades++;
     const wallet = data.wallets.wallets[t.wallet];
     if (baseline || reason !== null || !wallet || !allowed.has(wallet.score.category) || collected.silentKeys.has(t.key)) {
+      countReason(baseline ? "baseline" : (reason ?? (!wallet ? "wallet_not_scored_yet" : collected.silentKeys.has(t.key) ? "history_of_new_wallet" : `wallet_${wallet.score.category.toLowerCase()}`)));
       // Baseline: history is recorded but never alerted. Non-qualifying trades are done.
       markProcessed(state, t, nowSec);
       continue;
@@ -253,7 +260,14 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
       continue;
     }
     markProcessed(state, t, nowSec);
-    if (reason !== null || !market) continue;
+    if (reason !== null || !market) {
+      countReason(reason ?? "missing_context");
+      continue;
+    }
+    if (isHedged(t, state.recentTrades, cfg.CONSENSUS_WINDOW_HOURS * 3600)) {
+      countReason("wallet_hedged");
+      continue;
+    }
     candidates.push(t);
     const wallet = data.wallets.wallets[t.wallet] as WalletProfile;
     const consensus = scoring.computeConsensus(t, state.recentTrades, qualities, cfg, nowSec);
@@ -265,6 +279,7 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     );
     const signal = buildSignal(t, market, wallet, book, consensus, scored, nowMs);
     if (signal) fresh.push(signal);
+    else countReason("score_below_store_threshold");
   }
 
   // 4. Collapse same-market bursts into consensus alerts and decide notifications.
@@ -405,6 +420,7 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     signalsCreated: signals.length,
     alertsSent,
     performanceUpdates,
+    filtered,
     errors,
     sources,
   };

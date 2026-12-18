@@ -87,7 +87,7 @@ export function WalletScreen({ address, data, isFavorite, onToggleFavorite, onOp
           <Stat label="Wins / losses" value={`${p.wins} / ${p.losses}`} />
           <Stat label="Open positions" value={d.openPositions ?? "—"} />
           <Stat label="Leaderboard PnL" value={usd(d.leaderboard.pnl, true)} />
-          <Stat label="Volume" value={usd(d.leaderboard.volume)} />
+          <Stat label="Volume, shares" value={d.leaderboard.volume === null ? "—" : Math.round(d.leaderboard.volume).toLocaleString("en-US")} />
           <Stat label="Last active" value={ago(d.lastActivityTs)} />
         </div>
         {(p.limited || d.historyTruncated) && <p className="mt-3 text-[12px] text-muted">Only the most recent closed positions were analysed; older history is not included.</p>}

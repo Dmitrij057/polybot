@@ -24,7 +24,11 @@ export function buildProfile(
 ): WalletProfile {
   const s = computeWalletStats(closed, nowSec, truncated);
   const lastActive = Math.max(lastActivityTs ?? 0, s.lastClosedTs ?? 0) || null;
-  const score = scoreWallet({ stats: s.stats, stability: s.stability, topMarketShare: s.topMarketShare, lastActivityTs: lastActive }, cfg, nowSec);
+  const score = scoreWallet(
+    { stats: s.stats, stability: s.stability, topMarketShare: s.topMarketShare, lastActivityTs: lastActive, lifetimeRealizedPnl: entry.pnl },
+    cfg,
+    nowSec,
+  );
   return {
     address: entry.wallet,
     name: entry.name,
@@ -150,12 +154,14 @@ export async function collectTrades(
   const silentKeys = new Set<string>();
   const globalKeys = new Set<string>();
 
-  // 1) Global large-trade feed.
+  // 1) Global large-trade feed (newest first, cursor pagination).
   const pageSize = 500;
+  let cursor: string | null = null;
   for (let page = 0; page < cfg.GLOBAL_TRADES_MAX_PAGES; page++) {
     try {
-      const rows = await provider.recentLargeTrades(cfg.MIN_TRADE_USD, pageSize, page * pageSize);
+      const res: Awaited<ReturnType<MarketDataProvider["recentLargeTrades"]>> = await provider.recentLargeTrades(cfg.MIN_TRADE_USD, pageSize, cursor);
       globalFeedOk = true;
+      const rows = res.rows;
       if (rows.length === 0) break;
       for (const t of rows) {
         newestGlobalTs = Math.max(newestGlobalTs ?? 0, t.timestamp);
@@ -165,7 +171,8 @@ export async function collectTrades(
         }
       }
       const oldest = Math.min(...rows.map((t) => t.timestamp));
-      if (oldest < globalSince || rows.length < pageSize) break;
+      cursor = res.nextCursor;
+      if (oldest < globalSince || !cursor) break;
     } catch (err) {
       errors.push(`global trades: ${errorMessage(err)}`);
       break;
@@ -230,7 +237,24 @@ export type FilterReason =
   | "duplicate"
   | "too_old"
   | "market_closed"
-  | "missing_context";
+  | "missing_context"
+  | "wallet_hedged";
+
+/**
+ * True when the same wallet also took the opposite side of the same market
+ * within the window (bought another outcome, or sold this one) for a
+ * meaningful amount. That is hedging / market making, not a directional bet.
+ */
+export function isHedged(t: NormalizedTrade, recent: readonly NormalizedTrade[], windowSec: number, minShare = 0.25): boolean {
+  const same = (x: NormalizedTrade) => (t.outcomeIndex !== null && x.outcomeIndex !== null ? x.outcomeIndex === t.outcomeIndex : x.asset === t.asset);
+  let opposite = 0;
+  for (const x of recent) {
+    if (x.wallet !== t.wallet || x.conditionId !== t.conditionId || x.key === t.key) continue;
+    if (Math.abs(x.timestamp - t.timestamp) > windowSec) continue;
+    if ((x.side === "BUY" && !same(x)) || (x.side === "SELL" && same(x))) opposite += x.usd;
+  }
+  return opposite >= t.usd * minShare;
+}
 
 export function filterTrade(
   t: NormalizedTrade,

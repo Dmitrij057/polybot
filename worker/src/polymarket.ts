@@ -78,6 +78,7 @@ export const DataTradeSchema = z.looseObject({
   proxyWallet: z.string().nullish(),
   side: z.string().nullish(),
   asset: strLike,
+  tokenId: strLike,
   conditionId: z.string().nullish(),
   size: numLike,
   usdcSize: numLike,
@@ -98,6 +99,7 @@ export type DataTrade = z.infer<typeof DataTradeSchema>;
 export const LeaderboardRowSchema = z.looseObject({
   rank: strLike,
   proxyWallet: z.string().nullish(),
+  userId: z.string().nullish(),
   address: z.string().nullish(),
   wallet: z.string().nullish(),
   userName: z.string().nullish(),
@@ -114,12 +116,17 @@ export const LeaderboardRowSchema = z.looseObject({
 export const ClosedPositionSchema = z.looseObject({
   proxyWallet: z.string().nullish(),
   asset: strLike,
+  tokenId: strLike,
   conditionId: z.string().nullish(),
   avgPrice: numLike,
   totalBought: numLike,
+  /** v2: lifetime bought shares (the WAC denominator). */
+  totalSize: numLike,
   realizedPnl: numLike,
   curPrice: numLike,
   timestamp: numLike,
+  /** v2: last economics event of the position, epoch seconds. */
+  lastEventAt: numLike,
   endDate: z.string().nullish(),
   title: z.string().nullish(),
   outcome: z.string().nullish(),
@@ -128,8 +135,10 @@ export const ClosedPositionSchema = z.looseObject({
 export const OpenPositionSchema = z.looseObject({
   proxyWallet: z.string().nullish(),
   asset: strLike,
+  tokenId: strLike,
   conditionId: z.string().nullish(),
   size: numLike,
+  currentSize: numLike,
   avgPrice: numLike,
   initialValue: numLike,
   currentValue: numLike,
@@ -150,6 +159,34 @@ export const OrderBookSchema = z.looseObject({
 /* ------------------------------------------------------------------ */
 /* Normalizers                                                         */
 /* ------------------------------------------------------------------ */
+
+/**
+ * Data API v2 answers in snake_case (proxy_wallet, condition_id, token_id…),
+ * v1 used camelCase. Rows are camelized first so one schema handles both.
+ */
+export function camelizeKeys(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const ck = k.replace(/_([a-z0-9])/g, (_m, c: string) => c.toUpperCase());
+    if (!(ck in out)) out[ck] = v;
+  }
+  return out;
+}
+
+/** v2 uses outcome_index 999 (and an empty label) when the outcome is unknown. */
+function cleanOutcomeIndex(value: unknown): number | null {
+  const n = toNumber(value);
+  return n === null || n < 0 || n >= 999 ? null : Math.trunc(n);
+}
+
+/** Profile names like "0xAbC…-1766317541188" are auto-generated, not real names. */
+export function cleanName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const v = value.trim();
+  if (v === "" || /^0x[0-9a-f]{40}/i.test(v)) return null;
+  return v;
+}
 
 export function normalizeTimestamp(value: unknown): number | null {
   const n = toNumber(value);
@@ -189,7 +226,7 @@ export function tradeKey(t: {
 
 /** Converts a raw Data API trade/activity row into a NormalizedTrade (or null if unusable). */
 export function normalizeTrade(raw: unknown, source: NormalizedTrade["source"]): NormalizedTrade | null {
-  const parsed = DataTradeSchema.safeParse(raw);
+  const parsed = DataTradeSchema.safeParse(camelizeKeys(raw));
   if (!parsed.success) return null;
   const r = parsed.data;
   if (r.type && r.type.toUpperCase() !== "TRADE") return null;
@@ -198,7 +235,8 @@ export function normalizeTrade(raw: unknown, source: NormalizedTrade["source"]):
   const size = toNumber(r.size);
   const price = toNumber(r.price);
   const timestamp = normalizeTimestamp(r.timestamp);
-  const asset = r.asset === null || r.asset === undefined ? null : String(r.asset);
+  const assetRaw = r.asset ?? r.tokenId;
+  const asset = assetRaw === null || assetRaw === undefined || assetRaw === "" ? null : String(assetRaw);
   const conditionId = r.conditionId?.toLowerCase() ?? null;
   if (!wallet || !side || size === null || price === null || timestamp === null || !asset || !conditionId) return null;
   if (size <= 0 || price <= 0 || price >= 1.000001) return null;
@@ -206,25 +244,25 @@ export function normalizeTrade(raw: unknown, source: NormalizedTrade["source"]):
   const usd = usdcSize !== null && usdcSize > 0 ? usdcSize : size * price;
   const txHash = r.transactionHash ? r.transactionHash.toLowerCase() : null;
   const tradeId = r.id === null || r.id === undefined || r.id === "" ? null : String(r.id);
-  const outcomeIndex = toNumber(r.outcomeIndex);
+  const outcomeIndex = cleanOutcomeIndex(r.outcomeIndex);
   return {
     key: tradeKey({ tradeId, txHash, wallet, asset, side, timestamp }),
     tradeId,
     txHash,
     wallet,
-    walletName: r.name || r.pseudonym || null,
+    walletName: cleanName(r.name) ?? cleanName(r.pseudonym),
     conditionId,
     asset,
     side,
-    outcome: r.outcome ?? null,
-    outcomeIndex: outcomeIndex === null ? null : Math.trunc(outcomeIndex),
+    outcome: r.outcome ? r.outcome : null,
+    outcomeIndex,
     size,
     price,
     usd,
     timestamp,
-    title: r.title ?? null,
-    slug: r.slug ?? null,
-    eventSlug: r.eventSlug ?? null,
+    title: r.title || null,
+    slug: r.slug || null,
+    eventSlug: r.eventSlug || null,
     source,
   };
 }
@@ -294,14 +332,14 @@ export function normalizeMarket(raw: unknown, now = Date.now()): MarketInfo | nu
 }
 
 export function normalizeLeaderboardRow(raw: unknown): (Omit<LeaderboardEntry, "pnlRank" | "volumeRank"> & { rank: number | null }) | null {
-  const parsed = LeaderboardRowSchema.safeParse(raw);
+  const parsed = LeaderboardRowSchema.safeParse(camelizeKeys(raw));
   if (!parsed.success) return null;
   const r = parsed.data;
-  const wallet = normalizeAddress(r.proxyWallet ?? r.address ?? r.wallet);
+  const wallet = normalizeAddress(r.proxyWallet ?? r.userId ?? r.address ?? r.wallet);
   if (!wallet) return null;
   return {
     wallet,
-    name: r.userName || r.name || r.pseudonym || null,
+    name: cleanName(r.userName) ?? cleanName(r.name) ?? cleanName(r.pseudonym),
     profileImage: r.profileImage || null,
     pnl: toNumber(r.pnl) ?? toNumber(r.amount),
     volume: toNumber(r.vol) ?? toNumber(r.volume),
@@ -311,36 +349,38 @@ export function normalizeLeaderboardRow(raw: unknown): (Omit<LeaderboardEntry, "
 }
 
 export function normalizeClosedPosition(raw: unknown, wallet: string): ClosedPosition | null {
-  const parsed = ClosedPositionSchema.safeParse(raw);
+  const parsed = ClosedPositionSchema.safeParse(camelizeKeys(raw));
   if (!parsed.success) return null;
   const r = parsed.data;
   const realizedPnl = toNumber(r.realizedPnl);
   const conditionId = r.conditionId?.toLowerCase();
   if (realizedPnl === null || !conditionId) return null;
+  const asset = r.asset ?? r.tokenId;
   return {
     wallet: normalizeAddress(r.proxyWallet) ?? wallet,
     conditionId,
-    asset: r.asset === null || r.asset === undefined ? "" : String(r.asset),
-    outcome: r.outcome ?? null,
+    asset: asset === null || asset === undefined ? "" : String(asset),
+    outcome: r.outcome || null,
     avgPrice: toNumber(r.avgPrice) ?? 0,
-    totalBought: toNumber(r.totalBought) ?? 0,
+    totalBought: toNumber(r.totalSize) ?? toNumber(r.totalBought) ?? 0,
     realizedPnl,
-    timestamp: normalizeTimestamp(r.timestamp) ?? normalizeTimestamp(r.endDate),
+    timestamp: normalizeTimestamp(r.lastEventAt) ?? normalizeTimestamp(r.timestamp) ?? normalizeTimestamp(r.endDate),
     title: r.title ?? null,
   };
 }
 
 export function normalizeOpenPosition(raw: unknown, wallet: string): OpenPosition | null {
-  const parsed = OpenPositionSchema.safeParse(raw);
+  const parsed = OpenPositionSchema.safeParse(camelizeKeys(raw));
   if (!parsed.success) return null;
   const r = parsed.data;
-  const size = toNumber(r.size);
+  const size = toNumber(r.currentSize) ?? toNumber(r.size);
   const conditionId = r.conditionId?.toLowerCase();
   if (size === null || !conditionId) return null;
+  const asset = r.asset ?? r.tokenId;
   return {
     wallet: normalizeAddress(r.proxyWallet) ?? wallet,
     conditionId,
-    asset: r.asset === null || r.asset === undefined ? "" : String(r.asset),
+    asset: asset === null || asset === undefined ? "" : String(asset),
     outcome: r.outcome ?? null,
     size,
     avgPrice: toNumber(r.avgPrice) ?? 0,
@@ -400,24 +440,36 @@ function asArray(value: unknown, field?: string): unknown[] {
   return [];
 }
 
+/** Gamma API client (https://gamma-api.polymarket.com): markets, events, tags. */
 export class GammaClient {
   constructor(
     private readonly http: HttpClient,
     private readonly baseUrl: string,
   ) {}
 
+  /**
+   * Markets by condition id (repeated `condition_ids` params). Gamma omits
+   * closed markets unless `closed=true`, so missing ids are re-queried as closed.
+   */
   async getMarketsByConditionIds(conditionIds: readonly string[]): Promise<MarketInfo[]> {
     const out: MarketInfo[] = [];
-    for (let i = 0; i < conditionIds.length; i += 20) {
-      const chunk = conditionIds.slice(i, i + 20);
+    const fetchChunk = async (chunk: string[], closed: boolean | undefined) => {
       const raw = await this.http.request(this.baseUrl, {
         path: "/markets",
-        query: { condition_ids: chunk, limit: chunk.length * 2, include_tag: true },
+        query: { condition_ids: chunk, limit: chunk.length * 2, include_tag: true, closed },
       });
-      for (const row of asArray(raw)) {
-        const m = normalizeMarket(row);
-        if (m) out.push(m);
-      }
+      return asArray(raw)
+        .map((row) => normalizeMarket(row))
+        .filter((m): m is MarketInfo => m !== null);
+    };
+    const ids = [...new Set(conditionIds.map((c) => c.toLowerCase()))];
+    for (let i = 0; i < ids.length; i += 20) {
+      const chunk = ids.slice(i, i + 20);
+      const open = await fetchChunk(chunk, undefined);
+      out.push(...open);
+      const found = new Set(open.map((m) => m.conditionId));
+      const missing = chunk.filter((c) => !found.has(c));
+      if (missing.length > 0) out.push(...(await fetchChunk(missing, true)));
     }
     return out;
   }
@@ -459,116 +511,112 @@ export class GammaClient {
   }
 }
 
-export type LeaderboardOrder = "PNL" | "VOL";
-export type LeaderboardPeriod = "DAY" | "WEEK" | "MONTH" | "ALL";
+export type LeaderboardOrder = "PNL" | "VOLUME";
+export type LeaderboardPeriod = "day" | "week" | "month" | "all";
+export type LeaderboardRow = NonNullable<ReturnType<typeof normalizeLeaderboardRow>>;
 
+export interface Page<T> {
+  rows: T[];
+  nextCursor: string | null;
+}
+
+/** Extracts `pagination.next_cursor` from a Data API v2 envelope. */
+export function nextCursorOf(raw: unknown): string | null {
+  if (!raw || typeof raw !== "object") return null;
+  const p = (raw as Record<string, unknown>).pagination;
+  if (!p || typeof p !== "object") return null;
+  const c = (p as Record<string, unknown>).next_cursor ?? (p as Record<string, unknown>).nextCursor;
+  return typeof c === "string" && c !== "" ? c : null;
+}
+
+/**
+ * Data API v2 client (https://data-api.polymarket.com/v2/…).
+ * v2 wraps payloads in `data`, paginates with opaque cursors (offset is
+ * rejected with HTTP 400) and answers in snake_case.
+ */
 export class DataApiClient {
-  private workingLeaderboardPath: string | null = null;
-
   constructor(
     private readonly http: HttpClient,
     private readonly baseUrl: string,
-    private readonly leaderboardPaths: string[],
   ) {}
 
   /**
-   * Leaderboard page. Pages are 50 rows max on the public API; the caller
-   * paginates. Tries configured paths in order (v1 / v2) and remembers the one that works.
+   * Leaderboard page. `all` is the realized-only lifetime ledger; `volume` is in shares.
+   * A cursor pins the board it was minted on, so follow-up pages send only the cursor.
    */
-  async getLeaderboardPage(orderBy: LeaderboardOrder, timePeriod: LeaderboardPeriod, limit: number, offset: number) {
-    const paths = this.workingLeaderboardPath ? [this.workingLeaderboardPath] : this.leaderboardPaths;
-    let lastErr: unknown = null;
-    for (const path of paths) {
-      try {
-        const raw = await this.http.request(this.baseUrl, {
-          path,
-          query: { category: "OVERALL", timePeriod, orderBy, limit, offset },
-        });
-        this.workingLeaderboardPath = path;
-        return asArray(raw)
-          .map(normalizeLeaderboardRow)
-          .filter((r): r is NonNullable<ReturnType<typeof normalizeLeaderboardRow>> => r !== null);
-      } catch (err) {
-        lastErr = err;
-        if (err instanceof HttpError && (err.status === 404 || err.status === 400)) {
-          log.warn(`leaderboard path ${path} unavailable (${err.status}), trying next`);
-          continue;
-        }
-        throw err;
-      }
-    }
-    throw lastErr instanceof Error ? lastErr : new Error("leaderboard unavailable");
-  }
-
-  /** Global trade feed filtered by cash size; newest first. */
-  async getTrades(params: {
-    limit: number;
-    offset: number;
-    minCash?: number;
-    user?: string;
-    market?: string[];
-    takerOnly?: boolean;
-  }): Promise<NormalizedTrade[]> {
+  async getLeaderboardPage(orderBy: LeaderboardOrder, timePeriod: LeaderboardPeriod, limit: number, cursor?: string | null): Promise<Page<LeaderboardRow>> {
     const raw = await this.http.request(this.baseUrl, {
-      path: "/trades",
-      query: {
-        limit: params.limit,
-        offset: params.offset,
-        takerOnly: params.takerOnly ?? false,
-        filterType: params.minCash !== undefined ? "CASH" : undefined,
-        filterAmount: params.minCash,
-        user: params.user,
-        market: params.market?.join(","),
-      },
+      path: "/v2/leaderboard",
+      query: cursor ? { cursor } : { time_period: timePeriod, sort_by: orderBy, category: "overall", limit },
     });
-    return asArray(raw)
-      .map((r) => normalizeTrade(r, "trades"))
-      .filter((t): t is NormalizedTrade => t !== null);
+    return {
+      rows: asArray(raw)
+        .map(normalizeLeaderboardRow)
+        .filter((r): r is LeaderboardRow => r !== null),
+      nextCursor: nextCursorOf(raw),
+    };
   }
 
-  /** Per-wallet on-chain activity (TRADE only), newest first. */
-  async getActivity(user: string, params: { limit: number; offset?: number; start?: number }): Promise<NormalizedTrade[]> {
+  /** Global trade feed (newest first). With minCash the feed is filtered by USDC size. */
+  async getTrades(params: { limit: number; cursor?: string | null; minCash?: number; user?: string; conditions?: string[]; takerOnly?: boolean }): Promise<Page<NormalizedTrade>> {
     const raw = await this.http.request(this.baseUrl, {
-      path: "/activity",
-      query: {
-        user,
-        type: "TRADE",
-        limit: params.limit,
-        offset: params.offset ?? 0,
-        start: params.start,
-        sortBy: "TIMESTAMP",
-        sortDirection: "DESC",
-      },
+      path: "/v2/trades",
+      query: params.cursor
+        ? { cursor: params.cursor }
+        : {
+            limit: params.limit,
+            taker_only: params.takerOnly ?? false,
+            filter_type: params.minCash !== undefined ? "CASH" : undefined,
+            filter_amount: params.minCash,
+            user: params.user,
+            condition: params.conditions?.slice(0, 20).join(","),
+          },
+    });
+    return {
+      rows: asArray(raw)
+        .map((r) => normalizeTrade(r, "trades"))
+        .filter((t): t is NormalizedTrade => t !== null),
+      nextCursor: nextCursorOf(raw),
+    };
+  }
+
+  /** Per-wallet on-chain activity (TRADE rows only), newest first. */
+  async getActivity(user: string, params: { limit: number; start?: number }): Promise<NormalizedTrade[]> {
+    const raw = await this.http.request(this.baseUrl, {
+      path: "/v2/activity",
+      query: { user, type: "TRADE", limit: params.limit, start: params.start, sort_by: "TIMESTAMP", sort_direction: "DESC" },
     });
     return asArray(raw)
       .map((r) => normalizeTrade(r, "activity"))
       .filter((t): t is NormalizedTrade => t !== null);
   }
 
+  /**
+   * Closed positions, most recent first (sort by last_event_at). Sorting by
+   * time — not by PnL — keeps a truncated history unbiased for win rate.
+   */
   async getClosedPositions(user: string, maxPositions: number): Promise<{ positions: ClosedPosition[]; truncated: boolean }> {
-    const pageSize = 50;
     const positions: ClosedPosition[] = [];
-    let offset = 0;
-    while (offset < maxPositions) {
-      const raw = await this.http.request(this.baseUrl, {
-        path: "/closed-positions",
-        query: { user, limit: pageSize, offset, sortBy: "TIMESTAMP", sortDirection: "DESC" },
+    let cursor: string | null = null;
+    const pageSize = Math.min(1000, Math.max(1, maxPositions));
+    do {
+      const raw: unknown = await this.http.request(this.baseUrl, {
+        path: "/v2/positions",
+        query: cursor ? { cursor } : { user, status: "CLOSED", sort_by: "TIMESTAMP", sort_direction: "DESC", limit: pageSize },
       });
-      const rows = asArray(raw);
-      for (const r of rows) {
+      for (const r of asArray(raw)) {
         const p = normalizeClosedPosition(r, user);
         if (p) positions.push(p);
       }
-      if (rows.length < pageSize) return { positions, truncated: false };
-      offset += pageSize;
-    }
-    return { positions, truncated: true };
+      cursor = nextCursorOf(raw);
+    } while (cursor && positions.length < maxPositions);
+    return { positions: positions.slice(0, maxPositions), truncated: cursor !== null };
   }
 
   async getPositions(user: string, limit = 500): Promise<OpenPosition[]> {
     const raw = await this.http.request(this.baseUrl, {
-      path: "/positions",
-      query: { user, limit, sizeThreshold: 1 },
+      path: "/v2/positions",
+      query: { user, status: "OPEN", limit },
     });
     return asArray(raw)
       .map((r) => normalizeOpenPosition(r, user))
@@ -576,6 +624,7 @@ export class DataApiClient {
   }
 }
 
+/** CLOB public read endpoints: order book, midpoints, last trade price. */
 export class ClobClient {
   private readonly bookCache = new TtlCache<BookSnapshot | null>(60_000);
 
@@ -634,8 +683,8 @@ export class ClobClient {
 /* ------------------------------------------------------------------ */
 
 export interface MarketDataProvider {
-  leaderboardPage(orderBy: LeaderboardOrder, period: LeaderboardPeriod, limit: number, offset: number): ReturnType<DataApiClient["getLeaderboardPage"]>;
-  recentLargeTrades(minCash: number, limit: number, offset: number): Promise<NormalizedTrade[]>;
+  leaderboardPage(orderBy: LeaderboardOrder, period: LeaderboardPeriod, limit: number, cursor: string | null): Promise<Page<LeaderboardRow>>;
+  recentLargeTrades(minCash: number, limit: number, cursor: string | null): Promise<Page<NormalizedTrade>>;
   walletActivity(wallet: string, sinceTs: number | undefined, limit: number): Promise<NormalizedTrade[]>;
   closedPositions(wallet: string, max: number): Promise<{ positions: ClosedPosition[]; truncated: boolean }>;
   openPositions(wallet: string): Promise<OpenPosition[]>;
@@ -650,21 +699,17 @@ export class PolymarketProvider implements MarketDataProvider {
   readonly data: DataApiClient;
   readonly clob: ClobClient;
 
-  constructor(http: HttpClient, cfg: Pick<Config, "GAMMA_API_URL" | "DATA_API_URL" | "CLOB_API_URL" | "LEADERBOARD_PATHS">) {
+  constructor(http: HttpClient, cfg: Pick<Config, "GAMMA_API_URL" | "DATA_API_URL" | "CLOB_API_URL">) {
     this.gamma = new GammaClient(http, cfg.GAMMA_API_URL);
-    this.data = new DataApiClient(
-      http,
-      cfg.DATA_API_URL,
-      cfg.LEADERBOARD_PATHS.split(",").map((s) => s.trim()).filter(Boolean),
-    );
+    this.data = new DataApiClient(http, cfg.DATA_API_URL);
     this.clob = new ClobClient(http, cfg.CLOB_API_URL);
   }
 
-  leaderboardPage(orderBy: LeaderboardOrder, period: LeaderboardPeriod, limit: number, offset: number) {
-    return this.data.getLeaderboardPage(orderBy, period, limit, offset);
+  leaderboardPage(orderBy: LeaderboardOrder, period: LeaderboardPeriod, limit: number, cursor: string | null) {
+    return this.data.getLeaderboardPage(orderBy, period, limit, cursor);
   }
-  recentLargeTrades(minCash: number, limit: number, offset: number) {
-    return this.data.getTrades({ minCash, limit, offset, takerOnly: false });
+  recentLargeTrades(minCash: number, limit: number, cursor: string | null) {
+    return this.data.getTrades({ minCash, limit, cursor, takerOnly: false });
   }
   walletActivity(wallet: string, sinceTs: number | undefined, limit: number) {
     return this.data.getActivity(wallet, { limit, start: sinceTs });

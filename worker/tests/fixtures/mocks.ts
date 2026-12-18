@@ -21,7 +21,7 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
   return loadConfig({ TOP_WALLETS_LIMIT: "50", WALLET_REFRESH_PER_RUN: "50" }, overrides);
 }
 
-/** Raw Data API /trades row (shape as returned by the public API). */
+/** Raw Data API v2 /v2/trades row (snake_case, as returned by the public API). */
 export function rawTrade(p: {
   wallet: string;
   side?: "BUY" | "SELL";
@@ -35,21 +35,21 @@ export function rawTrade(p: {
   conditionId?: string;
 }): Record<string, unknown> {
   return {
-    proxyWallet: p.wallet,
+    proxy_wallet: p.wallet,
     side: p.side ?? "BUY",
-    asset: p.asset ?? TOKEN_YES,
-    conditionId: p.conditionId ?? COND,
+    token_id: p.asset ?? TOKEN_YES,
+    condition_id: p.conditionId ?? COND,
     size: p.size,
     price: p.price,
     timestamp: p.ts,
     title: "Will Bitcoin reach $150,000?",
     slug: "will-bitcoin-reach-150k",
-    eventSlug: "bitcoin-150k",
+    event_slug: "bitcoin-150k",
     outcome: p.outcome ?? "Yes",
-    outcomeIndex: p.outcomeIndex ?? 0,
-    name: null,
+    outcome_index: p.outcomeIndex ?? 0,
+    name: "",
     pseudonym: "Whale",
-    transactionHash: p.tx ?? `0x${p.wallet.slice(2, 10)}${p.ts.toString(16)}${p.asset ?? TOKEN_YES}`,
+    transaction_hash: p.tx ?? `0x${p.wallet.slice(2, 10)}${p.ts.toString(16)}${p.asset ?? TOKEN_YES}`,
   };
 }
 
@@ -119,19 +119,22 @@ export class MockProvider implements MarketDataProvider {
   failMarkets = false;
   calls: string[] = [];
 
-  async leaderboardPage(orderBy: LeaderboardOrder, _period: LeaderboardPeriod, limit: number, offset: number) {
+  async leaderboardPage(orderBy: LeaderboardOrder, _period: LeaderboardPeriod, limit: number, cursor: string | null) {
     this.calls.push(`leaderboard:${orderBy}`);
+    const offset = cursor ? Number(cursor) : 0;
     const sorted = [...this.leaderboard].sort((a, b) => (orderBy === "PNL" ? b.pnl - a.pnl : b.volume - a.volume));
-    return sorted.slice(offset, offset + limit).map((r, i) => ({ ...r, profileImage: null, verified: false, rank: offset + i + 1 }));
+    const rows = sorted.slice(offset, offset + limit).map((r, i) => ({ ...r, profileImage: null, verified: false, rank: offset + i + 1 }));
+    return { rows, nextCursor: offset + limit < sorted.length ? String(offset + limit) : null };
   }
-  async recentLargeTrades(minCash: number, limit: number, offset: number) {
+  async recentLargeTrades(minCash: number, limit: number, cursor: string | null) {
     this.calls.push("trades");
     if (this.failGlobalTrades) throw new Error("HTTP 503: unavailable");
-    return this.globalTrades
+    const offset = cursor ? Number(cursor) : 0;
+    const all = this.globalTrades
       .map((r) => normalizeTrade(r, "trades"))
       .filter((t): t is NormalizedTrade => t !== null && t.usd >= minCash)
-      .sort((a, b) => b.timestamp - a.timestamp)
-      .slice(offset, offset + limit);
+      .sort((a, b) => b.timestamp - a.timestamp);
+    return { rows: all.slice(offset, offset + limit), nextCursor: offset + limit < all.length ? String(offset + limit) : null };
   }
   async walletActivity(wallet: string, sinceTs: number | undefined, limit: number) {
     this.calls.push(`activity:${wallet}`);

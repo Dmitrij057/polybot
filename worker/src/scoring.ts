@@ -99,7 +99,16 @@ export function computeWalletStats(positions: readonly ClosedPosition[], nowSec:
     .slice(-12)
     .map(([month, pnl]) => ({ month, pnl: round(pnl, 2) }));
 
-  const positiveMonthsRatio = monthlyPnl.length >= 3 ? monthlyPnl.filter((m) => m.pnl > 0).length / monthlyPnl.length : null;
+  // Stability buckets: months when the history spans ≥3 months, otherwise weeks
+  // (active traders' recent positions often cover only a few weeks).
+  let positiveMonthsRatio: number | null = null;
+  if (monthlyPnl.length >= 3) {
+    positiveMonthsRatio = monthlyPnl.filter((m) => m.pnl > 0).length / monthlyPnl.length;
+  } else {
+    const weekly = new Map<number, number>();
+    for (const m of markets) if (m.ts !== null) weekly.set(Math.floor(m.ts / 604800), (weekly.get(Math.floor(m.ts / 604800)) ?? 0) + m.pnl);
+    if (weekly.size >= 4) positiveMonthsRatio = [...weekly.values()].filter((v) => v > 0).length / weekly.size;
+  }
   const positives = markets.filter((m) => m.pnl > 0);
   const positiveSum = positives.reduce((s, m) => s + m.pnl, 0);
   const topMarketShare = positiveSum > 0 ? Math.max(...positives.map((m) => m.pnl)) / positiveSum : null;
@@ -126,6 +135,12 @@ export interface WalletScoreInput {
   stability: number | null;
   topMarketShare: number | null;
   lastActivityTs: number | null;
+  /**
+   * Lifetime realized PnL from the all-time leaderboard (Data API v2 documents
+   * `all` as the realized-only lifetime ledger). Covers history beyond the
+   * fetched positions; null when unknown.
+   */
+  lifetimeRealizedPnl?: number | null;
 }
 
 type ScoreCfg = Pick<
@@ -172,10 +187,12 @@ export function scoreWallet(input: WalletScoreInput, cfg: ScoreCfg, nowSec: numb
 
   const daysSinceActive = input.lastActivityTs === null ? null : Math.max(0, (nowSec - input.lastActivityTs) / 86400);
 
+  const lifetime = input.lifetimeRealizedPnl ?? null;
+  const pnlValue = lifetime ?? (all.closedMarkets > 0 ? all.realizedPnl : null);
   const components: Record<WalletScoreKey, ScoreComponent> = {
     realizedPnl: {
-      value: all.closedMarkets > 0 ? all.realizedPnl : null,
-      normalized: all.closedMarkets > 0 ? logScale(all.realizedPnl, cfg.PNL_SCALE_LOW, cfg.PNL_SCALE_HIGH) : null,
+      value: pnlValue,
+      normalized: pnlValue === null ? null : logScale(pnlValue, cfg.PNL_SCALE_LOW, cfg.PNL_SCALE_HIGH),
       weight: w.realizedPnl,
     },
     winRate: {
@@ -214,6 +231,9 @@ export function scoreWallet(input: WalletScoreInput, cfg: ScoreCfg, nowSec: numb
   } else if (all.realizedPnl <= 0) {
     category = "UNVERIFIED";
     reasons.push("non-positive realized PnL");
+  } else if (lifetime !== null && lifetime <= 0) {
+    category = "UNVERIFIED";
+    reasons.push("negative lifetime realized PnL on the leaderboard");
   } else if (completeness < 0.6) {
     category = "UNVERIFIED";
     reasons.push("insufficient data");

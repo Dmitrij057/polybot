@@ -64,7 +64,7 @@ describe("address normalization", () => {
   });
 
   it("uses the proxy wallet of a trade, normalized", () => {
-    const t = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 100, price: 0.5, ts: NOW_SEC }), proxyWallet: W.a.toUpperCase().replace("0X", "0x") }, "trades");
+    const t = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 100, price: 0.5, ts: NOW_SEC }), proxy_wallet: W.a.toUpperCase().replace("0X", "0x") }, "trades");
     expect(t?.wallet).toBe(W.a);
   });
 });
@@ -77,13 +77,31 @@ describe("trade normalization", () => {
   });
 
   it("prefers usdcSize from /activity", () => {
-    const t = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 1000, price: 0.5, ts: NOW_SEC }), usdcSize: 499.5, type: "TRADE" }, "activity");
+    const t = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 1000, price: 0.5, ts: NOW_SEC }), usdc_size: 499.5, type: "TRADE" }, "activity");
     expect(t?.usd).toBe(499.5);
   });
 
   it("skips non-trade activity and incomplete rows", () => {
     expect(normalizeTrade({ ...rawTrade({ wallet: W.a, size: 1, price: 0.5, ts: NOW_SEC }), type: "REDEEM" }, "activity")).toBeNull();
     expect(normalizeTrade({ proxyWallet: W.a, side: "BUY" }, "trades")).toBeNull();
+  });
+
+  it("reads the v2 snake_case shape and the legacy camelCase shape alike", () => {
+    const v2 = normalizeTrade(rawTrade({ wallet: W.a, size: 100, price: 0.5, ts: NOW_SEC, tx: "0xabc" }), "trades");
+    const v1 = normalizeTrade(
+      { proxyWallet: W.a, side: "BUY", asset: TOKEN_YES, conditionId: v2?.conditionId, size: 100, price: 0.5, timestamp: NOW_SEC, outcome: "Yes", outcomeIndex: 0, transactionHash: "0xabc" },
+      "trades",
+    );
+    expect(v2).not.toBeNull();
+    expect(v1?.key).toBe(v2?.key);
+    expect(v2?.asset).toBe(TOKEN_YES);
+    expect(v2?.walletName).toBe("Whale");
+  });
+
+  it("treats outcome_index 999 and empty outcome labels as unknown", () => {
+    const t = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 100, price: 0.5, ts: NOW_SEC }), outcome: "", outcome_index: 999 }, "trades");
+    expect(t?.outcomeIndex).toBeNull();
+    expect(t?.outcome).toBeNull();
   });
 
   it("accepts millisecond timestamps", () => {

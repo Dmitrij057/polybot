@@ -41,7 +41,7 @@ describe("deduplication", () => {
   it("deduplicates by transactionHash across sources and runs", () => {
     const state = defaultState();
     const fromFeed = normalizeTrade(rawTrade({ wallet: W.a, size: 10000, price: 0.5, ts: NOW_SEC, tx: "0xAAA" }), "trades")!;
-    const fromActivity = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 10000, price: 0.5, ts: NOW_SEC, tx: "0xaaa" }), type: "TRADE", usdcSize: 5000 }, "activity")!;
+    const fromActivity = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 10000, price: 0.5, ts: NOW_SEC, tx: "0xaaa" }), type: "TRADE", usdc_size: 5000 }, "activity")!;
     expect(fromFeed.key).toBe(fromActivity.key);
     markProcessed(state, fromFeed, NOW_SEC);
     expect(isProcessed(state, fromActivity)).toBe(true);
@@ -54,7 +54,7 @@ describe("deduplication", () => {
     expect(dedupKeys(a)).toContain("id:trade-42");
     markProcessed(state, a, NOW_SEC);
     // Same trade id, without transaction hash in another payload.
-    const b = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 10000, price: 0.5, ts: NOW_SEC }), id: "trade-42", transactionHash: null }, "trades")!;
+    const b = normalizeTrade({ ...rawTrade({ wallet: W.a, size: 10000, price: 0.5, ts: NOW_SEC }), id: "trade-42", transaction_hash: null }, "trades")!;
     expect(b.key).toBe("id:trade-42");
     expect(isProcessed(state, b)).toBe(true);
   });
@@ -72,5 +72,19 @@ describe("deduplication", () => {
     state.processedTrades = { old: NOW_SEC - 10 * 86400, fresh: NOW_SEC };
     pruneProcessed(state, 7, NOW_SEC);
     expect(Object.keys(state.processedTrades)).toEqual(["fresh"]);
+  });
+});
+
+describe("hedge detection", () => {
+  it("flags a wallet that bought both outcomes of one market", async () => {
+    const { isHedged } = await import("../src/wallet-tracker.js");
+    const { TOKEN_NO } = await import("./fixtures/mocks.js");
+    const yesBuy = trade({ wallet: W.a, size: 10000, price: 0.3, ts: NOW_SEC, tx: "0x1" });
+    const noBuy = trade({ wallet: W.a, size: 4000, price: 0.7, ts: NOW_SEC - 60, tx: "0x2", asset: TOKEN_NO, outcome: "No", outcomeIndex: 1 });
+    const otherWallet = trade({ wallet: W.b, size: 9000, price: 0.7, ts: NOW_SEC - 60, tx: "0x3", asset: TOKEN_NO, outcome: "No", outcomeIndex: 1 });
+    expect(isHedged(yesBuy, [yesBuy, noBuy], 86400)).toBe(true);
+    expect(isHedged(yesBuy, [yesBuy, otherWallet], 86400)).toBe(false);
+    const tinyHedge = trade({ wallet: W.a, size: 100, price: 0.7, ts: NOW_SEC - 60, tx: "0x4", asset: TOKEN_NO, outcome: "No", outcomeIndex: 1 });
+    expect(isHedged(yesBuy, [yesBuy, tinyHedge], 86400)).toBe(false);
   });
 });

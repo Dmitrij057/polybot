@@ -122,3 +122,19 @@ describe("signal score", () => {
     expect(tierFor(80, cfg)).toBe("VERY_STRONG");
   });
 });
+
+describe("wallet score cross-checks", () => {
+  it("rejects wallets whose lifetime realized PnL on the leaderboard is negative", () => {
+    const s = computeWalletStats(closedHistory(W.a, 150, { win: 4000, loss: 2000 }), NOW_SEC, true);
+    const score = scoreWallet({ stats: s.stats, stability: s.stability, topMarketShare: s.topMarketShare, lastActivityTs: NOW_SEC, lifetimeRealizedPnl: -12_000_000 }, cfg, NOW_SEC);
+    expect(score.category).toBe("UNVERIFIED");
+    expect(score.components.realizedPnl?.normalized).toBe(0);
+  });
+
+  it("measures stability on weekly buckets when history covers less than 3 months", () => {
+    const recent = closedHistory(W.a, 60).map((p, i) => ({ ...p, timestamp: NOW_SEC - (i % 28) * 86400 }));
+    const s = computeWalletStats(recent, NOW_SEC, true);
+    expect(s.monthlyPnl.length).toBeLessThan(3);
+    expect(s.stability).not.toBeNull();
+  });
+});

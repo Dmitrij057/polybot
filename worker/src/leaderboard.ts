@@ -1,13 +1,12 @@
 import type { Config } from "./config.js";
-import type { LeaderboardOrder, LeaderboardPeriod, MarketDataProvider } from "./polymarket.js";
+import type { LeaderboardOrder, LeaderboardPeriod, LeaderboardRow, MarketDataProvider } from "./polymarket.js";
 import type { LeaderboardEntry, LeaderboardFile } from "./types.js";
 import { createLogger, errorMessage } from "./utils/logger.js";
 
 const log = createLogger("leaderboard");
-const PAGE = 50;
+type Row = LeaderboardRow;
 
-type Row = Awaited<ReturnType<MarketDataProvider["leaderboardPage"]>>[number];
-
+/** Reads `count` rows of one board, following v2 cursors (max 1000 rows per page). */
 async function fetchRanking(
   provider: MarketDataProvider,
   orderBy: LeaderboardOrder,
@@ -15,16 +14,17 @@ async function fetchRanking(
   count: number,
 ): Promise<Row[]> {
   const rows: Row[] = [];
-  for (let offset = 0; offset < count; offset += PAGE) {
-    const page = await provider.leaderboardPage(orderBy, period, Math.min(PAGE, count - offset), offset);
-    rows.push(...page);
-    if (page.length < Math.min(PAGE, count - offset)) break;
-  }
-  return rows;
+  let cursor: string | null = null;
+  do {
+    const page: Awaited<ReturnType<MarketDataProvider["leaderboardPage"]>> = await provider.leaderboardPage(orderBy, period, Math.min(1000, count), cursor);
+    rows.push(...page.rows);
+    cursor = page.rows.length > 0 ? page.nextCursor : null;
+  } while (cursor && rows.length < count);
+  return rows.slice(0, count);
 }
 
 /**
- * Merges leaderboard rankings (all-time PNL, all-time VOLUME, monthly PNL) into a
+ * Merges leaderboard rankings (all-time realized PNL, all-time VOLUME, monthly PNL) into a
  * deduplicated wallet universe. Wallets are keyed by normalized proxy address.
  */
 export function mergeLeaderboards(
@@ -87,9 +87,9 @@ export async function refreshLeaderboard(
   try {
     const limit = cfg.TOP_WALLETS_LIMIT;
     const [pnl, volume, monthlyPnl] = await Promise.all([
-      fetchRanking(provider, "PNL", "ALL", limit),
-      fetchRanking(provider, "VOL", "ALL", Math.ceil(limit * 0.67)),
-      fetchRanking(provider, "PNL", "MONTH", Math.ceil(limit * 0.34)),
+      fetchRanking(provider, "PNL", "all", limit),
+      fetchRanking(provider, "VOLUME", "all", Math.ceil(limit * 0.67)),
+      fetchRanking(provider, "PNL", "month", Math.ceil(limit * 0.34)),
     ]);
     const entries = mergeLeaderboards({ pnl, volume, monthlyPnl }, limit);
     if (entries.length === 0) throw new Error("leaderboard returned no wallets");
