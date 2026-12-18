@@ -48,6 +48,7 @@ export function CryptoForecastScreen({ asset, data }: { asset: string; data: Cry
       {f && <ForecastCard f={f} />}
       {f && <ChartCard a={a} f={f} />}
       {f && <FactorsCard f={f} />}
+      {f && <AnalysisCard f={f} />}
       {f && <AccuracyCard asset={a.asset} horizon={f.horizon} />}
       <LevelsCard a={a} />
       <StructureCard a={a} />
@@ -157,6 +158,95 @@ function FactorsCard({ f }: { f: HorizonForecast }) {
           </div>
           <p className="mt-3 text-[11px] leading-snug text-muted">{F().factorsNote}</p>
         </>
+      )}
+    </section>
+  );
+}
+
+/** Collapsed by default: modules, sources, missing inputs, effect of the extra layers, verified quality. */
+function AnalysisCard({ f }: { f: HorizonForecast }) {
+  const [open, setOpen] = useState(false);
+  const an = f.analysis;
+  const ms = f.quality.multiSource ?? null;
+  if (!an || !f.p) return null;
+  const used = an.modules.filter((m) => m.use === "used");
+  const pp = (x: number) => `${x >= 0 ? "+" : "−"}${dec(Math.abs(x) * 100, 1)} п.п.`;
+  return (
+    <section className={block}>
+      <SectionTitle
+        aside={
+          <button type="button" className="text-[12px] text-phosphor" onClick={() => setOpen((v) => !v)}>
+            {open ? F().analysisHide : F().analysisShow}
+          </button>
+        }
+      >
+        {F().analysisTitle}
+      </SectionTitle>
+      <p className="mt-1.5 text-[12.5px] text-muted">
+        {F().analysisEngine[an.engine]}
+        {an.layers.length > 0 && `: ${an.layers.map((l) => F().analysisModule[l] ?? l).join(", ")}`}
+      </p>
+      {open && (
+        <div className="mt-3 space-y-3 text-[12.5px]">
+          <div>
+            <h3 className="mb-1.5 text-[12px] font-semibold text-muted">{F().analysisModules}</h3>
+            <ul className="space-y-1">
+              {an.modules.map((m) => {
+                const v = ms?.layers.find((l) => l.id === m.id);
+                return (
+                  <li key={m.id} className="flex items-baseline justify-between gap-2">
+                    <span className="truncate">{F().analysisModule[m.id] ?? m.id}</span>
+                    <span className={`shrink-0 text-[11.5px] ${m.use === "used" ? "text-yes" : "text-muted"}`}>
+                      {m.use === "used" ? F().analysisUse.used : v ? F().analysisVerdict[v.verdict] : F().analysisUse[m.use]}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div>
+            <h3 className="mb-1.5 text-[12px] font-semibold text-muted">{F().analysisSources}</h3>
+            <ul className="space-y-0.5 text-[12px] leading-snug">
+              {used.map((m) => (
+                <li key={m.id}>• {F().analysisSourceOf[m.id]}</li>
+              ))}
+            </ul>
+          </div>
+          {an.missing.length > 0 && (
+            <div>
+              <h3 className="mb-1.5 text-[12px] font-semibold text-warn">{F().analysisMissing}</h3>
+              <ul className="space-y-0.5 text-[12px] leading-snug text-warn">
+                {an.missing.slice(0, 6).map((x) => (
+                  <li key={x}>• {x}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {an.engine === "multi_source" && an.pCore && (
+            <div>
+              <h3 className="mb-1.5 text-[12px] font-semibold text-muted">{F().analysisDelta}</h3>
+              <div className="grid grid-cols-3 gap-2">
+                <Stat label={F().outcome.up} value={pp((f.p[2] ?? 0) - (an.pCore[2] ?? 0))} />
+                <Stat label={F().outcome.flat} value={pp((f.p[1] ?? 0) - (an.pCore[1] ?? 0))} />
+                <Stat label={F().outcome.down} value={pp((f.p[0] ?? 0) - (an.pCore[0] ?? 0))} />
+              </div>
+              <p className="mt-1 text-[11px] text-muted">{F().analysisDeltaNote}</p>
+            </div>
+          )}
+          <div>
+            <h3 className="mb-1.5 text-[12px] font-semibold text-muted">{F().analysisQuality}</h3>
+            {ms?.decision === "multi_source" && ms.combined ? (
+              <>
+                <p>{F().analysisQualityCombined(dec(ms.combined.gain, 4), ms.combined.pAdj === null ? "—" : dec(ms.combined.pAdj, 3))}</p>
+                <p className="mt-0.5 text-muted">
+                  {F().analysisDirection}: {share(ms.combined.directionalAccuracy)} / {share(ms.combined.baseDirectionalAccuracy)} (n = {ms.combined.n})
+                </p>
+              </>
+            ) : (
+              <p className="text-muted">{F().analysisQualityNone}</p>
+            )}
+          </div>
+        </div>
       )}
     </section>
   );

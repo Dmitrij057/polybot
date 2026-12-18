@@ -18,7 +18,7 @@ const execFileAsync = promisify(execFile);
 export type DataFileName = "state" | "signals" | "leaderboard" | "wallets" | "performance";
 export const DATA_FILES: readonly DataFileName[] = ["state", "signals", "leaderboard", "wallets", "performance"];
 /** Files of the crypto module: separate from the Polymarket files, never overwrite them. */
-export type CryptoDataFileName = "crypto-state" | "crypto-signals" | "crypto-wallets" | "crypto-forecasts" | "crypto-context";
+export type CryptoDataFileName = "crypto-state" | "crypto-signals" | "crypto-wallets" | "crypto-forecasts" | "crypto-context" | "crypto-ext-live";
 export type StorageKey = DataFileName | CryptoDataFileName;
 
 export interface LoadResult<T> {

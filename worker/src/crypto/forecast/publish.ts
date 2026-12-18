@@ -1,6 +1,8 @@
 import path from "node:path";
 import { atomicWriteJson } from "../../storage.js";
 import type { ContextFile, ModuleId } from "./context.js";
+import type { ExperimentsFile } from "./experiment-report.js";
+import { EXT_VERSION } from "./ext/layers.js";
 import { HORIZON_IDS } from "./horizons.js";
 import { ENGINE_VERSION, modelKey, type ModelsFile } from "./model-file.js";
 import type { AssetForecastView } from "./runner.js";
@@ -24,13 +26,15 @@ export const FORECAST_LIMITATIONS = [
   "Это аналитика, а не торговая рекомендация. Исторические результаты не гарантируют будущих.",
 ];
 
-export function moduleInfo(ctx: ContextFile, now: number): ModuleInfo[] {
+export function moduleInfo(ctx: ContextFile, now: number, models: ModelsFile | null = null): ModuleInfo[] {
+  const deployed = new Set(Object.values(models?.models ?? {}).flatMap((m) => (m.ext && m.ext.extVersion === EXT_VERSION ? m.ext.layers : [])));
+  const inModel = (id: ModuleId) => (id === "derivatives" || id === "orderflow" || id === "macro" || id === "onchain" ? deployed.has(id) : false);
   const st = (id: ModuleId): ModuleInfo => {
     const s = ctx.status[id];
     const ttlStale = 3 * 60 * 60_000;
     return {
       id,
-      inModel: false,
+      inModel: inModel(id),
       status: !s?.updatedAt ? (s?.error ? "error" : "never") : s.error ? "error" : now - s.updatedAt > ttlStale ? "stale" : "ok",
       updatedAt: s?.updatedAt ?? null,
       error: s?.error ?? null,
@@ -47,14 +51,46 @@ export function moduleInfo(ctx: ContextFile, now: number): ModuleInfo[] {
   ];
 }
 
-export async function writeForecastPublic(dir: string, input: { views: AssetForecastView[]; forecasts: ForecastsFile; context: ContextFile; models: ModelsFile | null; now: number }): Promise<void> {
+/** Per asset × horizon: what the multi-source experiments found (only verified numbers, compact). */
+export function multiSourceQuality(exp: ExperimentsFile | null, asset: string, horizon: string) {
+  const p = exp?.pairs.find((x) => x.asset === asset && x.horizon === horizon);
+  if (!p) return null;
+  return {
+    decision: p.decision,
+    reason: p.decisionReason,
+    layers: p.layers.map((l) => ({
+      id: l.layer,
+      status: l.status,
+      deployable: l.deployable,
+      selected: p.combined?.selected.includes(l.layer) ?? false,
+      verdict: l.status !== "ok" ? "no_data" : l.test && l.test.pAdj !== undefined && l.test.pAdj < 0.05 && l.test.gain > 0 ? "improves" : l.test && l.test.worseP < 0.05 ? "worsens" : "no_effect",
+      testGain: l.test?.gain ?? null,
+      pAdj: l.test?.pAdj ?? null,
+      reason: l.reason ?? l.screen?.reason ?? null,
+    })),
+    combined: p.combined?.vsProduction
+      ? {
+          layers: p.combined.selected,
+          n: p.combined.vsProduction.n,
+          gain: p.combined.vsProduction.gain,
+          pAdj: p.combined.vsProduction.pAdj ?? null,
+          directionalAccuracy: p.combined.vsProduction.dirAcc,
+          baseDirectionalAccuracy: p.combined.vsProduction.refDirAcc,
+        }
+      : null,
+  };
+}
+
+export async function writeForecastPublic(dir: string, input: { views: AssetForecastView[]; forecasts: ForecastsFile; context: ContextFile; models: ModelsFile | null; now: number; experiments?: ExperimentsFile | null }): Promise<void> {
   const { views, forecasts, context, models, now } = input;
+  const experiments = input.experiments ?? null;
   const quality = (asset: string, horizon: (typeof HORIZON_IDS)[number]) => {
     const m = models?.models[modelKey(asset, horizon)];
     const live = forecasts.stats[seriesKey(asset, horizon)];
     return {
       backtest: m?.oos ? { n: m.oos.model.n, directionalAccuracy: m.oos.model.directionalAccuracy, logLossGain: m.oos.logLossGain, pValue: m.oos.pValue, rangeCoverage: m.oos.model.rangeCoverage } : null,
       live: live ? { n: live.all.n, directionalAccuracy: live.all.dirN ? live.all.dirHits / live.all.dirN : null, directionalN: live.all.dirN, rangeCoverage: live.all.n ? live.all.covered / live.all.n : null } : null,
+      multiSource: multiSourceQuality(experiments, asset, horizon),
     };
   };
   await atomicWriteJson(path.join(dir, "crypto-forecast.json"), {
@@ -71,7 +107,8 @@ export async function writeForecastPublic(dir: string, input: { views: AssetFore
       news: context.news,
       historyHours: new Set(context.history.map((h) => h.t)).size,
     },
-    modules: moduleInfo(context, now),
+    modules: moduleInfo(context, now, models),
+    experiments: experiments ? { generatedAt: experiments.generatedAt, accepted: experiments.pairs.filter((p) => p.decision === "multi_source").map((p) => `${p.asset}:${p.horizon}`) } : null,
     limitations: FORECAST_LIMITATIONS,
   });
   const assets = [...new Set(views.map((v) => v.asset))];

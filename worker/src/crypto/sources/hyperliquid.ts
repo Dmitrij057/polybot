@@ -47,6 +47,7 @@ export function parseFill(r: unknown): PerpFill | null {
     fee: toNumber(r.fee) ?? 0,
     oid: toNumber(r.oid) ?? 0,
     tid: toNumber(r.tid) ?? 0,
+    ...(typeof r.crossed === "boolean" ? { crossed: r.crossed } : {}),
   };
 }
 
@@ -123,6 +124,18 @@ export class HyperliquidClient {
 
   async portfolio(user: string): Promise<Portfolio> {
     return parsePortfolio(await this.info({ type: "portfolio", user }));
+  }
+
+  /** Deposits, withdrawals and transfers (not trading PnL). */
+  async ledgerUpdates(user: string, startTime: number): Promise<unknown[]> {
+    const raw = await this.info({ type: "userNonFundingLedgerUpdates", user, startTime });
+    return Array.isArray(raw) ? raw : [];
+  }
+
+  /** Funding paid / received on perpetual positions. */
+  async fundingPayments(user: string, startTime: number): Promise<unknown[]> {
+    const raw = await this.info({ type: "userFunding", user, startTime });
+    return Array.isArray(raw) ? raw : [];
   }
 
   /**

@@ -19,6 +19,8 @@ export interface Candle {
   quoteVolume: number | null;
   /** Taker buy base volume (Binance only). */
   takerBuyVolume: number | null;
+  /** Number of trades in the candle (Binance only). */
+  trades?: number | null;
 }
 
 export interface FundingPoint {
@@ -184,6 +186,8 @@ export interface PerpFill {
   fee: number;
   oid: number;
   tid: number;
+  /** true = taker (crossed the spread), false = maker; undefined when not reported. */
+  crossed?: boolean;
 }
 
 export interface PerpPosition {
@@ -245,7 +249,7 @@ export interface TraderStats {
 export type QualificationStatus = "SMART_MONEY" | "NOT_QUALIFIED" | "INSUFFICIENT_HISTORY" | "NO_DATA";
 
 export interface CriterionCheck {
-  code: "closedTrades" | "fillCoverageDays" | "historyDays" | "months" | "realizedPnl" | "profitFactor" | "maxDrawdown" | "positiveMonths";
+  code: "closedTrades" | "fillCoverageDays" | "historyDays" | "months" | "realizedPnl" | "profitFactor" | "maxDrawdown" | "positiveMonths" | "netTradingPnl" | "role";
   kind: "sample" | "performance";
   ok: boolean;
   value: number | null;
@@ -300,6 +304,21 @@ export interface WalletRecord {
   patterns: TradingPattern[];
   patternsUpdatedAt: number | null;
   error: string | null;
+  /** Trading-only performance (PnL without deposits/withdrawals, fees and funding separated). */
+  performance?: WalletPerformance | null;
+  /** Market-maker / technical-account screen. */
+  role?: { role: "trader" | "market_maker" | "unknown"; reasons: string[] } | null;
+}
+
+export interface WalletPerformance {
+  realizedPnl: number;
+  fees: number;
+  funding: number;
+  unrealizedPnl: number | null;
+  netTradingPnl: number;
+  deposits: number;
+  withdrawals: number;
+  tradingDrawdown: number | null;
 }
 
 export type ConsensusSide = "LONG" | "SHORT";

@@ -4,9 +4,12 @@ export type HorizonId = "5m" | "15m" | "1h" | "4h" | "24h" | "7d";
 export type Regime = "trend_up" | "trend_down" | "range" | "high_vol";
 export type Probs = [number, number, number];
 
+export type LayerId = "derivatives" | "orderflow" | "smartmoney" | "onchain" | "macro" | "derivatives_rt";
+
 export interface FactorContribution {
   id: string;
-  group: "structure" | "flow" | "cross" | "time";
+  /** Base feature group or the additional layer of the feature. */
+  group: "structure" | "flow" | "cross" | "time" | LayerId;
   value: number;
   contribution: number;
 }
@@ -31,10 +34,39 @@ export interface HorizonForecast {
   onTime: boolean;
   nextIssueAt: number;
   modelTrainedAt: string | null;
+  /** How p was obtained (absent in files written before the multi-source stage). */
+  analysis?: ForecastAnalysis;
   quality: {
     backtest: { n: number; directionalAccuracy: number | null; logLossGain: number; pValue: number; rangeCoverage: number } | null;
     live: { n: number; directionalAccuracy: number | null; directionalN: number; rangeCoverage: number | null } | null;
+    multiSource?: MultiSourceQuality | null;
   };
+}
+
+export type ModuleUse = "used" | "not_selected" | "missing_data" | "research_only" | "no_data";
+
+export interface ForecastAnalysis {
+  engine: "model" | "baseline" | "multi_source";
+  layers: LayerId[];
+  modules: Array<{ id: "structure" | LayerId; use: ModuleUse; reason: string | null }>;
+  pCore: Probs | null;
+  missing: string[];
+}
+
+export interface MultiSourceQuality {
+  decision: "multi_source" | "unchanged";
+  reason: string;
+  layers: Array<{
+    id: LayerId;
+    status: string;
+    deployable: boolean;
+    selected: boolean;
+    verdict: "improves" | "worsens" | "no_effect" | "no_data";
+    testGain: number | null;
+    pAdj: number | null;
+    reason: string | null;
+  }>;
+  combined: { layers: LayerId[]; n: number; gain: number; pAdj: number | null; directionalAccuracy: number | null; baseDirectionalAccuracy: number | null } | null;
 }
 
 export interface MarketStructure {

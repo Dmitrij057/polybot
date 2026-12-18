@@ -27,6 +27,8 @@ export interface Sample {
   sigmaH: number;
   regime: Regime;
   price: number;
+  /** Index of the origin bar in the input bars (used by the additional layers). */
+  i?: number;
 }
 
 export interface DatasetInput {
@@ -63,7 +65,7 @@ export function buildDataset(input: DatasetInput): { ids: string[]; samples: Sam
     if (!regime) continue;
     const sigmaH = (ctx.stats.sigma[i] as number) * Math.sqrt(spec.steps);
     const r = Math.log((bars[j] as Bar).c / b.c);
-    samples.push({ t: b.t + tfMs, x, y: classify(r / sigmaH), r, sigmaH, regime, price: b.c });
+    samples.push({ t: b.t + tfMs, x, y: classify(r / sigmaH), r, sigmaH, regime, price: b.c, i });
   }
   return { ids, samples };
 }

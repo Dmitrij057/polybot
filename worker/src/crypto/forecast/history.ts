@@ -34,9 +34,9 @@ export async function fetchKlineHistory(
   return cleanBars(out);
 }
 
-type Row = [number, number, number, number, number, number, number | null];
-const toRow = (b: Bar): Row => [b.t, b.o, b.h, b.l, b.c, b.v, Number.isFinite(b.tb) ? b.tb : null];
-const fromRow = (r: Row): Bar => ({ t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5], tb: r[6] ?? Number.NaN });
+type Row = [number, number, number, number, number, number, number | null, (number | null)?];
+const toRow = (b: Bar): Row => [b.t, b.o, b.h, b.l, b.c, b.v, Number.isFinite(b.tb) ? b.tb : null, b.n !== undefined && Number.isFinite(b.n) ? b.n : null];
+const fromRow = (r: Row): Bar => ({ t: r[0], o: r[1], h: r[2], l: r[3], c: r[4], v: r[5], tb: r[6] ?? Number.NaN, n: r[7] ?? Number.NaN });
 
 /** Cached variant: reuses `<dir>/<asset>-<interval>.json` and fetches only what is missing. */
 export async function loadKlineHistory(
@@ -49,7 +49,7 @@ export async function loadKlineHistory(
   cacheDir: string | null,
 ): Promise<Bar[]> {
   const tf = TF_MS[interval];
-  const file = cacheDir ? path.join(cacheDir, `${asset}-${interval}.json`) : null;
+  const file = cacheDir ? path.join(cacheDir, `${asset}-${interval}-v2.json`) : null;
   let cached: Bar[] = [];
   let cachedFrom = Infinity;
   if (file && existsSync(file)) {

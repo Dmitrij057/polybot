@@ -11,7 +11,8 @@
     "test": "vitest run",
     "crypto": "node dist/crypto/cli.js",
     "crypto:probe": "node dist/crypto/probe.js",
-    "crypto:train": "node dist/crypto/forecast/train-cli.js"
+    "crypto:train": "node dist/crypto/forecast/train-cli.js",
+    "crypto:experiment": "node dist/crypto/forecast/experiment-cli.js"
   },
   "dependencies": {
     "zod": "^4.6.7"
