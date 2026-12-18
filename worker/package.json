@@ -9,7 +9,8 @@
     "start": "node dist/index.js",
     "dry-run": "node dist/index.js --dry-run",
     "test": "vitest run",
-    "crypto": "node dist/crypto/cli.js"
+    "crypto": "node dist/crypto/cli.js",
+    "crypto:probe": "node dist/crypto/probe.js"
   },
   "dependencies": {
     "zod": "^4.6.7"
