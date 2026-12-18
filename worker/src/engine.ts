@@ -7,6 +7,7 @@ import type { MarketDataProvider } from "./polymarket.js";
 import { writePublicData } from "./publish.js";
 import { defaultScoringEngine, type ScoringEngine } from "./scoring.js";
 import { type DataBundle, type DataFileName, loadAll, saveAll, type StorageAdapter } from "./storage.js";
+import { t } from "./i18n/index.js";
 import { handleCommands, polymarketUrl, type NotificationProvider, type TelegramClient } from "./telegram.js";
 import type { BookSnapshot, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
 import { mapLimit } from "./utils/concurrency.js";
@@ -410,7 +411,7 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
   if (errors.length > 0 && deps.notifier && cfg.TELEGRAM_ADMIN_CHAT_ID && !deps.dryRun) {
     const last = state.telegram.adminAlertAt ?? 0;
     if (nowMs - last > 6 * 3600_000) {
-      const ok = await deps.notifier.sendText(cfg.TELEGRAM_ADMIN_CHAT_ID, `⚠️ <b>Worker errors</b>\n${errors.slice(0, 8).map((e) => `• ${e.replace(/[<>&]/g, "")}`).join("\n")}`);
+      const ok = await deps.notifier.sendText(cfg.TELEGRAM_ADMIN_CHAT_ID, `${t.admin.errorsTitle}\n${errors.slice(0, 8).map((e) => `• ${e.replace(/[<>&]/g, "")}`).join("\n")}`);
       if (ok) state.telegram.adminAlertAt = nowMs;
     }
   }

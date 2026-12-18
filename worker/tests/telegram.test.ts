@@ -54,19 +54,21 @@ const sig: Signal = {
 describe("telegram message formatting", () => {
   it("renders all key fields from real values", () => {
     const html = formatSignalMessage(sig);
-    expect(html).toContain("SMART MONEY CONSENSUS");
-    expect(html).toContain("Direction:</b> YES");
-    expect(html).toContain("Entry Price:</b> 0.64");
-    expect(html).toContain("Trade Volume:</b> $12,500");
-    expect(html).toContain("Category: ELITE");
-    expect(html).toContain("Wallet Score: 91/100");
-    expect(html).toContain("Realized PnL: +$245,000");
-    expect(html).toContain("Win Rate: 72%");
-    expect(html).toContain("Closed Markets: 186");
-    expect(html).toContain("Signal Score: 87/100");
-    expect(html).toContain("Consensus: STRONG");
-    expect(html).toContain("Smart Wallets: 3");
-    expect(html).toContain("Combined Volume: $35,700");
+    expect(html).toContain("КОНСЕНСУС УМНЫХ ДЕНЕГ");
+    expect(html).toContain("Исход:</b> YES");
+    expect(html).toContain("Цена входа:</b> 0,64");
+    expect(html).toContain("Объём сделки:</b> $12\u00a0500");
+    expect(html).toContain("Категория: Элитный");
+    expect(html).toContain("Оценка кошелька: 91/100");
+    expect(html).toContain("Реализованный PnL: +$245\u00a0000");
+    expect(html).toContain("Доля выигрышей: 72%");
+    expect(html).toContain("Закрытых рынков: 186");
+    expect(html).toContain("Оценка сигнала: 87/100");
+    expect(html).toContain("Консенсус: сильный");
+    expect(html).toContain("Умных кошельков: 3");
+    expect(html).toContain("Общий объём: $35\u00a0700");
+    expect(html).toContain("Не является инвестиционной рекомендацией");
+    expect(html).not.toMatch(/Direction|Wallet Score|Not investment advice/);
   });
 
   it("escapes HTML in market titles", () => {
@@ -75,9 +77,9 @@ describe("telegram message formatting", () => {
   });
 
   it("formats USD amounts", () => {
-    expect(formatUsd(1_250_000)).toBe("$1.25M");
-    expect(formatUsd(-2500, true)).toBe("-$2,500");
-    expect(formatUsd(245_000, true)).toBe("+$245,000");
+    expect(formatUsd(1_250_000)).toBe("$1,25\u00a0млн");
+    expect(formatUsd(-2500, true)).toBe("-$2\u00a0500");
+    expect(formatUsd(245_000, true)).toBe("+$245\u00a0000");
   });
 
   it("uses url buttons in channels and web_app buttons in private chats", () => {
@@ -138,6 +140,8 @@ describe("telegram delivery", () => {
     expect(handled).toBe(2);
     expect(state.telegram.updateOffset).toBe(13);
     expect(state.telegram.subscribers).toEqual(["5"]);
-    expect(String(calls[2]?.body.text)).toContain("Tracked wallets: 300");
+    expect(String(calls[1]?.body.text)).toContain("Личные уведомления <b>включены</b>");
+    expect(String(calls[2]?.body.text)).toContain("Кошельков в отслеживании: 300");
+    expect(String(calls[2]?.body.text)).toContain("Сигналов за 24 ч: 7");
   });
 });

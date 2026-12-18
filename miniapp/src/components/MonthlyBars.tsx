@@ -1,13 +1,14 @@
+import { t } from "../i18n";
 import { usd } from "../utils/format";
 
 /** Monthly realized PnL as diverging bars (green above zero, red below). */
 export function MonthlyBars({ data }: { data: Array<{ month: string; pnl: number }> }) {
-  if (data.length < 2) return <p className="text-sm text-muted">Not enough closed months to draw a chart.</p>;
+  if (data.length < 2) return <p className="text-sm text-muted">{t.wallet.monthlyEmpty}</p>;
   const max = Math.max(...data.map((d) => Math.abs(d.pnl)), 1);
   const w = 100 / data.length;
   return (
     <figure>
-      <svg viewBox="0 0 100 60" preserveAspectRatio="none" className="h-32 w-full" role="img" aria-label="Monthly realized PnL">
+      <svg viewBox="0 0 100 60" preserveAspectRatio="none" className="h-32 w-full" role="img" aria-label={t.wallet.monthlyAria}>
         <line x1="0" x2="100" y1="30" y2="30" stroke="var(--c-line)" strokeWidth="0.4" />
         {data.map((d, i) => {
           const h = (Math.abs(d.pnl) / max) * 28;

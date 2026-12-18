@@ -3,6 +3,7 @@ import { TabBar, type Tab } from "./components/TabBar";
 import { useAppData } from "./hooks/useAppData";
 import { useBackButton } from "./hooks/useBackButton";
 import { useSettings } from "./hooks/useSettings";
+import { t } from "./i18n";
 import { haptic } from "./services/telegram";
 import { InfoScreen } from "./screens/InfoScreen";
 import { ProfileScreen, type InfoPage } from "./screens/ProfileScreen";
@@ -67,7 +68,7 @@ export default function App() {
       <main className="mx-auto max-w-xl px-4 pb-28 pt-4">
         {stack.length > 0 && (
           <button onClick={pop} className="mb-3 text-[14px] font-medium text-muted [.tg_&]:hidden">
-            ‹ Back
+            {t.nav.back}
           </button>
         )}
         {content}

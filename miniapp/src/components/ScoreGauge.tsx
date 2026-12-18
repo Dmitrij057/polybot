@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 interface Props {
   score: number;
   size?: "sm" | "lg";
@@ -13,7 +15,7 @@ export function ScoreGauge({ score, size = "sm", label }: Props) {
   const tone = score >= 80 ? "bg-accent" : score >= 65 ? "bg-ink" : "bg-muted";
   const h = size === "lg" ? "h-5" : "h-3.5";
   return (
-    <div className="flex items-end gap-2" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(score)} aria-label={label ?? "Score"}>
+    <div className="flex items-end gap-2" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(score)} aria-label={label ?? t.common.score}>
       <span className={`num font-semibold leading-none ${size === "lg" ? "text-2xl" : "text-base"} ${score >= 80 ? "text-accent" : "text-ink"}`}>
         {Math.round(score)}
       </span>

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -8,7 +9,7 @@ export function Empty({ title, children, onRetry }: { title: string; children?: 
       {children && <div className="mx-auto mt-1.5 max-w-sm text-sm text-muted">{children}</div>}
       {onRetry && (
         <button onClick={onRetry} className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-surface px-3 py-1.5 text-sm font-medium">
-          <RefreshCw size={14} aria-hidden /> Reload data
+          <RefreshCw size={14} aria-hidden /> {t.common.reload}
         </button>
       )}
     </div>
@@ -17,7 +18,7 @@ export function Empty({ title, children, onRetry }: { title: string; children?: 
 
 export function Skeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div className="space-y-2" aria-busy="true" aria-label="Loading">
+    <div className="space-y-2" aria-busy="true" aria-label={t.common.loading}>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="h-28 animate-pulse rounded-xl bg-surface motion-reduce:animate-none" />
       ))}
