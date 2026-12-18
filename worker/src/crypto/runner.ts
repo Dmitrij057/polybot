@@ -8,6 +8,7 @@ import { buildMarketSources, fetchAssetData, type MarketSources } from "./market
 import { buildCandidate, isCandidate, reconcileSignals } from "./market-signals.js";
 import { assetOverview, rejectionKey, writeCryptoPublic, type AssetOverview } from "./publish.js";
 import { refreshSmartMoney, type SmartMoneyRunReport } from "./smart-money-runner.js";
+import { runForecast, type ForecastRunReport } from "./forecast/runner.js";
 import { HyperliquidClient } from "./sources/hyperliquid.js";
 import { SourceHealth } from "./sources/source.js";
 import { loadCrypto, loadWatchlist, saveCrypto } from "./storage.js";
@@ -44,6 +45,7 @@ export interface CryptoRunReport {
   errors: string[];
   overview: AssetOverview[];
   consensusEntries: ConsensusEntry[];
+  forecast: ForecastRunReport | null;
 }
 
 /** One crypto pass. Never throws for API problems: errors are reported and stored state is kept. */
@@ -123,6 +125,29 @@ export async function runCrypto(deps: CryptoDeps): Promise<CryptoRunReport> {
   const overview = marketData.map((md) => assetOverview(md, evaluations.filter((e) => e.asset === md.asset), decisions, nowMs));
   for (const md of marketData) errors.push(...md.errors);
 
+  // ---- Forecast engine (independent of signals; its own files) ----
+  let forecast: ForecastRunReport | null = null;
+  if (cfg.CRYPTO_FORECAST_ENABLED) {
+    try {
+      forecast = await runForecast({
+        http: deps.http,
+        storage: deps.storage,
+        dataDir: deps.dataDir,
+        publicDir: deps.publicDir,
+        persist: deps.persist,
+        assets: cfg.CRYPTO_ASSETS,
+        binanceVisionUrl: cfg.BINANCE_VISION_URL,
+        modelsFile: cfg.CRYPTO_MODELS_FILE,
+        context: cfg.CRYPTO_CONTEXT_ENABLED,
+        now: nowMs,
+        deadline: Math.max(deadline, Date.now() + 60_000),
+      });
+      errors.push(...forecast.errors.slice(0, 10));
+    } catch (err) {
+      errors.push(`forecast: ${errorMessage(err)}`);
+    }
+  }
+
   if (deps.persist) {
     await saveCrypto(deps.storage, data);
     if (deps.publicDir) await writeCryptoPublic(deps.publicDir, data, overview, consensus, sourceReport, cfg, nowMs, watch.wallets.length);
@@ -144,5 +169,6 @@ export async function runCrypto(deps: CryptoDeps): Promise<CryptoRunReport> {
     errors,
     overview,
     consensusEntries: consensus,
+    forecast,
   };
 }

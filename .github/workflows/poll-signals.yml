@@ -75,6 +75,8 @@ jobs:
           CRYPTO_FACTOR_WEIGHTS: ${{ vars.CRYPTO_FACTOR_WEIGHTS }}
           CRYPTO_CANDLE_SOURCES: ${{ vars.CRYPTO_CANDLE_SOURCES }}
           CRYPTO_DERIVATIVES_SOURCES: ${{ vars.CRYPTO_DERIVATIVES_SOURCES }}
+          CRYPTO_FORECAST_ENABLED: ${{ vars.CRYPTO_FORECAST_ENABLED }}
+          CRYPTO_CONTEXT_ENABLED: ${{ vars.CRYPTO_CONTEXT_ENABLED }}
         run: npm run start -w worker
 
       # Runs even if the worker failed or timed out: alerts may already have been sent and the

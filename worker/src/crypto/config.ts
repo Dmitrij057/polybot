@@ -63,6 +63,13 @@ const CryptoConfigSchema = z.object({
   /** Hard time budget of one crypto run (GitHub Actions runs every ~5 minutes). */
   CRYPTO_TIME_BUDGET_MS: int(120_000),
 
+  /* ---- Forecast engine ---- */
+  /** Price forecasts for 5m…7d (needs data/crypto-models.json from `npm run crypto:train`). */
+  CRYPTO_FORECAST_ENABLED: bool(true),
+  /** Derivatives / order flow / macro / on-chain / news context modules. */
+  CRYPTO_CONTEXT_ENABLED: bool(true),
+  CRYPTO_MODELS_FILE: str("crypto-models.json"),
+
   /* ---- Market signals ---- */
   CRYPTO_TIMEFRAMES: list("1h,4h"),
   /** Return z-score (vs. the asset's own history of same-length windows). */

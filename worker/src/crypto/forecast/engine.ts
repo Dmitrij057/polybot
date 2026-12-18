@@ -46,6 +46,8 @@ export interface HorizonForecast {
   factors: FactorContribution[] | null;
   /** Issued within the allowed delay after the origin bar closed (only those are validated). */
   onTime: boolean;
+  /** When the next forecast for this horizon is issued (next close of its bar timeframe). */
+  nextIssueAt: number;
   modelTrainedAt: string | null;
 }
 
@@ -76,6 +78,7 @@ const blank = (asset: string, spec: HorizonSpec, status: ForecastStatus, reason:
   regime: null,
   factors: null,
   onTime: false,
+  nextIssueAt: 0,
   modelTrainedAt: null,
   ...extra,
 });
@@ -110,7 +113,7 @@ export function forecastHorizon(input: EngineInput, spec: HorizonSpec): HorizonF
   if (!last) return blank(asset, spec, "insufficient_data", "нет закрытых свечей");
   const tf = TF_MS[spec.bar];
   const origin = last.t + tf;
-  const base = { origin, target: origin + spec.ms, price: last.c };
+  const base = { origin, target: origin + spec.ms, price: last.c, nextIssueAt: origin + tf };
   // A stale origin means the exchange data stopped updating: no forecast from old data.
   if (now - origin > Math.max(spec.ms, tf) + tf) return blank(asset, spec, "insufficient_data", "данные устарели", base);
   const ctx = featureContext(bars, tf, refBars);

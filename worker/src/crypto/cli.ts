@@ -45,7 +45,25 @@ async function main(): Promise<void> {
     publicDir: persist ? path.resolve(repoRoot, process.env.PUBLIC_DATA_DIR || "miniapp/public/data") : null,
     persist,
   });
-  console.log(JSON.stringify({ ...report, httpRequests: http.requestCount }, null, 2));
+  const fc = report.forecast;
+  const forecast = fc && {
+    recorded: fc.recorded,
+    resolved: fc.resolved,
+    expired: fc.expired,
+    contextRefreshed: fc.contextRefreshed,
+    errors: fc.errors,
+    assets: fc.assets.map((a) => ({
+      asset: a.asset,
+      price: a.price,
+      dataQuality: `${a.dataQuality.status}${a.dataQuality.issues.length ? `: ${a.dataQuality.issues.join("; ")}` : ""}`,
+      forecasts: a.forecasts.map((f) =>
+        f.p
+          ? `${f.horizon} ${f.basis} ↓${(f.p[0] * 100).toFixed(1)} →${(f.p[1] * 100).toFixed(1)} ↑${(f.p[2] * 100).toFixed(1)} range ${f.range?.lo.toFixed(2)}…${f.range?.hi.toFixed(2)} ${f.regime}${f.onTime ? "" : " (late)"}`
+          : `${f.horizon} ${f.status}: ${f.statusReason}`,
+      ),
+    })),
+  };
+  console.log(JSON.stringify({ ...report, forecast, httpRequests: http.requestCount }, null, 2));
   if (!persist) log.info("read-only run: nothing was written (use --persist to save)");
 }
 
