@@ -1,3 +1,4 @@
+import { t } from "./i18n/index.js";
 import type { Signal, WorkerState } from "./types.js";
 import { shortAddress } from "./utils/address.js";
 import { sleep } from "./utils/concurrency.js";
@@ -13,19 +14,20 @@ export function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/** Russian decimal formatting: 0.64 → "0,64". */
+const dec = (v: number, digits: number): string => v.toFixed(digits).replace(".", ",");
+/** Russian digit grouping with a non-breaking space: 12500 → "12 500". */
+const int = (v: number): string => Math.round(v).toLocaleString(t.locale);
+
 export function formatUsd(value: number, signed = false): string {
   const abs = Math.abs(value);
-  const body =
-    abs >= 1_000_000 ? `$${(abs / 1_000_000).toFixed(2)}M` : abs >= 10_000 ? `$${Math.round(abs).toLocaleString("en-US")}` : `$${abs.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
+  const body = abs >= 1_000_000 ? `$${dec(abs / 1_000_000, 2)}\u00a0${t.million}` : `$${int(abs)}`;
   if (value < 0) return `-${body}`;
   return signed ? `+${body}` : body;
 }
 
-export const formatPct = (v: number | null, digits = 0): string => (v === null ? "n/a" : `${(v * 100).toFixed(digits)}%`);
-export const formatPrice = (v: number | null): string => (v === null ? "n/a" : v.toFixed(2));
-
-const LEVEL_LABEL: Record<string, string> = { NONE: "—", EMERGING: "EMERGING", STRONG: "STRONG", VERY_STRONG: "VERY STRONG" };
-const TIER_LABEL: Record<string, string> = { MODERATE: "Moderate", STRONG: "Strong", VERY_STRONG: "Very Strong" };
+export const formatPct = (v: number | null, digits = 0): string => (v === null ? t.na : `${dec(v * 100, digits)}%`);
+export const formatPrice = (v: number | null): string => (v === null ? t.na : dec(v, 2));
 
 export function walletLabel(name: string | null, address: string): string {
   return name && !/^0x[0-9a-f]{40}$/i.test(name) ? `${name} (${shortAddress(address)})` : shortAddress(address);
@@ -40,42 +42,42 @@ export function polymarketUrl(m: { eventSlug: string | null; slug: string | null
 
 /** HTML message for a signal. Every number comes from API data or deterministic scoring. */
 export function formatSignalMessage(s: Signal): string {
+  const m = t.signal;
   const lines: string[] = [];
-  const header = s.kind === "CONSENSUS" ? "🧠 <b>SMART MONEY CONSENSUS</b>" : "🐋 <b>SMART MONEY ALERT</b>";
-  lines.push(header, "");
-  lines.push(`<b>Market:</b> ${escapeHtml(s.market.question)}`);
-  lines.push(`<b>Category:</b> ${escapeHtml(s.market.category)}`, "");
-  lines.push(`<b>Direction:</b> ${escapeHtml((s.outcome ?? "?").toUpperCase())}`);
-  lines.push(`<b>Entry Price:</b> ${formatPrice(s.entryPrice)}`);
-  lines.push(`<b>Trade Volume:</b> ${formatUsd(s.usd)}`);
+  lines.push(s.kind === "CONSENSUS" ? m.headerConsensus : m.headerTrade, "");
+  lines.push(`<b>${m.market}:</b> ${escapeHtml(s.market.question)}`);
+  lines.push(`<b>${m.category}:</b> ${escapeHtml(t.marketCategory[s.market.category] ?? s.market.category)}`, "");
+  lines.push(`<b>${m.outcome}:</b> ${escapeHtml((s.outcome ?? "?").toUpperCase())}`);
+  lines.push(`<b>${m.entryPrice}:</b> ${formatPrice(s.entryPrice)}`);
+  lines.push(`<b>${m.tradeVolume}:</b> ${formatUsd(s.usd)}`);
   if (s.context.midpoint !== null) {
-    const spread = s.context.spread !== null ? ` · spread ${(s.context.spread * 100).toFixed(1)}¢` : "";
-    lines.push(`<b>Now:</b> ${formatPrice(s.context.midpoint)}${spread}`);
+    const spread = s.context.spread !== null ? ` · ${m.spread} ${dec(s.context.spread * 100, 1)}¢` : "";
+    lines.push(`<b>${m.now}:</b> ${formatPrice(s.context.midpoint)}${spread}`);
   }
-  lines.push("", "<b>WALLET INTELLIGENCE</b>");
-  lines.push(`Wallet: <a href="https://polymarket.com/profile/${s.wallet}">${escapeHtml(walletLabel(s.walletName, s.wallet))}</a>`);
-  lines.push(`Category: ${s.walletCategory}`);
-  lines.push(`Wallet Score: ${Math.round(s.walletScore)}/100`);
-  lines.push(`Realized PnL: ${formatUsd(s.walletStats.realizedPnl, true)}`);
-  lines.push(`Win Rate: ${formatPct(s.walletStats.winRate)}`);
-  lines.push(`Closed Markets: ${s.walletStats.closedMarkets}`);
-  lines.push("", "<b>SIGNAL ANALYSIS</b>");
-  lines.push(`Signal Score: ${Math.round(s.score)}/100 (${TIER_LABEL[s.tier] ?? s.tier})`);
+  lines.push("", m.walletSection);
+  lines.push(`${m.wallet}: <a href="https://polymarket.com/profile/${s.wallet}">${escapeHtml(walletLabel(s.walletName, s.wallet))}</a>`);
+  lines.push(`${m.walletCategory}: ${t.walletCategory[s.walletCategory] ?? s.walletCategory}`);
+  lines.push(`${m.walletScore}: ${Math.round(s.walletScore)}/100`);
+  lines.push(`${m.realizedPnl}: ${formatUsd(s.walletStats.realizedPnl, true)}`);
+  lines.push(`${m.winRate}: ${formatPct(s.walletStats.winRate)}`);
+  lines.push(`${m.closedMarkets}: ${s.walletStats.closedMarkets}`);
+  lines.push("", m.analysisSection);
+  lines.push(`${m.signalScore}: ${Math.round(s.score)}/100 (${t.tier[s.tier] ?? s.tier})`);
   const c = s.consensus;
   if (c && c.level !== "NONE") {
-    lines.push(`Consensus: ${LEVEL_LABEL[c.level]} (${Math.round(c.score)}/100)`);
-    lines.push(`Smart Wallets: ${c.uniqueWallets}`);
-    lines.push(`Combined Volume: ${formatUsd(c.combinedUsd)}`);
-    if (c.opposing.uniqueWallets > 0) lines.push(`Opposing Wallets: ${c.opposing.uniqueWallets} (${formatUsd(c.opposing.combinedUsd)})`);
+    lines.push(`${m.consensus}: ${t.consensusLevel[c.level]} (${Math.round(c.score)}/100)`);
+    lines.push(`${m.smartWallets}: ${c.uniqueWallets}`);
+    lines.push(`${m.combinedVolume}: ${formatUsd(c.combinedUsd)}`);
+    if (c.opposing.uniqueWallets > 0) lines.push(`${m.opposing}: ${m.opposingValue(c.opposing.uniqueWallets, formatUsd(c.opposing.combinedUsd))}`);
     if (s.kind === "CONSENSUS") {
       for (const p of c.participants.slice(0, 5)) {
-        lines.push(`• ${escapeHtml(walletLabel(p.name, p.wallet))} — ${formatUsd(p.usd)} @ ${formatPrice(p.avgPrice)} [${p.category}]`);
+        lines.push(`• ${escapeHtml(walletLabel(p.name, p.wallet))} — ${formatUsd(p.usd)} ${m.at} ${formatPrice(p.avgPrice)} [${t.walletCategory[p.category] ?? p.category}]`);
       }
     }
   } else {
-    lines.push("Consensus: none");
+    lines.push(m.consensusNone);
   }
-  lines.push("", "<i>Signal-only analytics. Not investment advice.</i>");
+  lines.push("", m.footer);
   return lines.join("\n");
 }
 
@@ -86,10 +88,10 @@ export interface InlineButton {
 }
 
 export function signalButtons(s: Signal, miniAppUrl: string, forChannel: boolean): InlineButton[][] {
-  const row: InlineButton[] = [{ text: "Open on Polymarket", url: s.market.url }];
+  const row: InlineButton[] = [{ text: t.buttons.polymarket, url: s.market.url }];
   if (miniAppUrl) {
     // web_app buttons are only allowed in private chats; channels get a plain link.
-    row.push(forChannel || miniAppUrl.startsWith("https://t.me/") ? { text: "Open Mini App", url: miniAppUrl } : { text: "Open Mini App", web_app: { url: miniAppUrl } });
+    row.push(forChannel || miniAppUrl.startsWith("https://t.me/") ? { text: t.buttons.miniApp, url: miniAppUrl } : { text: t.buttons.miniApp, web_app: { url: miniAppUrl } });
   }
   return [row];
 }
@@ -235,32 +237,23 @@ export interface StatusInfo {
 }
 
 export function helpText(miniAppConfigured: boolean): string {
-  return [
-    "<b>Polymarket Smart Money Signals</b>",
-    "",
-    "The bot follows profitable Polymarket wallets and posts high-quality trades and multi-wallet consensus.",
-    "",
-    "/start — subscribe / open the app",
-    "/status — engine status",
-    "/help — this help",
-    "/stop — stop personal notifications",
-    "",
-    miniAppConfigured ? "Use the button below to open the Mini App." : "",
-    "<i>Signal-only analytics based on public data. Not investment advice.</i>",
-  ]
+  return t
+    .help(miniAppConfigured)
     .filter((l, i, arr) => !(l === "" && arr[i - 1] === ""))
     .join("\n");
 }
 
 export function statusText(s: StatusInfo): string {
-  const last = s.lastSuccessAt ? new Date(s.lastSuccessAt).toISOString().replace("T", " ").slice(0, 16) + " UTC" : "never";
+  const iso = s.lastSuccessAt ? new Date(s.lastSuccessAt).toISOString() : null;
+  // 18.12.2026 07:58 UTC
+  const last = iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)} ${iso.slice(11, 16)} UTC` : null;
   return [
-    "<b>Engine status</b>",
-    `Baseline: ${s.baselineCompleted ? "done" : "pending"}`,
-    `Last successful run: ${last}`,
-    `Tracked wallets: ${s.trackedWallets}`,
-    `Qualified smart wallets: ${s.qualifiedWallets}`,
-    `Signals (24h): ${s.signals24h}`,
+    t.status.title,
+    t.status.baseline(s.baselineCompleted),
+    t.status.lastSuccess(last),
+    t.status.tracked(s.trackedWallets),
+    t.status.qualified(s.qualifiedWallets),
+    t.status.signals24h(s.signals24h),
   ].join("\n");
 }
 
@@ -279,18 +272,18 @@ export async function handleCommands(
     if (!msg?.text || msg.chat.type !== "private") continue;
     const chatId = String(msg.chat.id);
     const command = msg.text.trim().split(/\s+/)[0]?.split("@")[0]?.toLowerCase();
-    const appButton = opts.miniAppUrl ? [[{ text: "Open Mini App", ...(opts.miniAppUrl.startsWith("https://t.me/") ? { url: opts.miniAppUrl } : { web_app: { url: opts.miniAppUrl } }) }]] : undefined;
+    const appButton = opts.miniAppUrl ? [[{ text: t.buttons.miniApp, ...(opts.miniAppUrl.startsWith("https://t.me/") ? { url: opts.miniAppUrl } : { web_app: { url: opts.miniAppUrl } }) }]] : undefined;
     if (command === "/start") {
       let extra = "";
       if (opts.allowSubscribers) {
         if (!state.telegram.subscribers.includes(chatId)) state.telegram.subscribers.push(chatId);
-        extra = "\n\nPersonal notifications are <b>on</b>. Send /stop to turn them off.";
+        extra = t.startSubscribed;
       }
       await notifier.sendText(chatId, helpText(Boolean(opts.miniAppUrl)) + extra, appButton);
       handled++;
     } else if (command === "/stop") {
       state.telegram.subscribers = state.telegram.subscribers.filter((c) => c !== chatId);
-      await notifier.sendText(chatId, "Personal notifications are off. Send /start to turn them back on.");
+      await notifier.sendText(chatId, t.stopped);
       handled++;
     } else if (command === "/help") {
       await notifier.sendText(chatId, helpText(Boolean(opts.miniAppUrl)), appButton);

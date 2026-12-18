@@ -1,6 +1,7 @@
 import { Users } from "lucide-react";
 import type { Signal } from "../types";
-import { ago, LEVEL_LABEL, usd, walletName } from "../utils/format";
+import { t } from "../i18n";
+import { ago, marketCategory, usd, walletName } from "../utils/format";
 import { CategoryBadge } from "./CategoryBadge";
 import { Direction } from "./Direction";
 import { ScoreGauge } from "./ScoreGauge";
@@ -18,10 +19,10 @@ export function SignalCard({ signal: s, onOpenWallet, onOpen }: Props) {
       <button onClick={() => onOpen(s)} className="block w-full text-left">
         <div className="flex items-start justify-between gap-3">
           <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug">{s.market.question}</h3>
-          <ScoreGauge score={s.score} label="Signal score" />
+          <ScoreGauge score={s.score} label={t.card.signalScore} />
         </div>
         <div className="mt-1 text-[12px] text-muted">
-          {s.market.category} · {ago(s.tradeTimestamp)}
+          {marketCategory(s.market.category)} · {ago(s.tradeTimestamp)}
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
           <Direction outcome={s.outcome} price={s.entryPrice} />
@@ -29,7 +30,7 @@ export function SignalCard({ signal: s, onOpenWallet, onOpen }: Props) {
           {c && (
             <span className="inline-flex items-center gap-1 text-[13px] font-medium text-accent">
               <Users size={14} aria-hidden />
-              {c.uniqueWallets} wallets · {LEVEL_LABEL[c.level]}
+              {t.card.wallets(c.uniqueWallets)} · {t.consensusLevel[c.level]}
             </span>
           )}
         </div>
@@ -39,7 +40,7 @@ export function SignalCard({ signal: s, onOpenWallet, onOpen }: Props) {
           <CategoryBadge category={s.walletCategory} />
           <span className="truncate text-[13px] font-medium">{walletName(s.walletName, s.wallet)}</span>
         </button>
-        <span className="num shrink-0 text-[12px] text-muted">wallet {Math.round(s.walletScore)}</span>
+        <span className="num shrink-0 text-[12px] text-muted">{t.card.walletScore(Math.round(s.walletScore))}</span>
       </div>
     </article>
   );

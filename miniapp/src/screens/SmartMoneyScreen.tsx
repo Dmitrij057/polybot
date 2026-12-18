@@ -4,14 +4,10 @@ import { CategoryBadge } from "../components/CategoryBadge";
 import { Chips } from "../components/Chips";
 import { Empty, Skeleton } from "../components/States";
 import type { AppData, Period } from "../types";
+import { t } from "../i18n";
 import { pct, usd, walletName } from "../utils/format";
 
-const PERIODS = [
-  { value: "30d", label: "30 days" },
-  { value: "90d", label: "90 days" },
-  { value: "365d", label: "365 days" },
-  { value: "all", label: "All time" },
-] as const;
+const PERIODS: ReadonlyArray<{ value: Period; label: string }> = (["30d", "90d", "365d", "all"] as const).map((value) => ({ value, label: t.smartMoney.periods[value] ?? value }));
 
 interface Props {
   data: AppData;
@@ -35,9 +31,9 @@ export function SmartMoneyScreen({ data, loading, favorites, onOpenWallet }: Pro
     <div className="space-y-3">
       <header className="flex items-end justify-between">
         <div>
-          <h1 className="text-[22px] font-semibold leading-tight">Smart Money</h1>
+          <h1 className="text-[22px] font-semibold leading-tight">{t.smartMoney.title}</h1>
           <p className="text-[12px] text-muted">
-            {data.status ? `${data.status.qualifiedWallets} qualified of ${data.status.trackedWallets} tracked wallets` : "Ranked by wallet score"}
+            {data.status ? t.smartMoney.subtitle(data.status.qualifiedWallets, data.status.trackedWallets) : t.smartMoney.subtitleFallback}
           </p>
         </div>
         <button
@@ -45,25 +41,25 @@ export function SmartMoneyScreen({ data, loading, favorites, onOpenWallet }: Pro
           aria-pressed={favOnly}
           className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium ${favOnly ? "bg-accent text-accent-ink" : "bg-surface"}`}
         >
-          <Star size={15} aria-hidden fill={favOnly ? "currentColor" : "none"} /> Favorites
+          <Star size={15} aria-hidden fill={favOnly ? "currentColor" : "none"} /> {t.smartMoney.favorites}
         </button>
       </header>
-      <Chips label="Period" options={PERIODS} value={period} onChange={setPeriod} />
+      <Chips label={t.smartMoney.periodLabel} options={PERIODS} value={period} onChange={setPeriod} />
 
       {loading && data.wallets.length === 0 ? (
         <Skeleton rows={6} />
       ) : rows.length === 0 ? (
-        <Empty title={favOnly ? "No favorite wallets yet" : "No wallets scored yet"}>
-          {favOnly ? "Open a wallet and tap Add to favorites." : "The worker scores wallets gradually after the first runs."}
+        <Empty title={favOnly ? t.smartMoney.emptyFavoritesTitle : t.smartMoney.emptyTitle}>
+          {favOnly ? t.smartMoney.emptyFavoritesText : t.smartMoney.emptyText}
         </Empty>
       ) : (
         <ol className="overflow-hidden rounded-xl bg-surface">
           <li className="grid grid-cols-[2rem_1fr_4.5rem_3.5rem_2.5rem] gap-2 border-b border-line px-3 py-2 text-[11px] text-muted" aria-hidden>
             <span>#</span>
-            <span>Wallet</span>
-            <span className="text-right">PnL</span>
-            <span className="text-right">Win</span>
-            <span className="text-right">Score</span>
+            <span>{t.smartMoney.colWallet}</span>
+            <span className="text-right">{t.smartMoney.colPnl}</span>
+            <span className="text-right">{t.smartMoney.colWin}</span>
+            <span className="text-right">{t.smartMoney.colScore}</span>
           </li>
           {rows.map((w, i) => {
             const p = w.periods[period];
@@ -74,11 +70,11 @@ export function SmartMoneyScreen({ data, loading, favorites, onOpenWallet }: Pro
                   <span className="min-w-0">
                     <span className="flex items-center gap-1.5">
                       <span className="truncate text-[14px] font-medium">{walletName(w.name, w.address)}</span>
-                      {favorites.includes(w.address) && <Star size={12} className="shrink-0 text-accent" fill="currentColor" aria-label="Favorite" />}
+                      {favorites.includes(w.address) && <Star size={12} className="shrink-0 text-accent" fill="currentColor" aria-label={t.common.favorite} />}
                     </span>
                     <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted">
                       <CategoryBadge category={w.category} />
-                      <span className="num whitespace-nowrap">{p.closedMarkets} closed{p.limited ? "*" : ""}</span>
+                      <span className="num whitespace-nowrap">{t.smartMoney.closed(p.closedMarkets)}{p.limited ? "*" : ""}</span>
                     </span>
                   </span>
                   <span className={`num text-right text-[13px] font-semibold ${p.realizedPnl >= 0 ? "text-yes" : "text-no"}`}>{usd(p.realizedPnl, true)}</span>
@@ -90,7 +86,7 @@ export function SmartMoneyScreen({ data, loading, favorites, onOpenWallet }: Pro
           })}
         </ol>
       )}
-      <p className="text-[11px] text-muted">PnL and win rate are realized results from closed markets. * history for this period may be incomplete.</p>
+      <p className="text-[11px] text-muted">{t.smartMoney.footnote}</p>
     </div>
   );
 }

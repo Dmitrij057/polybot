@@ -1,5 +1,5 @@
 import type { WalletCategory } from "../types";
-import { CATEGORY_LABEL } from "../utils/format";
+import { t } from "../i18n";
 
 const STYLE: Record<WalletCategory, string> = {
   ELITE: "bg-accent text-accent-ink",
@@ -9,5 +9,5 @@ const STYLE: Record<WalletCategory, string> = {
 };
 
 export function CategoryBadge({ category }: { category: WalletCategory }) {
-  return <span className={`inline-block rounded px-1.5 py-px text-[11px] font-semibold ${STYLE[category]}`}>{CATEGORY_LABEL[category]}</span>;
+  return <span className={`inline-block rounded px-1.5 py-px text-[11px] font-semibold ${STYLE[category]}`}>{t.walletCategory[category]}</span>;
 }
