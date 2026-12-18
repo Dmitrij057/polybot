@@ -130,8 +130,16 @@ async function main(): Promise<void> {
     if (argv.includes("--write")) {
       writeFileSync(path.join(dataDir, "crypto-experiments.json"), `${JSON.stringify(summary, null, 1)}\n`);
       writeFileSync(path.resolve(repoRoot, "docs/crypto-forecast/multi-source-backtest.md"), report);
-      if (updated) writeFileSync(path.join(dataDir, "crypto-models.json"), `${JSON.stringify(updated, null, 1)}\n`);
-      log.info("written data/crypto-experiments.json, docs/crypto-forecast/multi-source-backtest.md" + (updated ? ", data/crypto-models.json (ext)" : ""));
+      // The models file changes only when an ext block is added or removed; base models are never altered.
+      const modelsPath = path.join(dataDir, "crypto-models.json");
+      const next = updated ? `${JSON.stringify(updated, null, 1)}\n` : null;
+      const changed = next !== null && (!existsSync(modelsPath) || readFileSync(modelsPath, "utf8") !== next);
+      if (changed) writeFileSync(modelsPath, next);
+      const accepted = summary.pairs.filter((p) => p.decision === "multi_source").map((p) => `${p.asset} ${p.horizon}`);
+      log.info(
+        `written data/crypto-experiments.json, docs/crypto-forecast/multi-source-backtest.md; accepted: ${accepted.join(", ") || "none"}; ` +
+          (changed ? "data/crypto-models.json updated (ext blocks)" : "data/crypto-models.json unchanged"),
+      );
     } else {
       console.log(report);
     }

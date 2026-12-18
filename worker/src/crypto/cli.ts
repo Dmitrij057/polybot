@@ -2,7 +2,10 @@
 /**
  * Stand-alone crypto run: `npm run crypto -w worker -- [flags]`.
  *   (default)          read-only check against the live APIs: prints a report, writes nothing
- *   --persist          write data/crypto-*.json and the Mini App public files
+ *   --persist          write data/crypto-*.json and the Mini App public files (miniapp/public/data/crypto-*.json)
+ *   --accumulate       history only: write data/crypto-*.json (incl. the monthly snapshot archive), never the
+ *                      Mini App public files — collecting history this way publishes nothing and does not turn
+ *                      Crypto on (production runs only through the workflow with CRYPTO_ENABLED=true)
  *   --wallet 0x…       add an address to the watchlist for this run only (repeatable)
  *   --assets BTC,ETH   override CRYPTO_ASSETS
  */
@@ -27,7 +30,8 @@ async function main(): Promise<void> {
   const assets = values("--assets")[0];
   if (assets) env.CRYPTO_ASSETS = assets;
   const cfg = loadCryptoConfig(env);
-  const persist = flag("--persist");
+  const accumulate = flag("--accumulate");
+  const persist = flag("--persist") || accumulate;
   const dataDir = path.resolve(repoRoot, process.env.DATA_DIR || "data");
   const http = new FetchHttpClient({
     timeoutMs: cfg.CRYPTO_HTTP_TIMEOUT_MS,
@@ -42,7 +46,7 @@ async function main(): Promise<void> {
     http,
     storage: new JsonFileStorage(dataDir, { gitRecovery: true }),
     dataDir,
-    publicDir: persist ? path.resolve(repoRoot, process.env.PUBLIC_DATA_DIR || "miniapp/public/data") : null,
+    publicDir: persist && !accumulate ? path.resolve(repoRoot, process.env.PUBLIC_DATA_DIR || "miniapp/public/data") : null,
     persist,
   });
   const fc = report.forecast;
@@ -64,7 +68,8 @@ async function main(): Promise<void> {
     })),
   };
   console.log(JSON.stringify({ ...report, forecast, httpRequests: http.requestCount }, null, 2));
-  if (!persist) log.info("read-only run: nothing was written (use --persist to save)");
+  if (!persist) log.info("read-only run: nothing was written (use --accumulate to collect history, --persist to also write Mini App files)");
+  else if (accumulate) log.info(`history saved to ${dataDir} (crypto-*.json only); Mini App public files were not written`);
 }
 
 main().catch((err: unknown) => {

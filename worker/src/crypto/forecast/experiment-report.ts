@@ -360,6 +360,27 @@ export function renderExperimentReport(s: ExperimentsFile): string {
     "",
   );
 
+  L.push("## Ограничения эксперимента", "");
+  {
+    const singleTests = pairs.reduce((n, p) => n + p.layers.filter((l) => l.test).length, 0);
+    const unavailable = LAYER_IDS.filter((id) => pairs.every((p) => p.layers.find((l) => l.layer === id)?.status !== "ok"));
+    const research = LAYER_IDS.filter((id) => !LAYERS[id].deployable);
+    const small = pairs.filter((p) => (p.baseVsClimatology?.n ?? 0) < 1000).map((p) => `${p.asset} ${p.horizon} (n = ${p.baseVsClimatology?.n ?? 0})`);
+    const short = pairs.flatMap((p) => p.layers.filter((l) => l.sameRows).map((l) => `${LAYERS[l.layer].letter} ${p.asset} ${p.horizon}`));
+    L.push(
+      `* Нет данных для проверки: ${unavailable.length ? unavailable.map((id) => `${LAYERS[id].letter} ${LAYERS[id].title}`).join(", ") : "—"}; такие слои на прогноз не влияют.`,
+      `* Только исследование (Worker не может получить данные вовремя, в production не включается): ${research.map((id) => `${LAYERS[id].letter} ${LAYERS[id].title}`).join(", ") || "—"}.`,
+      `* Малый тестовый период (< 1000 перекрывающихся наблюдений): ${small.join(", ") || "—"} — отсутствие значимости здесь означает «не доказано», а не «эффекта нет».`,
+      `* Слои короче истории A (проверялись дополнительно против A′): ${short.length} проверок${short.length ? ` (${short.slice(0, 12).join(", ")}${short.length > 12 ? ", …" : ""})` : ""}.`,
+      `* Нижняя граница p бутстрэпа — 1/2001 ≈ 0.0005; при ${singleTests} одиночных проверках минимально достижимое p по Холму ≈ ${(singleTests / 2001).toFixed(3)}.`,
+      "* Нет бесплатной истории: ликвидаций, стакана, доминации BTC и общей капитализации (CoinGecko — 365 дней), потоков на биржи, календаря макрособытий; DXY заменён индексом доллара ФРС (DTWEXBGS). Эти данные только накапливаются.",
+      "* Деривативы Binance Futures доступны Worker'у только из архива data.binance.vision с задержкой публикации (~1 сутки): API отвечает HTTP 451 из США.",
+      "* Торговая симуляция упрощена (одна позиция, вход в момент прогноза, выход на горизонте, сумма доходностей без реинвестирования) и не является торговой стратегией.",
+      "* Результаты относятся к рассмотренному периоду; эффекты, найденные только на тесте и не подтверждённые валидацией, требуют проверки на новом периоде.",
+      "",
+    );
+  }
+
   L.push("## Подробности по парам", "");
   for (const p of pairs) {
     L.push(`### ${p.asset} · ${p.horizon}`, "");

@@ -59,7 +59,7 @@ export const forecastRu = {
   } as Record<string, string>,
   analysisUse: {
     used: "участвует",
-    not_selected: "проверен — не улучшил",
+    not_selected: "проверен — не принят",
     missing_data: "нет данных",
     research_only: "только исследование",
     no_data: "нет истории",
