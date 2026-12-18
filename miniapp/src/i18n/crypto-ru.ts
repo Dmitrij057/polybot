@@ -1,3 +1,4 @@
+import { forecastRu } from "./crypto-forecast-ru";
 import { count } from "./plural";
 
 const SIGNALS = ["сигнал", "сигнала", "сигналов"] as const;
@@ -7,8 +8,9 @@ const TRADERS = ["трейдер", "трейдера", "трейдеров"] as 
 /** Russian texts of the Crypto section. Indicator names (BTC, PnL, ROI, Open Interest, Funding Rate) stay as is. */
 export const cryptoRu = {
   title: "Крипто",
-  subtitle: "Рыночные сигналы BTC, ETH, SOL и позиции крупных трейдеров",
-  views: { market: "Рынок", signals: "Сигналы", smart: "Smart Money", history: "История" } as Record<string, string>,
+  subtitle: "Прогнозы и сигналы BTC, ETH, SOL и позиции крупных трейдеров",
+  views: { forecast: "Прогноз", market: "Рынок", signals: "Сигналы", smart: "Smart Money", history: "История" } as Record<string, string>,
+  forecast: forecastRu,
   viewsLabel: "Раздел Crypto",
   updated: (ago: string) => `Данные: ${ago}`,
 

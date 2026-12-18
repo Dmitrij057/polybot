@@ -24,13 +24,17 @@ import type { Signal } from "./types";
 const CryptoScreen = lazy(() => import("./screens/CryptoScreen").then((m) => ({ default: m.CryptoScreen })));
 const CryptoSignalScreen = lazy(() => import("./screens/CryptoSignalScreen").then((m) => ({ default: m.CryptoSignalScreen })));
 const CryptoWalletScreen = lazy(() => import("./screens/CryptoWalletScreen").then((m) => ({ default: m.CryptoWalletScreen })));
+const CryptoForecastScreen = lazy(() => import("./screens/CryptoForecastScreen").then((m) => ({ default: m.CryptoForecastScreen })));
+const CryptoContextScreen = lazy(() => import("./screens/CryptoContextScreen").then((m) => ({ default: m.CryptoContextScreen })));
 
 type Route =
   | { kind: "wallet"; address: string }
   | { kind: "signal"; signal: Signal }
   | { kind: "info"; page: InfoPage }
   | { kind: "cryptoSignal"; id: string }
-  | { kind: "cryptoWallet"; address: string };
+  | { kind: "cryptoWallet"; address: string }
+  | { kind: "cryptoForecast"; asset: string }
+  | { kind: "cryptoContext" };
 
 function routeKey(r: Exclude<Route, { kind: "signal" }>): string {
   switch (r.kind) {
@@ -42,6 +46,10 @@ function routeKey(r: Exclude<Route, { kind: "signal" }>): string {
       return `crypto-signal:${r.id}`;
     case "cryptoWallet":
       return `crypto-wallet:${r.address}`;
+    case "cryptoForecast":
+      return `crypto-forecast:${r.asset}`;
+    case "cryptoContext":
+      return "crypto-context";
   }
 }
 
@@ -61,7 +69,7 @@ export default function App() {
   const { settings, update, favorites, toggleFavorite } = useSettings();
   const [tab, setTab] = useState<Tab>("signals");
   const [stack, setStack] = useState<Route[]>([]);
-  const [cryptoView, setCryptoView] = useState<CryptoView>("market");
+  const [cryptoView, setCryptoView] = useState<CryptoView>("forecast");
   const dark = useDarkScheme();
 
   const push = useCallback((r: Route) => {
@@ -76,7 +84,7 @@ export default function App() {
   const sheetSignal = top?.kind === "signal" ? top.signal : null;
   const base = [...stack].reverse().find((r) => r.kind !== "signal") as Exclude<Route, { kind: "signal" }> | undefined;
   const baseKey = base ? routeKey(base) : `tab:${tab}`;
-  const crypto = useCryptoData(tab === "crypto" || base?.kind === "cryptoSignal" || base?.kind === "cryptoWallet");
+  const crypto = useCryptoData(tab === "crypto" || (base !== undefined && base.kind.startsWith("crypto")));
 
   // Remember scroll per screen: returning to the feed lands where the user left it.
   const scrollMemory = useRef(new Map<string, number>());
@@ -117,6 +125,10 @@ export default function App() {
     content = <CryptoSignalScreen id={base.id} data={crypto.data} />;
   } else if (base?.kind === "cryptoWallet") {
     content = <CryptoWalletScreen address={base.address} data={crypto.data} />;
+  } else if (base?.kind === "cryptoForecast") {
+    content = <CryptoForecastScreen asset={base.asset} data={crypto.data} />;
+  } else if (base?.kind === "cryptoContext") {
+    content = <CryptoContextScreen data={crypto.data} />;
   } else if (tab === "crypto") {
     content = (
       <CryptoScreen
@@ -127,6 +139,8 @@ export default function App() {
         reload={() => void crypto.reload()}
         onOpenSignal={(s) => push({ kind: "cryptoSignal", id: s.id })}
         onOpenWallet={(address) => push({ kind: "cryptoWallet", address })}
+        onOpenForecast={(asset) => push({ kind: "cryptoForecast", asset })}
+        onOpenContext={() => push({ kind: "cryptoContext" })}
       />
     );
   } else if (tab === "signals") {

@@ -3,6 +3,7 @@ import { AlertTriangle, ChevronRight, Users } from "lucide-react";
 import { useMemo } from "react";
 import { AssetCard } from "../components/crypto/AssetCard";
 import { CryptoSignalCard } from "../components/crypto/CryptoSignalCard";
+import { ForecastOverview } from "../components/crypto/ForecastOverview";
 import { DirectionTag, QualificationTag } from "../components/crypto/Tags";
 import { Chips } from "../components/Chips";
 import { reveal } from "../components/GlassCard";
@@ -13,8 +14,8 @@ import type { ConsensusEntry, CryptoData, CryptoSignal, CryptoWallet } from "../
 import { ago, pct, shortAddr, usd } from "../utils/format";
 import { signedPct, sourceName, toSec } from "../utils/cryptoFormat";
 
-export type CryptoView = "market" | "signals" | "smart" | "history";
-const VIEWS: ReadonlyArray<{ value: CryptoView; label: string }> = (["market", "signals", "smart", "history"] as const).map((value) => ({ value, label: t.crypto.views[value] ?? value }));
+export type CryptoView = "forecast" | "market" | "signals" | "smart" | "history";
+const VIEWS: ReadonlyArray<{ value: CryptoView; label: string }> = (["forecast", "market", "signals", "smart", "history"] as const).map((value) => ({ value, label: t.crypto.views[value] ?? value }));
 
 interface Props {
   data: CryptoData;
@@ -24,26 +25,30 @@ interface Props {
   reload: () => void;
   onOpenSignal: (s: CryptoSignal) => void;
   onOpenWallet: (address: string) => void;
+  onOpenForecast: (asset: string) => void;
+  onOpenContext: () => void;
 }
 
 export const walletTitle = (w: Pick<CryptoWallet, "label" | "address">): string => w.label ?? shortAddr(w.address);
 
-export function CryptoScreen({ data, loading, view, onView, reload, onOpenSignal, onOpenWallet }: Props) {
-  const updated = data.market?.generatedAt ?? data.smartMoney?.generatedAt ?? data.signalsUpdatedAt;
+export function CryptoScreen({ data, loading, view, onView, reload, onOpenSignal, onOpenWallet, onOpenForecast, onOpenContext }: Props) {
+  const updated = data.forecast?.generatedAt ?? data.market?.generatedAt ?? data.smartMoney?.generatedAt ?? data.signalsUpdatedAt;
   return (
     <div className="space-y-3.5">
       <header className="px-1 pt-1">
         <h1 className="text-[28px] font-semibold leading-tight tracking-[-0.035em]">{t.crypto.title}</h1>
         <p className="mt-0.5 text-[12.5px] text-muted">{updated ? t.crypto.updated(ago(toSec(updated))) : t.crypto.subtitle}</p>
       </header>
-      <Chips label={t.crypto.viewsLabel} options={VIEWS} value={view} onChange={onView} variant="segmented" />
+      <Chips label={t.crypto.viewsLabel} options={VIEWS} value={view} onChange={onView} />
 
-      {loading && data.market === null && data.signals.length === 0 ? (
+      {loading && data.forecast === null && data.market === null && data.signals.length === 0 ? (
         <Skeleton rows={3} height="h-40" />
       ) : data.disabled ? (
         <Empty title={t.crypto.disabled.title} onRetry={reload}>
           {t.crypto.disabled.text}
         </Empty>
+      ) : view === "forecast" ? (
+        <ForecastOverview file={data.forecast} onOpenAsset={onOpenForecast} onOpenContext={onOpenContext} />
       ) : view === "market" ? (
         <MarketView data={data} />
       ) : view === "signals" ? (

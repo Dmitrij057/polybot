@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { loadCryptoData } from "../services/cryptoData";
 import type { CryptoData } from "../types/crypto";
 
-const EMPTY: CryptoData = { market: null, signals: [], signalsUpdatedAt: null, smartMoney: null, disabled: false };
+const EMPTY: CryptoData = { forecast: null, market: null, signals: [], signalsUpdatedAt: null, smartMoney: null, disabled: false };
 
 /** Crypto files are loaded lazily: only once the Crypto section has been opened. */
 export function useCryptoData(active: boolean) {

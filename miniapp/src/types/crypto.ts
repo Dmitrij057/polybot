@@ -1,3 +1,4 @@
+import type { ForecastFile } from "./crypto-forecast";
 /* Types of the public crypto files written by the worker (miniapp/public/data/crypto-*.json). */
 
 export type FactorId = "PRICE_MOVE" | "VOLUME_SPIKE" | "OI_CHANGE" | "FUNDING_EXTREME" | "TAKER_IMBALANCE";
@@ -212,6 +213,7 @@ export interface CryptoSmartMoneyFile {
 }
 
 export interface CryptoData {
+  forecast: ForecastFile | null;
   market: CryptoMarketFile | null;
   signals: CryptoSignal[];
   signalsUpdatedAt: number | null;
