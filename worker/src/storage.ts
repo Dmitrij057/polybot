@@ -3,6 +3,8 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import type {
+  GlobalBacklogSegment,
+  GlobalFeedStats,
   LeaderboardFile,
   PerformanceFile,
   SignalsFile,
@@ -212,7 +214,8 @@ export function defaultState(): WorkerState {
     baselineAt: null,
     lastRunAt: null,
     lastSuccessAt: null,
-    checkpoints: { globalTradesTs: null, leaderboardAt: null, walletActivity: {} },
+    checkpoints: { globalTradesTs: null, globalBacklog: [], leaderboardAt: null, walletActivity: {} },
+    globalFeedStats: null,
     processedTrades: {},
     sentSignals: {},
     consensusAlerts: {},
@@ -229,6 +232,15 @@ export function defaultState(): WorkerState {
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const numOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 
+const isBacklogSegment = (v: unknown): v is GlobalBacklogSegment =>
+  isObj(v) &&
+  typeof v.cursor === "string" &&
+  v.cursor !== "" &&
+  numOrNull(v.untilTs) !== null &&
+  numOrNull(v.readToTs) !== null &&
+  numOrNull(v.createdAt) !== null &&
+  typeof v.silent === "boolean";
+
 /** Validates state and fills missing fields with defaults (forward compatible). */
 export function validateState(raw: unknown): WorkerState | null {
   if (!isObj(raw) || raw.version !== 1 || typeof raw.baselineCompleted !== "boolean") return null;
@@ -244,9 +256,11 @@ export function validateState(raw: unknown): WorkerState | null {
     lastSuccessAt: numOrNull(raw.lastSuccessAt),
     checkpoints: {
       globalTradesTs: numOrNull(cp.globalTradesTs),
+      globalBacklog: Array.isArray(cp.globalBacklog) ? cp.globalBacklog.filter(isBacklogSegment) : [],
       leaderboardAt: numOrNull(cp.leaderboardAt),
       walletActivity: isObj(cp.walletActivity) ? (cp.walletActivity as Record<string, number>) : {},
     },
+    globalFeedStats: isObj(raw.globalFeedStats) ? (raw.globalFeedStats as unknown as GlobalFeedStats) : null,
     processedTrades: isObj(raw.processedTrades) ? (raw.processedTrades as Record<string, number>) : {},
     sentSignals: isObj(raw.sentSignals) ? (raw.sentSignals as Record<string, number>) : {},
     consensusAlerts: isObj(raw.consensusAlerts) ? (raw.consensusAlerts as WorkerState["consensusAlerts"]) : {},

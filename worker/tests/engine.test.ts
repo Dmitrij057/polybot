@@ -228,7 +228,9 @@ describe("delivery and checkpoint guarantees", () => {
     expect(r1.alertsSent).toBe(0);
     expect(r1.errors.some((e) => e.startsWith("notification"))).toBe(true);
     fail = false;
-    const r2 = await runOnce({ ...deps, now: () => (t + 300) * 1000 });
+    // Next run: the 30 min re-scan overlap alone holds 300 rows (3 pages), so give it room.
+    const deps2 = { ...deps, cfg: testConfig({ MIN_SIGNAL_SCORE: 60, GLOBAL_TRADES_MAX_PAGES: 6 }) };
+    const r2 = await runOnce({ ...deps2, now: () => (t + 300) * 1000 });
     expect(r2.alertsSent).toBe(1);
     expect(sent.map((s) => s.txHash)).toEqual(["0xtg"]);
     await runOnce({ ...deps, now: () => (t + 600) * 1000 });
@@ -271,23 +273,52 @@ describe("delivery and checkpoint guarantees", () => {
     expect(notifier.sent.filter((s) => s.wallet === W.b || s.wallet === W.c).length).toBeLessThanOrEqual(1);
   });
 
-  it("keeps the trade checkpoint when the feed fails mid-pagination, advances it at the page limit", async () => {
+  it("keeps the trade checkpoint when the feed fails mid-pagination", async () => {
     const provider = setupProvider();
-    const { deps, storage } = await baselined(provider, new RecordingNotifier(), { GLOBAL_TRADES_MAX_PAGES: 1 });
+    const { deps, storage } = await baselined(provider, new RecordingNotifier());
     const before = (await loadAll(storage)).data.state.checkpoints.globalTradesTs;
     const t = NOW_SEC + 3600;
-    // More than one page (500 rows) of large trades since the last checkpoint.
-    for (let i = 0; i < 600; i++) provider.globalTrades.push(rawTrade({ wallet: W.noob, size: 10_000, price: 0.5, ts: t - 3000 + i * 4, tx: `0xbulk${i}` }));
+    provider.maxTradesPageSize = 100;
+    for (let i = 0; i < 300; i++) provider.globalTrades.push(rawTrade({ wallet: W.noob, size: 10_000, price: 0.5, ts: t - 3000 + i * 4, tx: `0xbulk${i}` }));
 
     provider.failGlobalTradesFromPage = 1;
-    const deps2 = { ...deps, cfg: testConfig({ MIN_SIGNAL_SCORE: 60, GLOBAL_TRADES_MAX_PAGES: 5 }) };
-    const r1 = await runOnce({ ...deps2, now: () => t * 1000 });
+    const r1 = await runOnce({ ...deps, now: () => t * 1000 });
     expect(r1.errors.some((e) => e.includes("checkpoint kept"))).toBe(true);
-    expect((await loadAll(storage)).data.state.checkpoints.globalTradesTs).toBe(before);
+    const s1 = (await loadAll(storage)).data.state;
+    expect(s1.checkpoints.globalTradesTs).toBe(before);
+    expect(s1.globalFeedStats?.headStop).toBe("error");
+  });
 
-    provider.failGlobalTradesFromPage = null;
-    const r2 = await runOnce({ ...deps, now: () => (t + 60) * 1000 });
-    expect(r2.errors.some((e) => e.includes("page limit reached"))).toBe(true);
-    expect((await loadAll(storage)).data.state.checkpoints.globalTradesTs).toBeGreaterThan(before ?? 0);
+  it("at the page limit saves the unread gap; the next run closes it and alerts a missed trade once", async () => {
+    const provider = setupProvider();
+    const notifier = new RecordingNotifier();
+    const { deps, storage } = await baselined(provider, notifier, { GLOBAL_TRADES_MAX_PAGES: 2 });
+    const t = NOW_SEC + 1200;
+    // A smart-money trade buried under a burst of large trades of an untracked wallet.
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 60_000, price: 0.6, ts: t - 900, tx: "0xburied" }));
+    provider.maxTradesPageSize = 100;
+    for (let i = 0; i < 300; i++) provider.globalTrades.push(rawTrade({ wallet: W.noob, size: 10_000, price: 0.5, ts: t - 600 + i, tx: `0xburst${i}` }));
+
+    const r1 = await runOnce({ ...deps, now: () => t * 1000 });
+    expect(r1.errors.some((e) => e.includes("global trades"))).toBe(false); // nothing lost, only deferred
+    const s1 = (await loadAll(storage)).data.state;
+    expect(s1.checkpoints.globalTradesTs).toBe(t - 600 + 299);
+    expect(s1.checkpoints.globalBacklog).toHaveLength(1);
+    expect(s1.globalFeedStats).toMatchObject({ pages: 2, headStop: "page_limit", backlogSegments: 1 });
+    expect(notifier.sent.some((s) => s.txHash === "0xburied")).toBe(false);
+
+    // Next run: the 30 min re-scan overlap alone holds 300 rows (3 pages), so give it room.
+    const deps2 = { ...deps, cfg: testConfig({ MIN_SIGNAL_SCORE: 60, GLOBAL_TRADES_MAX_PAGES: 6 }) };
+    const r2 = await runOnce({ ...deps2, now: () => (t + 300) * 1000 });
+    expect(r2.errors.some((e) => e.includes("global trades"))).toBe(false);
+    const s2 = (await loadAll(storage)).data.state;
+    expect(s2.checkpoints.globalBacklog).toEqual([]);
+    expect(s2.globalFeedStats).toMatchObject({ backlogSegments: 0, lostSegments: 0 });
+    expect(s2.globalFeedStats!.backlogPages).toBeGreaterThan(0);
+    expect(notifier.sent.filter((s) => s.txHash === "0xburied")).toHaveLength(1);
+
+    // Further runs re-read nothing new and never alert it again.
+    await runOnce({ ...deps2, now: () => (t + 600) * 1000 });
+    expect(notifier.sent.filter((s) => s.txHash === "0xburied")).toHaveLength(1);
   });
 });

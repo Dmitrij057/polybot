@@ -1,6 +1,7 @@
 import { loadConfig, type Config } from "../../src/config.js";
 import type { LeaderboardOrder, LeaderboardPeriod, MarketDataProvider } from "../../src/polymarket.js";
 import { normalizeMarket, normalizeTrade } from "../../src/polymarket.js";
+import { HttpError } from "../../src/utils/http.js";
 import type { BookSnapshot, ClosedPosition, MarketInfo, NormalizedTrade, OpenPosition } from "../../src/types.js";
 
 export const NOW_MS = Date.UTC(2026, 11, 18, 12, 0, 0);
@@ -120,6 +121,12 @@ export class MockProvider implements MarketDataProvider {
   /** Fail global-trades pages from this page index on (null = never). */
   failGlobalTradesFromPage: number | null = null;
   failMarkets = false;
+  /** Server-side page size cap for the global feed (the real API serves up to 1000). */
+  maxTradesPageSize = 1000;
+  /** Answer HTTP 400 to any global-feed cursor (e.g. an expired or invalid cursor). */
+  rejectTradeCursors = false;
+  /** Cursor of every global-feed request (null = first page). */
+  tradeCursors: Array<string | null> = [];
   calls: string[] = [];
 
   async leaderboardPage(orderBy: LeaderboardOrder, _period: LeaderboardPeriod, limit: number, cursor: string | null) {
@@ -129,16 +136,33 @@ export class MockProvider implements MarketDataProvider {
     const rows = sorted.slice(offset, offset + limit).map((r, i) => ({ ...r, profileImage: null, verified: false, rank: offset + i + 1 }));
     return { rows, nextCursor: offset + limit < sorted.length ? String(offset + limit) : null };
   }
+  /**
+   * Keyset walk like /v2/trades: newest first by (timestamp, sequence), the cursor carries
+   * only the seek anchor and page size, so trades added later do not shift a saved cursor.
+   */
   async recentLargeTrades(minCash: number, limit: number, cursor: string | null) {
     this.calls.push("trades");
+    this.tradeCursors.push(cursor);
     if (this.failGlobalTrades) throw new Error("HTTP 503: unavailable");
-    const offset = cursor ? Number(cursor) : 0;
-    if (this.failGlobalTradesFromPage !== null && offset / limit >= this.failGlobalTradesFromPage) throw new Error("HTTP 502: bad gateway");
+    let page = 0;
+    let size = Math.min(limit, this.maxTradesPageSize);
+    let anchor: { ts: number; seq: number } | null = null;
+    if (cursor) {
+      if (this.rejectTradeCursors) throw new HttpError("HTTP 400: invalid cursor", 400, "mock://v2/trades", false);
+      const [p, l, ts, seq] = cursor.split(":").map(Number) as [number, number, number, number];
+      page = p;
+      size = l;
+      anchor = { ts, seq };
+    }
+    if (this.failGlobalTradesFromPage !== null && page >= this.failGlobalTradesFromPage) throw new Error("HTTP 502: bad gateway");
     const all = this.globalTrades
-      .map((r) => normalizeTrade(r, "trades"))
-      .filter((t): t is NormalizedTrade => t !== null && t.usd >= minCash)
-      .sort((a, b) => b.timestamp - a.timestamp);
-    return { rows: all.slice(offset, offset + limit), nextCursor: offset + limit < all.length ? String(offset + limit) : null };
+      .map((r, seq) => ({ t: normalizeTrade(r, "trades"), seq }))
+      .filter((x): x is { t: NormalizedTrade; seq: number } => x.t !== null && x.t.usd >= minCash)
+      .sort((a, b) => b.t.timestamp - a.t.timestamp || b.seq - a.seq)
+      .filter((x) => !anchor || x.t.timestamp < anchor.ts || (x.t.timestamp === anchor.ts && x.seq < anchor.seq));
+    const rows = all.slice(0, size);
+    const last = rows.at(-1);
+    return { rows: rows.map((x) => x.t), nextCursor: all.length > size && last ? `${page + 1}:${size}:${last.t.timestamp}:${last.seq}` : null };
   }
   async walletActivity(wallet: string, sinceTs: number | undefined, limit: number) {
     this.calls.push(`activity:${wallet}`);

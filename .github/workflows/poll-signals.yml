@@ -57,6 +57,7 @@ jobs:
           MIN_TRADE_USD: ${{ vars.MIN_TRADE_USD }}
           MIN_ENTRY_PRICE: ${{ vars.MIN_ENTRY_PRICE }}
           MAX_ENTRY_PRICE: ${{ vars.MAX_ENTRY_PRICE }}
+          GLOBAL_TRADES_MAX_PAGES: ${{ vars.GLOBAL_TRADES_MAX_PAGES }}
           TOP_WALLETS_LIMIT: ${{ vars.TOP_WALLETS_LIMIT }}
           MIN_CLOSED_MARKETS: ${{ vars.MIN_CLOSED_MARKETS }}
           MIN_SIGNAL_SCORE: ${{ vars.MIN_SIGNAL_SCORE }}
