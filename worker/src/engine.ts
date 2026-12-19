@@ -9,7 +9,8 @@ import { defaultScoringEngine, type ScoringEngine } from "./scoring.js";
 import { type DataBundle, type DataFileName, loadAll, saveAll, type StorageAdapter } from "./storage.js";
 import { t } from "./i18n/index.js";
 import { handleCommands, polymarketUrl, type NotificationProvider, type TelegramClient } from "./telegram.js";
-import type { BookSnapshot, GlobalFeedStats, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
+import type { BookSnapshot, GlobalFeedStats, MarketInfo, MarketSportsData, NormalizedTrade, Signal, SignalPresentation, WalletProfile, WorkerState } from "./types.js";
+import { buildLeagueTable, buildPresentation, buildTeamNames, resolveLeague, TEAM_NAME_LEAGUES } from "./sports.js";
 import { mapLimit } from "./utils/concurrency.js";
 import { createLogger, errorMessage } from "./utils/logger.js";
 import { collectTrades, filterTrade, isHedged, isProcessed, markProcessed, pruneProcessed, refreshWalletProfiles } from "./wallet-tracker.js";
@@ -94,7 +95,8 @@ async function ensureMarkets(provider: MarketDataProvider, state: WorkerState, i
   const stale = [...new Set(ids)].filter((id) => {
     const m = state.marketCache[id];
     // Open markets and closed ones still awaiting final prices are re-read after the TTL.
-    return !m || ((!m.closed || awaitingResolution(m)) && nowMs - m.fetchedAt > MARKET_TTL_MS);
+    // Entries cached before sports data was parsed (m.sports undefined) are re-read once.
+    return !m || m.sports === undefined || ((!m.closed || awaitingResolution(m)) && nowMs - m.fetchedAt > MARKET_TTL_MS);
   });
   if (stale.length === 0) return;
   try {
@@ -102,6 +104,66 @@ async function ensureMarkets(provider: MarketDataProvider, state: WorkerState, i
     for (const m of markets) state.marketCache[m.conditionId] = m;
   } catch (err) {
     errors.push(`markets: ${errorMessage(err)}`);
+  }
+}
+
+const SPORTS_LEAGUES_TTL_SEC = 86400;
+const SPORTS_TEAMS_TTL_SEC = 7 * 86400;
+/** Markets of older signals re-read per run to backfill their presentation. */
+const PRESENTATION_BACKFILL_MARKETS = 60;
+
+/** Loads /sports and /teams reference data needed by these markets (cached in state). */
+async function refreshSportsRef(provider: MarketDataProvider, state: WorkerState, markets: readonly MarketInfo[], nowSec: number): Promise<void> {
+  const ref = state.sportsRef;
+  const sports = markets.map((m) => m.sports).filter((sd): sd is MarketSportsData => !!sd);
+  if (sports.length === 0) return;
+  const unresolved = sports.some((sd) => !resolveLeague(sd, ref.leagues));
+  const stale = ref.leaguesFetchedAt === null || nowSec - ref.leaguesFetchedAt > SPORTS_LEAGUES_TTL_SEC;
+  if (Object.keys(ref.leagues).length === 0 || (unresolved && stale)) {
+    try {
+      const rows = await provider.sportsLeagues();
+      if (rows.length > 0) ref.leagues = buildLeagueTable(rows);
+      ref.leaguesFetchedAt = nowSec;
+    } catch (err) {
+      log.warn(`sports leagues unavailable: ${errorMessage(err)}`);
+    }
+  }
+  const codes = new Set(sports.map((sd) => resolveLeague(sd, ref.leagues)?.[0]).filter((c): c is string => !!c && TEAM_NAME_LEAGUES.has(c)));
+  for (const code of codes) {
+    const cached = ref.teams[code];
+    if (cached && nowSec - cached.fetchedAt <= SPORTS_TEAMS_TTL_SEC) continue;
+    try {
+      const rows = await provider.teams(code);
+      ref.teams[code] = { fetchedAt: nowSec, names: rows.length > 0 ? buildTeamNames(rows) : (cached?.names ?? {}) };
+    } catch (err) {
+      log.warn(`teams of ${code} unavailable: ${errorMessage(err)}`);
+    }
+  }
+}
+
+/**
+ * Builds (or refreshes) the readable market/outcome presentation of signals from Gamma data.
+ * Signals without one get their market re-read (bounded per run), so history is backfilled.
+ * A presentation is replaced only when its content changed (no churn in the data files).
+ */
+async function presentSignals(provider: MarketDataProvider, state: WorkerState, signals: readonly Signal[], nowSec: number, nowMs: number, errors: string[]): Promise<void> {
+  const need = [
+    ...new Set(
+      signals
+        .filter((s) => {
+          const m = state.marketCache[s.market.conditionId];
+          return !s.presentation && (!m || m.sports === undefined);
+        })
+        .map((s) => s.market.conditionId),
+    ),
+  ].slice(0, PRESENTATION_BACKFILL_MARKETS);
+  if (need.length > 0) await ensureMarkets(provider, state, need, nowMs, errors);
+  const markets = [...new Set(signals.map((s) => s.market.conditionId))].map((id) => state.marketCache[id]).filter((m): m is MarketInfo => !!m);
+  await refreshSportsRef(provider, state, markets, nowSec);
+  const content = (p: SignalPresentation) => JSON.stringify({ ...p, builtAt: 0 });
+  for (const s of signals) {
+    const p = buildPresentation(s, state.marketCache[s.market.conditionId], state.sportsRef, nowSec);
+    if (p && (!s.presentation || content(s.presentation) !== content(p))) s.presentation = p;
   }
 }
 
@@ -319,6 +381,10 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
     }
   }
 
+  // Readable sport / league / outcome for new and stored signals (shared by Telegram and the Mini App).
+  const newIds = new Set(signals.map((s) => s.id));
+  await presentSignals(provider, state, [...signals, ...data.signals.signals.filter((s) => !newIds.has(s.id))], nowSec, nowMs, errors);
+
   let alertsSent = 0;
   const dmTargets = new Set([
     ...cfg.TELEGRAM_DM_CHAT_IDS.split(",").map((s) => s.trim()).filter(Boolean),
@@ -327,7 +393,6 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
   deps.notifier?.setDmRecipients?.([...dmTargets]);
   // Alerts that could not be delivered earlier (Telegram error, per-run cap) are retried
   // while the underlying trade is still fresh.
-  const newIds = new Set(signals.map((s) => s.id));
   const retry = data.signals.signals.filter(
     (s) => !newIds.has(s.id) && !s.notified && s.score >= cfg.MIN_SIGNAL_SCORE && state.sentSignals[s.id] === undefined && nowSec - s.tradeTimestamp <= cfg.MAX_TRADE_AGE_MINUTES * 60,
   );

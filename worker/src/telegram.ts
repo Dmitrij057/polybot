@@ -40,14 +40,50 @@ export function polymarketUrl(m: { eventSlug: string | null; slug: string | null
   return `https://polymarket.com/markets?conditionId=${m.conditionId}`;
 }
 
+/** "19.12.2026 01:00 UTC" */
+export function formatUtc(iso: string | null): string | null {
+  const ms = iso ? Date.parse(iso) : Number.NaN;
+  if (!Number.isFinite(ms)) return null;
+  const d = new Date(ms).toISOString();
+  return `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)} ${d.slice(11, 16)} UTC`;
+}
+
+/**
+ * Outcome as shown everywhere: the readable description from the presentation, or the raw
+ * name with a note when its meaning is not certain. Signals stored before presentations
+ * existed keep the raw outcome.
+ */
+export function outcomeText(s: Pick<Signal, "outcome" | "presentation">): string {
+  const p = s.presentation;
+  if (!p) return (s.outcome ?? "?").toUpperCase();
+  return p.outcomeCertain ? p.outcomeLabel : `${p.outcomeLabel} (${t.signal.outcomeUncertain})`;
+}
+
+/** Market lines: sports → match, sport · league, start + status; other markets → question + category. */
+function marketLines(s: Signal): string[] {
+  const m = t.signal;
+  const p = s.presentation;
+  const sportText = p ? [p.sport ?? (p.league ? t.marketCategory.Sports : null), p.league].filter(Boolean).join(" · ") : "";
+  if (!p || (!sportText && !p.eventTitle)) {
+    return [`<b>${m.market}:</b> ${escapeHtml(s.market.question)}`, `<b>${m.category}:</b> ${escapeHtml(t.marketCategory[s.market.category] ?? s.market.category)}`];
+  }
+  const out = [`<b>${m.market}:</b> ${escapeHtml(p.eventTitle ?? s.market.question)}`];
+  out.push(sportText ? `<b>${m.sport}:</b> ${escapeHtml(sportText)}` : `<b>${m.category}:</b> ${escapeHtml(t.marketCategory[s.market.category] ?? s.market.category)}`);
+  const start = formatUtc(p.startTime);
+  const status = p.status ? m.eventStatus[p.status] : null;
+  const score = p.status === "ended" || p.status === "live" ? p.score : null;
+  const when = [start, status ? `${status}${score ? ` (${score})` : ""}` : null].filter(Boolean).join(" · ");
+  if (when) out.push(`<b>${m.start}:</b> ${escapeHtml(when)}`);
+  return out;
+}
+
 /** HTML message for a signal. Every number comes from API data or deterministic scoring. */
 export function formatSignalMessage(s: Signal): string {
   const m = t.signal;
   const lines: string[] = [];
   lines.push(s.kind === "CONSENSUS" ? m.headerConsensus : m.headerTrade, "");
-  lines.push(`<b>${m.market}:</b> ${escapeHtml(s.market.question)}`);
-  lines.push(`<b>${m.category}:</b> ${escapeHtml(t.marketCategory[s.market.category] ?? s.market.category)}`, "");
-  lines.push(`<b>${m.outcome}:</b> ${escapeHtml((s.outcome ?? "?").toUpperCase())}`);
+  lines.push(...marketLines(s), "");
+  lines.push(`<b>${m.outcome}:</b> ${escapeHtml(outcomeText(s))}`);
   lines.push(`<b>${m.entryPrice}:</b> ${formatPrice(s.entryPrice)}`);
   lines.push(`<b>${m.tradeVolume}:</b> ${formatUsd(s.usd)}`);
   if (s.context.midpoint !== null) {

@@ -3,7 +3,7 @@ import { ArrowUpRight, Users } from "lucide-react";
 import type { Signal } from "../types";
 import { t } from "../i18n";
 import type { Overview } from "../utils/insights";
-import { ago, marketCategory, usd, walletName } from "../utils/format";
+import { ago, outcomeLabel, signalCategory, signalTitle, usd, walletName } from "../utils/format";
 import { CategoryBadge } from "./CategoryBadge";
 import { Direction } from "./Direction";
 import { ScoreGauge } from "./ScoreGauge";
@@ -50,15 +50,15 @@ export function HeroSection({ ov, loading, onOpenSignal }: Props) {
             <span className="text-mint">{ov.topIsRecent ? t.hero.topSignal24h : t.hero.topSignalAll}</span>
             <ArrowUpRight size={16} className="shrink-0 text-muted" aria-hidden />
           </div>
-          <p className="mt-2 line-clamp-3 text-[19px] font-semibold leading-snug tracking-[-0.02em]">{top.market.question}</p>
+          <p className="mt-2 line-clamp-3 text-[19px] font-semibold leading-snug tracking-[-0.02em]">{signalTitle(top)}</p>
           <p className="mt-1 text-[12px] text-muted">
-            {marketCategory(top.market.category)}
+            {signalCategory(top)}
             <span className="mx-1.5 text-line-strong">/</span>
             <span>{ago(top.tradeTimestamp)}</span>
           </p>
           <div className="mt-4 flex items-end justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <Direction outcome={top.outcome} price={top.entryPrice} size="lg" />
+              <Direction outcome={top.outcome} label={outcomeLabel(top).text} price={top.entryPrice} size="lg" />
               <span className="num text-[20px] font-semibold tracking-[-0.02em]">{usd(top.usd)}</span>
             </div>
             <ScoreGauge score={top.score} size="lg" label={t.card.signalScore} />

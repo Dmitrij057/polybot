@@ -6,6 +6,7 @@ import type {
   LeaderboardEntry,
   MarketEvent,
   MarketInfo,
+  MarketSportsData,
   MarketTag,
   NormalizedTrade,
   OpenPosition,
@@ -39,6 +40,11 @@ export const GammaEventRefSchema = z.looseObject({
   slug: z.string().nullish(),
   title: z.string().nullish(),
   tags: z.array(GammaTagSchema).nullish(),
+  series: z.array(z.looseObject({ id: strLike, slug: z.string().nullish() })).nullish(),
+  startTime: z.string().nullish(),
+  live: z.boolean().nullish(),
+  ended: z.boolean().nullish(),
+  score: z.string().nullish(),
 });
 
 export const GammaMarketSchema = z.looseObject({
@@ -61,6 +67,10 @@ export const GammaMarketSchema = z.looseObject({
   liquidity: numLike,
   events: z.array(GammaEventRefSchema).nullish(),
   tags: z.array(GammaTagSchema).nullish(),
+  sportsMarketType: z.string().nullish(),
+  line: numLike,
+  groupItemTitle: z.string().nullish(),
+  gameStartTime: z.string().nullish(),
 });
 export type GammaMarket = z.infer<typeof GammaMarketSchema>;
 
@@ -327,8 +337,50 @@ export function normalizeMarket(raw: unknown, now = Date.now()): MarketInfo | nu
     volume: toNumber(m.volumeNum) ?? toNumber(m.volume),
     liquidity: toNumber(m.liquidityNum) ?? toNumber(m.liquidity),
     image: m.image ?? null,
+    sports: sportsDataOf(m),
     fetchedAt: now,
   };
+}
+
+/** Gamma "2026-12-20 01:20:00+00" or ISO → ISO 8601 (null when unparseable). */
+function isoTime(v: string | null | undefined): string | null {
+  if (!v) return null;
+  const ms = Date.parse(v.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00"));
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+}
+
+/** Sports structure of a Gamma market; null when the market is not a sports game market. */
+export function sportsDataOf(m: GammaMarket): MarketSportsData | null {
+  const event = m.events?.[0];
+  const seriesId = event?.series?.[0]?.id;
+  if (!m.sportsMarketType && !m.gameStartTime) return null;
+  const slugCode = event?.slug ? (event.slug.split("-")[0] ?? "").toLowerCase() : "";
+  return {
+    marketType: m.sportsMarketType ? m.sportsMarketType.toLowerCase() : null,
+    line: toNumber(m.line),
+    groupItemTitle: m.groupItemTitle || null,
+    eventTitle: event?.title ? event.title.replace(/\s+-\s+More Markets$/i, "").trim() : null,
+    seriesId: seriesId === null || seriesId === undefined || seriesId === "" ? null : String(seriesId),
+    slugCode: slugCode || null,
+    startTime: isoTime(event?.startTime) ?? isoTime(m.gameStartTime),
+    live: event?.live ?? null,
+    ended: event?.ended ?? null,
+    score: event?.score || null,
+  };
+}
+
+/** League row of Gamma /sports. */
+export interface SportsLeagueRow {
+  code: string;
+  name: string;
+  seriesIds: string[];
+  tagIds: string[];
+}
+
+/** Team row of Gamma /teams (`name` and `alias` hold the short and the full name, in either order). */
+export interface TeamRow {
+  name: string;
+  alias: string | null;
 }
 
 export function normalizeLeaderboardRow(raw: unknown): (Omit<LeaderboardEntry, "pnlRank" | "volumeRank"> & { rank: number | null }) | null {
@@ -470,6 +522,36 @@ export class GammaClient {
       const found = new Set(open.map((m) => m.conditionId));
       const missing = chunk.filter((c) => !found.has(c));
       if (missing.length > 0) out.push(...(await fetchChunk(missing, true)));
+    }
+    return out;
+  }
+
+  /** All leagues (GET /sports): code, name, series ids, tag ids. */
+  async getSports(): Promise<SportsLeagueRow[]> {
+    const raw = await this.http.request(this.baseUrl, { path: "/sports" });
+    const list = (v: unknown) => String(v ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+    return asArray(raw).flatMap((r) => {
+      if (!r || typeof r !== "object") return [];
+      const o = r as Record<string, unknown>;
+      if (typeof o.sport !== "string" || o.sport === "") return [];
+      return [{ code: o.sport.toLowerCase(), name: typeof o.name === "string" && o.name ? o.name : o.sport, seriesIds: list(o.series), tagIds: list(o.tags) }];
+    });
+  }
+
+  /** Teams of a league (GET /teams?league=…), paginated. */
+  async getTeams(league: string, maxTeams = 400): Promise<TeamRow[]> {
+    const out: TeamRow[] = [];
+    const page = 200;
+    for (let offset = 0; offset < maxTeams; offset += page) {
+      const raw = await this.http.request(this.baseUrl, { path: "/teams", query: { league, limit: page, offset } });
+      const rows = asArray(raw);
+      for (const r of rows) {
+        if (!r || typeof r !== "object") continue;
+        const o = r as Record<string, unknown>;
+        if (typeof o.name !== "string" || o.name.trim() === "") continue;
+        out.push({ name: o.name.trim(), alias: typeof o.alias === "string" && o.alias.trim() ? o.alias.trim() : null });
+      }
+      if (rows.length < page) break;
     }
     return out;
   }
@@ -699,6 +781,8 @@ export interface MarketDataProvider {
   book(tokenId: string): Promise<BookSnapshot | null>;
   midpoints(tokenIds: readonly string[]): Promise<Map<string, number>>;
   lastTradePrice(tokenId: string): Promise<number | null>;
+  sportsLeagues(): Promise<SportsLeagueRow[]>;
+  teams(league: string): Promise<TeamRow[]>;
 }
 
 export class PolymarketProvider implements MarketDataProvider {
@@ -738,5 +822,11 @@ export class PolymarketProvider implements MarketDataProvider {
   }
   lastTradePrice(tokenId: string) {
     return this.clob.getLastTradePrice(tokenId);
+  }
+  sportsLeagues() {
+    return this.gamma.getSports();
+  }
+  teams(league: string) {
+    return this.gamma.getTeams(league);
   }
 }

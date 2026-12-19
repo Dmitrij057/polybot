@@ -6,7 +6,8 @@ import { runOnce } from "../src/engine.js";
 import { defaultState, JsonFileStorage, loadAll, validateState } from "../src/storage.js";
 import type { NotificationProvider } from "../src/telegram.js";
 import type { Signal } from "../src/types.js";
-import { book, closedHistory, COND, market, MockProvider, NOW_MS, NOW_SEC, rawTrade, testConfig, TOKEN_YES, W } from "./fixtures/mocks.js";
+import { normalizeMarket } from "../src/polymarket.js";
+import { book, closedHistory, COND, market, MockProvider, NOW_MS, NOW_SEC, rawMarket, rawTrade, testConfig, TOKEN_YES, W } from "./fixtures/mocks.js";
 
 class RecordingNotifier implements NotificationProvider {
   sent: Signal[] = [];
@@ -320,5 +321,86 @@ describe("delivery and checkpoint guarantees", () => {
     // Further runs re-read nothing new and never alert it again.
     await runOnce({ ...deps2, now: () => (t + 600) * 1000 });
     expect(notifier.sent.filter((s) => s.txHash === "0xburied")).toHaveLength(1);
+  });
+});
+
+describe("signal presentation (sport, league, readable outcome)", () => {
+  const nbaRaw = () =>
+    rawMarket({
+      question: "Rockets vs. Grizzlies",
+      outcomes: '["Rockets", "Grizzlies"]',
+      outcomePrices: '["0.66", "0.34"]',
+      slug: "nba-hou-mem-2026-12-18",
+      sportsMarketType: "moneyline",
+      gameStartTime: "2026-12-19 01:00:00+00",
+      events: [{ id: "88", slug: "nba-hou-mem-2026-12-18", title: "Rockets vs. Grizzlies", series: [{ id: "10345", slug: "nba-2026" }], startTime: "2026-12-19T01:00:00Z", live: false, ended: false }],
+    });
+  const sportsRows = [{ code: "nba", name: "NBA", seriesIds: ["10345"], tagIds: ["1", "745", "100639"] }];
+  const teams = [
+    { name: "Rockets", alias: "Houston Rockets" },
+    { name: "Grizzlies", alias: "Memphis Grizzlies" },
+  ];
+
+  it("new signals carry it into Telegram and signals.json; reference data is cached", async () => {
+    const provider = setupProvider();
+    provider.marketsById.set(COND, normalizeMarket(nbaRaw(), NOW_MS)!);
+    provider.sports = sportsRows;
+    provider.teamsByLeague.set("nba", teams);
+    const storage = new JsonFileStorage(path.join(dir, "data"));
+    const notifier = new RecordingNotifier();
+    const deps = { cfg, provider, storage, notifier, telegram: null, publicDir: path.join(dir, "public"), dryRun: false };
+    await runOnce({ ...deps, now: () => NOW_MS });
+
+    const t = NOW_SEC + 300;
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 150_000, price: 0.34, ts: t - 60, tx: "0xgrz", outcome: "Grizzlies", outcomeIndex: 1, asset: TOKEN_YES }));
+    await runOnce({ ...deps, now: () => t * 1000 });
+    const sent = notifier.sent.find((s) => s.txHash === "0xgrz");
+    expect(sent?.presentation).toMatchObject({ sport: "Баскетбол", league: "NBA", eventTitle: "Houston Rockets vs. Memphis Grizzlies", outcomeLabel: "Победа Memphis Grizzlies", outcomeCertain: true, outcomeRaw: "Grizzlies" });
+
+    const stored = JSON.parse(await fs.readFile(path.join(dir, "public", "signals.json"), "utf8")) as { signals: Signal[] };
+    expect(stored.signals.find((s) => s.txHash === "0xgrz")?.presentation?.outcomeLabel).toBe("Победа Memphis Grizzlies");
+
+    // Cached: the next run fetches neither /sports nor /teams again.
+    const before = provider.calls.filter((c) => c === "sports" || c.startsWith("teams:")).length;
+    expect(before).toBe(2);
+    await runOnce({ ...deps, now: () => (t + 300) * 1000 });
+    expect(provider.calls.filter((c) => c === "sports" || c.startsWith("teams:")).length).toBe(before);
+  });
+
+  it("backfills stored signals created before presentations existed", async () => {
+    const provider = setupProvider();
+    const storage = new JsonFileStorage(path.join(dir, "data"));
+    const notifier = new RecordingNotifier();
+    const deps = { cfg, provider, storage, notifier, telegram: null, publicDir: null, dryRun: false };
+    await runOnce({ ...deps, now: () => NOW_MS });
+    const t = NOW_SEC + 300;
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 60_000, price: 0.6, ts: t - 60, tx: "0xold" }));
+    await runOnce({ ...deps, now: () => t * 1000 });
+    // Simulate legacy data: strip the presentation and the cached sports field.
+    const loaded = await loadAll(storage);
+    for (const s of loaded.data.signals.signals) delete s.presentation;
+    for (const m of Object.values(loaded.data.state.marketCache)) delete m.sports;
+    await storage.save("signals", loaded.data.signals);
+    await storage.save("state", loaded.data.state);
+
+    await runOnce({ ...deps, now: () => (t + 300) * 1000 });
+    const s = (await loadAll(storage)).data.signals.signals.find((x) => x.txHash === "0xold");
+    expect(s?.presentation).toMatchObject({ sport: null, league: null, outcomeLabel: "Да", outcomeCertain: true });
+  });
+
+  it("a failing /sports endpoint does not break the run; the outcome is still described", async () => {
+    const provider = setupProvider();
+    provider.marketsById.set(COND, normalizeMarket(nbaRaw(), NOW_MS)!);
+    provider.failSports = true;
+    const storage = new JsonFileStorage(path.join(dir, "data"));
+    const notifier = new RecordingNotifier();
+    const deps = { cfg, provider, storage, notifier, telegram: null, publicDir: null, dryRun: false };
+    await runOnce({ ...deps, now: () => NOW_MS });
+    const t = NOW_SEC + 300;
+    provider.globalTrades.push(rawTrade({ wallet: W.a, size: 150_000, price: 0.34, ts: t - 60, tx: "0xgrz2", outcome: "Grizzlies", outcomeIndex: 1, asset: TOKEN_YES }));
+    const r = await runOnce({ ...deps, now: () => t * 1000 });
+    expect(r.errors).toEqual([]);
+    const sent = notifier.sent.find((s) => s.txHash === "0xgrz2");
+    expect(sent?.presentation).toMatchObject({ sport: null, league: null, eventTitle: "Rockets vs. Grizzlies", outcomeLabel: "Победа Grizzlies", outcomeCertain: true });
   });
 });

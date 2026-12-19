@@ -38,6 +38,22 @@ export interface Consensus {
   level: ConsensusLevel;
 }
 
+export type EventStatus = "upcoming" | "live" | "started" | "ended";
+
+/** Readable market/outcome description built by the worker (same text as in Telegram). */
+export interface SignalPresentation {
+  sport: string | null;
+  league: string | null;
+  eventTitle: string | null;
+  outcomeLabel: string;
+  outcomeCertain: boolean;
+  outcomeRaw: string | null;
+  startTime: string | null;
+  status: EventStatus | null;
+  score: string | null;
+  builtAt: number;
+}
+
 export interface Signal {
   id: string;
   kind: "TRADE" | "CONSENSUS";
@@ -61,6 +77,8 @@ export interface Signal {
   components: Record<string, ScoreComponent>;
   consensus: Consensus | null;
   notified: boolean;
+  /** Absent on signals stored before presentations existed. */
+  presentation?: SignalPresentation;
 }
 
 export interface PeriodRow {
