@@ -1,6 +1,435 @@
 {
-  "updatedAt": 1797671682622,
+  "updatedAt": 1797673598845,
   "signals": [
+    {
+      "id": "sig_b52cf06b9b7b0f9c",
+      "kind": "TRADE",
+      "createdAt": 1797673598,
+      "tradeKey": "tx:0x0afe17301729104f30fddfdee15a4b76dccb3dd32305b0506861c796990d282a:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1195316620931612316069422466144472086604895505688355731576219993312979845377:BUY",
+      "txHash": "0x0afe17301729104f30fddfdee15a4b76dccb3dd32305b0506861c796990d282a",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 88.9,
+      "walletStats": {
+        "realizedPnl": 11920407.94,
+        "winRate": 0.914519906323185,
+        "closedMarkets": 863,
+        "roi": 0.27671801110630667,
+        "leaderboardPnl": 7871255.799007
+      },
+      "market": {
+        "conditionId": "0x02a486759fb055d7502786f8d032fcb030000300000000000000000000000100",
+        "marketId": "7792245",
+        "question": "Will Lausanne-Sport vs. FC St. Gallen 1879 end in a draw?",
+        "slug": "sui-lau-stg-2026-12-19-draw",
+        "eventSlug": "sui-lau-stg-2026-12-19",
+        "category": "Sports",
+        "endDate": "2026-12-19T17:00:00Z",
+        "url": "https://polymarket.com/event/sui-lau-stg-2026-12-19/sui-lau-stg-2026-12-19-draw"
+      },
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "tokenId": "1195316620931612316069422466144472086604895505688355731576219993312979845377",
+      "side": "BUY",
+      "entryPrice": 0.75,
+      "sizeShares": 4744.14,
+      "usd": 3558.11,
+      "tradeTimestamp": 1797671738,
+      "context": {
+        "midpoint": 0.765,
+        "bestBid": 0.76,
+        "bestAsk": 0.77,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 13771.501599930001
+      },
+      "score": 61.5,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 88.9,
+          "normalized": 0.889,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3558.1050000000005,
+          "normalized": 0.25330682144535177,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.7321279743464174,
+          "normalized": 0.38754193888968236,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.75,
+          "normalized": 0.8,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 13771.501599930001,
+          "normalized": 0.6258116127473187,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 31,
+          "normalized": 0.9536231884057971,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.015000000000000013,
+          "normalized": 0.9444444444444443,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x02a486759fb055d7502786f8d032fcb030000300000000000000000000000100:i1",
+        "conditionId": "0x02a486759fb055d7502786f8d032fcb030000300000000000000000000000100",
+        "outcomeIndex": 1,
+        "outcome": "No",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 88.9,
+            "usd": 3558.1050000000005,
+            "trades": 1,
+            "avgPrice": 0.75,
+            "firstTs": 1797671738,
+            "lastTs": 1797671738
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3558.11,
+        "avgWalletScore": 88.9,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.889,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Swiss Super League",
+        "eventTitle": "Lausanne-Sport vs. FC St. Gallen 1879",
+        "outcomeLabel": "Не ничья (победит одна из сторон)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-19T17:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
+    },
+    {
+      "id": "sig_acd10f80cea92f92",
+      "kind": "TRADE",
+      "createdAt": 1797673598,
+      "tradeKey": "tx:0x7b11666a4d3d6b95c942e27a1c678eff74f2f219ab7b4748773bc203dd71d7bb:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:921209006810314409277998976673088614113700300769145062612497771040780321025:BUY",
+      "txHash": "0x7b11666a4d3d6b95c942e27a1c678eff74f2f219ab7b4748773bc203dd71d7bb",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 88.9,
+      "walletStats": {
+        "realizedPnl": 11920407.94,
+        "winRate": 0.914519906323185,
+        "closedMarkets": 863,
+        "roi": 0.27671801110630667,
+        "leaderboardPnl": 7871255.799007
+      },
+      "market": {
+        "conditionId": "0x020962c5242be382bc645b0a3ebae61aaf000300000000000000000000000100",
+        "marketId": "7781032",
+        "question": "Will Cercle Brugge vs. SV Zulte Waregem end in a draw?",
+        "slug": "bel1-cer-zul-2026-12-19-draw",
+        "eventSlug": "bel1-cer-zul-2026-12-19",
+        "category": "Sports",
+        "endDate": "2026-12-19T17:15:00Z",
+        "url": "https://polymarket.com/event/bel1-cer-zul-2026-12-19/bel1-cer-zul-2026-12-19-draw"
+      },
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "tokenId": "921209006810314409277998976673088614113700300769145062612497771040780321025",
+      "side": "BUY",
+      "entryPrice": 0.7099999999,
+      "sizeShares": 3295.827144,
+      "usd": 2340.04,
+      "tradeTimestamp": 1797672922,
+      "context": {
+        "midpoint": 0.725,
+        "bestBid": 0.72,
+        "bestAsk": 0.73,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 14790.45859797
+      },
+      "score": 61,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 88.9,
+          "normalized": 0.889,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2340.037271910417,
+          "normalized": 0.16967246816213225,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.4814941514595242,
+          "normalized": 0.23639754484436415,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.7099999999,
+          "normalized": 0.9600000004000002,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 14790.45859797,
+          "normalized": 0.6392839895713769,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 11.266666666666667,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.015000000100000022,
+          "normalized": 0.9444444433333331,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x020962c5242be382bc645b0a3ebae61aaf000300000000000000000000000100:i1",
+        "conditionId": "0x020962c5242be382bc645b0a3ebae61aaf000300000000000000000000000100",
+        "outcomeIndex": 1,
+        "outcome": "No",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 88.9,
+            "usd": 2340.037271910417,
+            "trades": 1,
+            "avgPrice": 0.7099999999,
+            "firstTs": 1797672922,
+            "lastTs": 1797672922
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2340.04,
+        "avgWalletScore": 88.9,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.889,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Belgium Pro League",
+        "eventTitle": "Cercle Brugge vs. SV Zulte Waregem",
+        "outcomeLabel": "Не ничья (победит одна из сторон)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-19T17:15:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
+    },
+    {
+      "id": "sig_f4ea0db768abd81c",
+      "kind": "TRADE",
+      "createdAt": 1797673598,
+      "tradeKey": "tx:0x228fef5636c2db945b3cda420746af6b5d09a9ccea28893f0bcb0cadd7d659e0:0x821dab0565ebf5b327f51db06223fdcfe01acf16:633219231763026935024809707564742702794077161628951248226065755846620479489:BUY",
+      "txHash": "0x228fef5636c2db945b3cda420746af6b5d09a9ccea28893f0bcb0cadd7d659e0",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "EXPERT",
+      "walletScore": 67.5,
+      "walletStats": {
+        "realizedPnl": 79212.74,
+        "winRate": 0.5921052631578947,
+        "closedMarkets": 661,
+        "roi": 0.1128838144368138,
+        "leaderboardPnl": 5032335.571438
+      },
+      "market": {
+        "conditionId": "0x016663aeb11fb12cd11dfcbde6872a1f6a000000000000000000000000000000",
+        "marketId": "7639508",
+        "question": "Melbourne City FC vs. Melbourne Victory FC: Melbourne City FC O/U 0.5",
+        "slug": "aus-mct-vic-2026-12-19-team-total-home-0pt5",
+        "eventSlug": "aus-mct-vic-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T08:40:00Z",
+        "url": "https://polymarket.com/event/aus-mct-vic-2026-12-19-more-markets/aus-mct-vic-2026-12-19-team-total-home-0pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "633219231763026935024809707564742702794077161628951248226065755846620479489",
+      "side": "BUY",
+      "entryPrice": 0.4299999999,
+      "sizeShares": 6998.372094,
+      "usd": 3009.3,
+      "tradeTimestamp": 1797673574,
+      "context": {
+        "midpoint": 0.45499999999999996,
+        "bestBid": 0.43,
+        "bestAsk": 0.48,
+        "spread": 0.04999999999999999,
+        "liquidityUsd": 2410.0490000000004
+      },
+      "score": 54.7,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 67.5,
+          "normalized": 0.675,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3009.2999997201628,
+          "normalized": 0.21987381416095084,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 25.564430809265684,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.4299999999,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.04999999999999999,
+          "normalized": 0.5000000000000001,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 2410.0490000000004,
+          "normalized": 0.2968478765987424,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 0.4,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.025000000099999975,
+          "normalized": 0.8333333322222225,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x016663aeb11fb12cd11dfcbde6872a1f6a000000000000000000000000000000:i1",
+        "conditionId": "0x016663aeb11fb12cd11dfcbde6872a1f6a000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "EXPERT",
+            "walletScore": 67.5,
+            "usd": 3009.2999997201628,
+            "trades": 1,
+            "avgPrice": 0.4299999999,
+            "firstTs": 1797673574,
+            "lastTs": 1797673574
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3009.3,
+        "avgWalletScore": 67.5,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.675,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "A-League Men",
+        "eventTitle": "Melbourne City FC vs. Melbourne Victory FC",
+        "outcomeLabel": "Индивидуальный тотал Melbourne City FC меньше 0,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T08:40:00.000Z",
+        "status": "live",
+        "score": "0-0",
+        "builtAt": 1797673598
+      }
+    },
     {
       "id": "sig_6f6d93a2939a8b06",
       "kind": "CONSENSUS",
@@ -141,7 +570,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Serie A",
+        "eventTitle": "AC Milan vs. Como 1907",
+        "outcomeLabel": "AC Milan не побеждает (ничья или поражение)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-19T17:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_579483aa6d817ffa",
@@ -272,7 +713,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Scottish Premiership",
+        "eventTitle": "Dundee United FC vs. Kilmarnock FC",
+        "outcomeLabel": "Не ничья (победит одна из сторон)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-19T15:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_08620c249e30b4f1",
@@ -403,7 +856,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Belgium Pro League",
+        "eventTitle": "SK Beveren vs. Yellow-Red KV Mechelen",
+        "outcomeLabel": "Тотал больше 2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T15:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b0f16f46b8000c09",
@@ -534,7 +999,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "League One",
+        "eventTitle": "AFC Wimbledon vs. Oxford United FC",
+        "outcomeLabel": "Тотал меньше 2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T15:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_aebad89f76e1c2cf",
@@ -665,7 +1142,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "EFL Championship",
+        "eventTitle": "Southampton FC vs. Blackburn Rovers FC",
+        "outcomeLabel": "Blackburn Rovers FC с форой +1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Blackburn Rovers FC",
+        "startTime": "2026-12-19T15:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b95f026dba9ba521",
@@ -807,7 +1296,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "J1 League",
+        "eventTitle": "Kawasaki Frontale vs. Kashiwa Reysol",
+        "outcomeLabel": "Тотал меньше 2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T07:00:00.000Z",
+        "status": "ended",
+        "score": "4-0",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_13db767b962b80ce",
@@ -938,7 +1439,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": null,
+        "league": null,
+        "eventTitle": null,
+        "outcomeLabel": "Нет",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": null,
+        "status": null,
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_335dbe7ab41a5de1",
@@ -1069,7 +1582,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": null,
+        "league": null,
+        "eventTitle": null,
+        "outcomeLabel": "Нет",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": null,
+        "status": null,
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_67a2524915a182cb",
@@ -1200,7 +1725,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": null,
+        "league": null,
+        "eventTitle": null,
+        "outcomeLabel": "Да",
+        "outcomeCertain": true,
+        "outcomeRaw": "Yes",
+        "startTime": null,
+        "status": null,
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_669c10c21cb2f4ff",
@@ -1331,7 +1868,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Крикет",
+        "league": "International",
+        "eventTitle": "Sri Lanka Tour of India ODIs: India vs Sri Lanka",
+        "outcomeLabel": "Победа Sri Lanka",
+        "outcomeCertain": true,
+        "outcomeRaw": "Sri Lanka",
+        "startTime": "2026-12-19T08:30:00.000Z",
+        "status": "started",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_6772d171ea7581b2",
@@ -1473,7 +2022,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "J1 League",
+        "eventTitle": "Kawasaki Frontale vs. Kashiwa Reysol",
+        "outcomeLabel": "Тотал меньше 4,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T07:00:00.000Z",
+        "status": "ended",
+        "score": "4-0",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_266ddb7bedf9db0b",
@@ -1604,7 +2165,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "J1 League",
+        "eventTitle": "Kawasaki Frontale vs. Kashiwa Reysol",
+        "outcomeLabel": "Тотал больше 1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T07:00:00.000Z",
+        "status": "ended",
+        "score": "4-0",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_99b249cd5dfda2d8",
@@ -1771,7 +2344,19 @@
         "tx:0x985cb87028c33c6460c1ef166cb08586b98ce6a17eef563cf0c7a60781ea2773:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:512824545353570508345498420596363151948872044401622691895551010332118876160:BUY",
         "tx:0x4502fd03cfb823ccf5ed2ec195c47a86e58d4372550782a2e4f787b1dd11c62e:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:512824545353570508345498420596363151948872044401622691895551010332118876160:BUY"
       ],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Теннис",
+        "league": "ATP Tour",
+        "eventTitle": "Nonthaburi 4: Ognjen Milic vs Hiroki Moriya",
+        "outcomeLabel": "Победа Ognjen Milic",
+        "outcomeCertain": true,
+        "outcomeRaw": "Ognjen Milic",
+        "startTime": "2026-12-19T06:10:00.000Z",
+        "status": "ended",
+        "score": "4-6, 4-6",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c41ef5978c636d62",
@@ -1902,7 +2487,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "LaLiga",
+        "eventTitle": "Sevilla FC vs. Real Racing Club",
+        "outcomeLabel": "Real Racing Club с форой +1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Real Racing Club",
+        "startTime": "2026-12-19T13:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_0e53fddf3e48b891",
@@ -2033,7 +2630,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Premier League",
+        "eventTitle": "Brentford FC vs. Newcastle United FC",
+        "outcomeLabel": "Тотал меньше 2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T12:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b65d92ab0e7e6cfe",
@@ -2164,7 +2773,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Texas Tech vs. Miami (FL)",
+        "outcomeLabel": "Тотал меньше 62,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-20T00:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_6f61a7e9d9b03938",
@@ -2295,7 +2916,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "LaLiga",
+        "eventTitle": "CA Osasuna vs. Villarreal CF",
+        "outcomeLabel": "Тотал меньше 3,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T17:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_bf7b8971d868e1d5",
@@ -2426,7 +3059,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Swiss Super League",
+        "eventTitle": "Lausanne-Sport vs. FC St. Gallen 1879",
+        "outcomeLabel": "Тотал меньше 3,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T17:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_4ae3ca2d0f6a6c8c",
@@ -2557,7 +3202,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "J1 League",
+        "eventTitle": "FC Mito Holly Hock vs. FC Tōkyō",
+        "outcomeLabel": "Тотал меньше 1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T05:00:00.000Z",
+        "status": "ended",
+        "score": "0-0",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_8f4aaedf723a2b3c",
@@ -2688,7 +3345,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Киберспорт",
+        "league": "Dota 2",
+        "eventTitle": "Dota 2: Mongolia vs Belarus (BO3) - IESF World Championship Playoffs",
+        "outcomeLabel": "Победа Belarus",
+        "outcomeCertain": true,
+        "outcomeRaw": "Belarus",
+        "startTime": "2026-12-19T03:00:00.000Z",
+        "status": "ended",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_a57744432de68ff6",
@@ -2819,7 +3488,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Киберспорт",
+        "league": "Dota 2",
+        "eventTitle": "Dota 2: Mongolia vs Belarus (BO3) - IESF World Championship Playoffs",
+        "outcomeLabel": "Победа Belarus",
+        "outcomeCertain": true,
+        "outcomeRaw": "Belarus",
+        "startTime": "2026-12-19T03:00:00.000Z",
+        "status": "ended",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_068b41436a6f7cb3",
@@ -2950,7 +3631,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Киберспорт",
+        "league": "Dota 2",
+        "eventTitle": "Dota 2: Mongolia vs Belarus (BO3) - IESF World Championship Playoffs",
+        "outcomeLabel": "Победа Belarus",
+        "outcomeCertain": true,
+        "outcomeRaw": "Belarus",
+        "startTime": "2026-12-19T03:00:00.000Z",
+        "status": "ended",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_98f42505f0bdcd7e",
@@ -3081,7 +3774,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "J1 League",
+        "eventTitle": "V-Varen Nagasaki vs. Urawa Red Diamonds",
+        "outcomeLabel": "Urawa Red Diamonds с форой +1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Urawa Red Diamonds",
+        "startTime": "2026-12-19T05:30:00.000Z",
+        "status": "ended",
+        "score": "1-1",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_965bf5b6ba3ebf03",
@@ -3229,7 +3934,19 @@
         "tx:0x2fb5f9d20aa8e530cdd82d47c28f7c8c8c0758a9d096775a36193f8c9dadcda3:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:541103724406496417720858086643025434660930883678785731990621219345622106113:BUY",
         "tx:0xc7daafaed5f46822aa04f64fe861cc2277d11c970359fc0485d4a458c2134d69:0xf0318c32136c2db7fec88b84869aee6a1106c80c:541103724406496417720858086643025434660930883678785731990621219345622106113:BUY"
       ],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Победа Minnesota Timberwolves",
+        "outcomeCertain": true,
+        "outcomeRaw": "Timberwolves",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c9bb565be06141dc",
@@ -3373,7 +4090,19 @@
       "relatedTradeKeys": [
         "tx:0x13cabdd5537ec0c16e7fd4a40d239c00b7f2c890fbb863789d2d1c0ae08adec0:0x5268527977f700f9bf9b6d5cd843859e4e70135d:801840706638815042472331699590430391020130238481730975519146867833670991873:BUY"
       ],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой +2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_0060c2ebb554f660",
@@ -3564,7 +4293,19 @@
         "tx:0x9d9d3e01ba6df2dafb993b0d3ea2c13ecec74c42f3685084d55e5aa0819ad8c6:0xd9e0aaca471f489be338fd0f91a26e8669a805f2:594833149644599708330561473199758667941174430920607558929964738836697186305:BUY",
         "tx:0x96a386be8fb7a7840d645e16a80f50617045554e2b53a9a28e3261ed31446497:0x821dab0565ebf5b327f51db06223fdcfe01acf16:594833149644599708330561473199758667941174430920607558929964738836697186305:BUY"
       ],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Chicago Bulls vs. San Antonio Spurs",
+        "outcomeLabel": "Победа San Antonio Spurs",
+        "outcomeCertain": true,
+        "outcomeRaw": "Spurs",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_620663aeb525d104",
@@ -3719,7 +4460,19 @@
       "relatedTradeKeys": [
         "tx:0x340ae7c0c64be1e004ec79937ebf2d19ff061fe919674ad0dd3197a3f47ab730:0xd9e0aaca471f489be338fd0f91a26e8669a805f2:559469557749296796814073313261317856918122461136110386184417593512630943744:BUY"
       ],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Oklahoma City Thunder vs. Charlotte Hornets",
+        "outcomeLabel": "Победа Oklahoma City Thunder",
+        "outcomeCertain": true,
+        "outcomeRaw": "Thunder",
+        "startTime": "2026-12-19T00:00:00.000Z",
+        "status": "ended",
+        "score": "109-121",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_6a8f5f5fa75fe3b5",
@@ -3863,7 +4616,19 @@
       "relatedTradeKeys": [
         "tx:0x710e79237773c5ef944ab546b5a1fef98e0a53e6615a61cbfe3850bcba38d13e:0x5268527977f700f9bf9b6d5cd843859e4e70135d:829733117380047518717131766345915669119250163391618033553557724945121804289:BUY"
       ],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Houston Rockets vs. Memphis Grizzlies",
+        "outcomeLabel": "Победа Memphis Grizzlies",
+        "outcomeCertain": true,
+        "outcomeRaw": "Grizzlies",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-104",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_09b6d07bfec975d3",
@@ -4005,7 +4770,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Cleveland Cavaliers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Cavaliers",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_5702a38f817c8908",
@@ -4136,7 +4913,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "MLS",
+        "eventTitle": "Vancouver Whitecaps FC vs. New England Revolution",
+        "outcomeLabel": "Vancouver Whitecaps FC проходит дальше",
+        "outcomeCertain": true,
+        "outcomeRaw": "Vancouver Whitecaps FC",
+        "startTime": "2026-12-19T02:00:00.000Z",
+        "status": "ended",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_6d4e4e80ca1abfa5",
@@ -4267,7 +5056,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "New York Knicks vs. Washington Wizards",
+        "outcomeLabel": "Победа Washington Wizards",
+        "outcomeCertain": true,
+        "outcomeRaw": "Wizards",
+        "startTime": "2026-12-19T00:00:00.000Z",
+        "status": "ended",
+        "score": "105-108",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b597b185dc8f5270",
@@ -4409,7 +5210,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Golden State Warriors vs. Toronto Raptors",
+        "outcomeLabel": "Победа Golden State Warriors",
+        "outcomeCertain": true,
+        "outcomeRaw": "Warriors",
+        "startTime": "2026-12-19T00:00:00.000Z",
+        "status": "ended",
+        "score": "112-115",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_61caa505f77b78d2",
@@ -4562,7 +5375,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа Miami Heat",
+        "outcomeCertain": true,
+        "outcomeRaw": "Heat",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_a4c825fcd54df59c",
@@ -4704,7 +5529,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Phoenix Suns vs. Milwaukee Bucks",
+        "outcomeLabel": "Победа Milwaukee Bucks",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bucks",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "119-113",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_9e2eb69e3dc221f4",
@@ -4835,7 +5672,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Orlando Magic vs. Brooklyn Nets",
+        "outcomeLabel": "Победа Brooklyn Nets",
+        "outcomeCertain": true,
+        "outcomeRaw": "Nets",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "101-97",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c40e0276a365dd99",
@@ -4966,7 +5815,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "NFL",
+        "eventTitle": "Chicago Bears vs. Buffalo Bills",
+        "outcomeLabel": "Buffalo Bills с форой +3,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bills",
+        "startTime": "2026-12-20T01:20:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_86b2f75bfcad009f",
@@ -5108,7 +5969,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Utah Jazz vs. Boston Celtics",
+        "outcomeLabel": "Победа Boston Celtics",
+        "outcomeCertain": true,
+        "outcomeRaw": "Celtics",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "129-144",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_7bc5d18986a08406",
@@ -5261,7 +6134,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "LA Clippers с форой +9,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Clippers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_ff33bcbc59ec3974",
@@ -5392,7 +6277,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Indiana vs. BYU",
+        "outcomeLabel": "BYU с форой −10,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "BYU",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "21-31",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_bb55f2553b1d0aee",
@@ -5523,7 +6420,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Хоккей",
+        "league": "NHL",
+        "eventTitle": "Carolina Hurricanes vs. Colorado Avalanche",
+        "outcomeLabel": "Победа Carolina Hurricanes",
+        "outcomeCertain": true,
+        "outcomeRaw": "Hurricanes",
+        "startTime": "2026-12-19T02:00:00.000Z",
+        "status": "ended",
+        "score": "4-3",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_fcb328a5d0a09a46",
@@ -5676,7 +6585,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа Miami Heat",
+        "outcomeCertain": true,
+        "outcomeRaw": "Heat",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_a72283d384f9bac9",
@@ -5829,7 +6750,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа Miami Heat",
+        "outcomeCertain": true,
+        "outcomeRaw": "Heat",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_e2469c8ab9d68cfc",
@@ -5982,7 +6915,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": null,
+        "league": null,
+        "eventTitle": null,
+        "outcomeLabel": "Нет",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": null,
+        "status": null,
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b3b88f62d22b0a3d",
@@ -6113,7 +7058,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Orlando Magic vs. Brooklyn Nets",
+        "outcomeLabel": "Тотал больше 212,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "101-97",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_1ec374202c2fb422",
@@ -6244,7 +7201,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "New York Knicks vs. Washington Wizards",
+        "outcomeLabel": "New York Knicks с форой −5,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Knicks",
+        "startTime": "2026-12-19T00:00:00.000Z",
+        "status": "ended",
+        "score": "105-108",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_ea70f2748d752f98",
@@ -6375,7 +7344,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Indiana vs. BYU",
+        "outcomeLabel": "BYU с форой −10,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "BYU",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "21-31",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_07cc8f3191c30f38",
@@ -6506,7 +7487,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Indiana vs. BYU",
+        "outcomeLabel": "Победа BYU",
+        "outcomeCertain": true,
+        "outcomeRaw": "BYU",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "21-31",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_9f8cd64dee2ce173",
@@ -6659,7 +7652,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа Miami Heat",
+        "outcomeCertain": true,
+        "outcomeRaw": "Heat",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b693e217b61847da",
@@ -6790,7 +7795,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой −1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_95b96b6a7729b687",
@@ -6943,7 +7960,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c52ea6a7377b6c17",
@@ -7096,7 +8125,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа LA Clippers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Clippers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c77d7e4c02eb0d82",
@@ -7227,7 +8268,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Хоккей",
+        "league": "NHL",
+        "eventTitle": "Carolina Hurricanes vs. Colorado Avalanche",
+        "outcomeLabel": "Победа Colorado Avalanche",
+        "outcomeCertain": true,
+        "outcomeRaw": "Avalanche",
+        "startTime": "2026-12-19T02:00:00.000Z",
+        "status": "ended",
+        "score": "4-3",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_3bd051c84fcea289",
@@ -7358,7 +8411,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Chicago Bulls vs. San Antonio Spurs",
+        "outcomeLabel": "San Antonio Spurs с форой −12,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Spurs",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_d3e64d1accc94b89",
@@ -7489,7 +8554,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой −2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_921d9191a4d61c7e",
@@ -7620,7 +8697,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Utah Jazz vs. Boston Celtics",
+        "outcomeLabel": "Тотал меньше 223,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "129-144",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_9a53300a1ca86730",
@@ -7773,7 +8862,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_210b2df0a7ef9f90",
@@ -7926,7 +9027,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_85de0d5d32d19170",
@@ -8057,7 +9170,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Orlando Magic vs. Brooklyn Nets",
+        "outcomeLabel": "Тотал больше 212,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "101-97",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_0176987123d238cc",
@@ -8188,7 +9313,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Sacramento Kings vs. New Orleans Pelicans",
+        "outcomeLabel": "Победа New Orleans Pelicans",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pelicans",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "123-112",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_018a9de31cb2623d",
@@ -8330,7 +9467,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Phoenix Suns vs. Milwaukee Bucks",
+        "outcomeLabel": "Победа Milwaukee Bucks",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bucks",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "119-113",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c2a63230fb3b00a3",
@@ -8461,7 +9610,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Chicago Bulls vs. San Antonio Spurs",
+        "outcomeLabel": "Chicago Bulls с форой +11,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bulls",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_af7f6534e6b3e37a",
@@ -8592,7 +9753,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Phoenix Suns vs. Milwaukee Bucks",
+        "outcomeLabel": "Тотал больше 225,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "119-113",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_20fd78d5522ad0f4",
@@ -8723,7 +9896,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Oklahoma City Thunder vs. Charlotte Hornets",
+        "outcomeLabel": "Oklahoma City Thunder с форой −3,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Thunder",
+        "startTime": "2026-12-19T00:00:00.000Z",
+        "status": "ended",
+        "score": "109-121",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_ae5b92b0f92dff10",
@@ -8854,7 +10039,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Utah Jazz vs. Boston Celtics",
+        "outcomeLabel": "Тотал больше 223,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "129-144",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_374d414cc63a06c3",
@@ -9007,7 +10204,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа LA Clippers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Clippers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_7d1c3190a0f311bb",
@@ -9138,7 +10347,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "LA Clippers с форой +10,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Clippers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_17669313c9043587",
@@ -9291,7 +10512,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "New York Knicks vs. Washington Wizards",
+        "outcomeLabel": "Победа New York Knicks",
+        "outcomeCertain": true,
+        "outcomeRaw": "Knicks",
+        "startTime": "2026-12-19T00:00:00.000Z",
+        "status": "ended",
+        "score": "105-108",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_e39812ad4a747402",
@@ -9444,7 +10677,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_ce946266a23b5a59",
@@ -9597,7 +10842,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа LA Clippers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Clippers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_128aeec81a9ba6b4",
@@ -9728,7 +10985,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал больше 225,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_9890dee06add1b35",
@@ -9870,7 +11139,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Cleveland Cavaliers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Cavaliers",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_fea1f06ab8c84e0d",
@@ -10001,7 +11282,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал больше 225,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_56a24b892e508e4a",
@@ -10132,7 +11425,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 231,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_e6c468dce109d2fd",
@@ -10263,7 +11568,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 231,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_8dd8a726551ea7bf",
@@ -10394,7 +11711,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 231,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_3cde1fd167b91fc2",
@@ -10525,7 +11854,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 231,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_27ecb79c5642dc1f",
@@ -10667,7 +12008,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Phoenix Suns vs. Milwaukee Bucks",
+        "outcomeLabel": "Победа Milwaukee Bucks",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bucks",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "119-113",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_5c31de8cd00204c2",
@@ -10798,7 +12151,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Miami Heat с форой −10,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Heat",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_33995bff16a32353",
@@ -10929,7 +12294,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Phoenix Suns vs. Milwaukee Bucks",
+        "outcomeLabel": "Победа Phoenix Suns",
+        "outcomeCertain": true,
+        "outcomeRaw": "Suns",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "119-113",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_289746317355d578",
@@ -11060,7 +12437,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал больше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_05b76afd5c2318e1",
@@ -11191,7 +12580,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал больше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_69d9876daa6bb733",
@@ -11322,7 +12723,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал больше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_fbbe76d69ae926c9",
@@ -11453,7 +12866,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал больше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_db8c0bdc59c09728",
@@ -11584,7 +13009,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Chicago Bulls vs. San Antonio Spurs",
+        "outcomeLabel": "Тотал меньше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_635b17170c138f57",
@@ -11715,7 +13152,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_e7f3a4e16d9bc1f8",
@@ -11846,7 +13295,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 225,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_40e7401d1cde138a",
@@ -11977,7 +13438,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Chicago Bulls vs. San Antonio Spurs",
+        "outcomeLabel": "Победа Chicago Bulls",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bulls",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b316b1fb8447bfcd",
@@ -12108,7 +13581,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 231,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_70b82e1c96400797",
@@ -12239,7 +13724,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Miami Heat с форой −9,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Heat",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_86267b064a4ffa53",
@@ -12370,7 +13867,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 226,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_6ec031d92fa20d76",
@@ -12501,7 +14010,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Chicago Bulls vs. San Antonio Spurs",
+        "outcomeLabel": "Победа Chicago Bulls",
+        "outcomeCertain": true,
+        "outcomeRaw": "Bulls",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_fed3ef22d25fe776",
@@ -12632,7 +14153,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 225,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_c932a6f779a48f9f",
@@ -12763,7 +14296,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_2c4f4bfadf104eb1",
@@ -12905,7 +14450,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 234,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_6e65a57e45afecaa",
@@ -13036,7 +14593,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 225,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_bc0532d75bc4d926",
@@ -13189,7 +14758,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Победа LA Clippers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Clippers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_adc3b09f66fef2a4",
@@ -13320,7 +14901,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_d2946b29bee52048",
@@ -13451,7 +15044,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_3777458bb2119a6e",
@@ -13582,7 +15187,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Тотал меньше 224,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_2876c8a94ad90872",
@@ -13713,7 +15330,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 232,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_2f5c4b18dfb79b4d",
@@ -13844,7 +15473,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал меньше 230,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_b3cf1f712f130b12",
@@ -13975,7 +15616,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Sacramento Kings vs. New Orleans Pelicans",
+        "outcomeLabel": "Тотал меньше 232,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "123-112",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_858e5eadb8b0317d",
@@ -14368,7 +16021,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "LA Clippers vs. Miami Heat",
+        "outcomeLabel": "Тотал больше 234,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "106-117",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_0d5ea93a5d7171df",
@@ -14499,7 +16164,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Sacramento Kings vs. New Orleans Pelicans",
+        "outcomeLabel": "Тотал больше 232,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Over",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "123-112",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_0a9e4d9a8bdf11e5",
@@ -14652,7 +16329,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_d8c7ea489c899b86",
@@ -14936,7 +16625,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_78817adf18305588",
@@ -15089,7 +16790,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_7c0abb4ddab45b3f",
@@ -16316,7 +18029,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Победа Los Angeles Lakers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_ccd2e1872378aadb",
@@ -16709,7 +18434,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой +2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_0f5cc759bc28f1e5",
@@ -17102,7 +18839,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Победа Los Angeles Lakers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_9ad8c8824dcfcd63",
@@ -17233,7 +18982,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой +2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_1bcc471045e398bf",
@@ -17626,7 +19387,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой +2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_e7666dbd1671f273",
@@ -17757,7 +19530,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Los Angeles Lakers vs. Minnesota Timberwolves",
+        "outcomeLabel": "Los Angeles Lakers с форой +2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Lakers",
+        "startTime": "2026-12-19T01:00:00.000Z",
+        "status": "ended",
+        "score": "131-116",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_f082ef24a146012b",
@@ -20130,7 +21915,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": true
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "NBA",
+        "eventTitle": "Cleveland Cavaliers vs. Detroit Pistons",
+        "outcomeLabel": "Победа Detroit Pistons",
+        "outcomeCertain": true,
+        "outcomeRaw": "Pistons",
+        "startTime": "2026-12-19T00:30:00.000Z",
+        "status": "ended",
+        "score": "109-118",
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_885ad82487c621e0",
@@ -21582,7 +23379,19 @@
         }
       },
       "relatedTradeKeys": [],
-      "notified": false
+      "notified": false,
+      "presentation": {
+        "sport": null,
+        "league": null,
+        "eventTitle": null,
+        "outcomeLabel": "Нет",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": null,
+        "status": null,
+        "score": null,
+        "builtAt": 1797673598
+      }
     },
     {
       "id": "sig_8fff80acf2b914b8",
@@ -26717,399 +28526,6 @@
         },
         "priceDrift": {
           "value": 0.0050000000000000044,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:i1",
-        "conditionId": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
-        "outcomeIndex": 1,
-        "outcome": "No",
-        "participants": [
-          {
-            "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
-            "name": "cigarettes",
-            "category": "EXPERT",
-            "walletScore": 70.8,
-            "usd": 24955.349997352,
-            "trades": 6,
-            "avgPrice": 0.8399999999674169,
-            "firstTs": 1797602062,
-            "lastTs": 1797602581
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 24955.35,
-        "avgWalletScore": 70.8,
-        "spanSec": 519,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.708,
-          "volume": 0.411,
-          "timing": 0,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false
-    },
-    {
-      "id": "sig_4effc762bdfe050b",
-      "kind": "TRADE",
-      "createdAt": 1797603602,
-      "tradeKey": "tx:0x5dd670230469f1bba5bbe5594e3bc5ad562ff02d6427482cd4f94e8e525a8555:0xd218e474776403a330142299f7796e8ba32eb5c9:36342864926284644003283595741257595655709757799681943153551982143131732331338:BUY",
-      "txHash": "0x5dd670230469f1bba5bbe5594e3bc5ad562ff02d6427482cd4f94e8e525a8555",
-      "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
-      "walletName": "cigarettes",
-      "walletCategory": "EXPERT",
-      "walletScore": 70.8,
-      "walletStats": {
-        "realizedPnl": 95278.42,
-        "winRate": 0.6939704209328783,
-        "closedMarkets": 925,
-        "roi": 0.14110144315830958,
-        "leaderboardPnl": 141659.456206
-      },
-      "market": {
-        "conditionId": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
-        "marketId": "3215012",
-        "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-        "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-        "eventSlug": "fed-decision-in-january-20260729233815502",
-        "category": "Politics",
-        "endDate": "2027-01-28T04:59:00Z",
-        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
-      },
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "tokenId": "36342864926284644003283595741257595655709757799681943153551982143131732331338",
-      "side": "BUY",
-      "entryPrice": 0.84,
-      "sizeShares": 4999.999999,
-      "usd": 4200,
-      "tradeTimestamp": 1797602560,
-      "context": {
-        "midpoint": 0.845,
-        "bestBid": 0.84,
-        "bestAsk": 0.85,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 503582.91499943
-      },
-      "score": 62.4,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 70.8,
-          "normalized": 0.708,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 4199.99999916,
-          "normalized": 0.2864076989958141,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 97.44824800022273,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.84,
-          "normalized": 0.44000000000000017,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 503582.91499943,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 17.366666666666667,
-          "normalized": 0.9931400966183574,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.0050000000000000044,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:i1",
-        "conditionId": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
-        "outcomeIndex": 1,
-        "outcome": "No",
-        "participants": [
-          {
-            "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
-            "name": "cigarettes",
-            "category": "EXPERT",
-            "walletScore": 70.8,
-            "usd": 24955.349997352,
-            "trades": 6,
-            "avgPrice": 0.8399999999674169,
-            "firstTs": 1797602062,
-            "lastTs": 1797602581
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 24955.35,
-        "avgWalletScore": 70.8,
-        "spanSec": 519,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.708,
-          "volume": 0.411,
-          "timing": 0,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false
-    },
-    {
-      "id": "sig_1a02307ff0af97bb",
-      "kind": "TRADE",
-      "createdAt": 1797603602,
-      "tradeKey": "tx:0xf552ee3dd414a5c5922ea43ff1085f5c138350a7f266daf51820c24026383723:0xd218e474776403a330142299f7796e8ba32eb5c9:36342864926284644003283595741257595655709757799681943153551982143131732331338:BUY",
-      "txHash": "0xf552ee3dd414a5c5922ea43ff1085f5c138350a7f266daf51820c24026383723",
-      "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
-      "walletName": "cigarettes",
-      "walletCategory": "EXPERT",
-      "walletScore": 70.8,
-      "walletStats": {
-        "realizedPnl": 95278.42,
-        "winRate": 0.6939704209328783,
-        "closedMarkets": 925,
-        "roi": 0.14110144315830958,
-        "leaderboardPnl": 141659.456206
-      },
-      "market": {
-        "conditionId": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
-        "marketId": "3215012",
-        "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-        "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-        "eventSlug": "fed-decision-in-january-20260729233815502",
-        "category": "Politics",
-        "endDate": "2027-01-28T04:59:00Z",
-        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
-      },
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "tokenId": "36342864926284644003283595741257595655709757799681943153551982143131732331338",
-      "side": "BUY",
-      "entryPrice": 0.84,
-      "sizeShares": 5000,
-      "usd": 4200,
-      "tradeTimestamp": 1797602553,
-      "context": {
-        "midpoint": 0.845,
-        "bestBid": 0.84,
-        "bestAsk": 0.85,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 503582.91499943
-      },
-      "score": 62.4,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 70.8,
-          "normalized": 0.708,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 4200,
-          "normalized": 0.28640769903572916,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 97.44824801971238,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.84,
-          "normalized": 0.44000000000000017,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 503582.91499943,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 17.483333333333334,
-          "normalized": 0.9928019323671498,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.0050000000000000044,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c:i1",
-        "conditionId": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
-        "outcomeIndex": 1,
-        "outcome": "No",
-        "participants": [
-          {
-            "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
-            "name": "cigarettes",
-            "category": "EXPERT",
-            "walletScore": 70.8,
-            "usd": 24955.349997352,
-            "trades": 6,
-            "avgPrice": 0.8399999999674169,
-            "firstTs": 1797602062,
-            "lastTs": 1797602581
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 24955.35,
-        "avgWalletScore": 70.8,
-        "spanSec": 519,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.708,
-          "volume": 0.411,
-          "timing": 0,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false
-    },
-    {
-      "id": "sig_67ded55d74650de5",
-      "kind": "TRADE",
-      "createdAt": 1797603602,
-      "tradeKey": "tx:0x8f98e40bd158cbb0f12b813eaf026277dd65c5f3a14e461ada5054a95a68a870:0xd218e474776403a330142299f7796e8ba32eb5c9:36342864926284644003283595741257595655709757799681943153551982143131732331338:BUY",
-      "txHash": "0x8f98e40bd158cbb0f12b813eaf026277dd65c5f3a14e461ada5054a95a68a870",
-      "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
-      "walletName": "cigarettes",
-      "walletCategory": "EXPERT",
-      "walletScore": 70.8,
-      "walletStats": {
-        "realizedPnl": 95278.42,
-        "winRate": 0.6939704209328783,
-        "closedMarkets": 925,
-        "roi": 0.14110144315830958,
-        "leaderboardPnl": 141659.456206
-      },
-      "market": {
-        "conditionId": "0xf6e7c89ec4b5d3c887ed9b70dfbcac9392e287367783ce475d32e8c16ed9f61c",
-        "marketId": "3215012",
-        "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
-        "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505",
-        "eventSlug": "fed-decision-in-january-20260729233815502",
-        "category": "Politics",
-        "endDate": "2027-01-28T04:59:00Z",
-        "url": "https://polymarket.com/event/fed-decision-in-january-20260729233815502/will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
-      },
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "tokenId": "36342864926284644003283595741257595655709757799681943153551982143131732331338",
-      "side": "BUY",
-      "entryPrice": 0.8399999998,
-      "sizeShares": 4840,
-      "usd": 4065.6,
-      "tradeTimestamp": 1797602581,
-      "context": {
-        "midpoint": 0.845,
-        "bestBid": 0.84,
-        "bestAsk": 0.85,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 503582.91499943
-      },
-      "score": 62.3,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 70.8,
-          "normalized": 0.708,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 4065.5999990319997,
-          "normalized": 0.2799168670284634,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 94.32990406062208,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.8399999998,
-          "normalized": 0.44000000080000023,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 503582.91499943,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 17.016666666666666,
-          "normalized": 0.9941545893719806,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.005000000200000021,
           "normalized": 1,
           "weight": 5
         }

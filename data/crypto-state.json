@@ -1,12 +1,17 @@
 {
   "version": 1,
-  "lastRunAt": 1797602714250,
-  "lastSuccessAt": 1797602714250,
+  "lastRunAt": 1797673606591,
+  "lastSuccessAt": 1797673606591,
   "oiSnapshots": {
     "BTC": [
       {
         "ts": 1797602714250,
         "oi": 47802.23086,
+        "source": "hyperliquid"
+      },
+      {
+        "ts": 1797673606591,
+        "oi": 47503.88264,
         "source": "hyperliquid"
       }
     ],
@@ -15,6 +20,11 @@
         "ts": 1797602714250,
         "oi": 735964.9735999999,
         "source": "hyperliquid"
+      },
+      {
+        "ts": 1797673606591,
+        "oi": 780404.5377999999,
+        "source": "hyperliquid"
       }
     ],
     "SOL": [
@@ -22,17 +32,22 @@
         "ts": 1797602714250,
         "oi": 4835052.34,
         "source": "hyperliquid"
+      },
+      {
+        "ts": 1797673606591,
+        "oi": 4701470.06,
+        "source": "hyperliquid"
       }
     ]
   },
   "sources": {
     "binance-vision": {
-      "lastOkAt": 1797602714250,
+      "lastOkAt": 1797673606591,
       "lastErrorAt": null,
       "lastError": null
     },
     "hyperliquid": {
-      "lastOkAt": 1797602714250,
+      "lastOkAt": 1797673606591,
       "lastErrorAt": null,
       "lastError": null
     },
@@ -50,7 +65,7 @@
   "consensusSeen": {},
   "statsCursor": 0,
   "counters": {
-    "runs": 1,
+    "runs": 2,
     "signalsCreated": 0
   }
 }
