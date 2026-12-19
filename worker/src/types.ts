@@ -329,6 +329,49 @@ export interface RunError {
   message: string;
 }
 
+/**
+ * An unread stretch of the global /v2/trades feed left by a run that hit its page budget.
+ * The feed is a keyset walk (block_timestamp + sequence_id), so the saved cursor stays
+ * valid across runs and new trades arriving at the head do not shift it.
+ */
+export interface GlobalBacklogSegment {
+  /** Cursor of the next unread page. */
+  cursor: string;
+  /** Read down to this timestamp (inclusive); older trades were covered by an earlier run. */
+  untilTs: number;
+  /** Oldest trade timestamp already read in this gap: the unread range is [untilTs, readToTs]. */
+  readToTs: number;
+  /** Unix seconds when the gap was first recorded. */
+  createdAt: number;
+  /** Gap left by the baseline run: its trades are history, recorded but never alerted. */
+  silent: boolean;
+}
+
+/** Per-run diagnostics of the global trade feed (persisted for inspection). */
+export interface GlobalFeedStats {
+  at: number;
+  /** Pages read this run: head pass + backlog. */
+  pages: number;
+  headPages: number;
+  backlogPages: number;
+  /** Rows received from the feed (all wallets) and rows of tracked wallets kept. */
+  rows: number;
+  trackedRows: number;
+  /** Timestamp range of the rows received this run. */
+  newestTs: number | null;
+  oldestTs: number | null;
+  /** The head pass read target (previous checkpoint minus overlap). */
+  sinceTs: number;
+  /** Why the head pass stopped. */
+  headStop: "reached_checkpoint" | "end_of_feed" | "page_limit" | "error";
+  /** Unread gaps left after this run (0 = collection complete). */
+  backlogSegments: number;
+  backlogUnreadFromTs: number | null;
+  backlogUnreadToTs: number | null;
+  /** Gaps given up this run (trades in them are missed); see errors for the ranges. */
+  lostSegments: number;
+}
+
 export interface WorkerState {
   version: 1;
   baselineCompleted: boolean;
@@ -337,9 +380,13 @@ export interface WorkerState {
   lastSuccessAt: number | null;
   checkpoints: {
     globalTradesTs: number | null;
+    /** Unread gaps of the global feed, newest first; resumed by the next runs. */
+    globalBacklog: GlobalBacklogSegment[];
     leaderboardAt: number | null;
     walletActivity: Record<string, number>;
   };
+  /** Diagnostics of the last global-feed read (absent before the first run). */
+  globalFeedStats: GlobalFeedStats | null;
   processedTrades: Record<string, number>;
   sentSignals: Record<string, number>;
   consensusAlerts: Record<string, { level: ConsensusLevel; at: number }>;

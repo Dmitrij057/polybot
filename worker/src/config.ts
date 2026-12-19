@@ -113,7 +113,13 @@ const ConfigSchema = z.object({
   TRADE_LOOKBACK_OVERLAP_SEC: int(1800),
   /** Ignore trades older than this when not in baseline (prevents stale alerts). */
   MAX_TRADE_AGE_MINUTES: int(120),
-  GLOBAL_TRADES_MAX_PAGES: int(6),
+  /**
+   * Page budget (1000 rows each, the API maximum) per run for the global large-trade feed,
+   * shared by the head pass and resuming unread gaps saved by earlier runs. 12 pages cover
+   * ~12k trades ≥ $2000 — about a day at the peak rate measured in Dec 2026 (~750/h) —
+   * in ~7–20 s, far below the API limit of 300 req / 10 s.
+   */
+  GLOBAL_TRADES_MAX_PAGES: int(12),
   /** Which wallet categories may produce alerts. */
   ALERT_WALLET_CATEGORIES: str("ELITE,EXPERT,PROFESSIONAL"),
 

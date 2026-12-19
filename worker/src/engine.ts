@@ -9,7 +9,7 @@ import { defaultScoringEngine, type ScoringEngine } from "./scoring.js";
 import { type DataBundle, type DataFileName, loadAll, saveAll, type StorageAdapter } from "./storage.js";
 import { t } from "./i18n/index.js";
 import { handleCommands, polymarketUrl, type NotificationProvider, type TelegramClient } from "./telegram.js";
-import type { BookSnapshot, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
+import type { BookSnapshot, GlobalFeedStats, MarketInfo, NormalizedTrade, Signal, WalletProfile, WorkerState } from "./types.js";
 import { mapLimit } from "./utils/concurrency.js";
 import { createLogger, errorMessage } from "./utils/logger.js";
 import { collectTrades, filterTrade, isHedged, isProcessed, markProcessed, pruneProcessed, refreshWalletProfiles } from "./wallet-tracker.js";
@@ -70,6 +70,23 @@ function mergeRecentTrades(state: WorkerState, trades: readonly NormalizedTrade[
     .filter((t) => t.timestamp >= nowSec - RECENT_TRADES_WINDOW_SEC)
     .sort((a, b) => b.timestamp - a.timestamp)
     .slice(0, RECENT_TRADES_CAP);
+}
+
+/** One line per run: pages, rows, time range and whether unread gaps remain. */
+function logGlobalFeed(g: GlobalFeedStats): void {
+  const ts = (v: number | null) => (v === null ? "-" : new Date(v * 1000).toISOString());
+  const line =
+    `global trades: ${g.pages} page(s) (head ${g.headPages}, backlog ${g.backlogPages}), ${g.rows} rows, ${g.trackedRows} of tracked wallets, ` +
+    `range ${ts(g.oldestTs)} … ${ts(g.newestTs)}, head stop: ${g.headStop}`;
+  if (g.backlogSegments === 0 && g.lostSegments === 0 && g.headStop !== "error") {
+    log.info(`${line}; collection complete back to ${ts(g.sinceTs)}`);
+  } else {
+    log.warn(
+      `${line}; INCOMPLETE: ${g.backlogSegments} unread gap(s)` +
+        (g.backlogSegments > 0 ? ` (${ts(g.backlogUnreadFromTs)} … ${ts(g.backlogUnreadToTs)}), resumed next run` : "") +
+        (g.lostSegments > 0 ? `, ${g.lostSegments} gap(s) given up` : ""),
+    );
+  }
 }
 
 /** Fetches market metadata for condition ids, using the persisted cache. Failed ids are simply absent. */
@@ -211,6 +228,8 @@ export async function runOnce(deps: EngineDeps): Promise<RunReport> {
   // 2. Trades.
   const collected = await collectTrades(provider, state, tracked, cfg, nowSec, baseline);
   errors.push(...collected.errors);
+  state.globalFeedStats = collected.globalStats;
+  logGlobalFeed(collected.globalStats);
   mergeRecentTrades(state, collected.trades, nowSec);
   state.counters.tradesSeen += collected.trades.length;
   for (const t of collected.trades) {

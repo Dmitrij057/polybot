@@ -557,20 +557,27 @@ export class DataApiClient {
     };
   }
 
-  /** Global trade feed (newest first). With minCash the feed is filtered by USDC size. */
+  /**
+   * Global trade feed (newest first, keyset walk on block_timestamp + sequence_id).
+   * With minCash the feed is filtered by USDC size.
+   *
+   * A /v2/trades cursor carries only its seek anchor and page size, NOT the filters:
+   * every page must re-send the same filters, otherwise the walk silently continues on
+   * the unfiltered feed (all trades ≥ $0.01, taker side only). `limit` is ignored once a
+   * cursor is given (the cursor's page size wins), so it is sent only on the first page.
+   */
   async getTrades(params: { limit: number; cursor?: string | null; minCash?: number; user?: string; conditions?: string[]; takerOnly?: boolean }): Promise<Page<NormalizedTrade>> {
     const raw = await this.http.request(this.baseUrl, {
       path: "/v2/trades",
-      query: params.cursor
-        ? { cursor: params.cursor }
-        : {
-            limit: params.limit,
-            taker_only: params.takerOnly ?? false,
-            filter_type: params.minCash !== undefined ? "CASH" : undefined,
-            filter_amount: params.minCash,
-            user: params.user,
-            condition: params.conditions?.slice(0, 20).join(","),
-          },
+      query: {
+        cursor: params.cursor || undefined,
+        limit: params.cursor ? undefined : params.limit,
+        taker_only: params.takerOnly ?? false,
+        filter_type: params.minCash !== undefined ? "CASH" : undefined,
+        filter_amount: params.minCash,
+        user: params.user,
+        condition: params.conditions?.slice(0, 20).join(","),
+      },
     });
     return {
       rows: asArray(raw)
