@@ -11,9 +11,9 @@ import type { AssetMarketData, CandidateRejection, ConsensusEntry, WalletRecord 
  */
 
 export const LIMITATIONS = [
-  "liquidations: Binance отдаёт ликвидации только через WebSocket-поток (REST-эндпоинт отключён), Hyperliquid публичной ленты ликвидаций не имеет. Worker запускается раз в ~5 минут и не держит постоянное соединение, поэтому массовые ликвидации не отслеживаются.",
-  "binance_geo: Binance отвечает HTTP 451 на запросы из ряда юрисдикций, включая облачные IP США (раннеры GitHub Actions). В этом случае данные берутся из следующего источника (Hyperliquid), и это указано у каждого показателя.",
-  "hyperliquid_oi: У Hyperliquid нет истории Open Interest; изменение OI считается по собственным снимкам Worker каждые ~5 минут, поэтому после включения нужен час накопления.",
+  "liquidations: Binance отдаёт ликвидации только через WebSocket-поток (REST-эндпоинт отключён), Hyperliquid публичной ленты ликвидаций не имеет. Worker запускается по расписанию GitHub Actions (на практике раз в несколько часов) и не держит постоянное соединение, поэтому массовые ликвидации не отслеживаются.",
+  "binance_geo: Binance отвечает HTTP 451 на запросы из ряда юрисдикций, включая облачные IP США (раннеры GitHub Actions). Поэтому свечи берутся из data-api.binance.vision (спот Binance), а деривативы — из Hyperliquid; источник указан у каждого показателя.",
+  "hyperliquid_oi: У Hyperliquid нет истории Open Interest; изменение OI считается по собственным снимкам Worker, которые делаются только при его запуске. Запуски идут раз в несколько часов, поэтому изменение OI за 1 ч обычно недоступно, а за 24 ч — только если снимок суточной давности попал в окно ±30 минут.",
   "smart_money_discovery: Бесплатного официального API для поиска прибыльных кошельков нет. Список адресов ведётся вручную (data/crypto-watchlist.json или переменная CRYPTO_WATCH_WALLETS); статус Smart Money присваивается только после проверки истории.",
   "fills_limit: Hyperliquid отдаёт не более 10 000 последних сделок адреса; для очень активных кошельков статистика считается по доступной части истории (отмечено как «история усечена»).",
 ];
@@ -87,6 +87,22 @@ export function assetOverview(data: AssetMarketData, evals: readonly Evaluation[
   };
 }
 
+/**
+ * Source health for the Mini App: only the sources the current configuration uses.
+ * Sources dropped from CRYPTO_CANDLE_SOURCES / CRYPTO_DERIVATIVES_SOURCES keep their history in
+ * crypto-state.json but are not shown as "unavailable": the Worker no longer calls them.
+ */
+export function publicSources(
+  state: CryptoBundle["state"]["sources"],
+  sourceReport: Record<string, { ok: boolean; error: string | null }>,
+  cfg: Pick<CryptoConfig, "CRYPTO_CANDLE_SOURCES" | "CRYPTO_DERIVATIVES_SOURCES">,
+) {
+  const used = new Set([...cfg.CRYPTO_CANDLE_SOURCES, ...cfg.CRYPTO_DERIVATIVES_SOURCES]);
+  return Object.entries(state)
+    .filter(([id]) => used.has(id) || id in sourceReport)
+    .map(([id, h]) => ({ id, ...h, okThisRun: sourceReport[id]?.ok ?? null }));
+}
+
 export const rejectionKey = (r: CandidateRejection): string => `${r.asset}:${r.timeframe}`;
 
 const PUBLIC_POSITIONS = 50;
@@ -110,7 +126,7 @@ export async function writeCryptoPublic(
   await atomicWriteJson(path.join(dir, "crypto-market.json"), {
     generatedAt: nowMs,
     assets: overview,
-    sources: Object.entries(bundle.state.sources).map(([id, h]) => ({ id, ...h, okThisRun: sourceReport[id]?.ok ?? null })),
+    sources: publicSources(bundle.state.sources, sourceReport, cfg),
     limitations: LIMITATIONS,
     config: {
       timeframes: cfg.CRYPTO_TIMEFRAMES,

@@ -3,6 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { runCrypto } from "../src/crypto/runner.js";
+import { publicSources } from "../src/crypto/publish.js";
 import { inferFundingIntervalHours, parseBinanceKlines } from "../src/crypto/sources/binance.js";
 import { parseClearinghouseState, parseFill, parsePortfolio } from "../src/crypto/sources/hyperliquid.js";
 import { firstAvailable, SourceHealth } from "../src/crypto/sources/source.js";
@@ -221,5 +222,27 @@ describe("runCrypto end-to-end", () => {
     expect(sm.wallets[0]).toMatchObject({ address: ADDR.a, label: "Test", qualification: { status: "INSUFFICIENT_HISTORY" } });
     expect(sm.wallets[0].openedAt).toEqual({ BTC: C_NOW - 3_600_000 });
     expect(sm.consensus).toEqual([]);
+  });
+});
+
+describe("publicSources", () => {
+  const h = (ok: boolean) => ({ lastOkAt: ok ? 1 : null, lastErrorAt: ok ? null : 1, lastError: ok ? null : "HTTP 451" });
+  const state = { "binance-futures": h(false), "binance-spot": h(false), "binance-vision": h(true), hyperliquid: h(true) };
+
+  it("hides sources the configuration no longer uses (their history stays in crypto-state.json)", () => {
+    const cfg = { CRYPTO_CANDLE_SOURCES: ["binance-vision", "hyperliquid"], CRYPTO_DERIVATIVES_SOURCES: ["hyperliquid"] };
+    const report = { "binance-vision": { ok: true, error: null }, hyperliquid: { ok: true, error: null } };
+    const out = publicSources(state, report, cfg);
+    expect(out.map((s) => s.id).sort()).toEqual(["binance-vision", "hyperliquid"]);
+    expect(out.every((s) => s.okThisRun === true)).toBe(true);
+  });
+
+  it("keeps configured sources that failed or were not reached this run", () => {
+    const cfg = { CRYPTO_CANDLE_SOURCES: ["binance-futures", "binance-spot", "binance-vision", "hyperliquid"], CRYPTO_DERIVATIVES_SOURCES: ["binance-futures", "hyperliquid"] };
+    const report = { "binance-futures": { ok: false, error: "HTTP 451" }, "binance-vision": { ok: true, error: null } };
+    const out = publicSources(state, report, cfg);
+    expect(out.map((s) => s.id).sort()).toEqual(["binance-futures", "binance-spot", "binance-vision", "hyperliquid"]);
+    expect(out.find((s) => s.id === "binance-futures")?.okThisRun).toBe(false);
+    expect(out.find((s) => s.id === "binance-spot")?.okThisRun).toBeNull();
   });
 });
