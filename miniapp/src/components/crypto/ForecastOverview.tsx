@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { ChevronRight, Globe } from "lucide-react";
 import { t } from "../../i18n";
 import type { AssetForecast, ForecastFile } from "../../types/crypto-forecast";
-import { dateTime, priceUsd, signedPctRaw, usdBig } from "../../utils/cryptoFormat";
+import { dateTime, forecastExpired, priceUsd, signedPctRaw, usdBig } from "../../utils/cryptoFormat";
 import { reveal } from "../GlassCard";
 import { Empty, SectionTitle } from "../States";
 import { BasisTag, ProbBar, TopOutcome } from "./ProbBar";
@@ -80,6 +80,8 @@ export function ForecastOverview({ file, onOpenAsset, onOpenContext }: { file: F
 function AssetForecastCard({ a, index, onOpen }: { a: AssetForecast; index: number; onOpen: () => void }) {
   const ch = a.change24hPct;
   const dq = a.dataQuality;
+  const now = Date.now();
+  const anyExpired = a.forecasts.some((f) => f.p && forecastExpired(f, now));
   return (
     <motion.button {...reveal(index)} onClick={onOpen} className="glass block w-full rounded-[20px] p-4 text-left">
       <div className="flex items-start justify-between gap-3">
@@ -98,15 +100,25 @@ function AssetForecastCard({ a, index, onOpen }: { a: AssetForecast; index: numb
         </div>
       </div>
       <ul className="mt-3.5 space-y-2 border-t border-line pt-3">
-        {a.forecasts.map((f) => (
-          <li key={f.horizon} className="grid grid-cols-[2.4rem_1fr_3.4rem_3.1rem] items-center gap-2">
-            <span className="num text-[12px] font-medium text-muted">{F().horizonShort[f.horizon]}</span>
-            {f.p ? <ProbBar p={f.p} /> : <span className="truncate text-[11.5px] text-muted">{F().status[f.status] ?? f.statusReason}</span>}
-            <span className="text-right">{f.p ? <TopOutcome p={f.p} /> : null}</span>
-            <span className="flex justify-end">{f.p ? <BasisTag basis={f.basis} /> : null}</span>
-          </li>
-        ))}
+        {a.forecasts.map((f) => {
+          const expired = f.p !== null && forecastExpired(f, now);
+          return (
+            <li key={f.horizon} className="grid grid-cols-[2.4rem_1fr_3.4rem_3.1rem] items-center gap-2">
+              <span className="num text-[12px] font-medium text-muted">{F().horizonShort[f.horizon]}</span>
+              {f.p ? (
+                <div className={expired ? "min-w-0 opacity-35" : "min-w-0"}>
+                  <ProbBar p={f.p} />
+                </div>
+              ) : (
+                <span className="truncate text-[11.5px] text-muted">{F().status[f.status] ?? f.statusReason}</span>
+              )}
+              <span className="text-right">{expired ? <span className="text-[11.5px] font-medium text-warn">{F().expiredShort}</span> : f.p ? <TopOutcome p={f.p} /> : null}</span>
+              <span className={`flex justify-end ${expired ? "opacity-35" : ""}`}>{f.p ? <BasisTag basis={f.basis} /> : null}</span>
+            </li>
+          );
+        })}
       </ul>
+      {anyExpired && <p className="mt-2.5 text-[11.5px] leading-snug text-muted">{F().expiredNote}</p>}
       <div className="mt-3 flex items-center justify-end gap-1 text-[12px] font-medium text-mint">
         {F().openDetails} <ChevronRight size={14} aria-hidden />
       </div>

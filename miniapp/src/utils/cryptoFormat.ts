@@ -29,6 +29,12 @@ export function dateTime(ms: number | null | undefined): string {
   return new Date(ms).toLocaleString(t.locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
+/**
+ * A forecast whose target time has passed. The Worker publishes forecasts only when it runs
+ * (in practice every few hours), so short horizons expire long before the next update.
+ */
+export const forecastExpired = (f: { target: number }, now: number = Date.now()): boolean => f.target <= now;
+
 export const toSec = (ms: number | null | undefined): number | null => (ms ? Math.floor(ms / 1000) : null);
 
 export const sourceName = (id: string | null | undefined): string => (id ? (t.crypto.source[id] ?? id) : "—");
