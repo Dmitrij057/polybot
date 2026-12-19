@@ -1,5 +1,5 @@
 {
-  "generatedAt": 1797673606591,
+  "generatedAt": 1797674031967,
   "engineVersion": "fe1-1e90898a",
   "models": {
     "trainedAt": "2026-12-18T11:51:28.121Z",
@@ -10,15 +10,15 @@
   "assets": [
     {
       "asset": "BTC",
-      "price": 46972.39,
-      "priceTime": 1797673500000,
-      "change24hPct": 5.429322629184182,
+      "price": 46990.12,
+      "priceTime": 1797673800000,
+      "change24hPct": 5.560288046984662,
       "dataQuality": {
         "status": "ok",
-        "lastBarAgeMin": 1.8,
+        "lastBarAgeMin": 3.9,
         "gaps24h": 0,
         "outliers24h": 0,
-        "venueDivergencePct": 0.08010730388982966,
+        "venueDivergencePct": 0.1348047430499034,
         "issues": [],
         "sources": {
           "price": "Binance spot (data-api.binance.vision), пара к USDT",
@@ -33,14 +33,14 @@
           "horizon": "5m",
           "status": "ok",
           "statusReason": null,
-          "origin": 1797673500000,
-          "target": 1797673800000,
-          "price": 46972.39,
-          "nextIssueAt": 1797673800000,
+          "origin": 1797673800000,
+          "target": 1797674100000,
+          "price": 46990.12,
+          "nextIssueAt": 1797674100000,
           "p": [
-            0.24542361509148547,
-            0.45642187822615676,
-            0.29815450668235777
+            0.27640174868467887,
+            0.4147298148372887,
+            0.3088684364780325
           ],
           "pBase": [
             0.2947197860137342,
@@ -50,46 +50,46 @@
           "basis": "model",
           "basisReason": "модель лучше базового прогноза вне обучающей выборки (p = 0.000, поправка Холма)",
           "range": {
-            "lo": 46904.28828589971,
-            "mid": 46972.36176014936,
-            "hi": 47040.17564067942
+            "lo": 46923.2202479948,
+            "mid": 46990.09225893165,
+            "hi": 47056.70752022858
           },
-          "flatBandPct": 0.054529621816623575,
-          "sigmaHPct": 0.12677851121136316,
+          "flatBandPct": 0.05354602538083508,
+          "sigmaHPct": 0.12449231305149461,
           "regime": "trend_down",
           "factors": [
             {
               "id": "taker_imb_8",
               "group": "flow",
-              "value": -0.4296483927306408,
-              "contribution": 0.06883824478996689
+              "value": -0.41651832003827916,
+              "contribution": 0.06673063198157994
             },
             {
               "id": "range_pos48",
               "group": "structure",
-              "value": -0.3207821301602229,
-              "contribution": 0.06798938662234436
-            },
-            {
-              "id": "ret_1",
-              "group": "structure",
-              "value": -1.3130764222718088,
-              "contribution": 0.05947759791238389
+              "value": -0.2920001298680147,
+              "contribution": 0.061949689117347544
             },
             {
               "id": "taker_imb_1",
               "group": "flow",
-              "value": -0.6489932618264523,
-              "contribution": 0.02792486080337712
+              "value": -0.374111244838887,
+              "contribution": 0.01613848477466331
+            },
+            {
+              "id": "ret_1",
+              "group": "structure",
+              "value": 0.3031388444663712,
+              "contribution": -0.013972636073587877
             },
             {
               "id": "bb_pos",
               "group": "structure",
-              "value": -0.47515803129649525,
-              "contribution": -0.01533414014234789
+              "value": -0.3789461737407973,
+              "contribution": -0.012188650259741508
             }
           ],
-          "onTime": true,
+          "onTime": false,
           "modelTrainedAt": "2026-12-18T11:51:28.121Z",
           "analysis": {
             "engine": "model",
@@ -132,9 +132,9 @@
               }
             ],
             "pCore": [
-              0.24542361509148547,
-              0.45642187822615676,
-              0.29815450668235777
+              0.27640174868467887,
+              0.4147298148372887,
+              0.3088684364780325
             ],
             "missing": []
           },
@@ -240,9 +240,9 @@
           "price": 46972.39,
           "nextIssueAt": 1797674400000,
           "p": [
-            0.24576323385644208,
-            0.47787842600606795,
-            0.27635834013748994
+            0.2457630032691143,
+            0.4778789975115755,
+            0.2763579992193102
           ],
           "pBase": [
             0.29337216928359244,
@@ -252,12 +252,12 @@
           "basis": "model",
           "basisReason": "модель лучше базового прогноза вне обучающей выборки (p = 0.000, поправка Холма)",
           "range": {
-            "lo": 46827.07353672862,
-            "mid": 46971.438365236005,
-            "hi": 47117.47095075449
+            "lo": 46827.072827232536,
+            "mid": 46971.438360582564,
+            "hi": 47117.47166129372
           },
-          "flatBandPct": 0.11938575470438195,
-          "sigmaHPct": 0.27747568972445386,
+          "flatBandPct": 0.11938633884815975,
+          "sigmaHPct": 0.2774770465784495,
           "regime": "range",
           "factors": [
             {
@@ -281,8 +281,8 @@
             {
               "id": "vol_ratio",
               "group": "structure",
-              "value": -0.48355813279586685,
-              "contribution": -0.01603209294282914
+              "value": -0.48356302277624497,
+              "contribution": -0.016032337679603662
             },
             {
               "id": "time",
@@ -293,11 +293,11 @@
             {
               "id": "ret_1",
               "group": "structure",
-              "value": -0.22066796918184786,
-              "contribution": 0.01142901431624833
+              "value": -0.22066689012244678,
+              "contribution": 0.011428957402892044
             }
           ],
-          "onTime": true,
+          "onTime": false,
           "modelTrainedAt": "2026-12-18T11:51:28.121Z",
           "analysis": {
             "engine": "model",
@@ -340,9 +340,9 @@
               }
             ],
             "pCore": [
-              0.24576323385644208,
-              0.47787842600606795,
-              0.27635834013748994
+              0.2457630032691143,
+              0.4778789975115755,
+              0.2763579992193102
             ],
             "missing": []
           },
@@ -1258,37 +1258,37 @@
           "price": 47405.13,
           "source": "swing_1h",
           "kind": "resistance",
-          "distancePct": 0.9212645982033233
+          "distancePct": 0.8831856568997796
         },
         {
           "price": 47279.22,
           "source": "swing_1h",
           "kind": "resistance",
-          "distancePct": 0.653213515428961
+          "distancePct": 0.6152357133797457
         },
         {
           "price": 47127.43,
           "source": "swing_1h",
           "kind": "resistance",
-          "distancePct": 0.330066236782929
+          "distancePct": 0.2922103625187543
         },
         {
           "price": 46493.32,
           "source": "swing_1h",
           "kind": "support",
-          "distancePct": -1.0198970075825387
+          "distancePct": -1.057243522680944
         },
         {
           "price": 46191.05,
           "source": "swing_4h",
           "kind": "support",
-          "distancePct": -1.663402692517874
+          "distancePct": -1.7005064043249936
         },
         {
           "price": 45864.08,
           "source": "swing_1h",
           "kind": "support",
-          "distancePct": -2.3594924592936355
+          "distancePct": -2.3963335271329393
         }
       ],
       "volumeProfile7d": {
@@ -1971,10 +1971,6 @@
         ]
       ],
       "chart5m": [
-        [
-          1797587400000,
-          44514.97
-        ],
         [
           1797587700000,
           44416.77
@@ -3122,20 +3118,24 @@
         [
           1797673500000,
           46972.39
+        ],
+        [
+          1797673800000,
+          46990.12
         ]
       ]
     },
     {
       "asset": "ETH",
-      "price": 1567.09,
-      "priceTime": 1797673500000,
-      "change24hPct": 9.553004669891772,
+      "price": 1566.04,
+      "priceTime": 1797673800000,
+      "change24hPct": 9.51022349025202,
       "dataQuality": {
         "status": "ok",
-        "lastBarAgeMin": 1.8,
+        "lastBarAgeMin": 3.9,
         "gaps24h": 0,
         "outliers24h": 0,
-        "venueDivergencePct": 0.07796124942486324,
+        "venueDivergencePct": 0.10707786397742708,
         "issues": [],
         "sources": {
           "price": "Binance spot (data-api.binance.vision), пара к USDT",
@@ -3150,14 +3150,14 @@
           "horizon": "5m",
           "status": "ok",
           "statusReason": null,
-          "origin": 1797673500000,
-          "target": 1797673800000,
-          "price": 1567.09,
-          "nextIssueAt": 1797673800000,
+          "origin": 1797673800000,
+          "target": 1797674100000,
+          "price": 1566.04,
+          "nextIssueAt": 1797674100000,
           "p": [
-            0.2630625308974723,
-            0.4519693068901235,
-            0.2849681622124044
+            0.26726323147057407,
+            0.4333982127264881,
+            0.29933855580293783
           ],
           "pBase": [
             0.2930351585607366,
@@ -3167,64 +3167,64 @@
           "basis": "model",
           "basisReason": "модель лучше базового прогноза вне обучающей выборки (p = 0.000, поправка Холма)",
           "range": {
-            "lo": 1563.9131499270673,
-            "mid": 1567.0788732665528,
-            "hi": 1570.2958684444875
+            "lo": 1562.9195076754515,
+            "mid": 1566.029070845188,
+            "hi": 1569.1888862573692
           },
-          "flatBandPct": 0.07834783142031121,
-          "sigmaHPct": 0.18213291983353272,
-          "regime": "range",
+          "flatBandPct": 0.0770076779049722,
+          "sigmaHPct": 0.17901870280518273,
+          "regime": "trend_down",
           "factors": [
             {
               "id": "range_pos48",
               "group": "structure",
-              "value": -0.2254280279010823,
-              "contribution": 0.054490941455842816
-            },
-            {
-              "id": "ret_1",
-              "group": "structure",
-              "value": -0.437778543815942,
-              "contribution": 0.029996201766909248
-            },
-            {
-              "id": "volume_z",
-              "group": "flow",
-              "value": -1.2140801228405693,
-              "contribution": 0.019139860007844012
-            },
-            {
-              "id": "bb_pos",
-              "group": "structure",
-              "value": -0.3648349901094401,
-              "contribution": 0.01784659483060899
-            },
-            {
-              "id": "ret_4",
-              "group": "structure",
-              "value": 0.5295577976590617,
-              "contribution": -0.016334840781561173
+              "value": -0.25871908687381395,
+              "contribution": 0.062356933014782276
             },
             {
               "id": "efficiency20",
               "group": "structure",
-              "value": -0.24817518248174936,
-              "contribution": -0.015785233673395516
+              "value": -0.438577586206889,
+              "contribution": -0.027789387632385046
+            },
+            {
+              "id": "ret_1",
+              "group": "structure",
+              "value": -0.3744057329765812,
+              "contribution": 0.025627948453320303
+            },
+            {
+              "id": "bb_pos",
+              "group": "structure",
+              "value": -0.39929518504262823,
+              "contribution": 0.019540705105998025
+            },
+            {
+              "id": "taker_imb_8",
+              "group": "flow",
+              "value": -0.16971105554631838,
+              "contribution": 0.01738355704206051
             },
             {
               "id": "ema20_dist",
               "group": "structure",
-              "value": -0.7462947787160146,
-              "contribution": 0.011040733822603807
+              "value": -1.0265455167238455,
+              "contribution": 0.015248396073403253
             },
             {
               "id": "time",
               "group": "time",
               "value": 0,
-              "contribution": 0.010731994485519238
+              "contribution": 0.011204884141678757
+            },
+            {
+              "id": "volume_z",
+              "group": "flow",
+              "value": -0.6651816396323856,
+              "contribution": 0.010354000825745256
             }
           ],
-          "onTime": true,
+          "onTime": false,
           "modelTrainedAt": "2026-12-18T11:51:28.121Z",
           "analysis": {
             "engine": "model",
@@ -3267,9 +3267,9 @@
               }
             ],
             "pCore": [
-              0.2630625308974723,
-              0.4519693068901235,
-              0.2849681622124044
+              0.26726323147057407,
+              0.4333982127264881,
+              0.29933855580293783
             ],
             "missing": []
           },
@@ -3375,9 +3375,9 @@
           "price": 1567.09,
           "nextIssueAt": 1797674400000,
           "p": [
-            0.26980376038779436,
-            0.4618171041147181,
-            0.26837913549748765
+            0.26980365722448985,
+            0.46181730077511185,
+            0.26837904200039825
           ],
           "pBase": [
             0.28847266694957757,
@@ -3387,12 +3387,12 @@
           "basis": "model",
           "basisReason": "модель лучше базового прогноза вне обучающей выборки (p = 0.000, поправка Холма)",
           "range": {
-            "lo": 1560.866113691,
+            "lo": 1560.8661028539993,
             "mid": 1567.09,
-            "hi": 1573.373248907617
+            "hi": 1573.373259891724
           },
-          "flatBandPct": 0.15900869497331716,
-          "sigmaHPct": 0.36949397674325735,
+          "flatBandPct": 0.15900897261056368,
+          "sigmaHPct": 0.3694946213862124,
           "regime": "range",
           "factors": [
             {
@@ -3410,8 +3410,8 @@
             {
               "id": "ref_ret_4",
               "group": "cross",
-              "value": -0.5579177948564772,
-              "contribution": -0.024968501807669335
+              "value": -0.5579150666560782,
+              "contribution": -0.02496837824705549
             },
             {
               "id": "volume_z",
@@ -3422,17 +3422,17 @@
             {
               "id": "ret_16",
               "group": "structure",
-              "value": 0.34889359789901786,
-              "contribution": 0.024359063334030952
+              "value": 0.3488929891978706,
+              "contribution": 0.024359020430680254
             },
             {
               "id": "ret_4",
               "group": "structure",
-              "value": -0.8015516352870192,
-              "contribution": 0.014380341635746008
+              "value": -0.8015502368509261,
+              "contribution": 0.014380316530557265
             }
           ],
-          "onTime": true,
+          "onTime": false,
           "modelTrainedAt": "2026-12-18T11:51:28.121Z",
           "analysis": {
             "engine": "model",
@@ -3475,9 +3475,9 @@
               }
             ],
             "pCore": [
-              0.26980376038779436,
-              0.4618171041147181,
-              0.26837913549748765
+              0.26980365722448985,
+              0.46181730077511185,
+              0.26837904200039825
             ],
             "missing": []
           },
@@ -4414,37 +4414,37 @@
           "price": 1608.86,
           "source": "swing_4h",
           "kind": "resistance",
-          "distancePct": 2.6654499741559188
+          "distancePct": 2.7342852034430756
         },
         {
           "price": 1603.23,
           "source": "swing_4h",
           "kind": "resistance",
-          "distancePct": 2.306185349916093
+          "distancePct": 2.3747796991136916
         },
         {
           "price": 1574.21,
           "source": "swing_1h",
           "kind": "resistance",
-          "distancePct": 0.45434531520207
+          "distancePct": 0.5216980409184997
         },
         {
           "price": 1548.14,
           "source": "swing_1h",
           "kind": "support",
-          "distancePct": -1.20924771391559
+          "distancePct": -1.143010395647612
         },
         {
           "price": 1541.74,
           "source": "swing_4h",
           "kind": "support",
-          "distancePct": -1.6176479972432922
+          "distancePct": -1.5516845035886666
         },
         {
           "price": 1518.35,
           "source": "swing_4h",
           "kind": "support",
-          "distancePct": -3.11022340771749
+          "distancePct": -3.0452606574544747
         }
       ],
       "volumeProfile7d": {
@@ -5127,10 +5127,6 @@
         ]
       ],
       "chart5m": [
-        [
-          1797587400000,
-          1430.05
-        ],
         [
           1797587700000,
           1426.11
@@ -6278,20 +6274,24 @@
         [
           1797673500000,
           1567.09
+        ],
+        [
+          1797673800000,
+          1566.04
         ]
       ]
     },
     {
       "asset": "SOL",
       "price": 60.18,
-      "priceTime": 1797673500000,
-      "change24hPct": 8.923076923076923,
+      "priceTime": 1797673800000,
+      "change24hPct": 8.962520369364482,
       "dataQuality": {
         "status": "ok",
-        "lastBarAgeMin": 1.8,
+        "lastBarAgeMin": 3.9,
         "gaps24h": 0,
         "outliers24h": 0,
-        "venueDivergencePct": 0.04158349966734146,
+        "venueDivergencePct": 0.15059376363349108,
         "issues": [],
         "sources": {
           "price": "Binance spot (data-api.binance.vision), пара к USDT",
@@ -6306,14 +6306,14 @@
           "horizon": "5m",
           "status": "ok",
           "statusReason": null,
-          "origin": 1797673500000,
-          "target": 1797673800000,
+          "origin": 1797673800000,
+          "target": 1797674100000,
           "price": 60.18,
-          "nextIssueAt": 1797673800000,
+          "nextIssueAt": 1797674100000,
           "p": [
-            0.3403590988492595,
-            0.3154225273222766,
-            0.3442183738284639
+            0.3061572391635897,
+            0.375455459754982,
+            0.3183873010814283
           ],
           "pBase": [
             0.3066021964455647,
@@ -6323,20 +6323,14 @@
           "basis": "model",
           "basisReason": "модель лучше базового прогноза вне обучающей выборки (p = 0.000, поправка Холма)",
           "range": {
-            "lo": 60.05396109129656,
+            "lo": 60.05645459453097,
             "mid": 60.18,
-            "hi": 60.30569139827037
+            "hi": 60.3031996670539
           },
-          "flatBandPct": 0.07757913081209988,
-          "sigmaHPct": 0.18034663664904355,
+          "flatBandPct": 0.07604217427263915,
+          "sigmaHPct": 0.17677506246476413,
           "regime": "range",
           "factors": [
-            {
-              "id": "ret_1",
-              "group": "structure",
-              "value": -0.9206174216747529,
-              "contribution": 0.0631118774360848
-            },
             {
               "id": "range_pos48",
               "group": "structure",
@@ -6344,31 +6338,13 @@
               "contribution": 0.02944311366411726
             },
             {
-              "id": "ref_ret_1",
-              "group": "cross",
-              "value": -1.3130764222718088,
-              "contribution": -0.028849775817330652
-            },
-            {
-              "id": "volume_z",
+              "id": "taker_imb_1",
               "group": "flow",
-              "value": 2.1884435891137906,
-              "contribution": -0.022207866401267606
-            },
-            {
-              "id": "ema_trend",
-              "group": "structure",
-              "value": 0.9523093519366529,
-              "contribution": -0.010638412669148828
-            },
-            {
-              "id": "ema20_dist",
-              "group": "structure",
-              "value": -0.7814624092258103,
-              "contribution": 0.010366404557835343
+              "value": -0.22704643252380918,
+              "contribution": 0.013060701990523815
             }
           ],
-          "onTime": true,
+          "onTime": false,
           "modelTrainedAt": "2026-12-18T11:51:28.121Z",
           "analysis": {
             "engine": "model",
@@ -6411,9 +6387,9 @@
               }
             ],
             "pCore": [
-              0.3403590988492595,
-              0.3154225273222766,
-              0.3442183738284639
+              0.3061572391635897,
+              0.375455459754982,
+              0.3183873010814283
             ],
             "missing": []
           },
@@ -6519,9 +6495,9 @@
           "price": 60.18,
           "nextIssueAt": 1797674400000,
           "p": [
-            0.2834091368520748,
-            0.4365883375915576,
-            0.28000252555636745
+            0.2834090324775937,
+            0.43658851531190457,
+            0.28000245221050174
           ],
           "pBase": [
             0.3014544191967902,
@@ -6531,19 +6507,19 @@
           "basis": "model",
           "basisReason": "модель лучше базового прогноза вне обучающей выборки (p = 0.000, поправка Холма)",
           "range": {
-            "lo": 59.955854540520946,
+            "lo": 59.955854177847776,
             "mid": 60.18,
-            "hi": 60.40210331572952
+            "hi": 60.40210367643336
           },
-          "flatBandPct": 0.13968254040181982,
-          "sigmaHPct": 0.32461645370264886,
+          "flatBandPct": 0.1396827669920775,
+          "sigmaHPct": 0.32461697992168864,
           "regime": "range",
           "factors": [
             {
               "id": "vol_ratio",
               "group": "structure",
-              "value": -0.9239011159725137,
-              "contribution": 0.04271934491353353
+              "value": -0.9239027370197751,
+              "contribution": 0.04271943316221196
             },
             {
               "id": "rsi14",
@@ -6560,26 +6536,26 @@
             {
               "id": "ema_trend",
               "group": "structure",
-              "value": 3.8018795427812395,
-              "contribution": 0.02482642582402882
+              "value": 3.801873379759814,
+              "contribution": 0.024826386143686627
             },
             {
               "id": "ref_ret_4",
               "group": "cross",
-              "value": -0.5579177948564772,
-              "contribution": -0.018797382986489634
+              "value": -0.5579150666560782,
+              "contribution": -0.01879728996464161
             },
             {
               "id": "ret_1",
               "group": "structure",
-              "value": -0.5114659276995274,
-              "contribution": 0.014766028511455325
+              "value": -0.511465098589758,
+              "contribution": 0.01476600439998442
             },
             {
               "id": "ret_16",
               "group": "structure",
-              "value": 0.1665444443157733,
-              "contribution": 0.012771585243296881
+              "value": 0.16654417433957677,
+              "contribution": 0.012771565602954626
             },
             {
               "id": "time",
@@ -6596,11 +6572,11 @@
             {
               "id": "ema20_dist",
               "group": "structure",
-              "value": 0.4343026458633405,
-              "contribution": -0.010852187361183045
+              "value": 0.43430194183879645,
+              "contribution": -0.010852171132964576
             }
           ],
-          "onTime": true,
+          "onTime": false,
           "modelTrainedAt": "2026-12-18T11:51:28.121Z",
           "analysis": {
             "engine": "model",
@@ -6643,9 +6619,9 @@
               }
             ],
             "pCore": [
-              0.2834091368520748,
-              0.4365883375915576,
-              0.28000252555636745
+              0.2834090324775937,
+              0.43658851531190457,
+              0.28000245221050174
             ],
             "missing": []
           },
@@ -8291,10 +8267,6 @@
       ],
       "chart5m": [
         [
-          1797587400000,
-          55.23
-        ],
-        [
           1797587700000,
           55.07
         ],
@@ -9441,6 +9413,10 @@
         [
           1797673500000,
           60.18
+        ],
+        [
+          1797673800000,
+          60.18
         ]
       ]
     }
@@ -9519,84 +9495,84 @@
     },
     "orderflow": {
       "BTC": {
-        "bidUsd05": 9614924.257430999,
-        "askUsd05": 12049872.02107609,
-        "bidUsd1": 9614924.257430999,
-        "askUsd1": 13397405.039507693,
-        "imbalance1": -0.1643675758881077,
-        "spreadBps": 0.002128911329467287,
+        "bidUsd05": 10714663.127545,
+        "askUsd05": 11640351.290681308,
+        "bidUsd1": 11905596.435267698,
+        "askUsd1": 12122345.57683271,
+        "imbalance1": -0.009020711863540271,
+        "spreadBps": 0.002125398738520008,
         "trades": {
-          "windowSec": 93,
-          "buyShare": 0.21118635676376635,
+          "windowSec": 197,
+          "buyShare": 0.6453789953784094,
           "largeCount": 0,
           "largeBuyUsd": 0,
           "largeSellUsd": 0,
           "largeThresholdUsd": 250000
         },
-        "cvd1hUsd": -8550906.6306423,
+        "cvd1hUsd": -9780366.494926501,
         "absorption": null
       },
       "ETH": {
-        "bidUsd05": 6142104.850352998,
-        "askUsd05": 6335013.531929992,
-        "bidUsd1": 7247708.16003699,
-        "askUsd1": 7856694.010321988,
-        "imbalance1": -0.040318434547517344,
-        "spreadBps": 0.06386001883864746,
+        "bidUsd05": 5461934.547989993,
+        "askUsd05": 6298651.9909059955,
+        "bidUsd1": 6640208.654186989,
+        "askUsd1": 8403911.726079993,
+        "imbalance1": -0.11723537350887005,
+        "spreadBps": 0.06378995244453244,
         "trades": {
-          "windowSec": 203,
-          "buyShare": 0.3915486395664411,
+          "windowSec": 297,
+          "buyShare": 0.41199882277396416,
           "largeCount": 0,
           "largeBuyUsd": 0,
           "largeSellUsd": 0,
           "largeThresholdUsd": 100000
         },
-        "cvd1hUsd": -1941968.5755290005,
+        "cvd1hUsd": -2574040.0591930007,
         "absorption": null
       },
       "SOL": {
-        "bidUsd05": 1843390.6316000004,
-        "askUsd05": 1421929.27642,
-        "bidUsd1": 1994324.6305800006,
-        "askUsd1": 2007290.3240700006,
-        "imbalance1": -0.0032401152127176647,
-        "spreadBps": 1.6623722051363994,
+        "bidUsd05": 1685207.08188,
+        "askUsd05": 1366616.2020800002,
+        "bidUsd1": 1945231.9770700005,
+        "askUsd1": 1987644.452110001,
+        "imbalance1": -0.01078408533899534,
+        "spreadBps": 1.6593379241691057,
         "trades": {
-          "windowSec": 888,
-          "buyShare": 0.49077422657480524,
-          "largeCount": 13,
-          "largeBuyUsd": 660818.51943,
+          "windowSec": 944,
+          "buyShare": 0.4774738686553054,
+          "largeCount": 14,
+          "largeBuyUsd": 717813.26119,
           "largeSellUsd": 470812.40381000005,
           "largeThresholdUsd": 50000
         },
-        "cvd1hUsd": -1412755.80808,
+        "cvd1hUsd": -1375324.6861800002,
         "absorption": null
       }
     },
     "crossVenue": {
       "BTC": {
-        "binance": 46972.39,
-        "coinbaseUsd": 46939.44,
-        "usdtUsd": 0.99917,
-        "coinbasePremiumBps": 1.2863085403731223,
+        "binance": 46990.12,
+        "coinbaseUsd": 47013.94,
+        "usdtUsd": 0.99916,
+        "coinbasePremiumBps": 13.48047430499034,
         "hyperliquidMark": 46971,
-        "maxDivergencePct": 0.08010730388982966
+        "maxDivergencePct": 0.1348047430499034
       },
       "ETH": {
-        "binance": 1567.09,
-        "coinbaseUsd": 1564.88,
-        "usdtUsd": 0.99917,
-        "coinbasePremiumBps": -5.807392419366889,
+        "binance": 1566.04,
+        "coinbaseUsd": 1566.4,
+        "usdtUsd": 0.99916,
+        "coinbasePremiumBps": 10.707786397742707,
         "hyperliquidMark": 1566.1,
-        "maxDivergencePct": 0.07796124942486324
+        "maxDivergencePct": 0.10707786397742708
       },
       "SOL": {
         "binance": 60.18,
-        "coinbaseUsd": 60.12,
-        "usdtUsd": 0.99917,
-        "coinbasePremiumBps": -1.6714770567646218,
+        "coinbaseUsd": 60.22,
+        "usdtUsd": 0.99916,
+        "coinbasePremiumBps": 15.05937636334911,
         "hyperliquidMark": 60.145,
-        "maxDivergencePct": 0.04158349966734146
+        "maxDivergencePct": 0.15059376363349108
       }
     },
     "macro": {
@@ -9913,7 +9889,7 @@
       "id": "structure",
       "inModel": true,
       "status": "ok",
-      "updatedAt": 1797673606591,
+      "updatedAt": 1797674031967,
       "error": null
     },
     {
@@ -9927,14 +9903,14 @@
       "id": "orderflow",
       "inModel": false,
       "status": "ok",
-      "updatedAt": 1797673606591,
+      "updatedAt": 1797674031967,
       "error": null
     },
     {
       "id": "crossVenue",
       "inModel": false,
       "status": "ok",
-      "updatedAt": 1797673606591,
+      "updatedAt": 1797674031967,
       "error": null
     },
     {
