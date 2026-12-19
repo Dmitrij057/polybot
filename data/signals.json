@@ -1,6 +1,1483 @@
 {
-  "updatedAt": 1797644577701,
+  "updatedAt": 1797663584609,
   "signals": [
+    {
+      "id": "sig_99b249cd5dfda2d8",
+      "kind": "CONSENSUS",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0xfec0fec837e3fd33dc25c549bb50e0390b48a549b4131aae072e6a930e0165ed:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:512824545353570508345498420596363151948872044401622691895551010332118876160:BUY",
+      "txHash": "0xfec0fec837e3fd33dc25c549bb50e0390b48a549b4131aae072e6a930e0165ed",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "ELITE",
+      "walletScore": 95.1,
+      "walletStats": {
+        "realizedPnl": 11289909.93,
+        "winRate": 0.9072532699167658,
+        "closedMarkets": 849,
+        "roi": 0.2731313346470775,
+        "leaderboardPnl": 8131692.997963
+      },
+      "market": {
+        "conditionId": "0x01223f979417e2530e617ff27d732e1455000000000000000000000000000000",
+        "marketId": "7898522",
+        "question": "Nonthaburi 4: Ognjen Milic vs Hiroki Moriya",
+        "slug": "atp-milic-moriya-2026-12-18",
+        "eventSlug": "atp-milic-moriya-2026-12-18",
+        "category": "Sports",
+        "endDate": "2026-12-26T04:00:00Z",
+        "url": "https://polymarket.com/event/atp-milic-moriya-2026-12-18"
+      },
+      "outcome": "Ognjen Milic",
+      "outcomeIndex": 0,
+      "tokenId": "512824545353570508345498420596363151948872044401622691895551010332118876160",
+      "side": "BUY",
+      "entryPrice": 0.4,
+      "sizeShares": 108320,
+      "usd": 43328,
+      "tradeTimestamp": 1797663046,
+      "context": {
+        "midpoint": 0.165,
+        "bestBid": 0.16,
+        "bestAsk": 0.17,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 47743.57283808
+      },
+      "score": 92.1,
+      "tier": "VERY_STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 95.1,
+          "normalized": 0.951,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 43328,
+          "normalized": 0.7521599270516395,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 8.8074980663834,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.4,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 47743.57283808,
+          "normalized": 0.8604602787597644,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 90.8,
+          "normalized": 0.9079999999999999,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 8.966666666666667,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.23500000000000001,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01223f979417e2530e617ff27d732e1455000000000000000000000000000000:i0",
+        "conditionId": "0x01223f979417e2530e617ff27d732e1455000000000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Ognjen Milic",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "ELITE",
+            "walletScore": 95.1,
+            "usd": 44649.395396,
+            "trades": 3,
+            "avgPrice": 0.40110482105128004,
+            "firstTs": 1797662956,
+            "lastTs": 1797663046
+          },
+          {
+            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+            "name": "keeptheblueflagflyinghigh",
+            "category": "EXPERT",
+            "walletScore": 93.5,
+            "usd": 5743.2348,
+            "trades": 2,
+            "avgPrice": 0.43093023255813956,
+            "firstTs": 1797662965,
+            "lastTs": 1797663000
+          },
+          {
+            "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+            "name": "RN1",
+            "category": "EXPERT",
+            "walletScore": 92.1,
+            "usd": 5152.05,
+            "trades": 6,
+            "avgPrice": 0.4331849457982745,
+            "firstTs": 1797662965,
+            "lastTs": 1797663046
+          },
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "EXPERT",
+            "walletScore": 64.9,
+            "usd": 88.1076,
+            "trades": 1,
+            "avgPrice": 0.21,
+            "firstTs": 1797663372,
+            "lastTs": 1797663372
+          }
+        ],
+        "uniqueWallets": 4,
+        "combinedUsd": 55632.79,
+        "avgWalletScore": 86.4,
+        "spanSec": 416,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 90.8,
+        "level": "VERY_STRONG",
+        "components": {
+          "count": 1,
+          "quality": 0.864,
+          "volume": 0.616,
+          "timing": 1,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [
+        "tx:0x985cb87028c33c6460c1ef166cb08586b98ce6a17eef563cf0c7a60781ea2773:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:512824545353570508345498420596363151948872044401622691895551010332118876160:BUY",
+        "tx:0x4502fd03cfb823ccf5ed2ec195c47a86e58d4372550782a2e4f787b1dd11c62e:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:512824545353570508345498420596363151948872044401622691895551010332118876160:BUY"
+      ],
+      "notified": true
+    },
+    {
+      "id": "sig_c41ef5978c636d62",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0x6ef98b653d01dd3bae84a12601a9c7b31a6fbddb362204be3695da9319fa0eef:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:507191566279566213517862386437977613017353381751001575830544024621463633921:BUY",
+      "txHash": "0x6ef98b653d01dd3bae84a12601a9c7b31a6fbddb362204be3695da9319fa0eef",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "ELITE",
+      "walletScore": 95.1,
+      "walletStats": {
+        "realizedPnl": 11289909.93,
+        "winRate": 0.9072532699167658,
+        "closedMarkets": 849,
+        "roi": 0.2731313346470775,
+        "leaderboardPnl": 8131692.997963
+      },
+      "market": {
+        "conditionId": "0x011f0f6cc5af863db801d2e02b0b99848c000000000000000000000000000000",
+        "marketId": "7743156",
+        "question": "Spread: Sevilla FC (-1.5)",
+        "slug": "lal-sev-rrc-2026-12-19-spread-home-1pt5",
+        "eventSlug": "lal-sev-rrc-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T13:00:00Z",
+        "url": "https://polymarket.com/event/lal-sev-rrc-2026-12-19-more-markets/lal-sev-rrc-2026-12-19-spread-home-1pt5"
+      },
+      "outcome": "Real Racing Club",
+      "outcomeIndex": 1,
+      "tokenId": "507191566279566213517862386437977613017353381751001575830544024621463633921",
+      "side": "BUY",
+      "entryPrice": 0.55,
+      "sizeShares": 16093.43,
+      "usd": 8851.39,
+      "tradeTimestamp": 1797661636,
+      "context": {
+        "midpoint": 0.545,
+        "bestBid": 0.54,
+        "bestAsk": 0.55,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 100935.1471
+      },
+      "score": 73.4,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 95.1,
+          "normalized": 0.951,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 8851.3865,
+          "normalized": 0.43518914976406475,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 1.7992653592033359,
+          "normalized": 0.7118519934476378,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.55,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 100935.1471,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 32.46666666666667,
+          "normalized": 0.9493719806763286,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x011f0f6cc5af863db801d2e02b0b99848c000000000000000000000000000000:i1",
+        "conditionId": "0x011f0f6cc5af863db801d2e02b0b99848c000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Real Racing Club",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "ELITE",
+            "walletScore": 95.1,
+            "usd": 8851.3865,
+            "trades": 1,
+            "avgPrice": 0.55,
+            "firstTs": 1797661636,
+            "lastTs": 1797661636
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 8851.39,
+        "avgWalletScore": 95.1,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.951,
+          "volume": 0.146,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true
+    },
+    {
+      "id": "sig_0e53fddf3e48b891",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0xb8389a649d924856234cf55e0bf3ab99b4edef6133b3db6f77325cd11b8190d5:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:881805151100561468289144265292409643527975557141191929164242340960117194753:BUY",
+      "txHash": "0xb8389a649d924856234cf55e0bf3ab99b4edef6133b3db6f77325cd11b8190d5",
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "walletName": "keeptheblueflagflyinghigh",
+      "walletCategory": "EXPERT",
+      "walletScore": 93.5,
+      "walletStats": {
+        "realizedPnl": 1564406.42,
+        "winRate": 0.9090909090909091,
+        "closedMarkets": 851,
+        "roi": 0.4032866340085301,
+        "leaderboardPnl": 1674721.549219
+      },
+      "market": {
+        "conditionId": "0x01f31582e6d5d8a848edca8649486b14f3000000000000000000000000000000",
+        "marketId": "7742919",
+        "question": "Brentford FC vs. Newcastle United FC: O/U 2.5",
+        "slug": "epl-bre-new-2026-12-19-total-2pt5",
+        "eventSlug": "epl-bre-new-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T12:30:00Z",
+        "url": "https://polymarket.com/event/epl-bre-new-2026-12-19-more-markets/epl-bre-new-2026-12-19-total-2pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "881805151100561468289144265292409643527975557141191929164242340960117194753",
+      "side": "BUY",
+      "entryPrice": 0.39,
+      "sizeShares": 15096.928524,
+      "usd": 5887.8,
+      "tradeTimestamp": 1797657705,
+      "context": {
+        "midpoint": 0.395,
+        "bestBid": 0.39,
+        "bestAsk": 0.4,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 71917.0625
+      },
+      "score": 72.7,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 93.5,
+          "normalized": 0.935,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 5887.802124360001,
+          "normalized": 0.35382395049870813,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 24.10856695426973,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.39,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 71917.0625,
+          "normalized": 0.9377808806370221,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 97.98333333333333,
+          "normalized": 0.7594685990338164,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01f31582e6d5d8a848edca8649486b14f3000000000000000000000000000000:i1",
+        "conditionId": "0x01f31582e6d5d8a848edca8649486b14f3000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+            "name": "keeptheblueflagflyinghigh",
+            "category": "EXPERT",
+            "walletScore": 93.5,
+            "usd": 5887.802124360001,
+            "trades": 1,
+            "avgPrice": 0.39,
+            "firstTs": 1797657705,
+            "lastTs": 1797657705
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 5887.8,
+        "avgWalletScore": 93.5,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.935,
+          "volume": 0.042,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true
+    },
+    {
+      "id": "sig_b65d92ab0e7e6cfe",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0x3e6b25ff725ab24a93b83557a3bd37193bd445221830d581de8577ce61f2058a:0x5268527977f700f9bf9b6d5cd843859e4e70135d:787862959756134397839785167161814916648795096440400450661093596954441547777:BUY",
+      "txHash": "0x3e6b25ff725ab24a93b83557a3bd37193bd445221830d581de8577ce61f2058a",
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "walletName": "HomeRunHazard",
+      "walletCategory": "EXPERT",
+      "walletScore": 85.3,
+      "walletStats": {
+        "realizedPnl": 464629.59,
+        "winRate": 0.7666174298375185,
+        "closedMarkets": 679,
+        "roi": 0.1929082113603758,
+        "leaderboardPnl": 3086921.207816
+      },
+      "market": {
+        "conditionId": "0x01bdea255cbd3c387bbefe51aa6ec73a71000000000000000000000000000000",
+        "marketId": "7882931",
+        "question": "Texas Tech vs. Miami (FL): O/U 62.5",
+        "slug": "cfb-txtech-mia-2026-12-19-total-62pt5",
+        "eventSlug": "cfb-txtech-mia-2026-12-19",
+        "category": "Sports",
+        "endDate": "2026-12-20T00:30:00Z",
+        "url": "https://polymarket.com/event/cfb-txtech-mia-2026-12-19/cfb-txtech-mia-2026-12-19-total-62pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "787862959756134397839785167161814916648795096440400450661093596954441547777",
+      "side": "BUY",
+      "entryPrice": 0.49,
+      "sizeShares": 7422.71,
+      "usd": 3637.13,
+      "tradeTimestamp": 1797660888,
+      "context": {
+        "midpoint": 0.495,
+        "bestBid": 0.49,
+        "bestAsk": 0.5,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 21406.990299999998
+      },
+      "score": 67.8,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 85.3,
+          "normalized": 0.853,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3637.1279,
+          "normalized": 0.25769074297899114,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 9.057479524114873,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.49,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 21406.990299999998,
+          "normalized": 0.7090675093383078,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 44.93333333333333,
+          "normalized": 0.9132367149758455,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01bdea255cbd3c387bbefe51aa6ec73a71000000000000000000000000000000:i1",
+        "conditionId": "0x01bdea255cbd3c387bbefe51aa6ec73a71000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 85.3,
+            "usd": 3637.1279,
+            "trades": 1,
+            "avgPrice": 0.49,
+            "firstTs": 1797660888,
+            "lastTs": 1797660888
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3637.13,
+        "avgWalletScore": 85.3,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.853,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true
+    },
+    {
+      "id": "sig_6f61a7e9d9b03938",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0xeeae7fcdce7cca03d91081ee1b669ca06bb3bdd34c44c1a9d0bbd47b2f4b2b15:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:464763716019181550452918715217536119203059724725269702614853882215491698689:BUY",
+      "txHash": "0xeeae7fcdce7cca03d91081ee1b669ca06bb3bdd34c44c1a9d0bbd47b2f4b2b15",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "ELITE",
+      "walletScore": 95.1,
+      "walletStats": {
+        "realizedPnl": 11289909.93,
+        "winRate": 0.9072532699167658,
+        "closedMarkets": 849,
+        "roi": 0.2731313346470775,
+        "leaderboardPnl": 8131692.997963
+      },
+      "market": {
+        "conditionId": "0x01070c04573b3062222756e692c10a5644000000000000000000000000000000",
+        "marketId": "7748702",
+        "question": "CA Osasuna vs. Villarreal CF: O/U 3.5",
+        "slug": "lal-osa-vil-2026-12-19-total-3pt5",
+        "eventSlug": "lal-osa-vil-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T17:30:00Z",
+        "url": "https://polymarket.com/event/lal-osa-vil-2026-12-19-more-markets/lal-osa-vil-2026-12-19-total-3pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "464763716019181550452918715217536119203059724725269702614853882215491698689",
+      "side": "BUY",
+      "entryPrice": 0.64,
+      "sizeShares": 6019.42,
+      "usd": 3852.43,
+      "tradeTimestamp": 1797656590,
+      "context": {
+        "midpoint": 0.625,
+        "bestBid": 0.62,
+        "bestAsk": 0.63,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 49551.488
+      },
+      "score": 66.6,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 95.1,
+          "normalized": 0.951,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3852.4288,
+          "normalized": 0.2691682246610391,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.7831023635265815,
+          "normalized": 0.4118182018480956,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.64,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 49551.488,
+          "normalized": 0.8674753045516388,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 116.56666666666666,
+          "normalized": 0.7056038647342995,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.015000000000000013,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01070c04573b3062222756e692c10a5644000000000000000000000000000000:i1",
+        "conditionId": "0x01070c04573b3062222756e692c10a5644000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "ELITE",
+            "walletScore": 95.1,
+            "usd": 3885.0048,
+            "trades": 2,
+            "avgPrice": 0.6400000000000001,
+            "firstTs": 1797656590,
+            "lastTs": 1797656592
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3885,
+        "avgWalletScore": 95.1,
+        "spanSec": 2,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.951,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true
+    },
+    {
+      "id": "sig_bf7b8971d868e1d5",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0xd15de31bd6b63e8e261d3c7721c19a0f608b9a38fa954b6d482c545a93cbfdb0:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:601296488718252129075740401017713715318225585681138220091880344342855942145:BUY",
+      "txHash": "0xd15de31bd6b63e8e261d3c7721c19a0f608b9a38fa954b6d482c545a93cbfdb0",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "ELITE",
+      "walletScore": 95.1,
+      "walletStats": {
+        "realizedPnl": 11289909.93,
+        "winRate": 0.9072532699167658,
+        "closedMarkets": 849,
+        "roi": 0.2731313346470775,
+        "leaderboardPnl": 8131692.997963
+      },
+      "market": {
+        "conditionId": "0x0154525e57e9624366203ae987bd25d1d0000000000000000000000000000000",
+        "marketId": "7792650",
+        "question": "Lausanne-Sport vs. FC St. Gallen 1879: O/U 3.5",
+        "slug": "sui-lau-stg-2026-12-19-total-3pt5",
+        "eventSlug": "sui-lau-stg-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T17:00:00Z",
+        "url": "https://polymarket.com/event/sui-lau-stg-2026-12-19-more-markets/sui-lau-stg-2026-12-19-total-3pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "601296488718252129075740401017713715318225585681138220091880344342855942145",
+      "side": "BUY",
+      "entryPrice": 0.58,
+      "sizeShares": 4088.87,
+      "usd": 2371.54,
+      "tradeTimestamp": 1797663432,
+      "context": {
+        "midpoint": 0.585,
+        "bestBid": 0.58,
+        "bestAsk": 0.59,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 2533.1940999999997
+      },
+      "score": 60.4,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 95.1,
+          "normalized": 0.951,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2371.5445999999997,
+          "normalized": 0.17234171360237843,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.482075666516848,
+          "normalized": 0.23683287862900748,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.58,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 2533.1940999999997,
+          "normalized": 0.3062534885871882,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 2.533333333333333,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x0154525e57e9624366203ae987bd25d1d0000000000000000000000000000000:i1",
+        "conditionId": "0x0154525e57e9624366203ae987bd25d1d0000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "ELITE",
+            "walletScore": 95.1,
+            "usd": 2371.5445999999997,
+            "trades": 1,
+            "avgPrice": 0.58,
+            "firstTs": 1797663432,
+            "lastTs": 1797663432
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2371.54,
+        "avgWalletScore": 95.1,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.951,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    },
+    {
+      "id": "sig_4ae3ca2d0f6a6c8c",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0x6a97eca45b90b0999a6828989a196b04e5949ae220a22fa4a129d50984b5086e:0x2005d16a84ceefa912d4e380cd32e7ff827875ea:592308326041179363780568642300974216070844841288519318489165576418371829761:BUY",
+      "txHash": "0x6a97eca45b90b0999a6828989a196b04e5949ae220a22fa4a129d50984b5086e",
+      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+      "walletName": "RN1",
+      "walletCategory": "EXPERT",
+      "walletScore": 92.1,
+      "walletStats": {
+        "realizedPnl": 283954.92,
+        "winRate": 0.8324607329842932,
+        "closedMarkets": 764,
+        "roi": 0.3652037029576266,
+        "leaderboardPnl": 13506490.631661
+      },
+      "market": {
+        "conditionId": "0x014f3c10dc4d35c061f3d61fe0f82c602d000000000000000000000000000000",
+        "marketId": "7773349",
+        "question": "FC Mito Holly Hock vs. FC Tōkyō: O/U 1.5",
+        "slug": "jap-hol-fct-2026-12-19-total-1pt5",
+        "eventSlug": "jap-hol-fct-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T05:00:00Z",
+        "url": "https://polymarket.com/event/jap-hol-fct-2026-12-19-more-markets/jap-hol-fct-2026-12-19-total-1pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "592308326041179363780568642300974216070844841288519318489165576418371829761",
+      "side": "BUY",
+      "entryPrice": 0.5249002521627995,
+      "sizeShares": 4101.829792,
+      "usd": 2153.05,
+      "tradeTimestamp": 1797659952,
+      "context": {
+        "midpoint": null,
+        "bestBid": 0.999,
+        "bestAsk": null,
+        "spread": null,
+        "liquidityUsd": null
+      },
+      "score": 60.3,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 92.1,
+          "normalized": 0.9209999999999999,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2153.051492,
+          "normalized": 0.15305167697907257,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 6.428170693258494,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.5249002521627995,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": null,
+          "normalized": null,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": null,
+          "normalized": null,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 60.53333333333333,
+          "normalized": 0.8680193236714976,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": null,
+          "normalized": null,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x014f3c10dc4d35c061f3d61fe0f82c602d000000000000000000000000000000:i1",
+        "conditionId": "0x014f3c10dc4d35c061f3d61fe0f82c602d000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+            "name": "RN1",
+            "category": "EXPERT",
+            "walletScore": 92.1,
+            "usd": 2695.7514920000003,
+            "trades": 3,
+            "avgPrice": 0.5279400848290424,
+            "firstTs": 1797659952,
+            "lastTs": 1797660306
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2695.75,
+        "avgWalletScore": 92.1,
+        "spanSec": 354,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.921,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    },
+    {
+      "id": "sig_8f4aaedf723a2b3c",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0xc7611d087b3e33f6c9e8e5d75a6aa0b072b03f655acbf4264e4ab4f9e8a6dc59:0xe16d3f2a5807999b358affd9445c3a09e45e5e30:808766727186906572474240985451189108543977590410258298523308696284254175233:BUY",
+      "txHash": "0xc7611d087b3e33f6c9e8e5d75a6aa0b072b03f655acbf4264e4ab4f9e8a6dc59",
+      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
+      "walletName": "Happy-Go-Lucky-Nestling",
+      "walletCategory": "ELITE",
+      "walletScore": 95.8,
+      "walletStats": {
+        "realizedPnl": 12062004.96,
+        "winRate": 0.95361380798274,
+        "closedMarkets": 927,
+        "roi": 0.719103771663148,
+        "leaderboardPnl": 428461.494659
+      },
+      "market": {
+        "conditionId": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000",
+        "marketId": "7899153",
+        "question": "Dota 2: Mongolia vs Belarus (BO3) - IESF World Championship Playoffs",
+        "slug": "dota2-mgl-blr-2026-12-18",
+        "eventSlug": "dota2-mgl-blr-2026-12-18",
+        "category": "Sports",
+        "endDate": "2026-12-19T09:00:00Z",
+        "url": "https://polymarket.com/event/dota2-mgl-blr-2026-12-18"
+      },
+      "outcome": "Belarus",
+      "outcomeIndex": 1,
+      "tokenId": "808766727186906572474240985451189108543977590410258298523308696284254175233",
+      "side": "BUY",
+      "entryPrice": 0.49,
+      "sizeShares": 9515.663265,
+      "usd": 4662.67,
+      "tradeTimestamp": 1797659973,
+      "context": {
+        "midpoint": null,
+        "bestBid": 0.999,
+        "bestAsk": null,
+        "spread": null,
+        "liquidityUsd": null
+      },
+      "score": 55.3,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 95.8,
+          "normalized": 0.958,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 4662.67499985,
+          "normalized": 0.3072642943220141,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.3381696393660577,
+          "normalized": 0.10895476163043089,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.49,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": null,
+          "normalized": null,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": null,
+          "normalized": null,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 60.18333333333333,
+          "normalized": 0.8690338164251208,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": null,
+          "normalized": null,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000:i1",
+        "conditionId": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Belarus",
+        "participants": [
+          {
+            "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
+            "name": "Happy-Go-Lucky-Nestling",
+            "category": "ELITE",
+            "walletScore": 95.8,
+            "usd": 10283.57759985,
+            "trades": 3,
+            "avgPrice": 0.49871238993726336,
+            "firstTs": 1797658500,
+            "lastTs": 1797659973
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 10283.58,
+        "avgWalletScore": 95.8,
+        "spanSec": 1473,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.958,
+          "volume": 0.184,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    },
+    {
+      "id": "sig_a57744432de68ff6",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0x1a91ab98ed7d3c3f14adfe55ab26b34e95e88c7f73ce555d5da4ea33c433d07e:0xe16d3f2a5807999b358affd9445c3a09e45e5e30:808766727186906572474240985451189108543977590410258298523308696284254175233:BUY",
+      "txHash": "0x1a91ab98ed7d3c3f14adfe55ab26b34e95e88c7f73ce555d5da4ea33c433d07e",
+      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
+      "walletName": "Happy-Go-Lucky-Nestling",
+      "walletCategory": "ELITE",
+      "walletScore": 95.8,
+      "walletStats": {
+        "realizedPnl": 12062004.96,
+        "winRate": 0.95361380798274,
+        "closedMarkets": 927,
+        "roi": 0.719103771663148,
+        "leaderboardPnl": 428461.494659
+      },
+      "market": {
+        "conditionId": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000",
+        "marketId": "7899153",
+        "question": "Dota 2: Mongolia vs Belarus (BO3) - IESF World Championship Playoffs",
+        "slug": "dota2-mgl-blr-2026-12-18",
+        "eventSlug": "dota2-mgl-blr-2026-12-18",
+        "category": "Sports",
+        "endDate": "2026-12-19T09:00:00Z",
+        "url": "https://polymarket.com/event/dota2-mgl-blr-2026-12-18"
+      },
+      "outcome": "Belarus",
+      "outcomeIndex": 1,
+      "tokenId": "808766727186906572474240985451189108543977590410258298523308696284254175233",
+      "side": "BUY",
+      "entryPrice": 0.48,
+      "sizeShares": 6647.59,
+      "usd": 3190.84,
+      "tradeTimestamp": 1797658848,
+      "context": {
+        "midpoint": null,
+        "bestBid": 0.999,
+        "bestAsk": null,
+        "spread": null,
+        "liquidityUsd": null
+      },
+      "score": 52.8,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 95.8,
+          "normalized": 0.958,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3190.8432,
+          "normalized": 0.2315644902862302,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.2314221545040885,
+          "normalized": 0,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.48,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": null,
+          "normalized": null,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": null,
+          "normalized": null,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 78.93333333333334,
+          "normalized": 0.8146859903381642,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": null,
+          "normalized": null,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000:i1",
+        "conditionId": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Belarus",
+        "participants": [
+          {
+            "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
+            "name": "Happy-Go-Lucky-Nestling",
+            "category": "ELITE",
+            "walletScore": 95.8,
+            "usd": 10283.57759985,
+            "trades": 3,
+            "avgPrice": 0.49871238993726336,
+            "firstTs": 1797658500,
+            "lastTs": 1797659973
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 10283.58,
+        "avgWalletScore": 95.8,
+        "spanSec": 1473,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.958,
+          "volume": 0.184,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    },
+    {
+      "id": "sig_068b41436a6f7cb3",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0x3c26865dad5e3e004a5abf29896473a722dee5d5842f8b5feb66f50dff474e75:0xe16d3f2a5807999b358affd9445c3a09e45e5e30:808766727186906572474240985451189108543977590410258298523308696284254175233:BUY",
+      "txHash": "0x3c26865dad5e3e004a5abf29896473a722dee5d5842f8b5feb66f50dff474e75",
+      "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
+      "walletName": "Happy-Go-Lucky-Nestling",
+      "walletCategory": "ELITE",
+      "walletScore": 95.8,
+      "walletStats": {
+        "realizedPnl": 12062004.96,
+        "winRate": 0.95361380798274,
+        "closedMarkets": 927,
+        "roi": 0.719103771663148,
+        "leaderboardPnl": 428461.494659
+      },
+      "market": {
+        "conditionId": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000",
+        "marketId": "7899153",
+        "question": "Dota 2: Mongolia vs Belarus (BO3) - IESF World Championship Playoffs",
+        "slug": "dota2-mgl-blr-2026-12-18",
+        "eventSlug": "dota2-mgl-blr-2026-12-18",
+        "category": "Sports",
+        "endDate": "2026-12-19T09:00:00Z",
+        "url": "https://polymarket.com/event/dota2-mgl-blr-2026-12-18"
+      },
+      "outcome": "Belarus",
+      "outcomeIndex": 1,
+      "tokenId": "808766727186906572474240985451189108543977590410258298523308696284254175233",
+      "side": "BUY",
+      "entryPrice": 0.54,
+      "sizeShares": 4500.11,
+      "usd": 2430.06,
+      "tradeTimestamp": 1797658500,
+      "context": {
+        "midpoint": null,
+        "bestBid": 0.999,
+        "bestAsk": null,
+        "spread": null,
+        "liquidityUsd": null
+      },
+      "score": 51.9,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 95.8,
+          "normalized": 0.958,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2430.0594,
+          "normalized": 0.1772062122630081,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.1762448188995663,
+          "normalized": 0,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.54,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": null,
+          "normalized": null,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": null,
+          "normalized": null,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 84.73333333333333,
+          "normalized": 0.7978743961352657,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": null,
+          "normalized": null,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000:i1",
+        "conditionId": "0x01c9bee930850b5c0841dc85d191146e67000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Belarus",
+        "participants": [
+          {
+            "wallet": "0xe16d3f2a5807999b358affd9445c3a09e45e5e30",
+            "name": "Happy-Go-Lucky-Nestling",
+            "category": "ELITE",
+            "walletScore": 95.8,
+            "usd": 10283.57759985,
+            "trades": 3,
+            "avgPrice": 0.49871238993726336,
+            "firstTs": 1797658500,
+            "lastTs": 1797659973
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 10283.58,
+        "avgWalletScore": 95.8,
+        "spanSec": 1473,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.958,
+          "volume": 0.184,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    },
+    {
+      "id": "sig_98f42505f0bdcd7e",
+      "kind": "TRADE",
+      "createdAt": 1797663584,
+      "tradeKey": "tx:0x2eb9c01565a92f9a11855803f03c61113945332ee58f10c2dcd7b108e5de104b:0x821dab0565ebf5b327f51db06223fdcfe01acf16:456827621852496822780295329996844956306207548579991164362468585367471652865:BUY",
+      "txHash": "0x2eb9c01565a92f9a11855803f03c61113945332ee58f10c2dcd7b108e5de104b",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "EXPERT",
+      "walletScore": 64.9,
+      "walletStats": {
+        "realizedPnl": 43867.33,
+        "winRate": 0.5955734406438632,
+        "closedMarkets": 699,
+        "roi": 0.06254504171882695,
+        "leaderboardPnl": 4977214.385706
+      },
+      "market": {
+        "conditionId": "0x01028e263f6f4a023990090af1fc627666000000000000000000000000000000",
+        "marketId": "7773293",
+        "question": "Spread: V-Varen Nagasaki (-1.5)",
+        "slug": "jap-vva-ura-2026-12-19-spread-home-1pt5",
+        "eventSlug": "jap-vva-ura-2026-12-19-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-19T05:30:00Z",
+        "url": "https://polymarket.com/event/jap-vva-ura-2026-12-19-more-markets/jap-vva-ura-2026-12-19-spread-home-1pt5"
+      },
+      "outcome": "Urawa Red Diamonds",
+      "outcomeIndex": 1,
+      "tokenId": "456827621852496822780295329996844956306207548579991164362468585367471652865",
+      "side": "BUY",
+      "entryPrice": 0.94,
+      "sizeShares": 2147,
+      "usd": 2018.18,
+      "tradeTimestamp": 1797660484,
+      "context": {
+        "midpoint": 0.9715,
+        "bestBid": 0.965,
+        "bestAsk": 0.978,
+        "spread": 0.013000000000000012,
+        "liquidityUsd": 17617.35524
+      },
+      "score": 50.8,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 64.9,
+          "normalized": 0.649,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2018.1799999999998,
+          "normalized": 0.1401411345994217,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 14.031570120592042,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.94,
+          "normalized": 0.04000000000000026,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.013000000000000012,
+          "normalized": 0.8699999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 17617.35524,
+          "normalized": 0.6722948897710347,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 51.666666666666664,
+          "normalized": 0.893719806763285,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.031500000000000083,
+          "normalized": 0.7611111111111102,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01028e263f6f4a023990090af1fc627666000000000000000000000000000000:i1",
+        "conditionId": "0x01028e263f6f4a023990090af1fc627666000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Urawa Red Diamonds",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "EXPERT",
+            "walletScore": 64.9,
+            "usd": 2018.1799999999998,
+            "trades": 1,
+            "avgPrice": 0.94,
+            "firstTs": 1797660484,
+            "lastTs": 1797660484
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2018.18,
+        "avgWalletScore": 64.9,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.649,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false
+    },
     {
       "id": "sig_965bf5b6ba3ebf03",
       "kind": "CONSENSUS",
