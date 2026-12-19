@@ -1,5 +1,5 @@
 import { loadConfig, type Config } from "../../src/config.js";
-import type { LeaderboardOrder, LeaderboardPeriod, MarketDataProvider } from "../../src/polymarket.js";
+import type { LeaderboardOrder, LeaderboardPeriod, MarketDataProvider, SportsLeagueRow, TeamRow } from "../../src/polymarket.js";
 import { normalizeMarket, normalizeTrade } from "../../src/polymarket.js";
 import { HttpError } from "../../src/utils/http.js";
 import type { BookSnapshot, ClosedPosition, MarketInfo, NormalizedTrade, OpenPosition } from "../../src/types.js";
@@ -191,5 +191,19 @@ export class MockProvider implements MarketDataProvider {
   }
   async lastTradePrice() {
     return null;
+  }
+  /** Gamma /sports rows and /teams rows by league (empty by default). */
+  sports: SportsLeagueRow[] = [];
+  teamsByLeague = new Map<string, TeamRow[]>();
+  failSports = false;
+  async sportsLeagues() {
+    this.calls.push("sports");
+    if (this.failSports) throw new Error("HTTP 503: unavailable");
+    return this.sports;
+  }
+  async teams(league: string) {
+    this.calls.push(`teams:${league}`);
+    if (this.failSports) throw new Error("HTTP 503: unavailable");
+    return this.teamsByLeague.get(league) ?? [];
   }
 }

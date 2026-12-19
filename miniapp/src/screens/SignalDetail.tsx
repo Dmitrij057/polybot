@@ -8,32 +8,49 @@ import { WalletAvatar } from "../components/WalletAvatar";
 import { openExternal } from "../services/telegram";
 import type { Signal } from "../types";
 import { t } from "../i18n";
-import { ago, dec, marketCategory, pct, price, usd, walletName } from "../utils/format";
+import { ago, dec, eventWhen, outcomeLabel, pct, price, signalCategory, signalTitle, usd, walletName } from "../utils/format";
+
+/** The market question is shown under the match title only when it says more ("Spread: Rockets (-5.5)"). */
+function questionAddsInfo(question: string, title: string): boolean {
+  const words = (x: string) => x.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const inTitle = new Set(words(title));
+  return words(question).some((w) => !inTitle.has(w));
+}
 
 const block = "rounded-[20px] border border-line bg-raised/60 p-4";
 
 /** Full signal breakdown. Rendered inside SignalDetailsSheet; shows only fields present in the data. */
 export function SignalDetail({ signal: s, onOpenWallet }: { signal: Signal; onOpenWallet: (a: string) => void }) {
   const c = s.consensus;
+  const o = outcomeLabel(s);
+  const title = signalTitle(s);
+  const when = eventWhen(s);
   const tradeDate = new Date(s.tradeTimestamp * 1000).toLocaleString(t.locale, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   return (
     <div className="space-y-3">
       <header>
         <p className="text-[12px] text-muted">
-          {marketCategory(s.market.category)}
+          {signalCategory(s)}
           <span className="mx-1.5 text-line-strong">/</span>
           {s.kind === "CONSENSUS" ? t.signal.consensusAlert : t.signal.tradeAlert}
           <span className="mx-1.5 text-line-strong">/</span>
           <span>{ago(s.tradeTimestamp)}</span>
         </p>
-        <h1 className="mt-1.5 text-[21px] font-semibold leading-snug tracking-[-0.02em]">{s.market.question}</h1>
+        <h1 className="mt-1.5 text-[21px] font-semibold leading-snug tracking-[-0.02em]">{title}</h1>
+        {questionAddsInfo(s.market.question, title) && <p className="mt-1 text-[13px] text-muted">{s.market.question}</p>}
+        {when && (
+          <p className="mt-1 text-[12.5px] text-ink/85">
+            {t.signal.start}: {when}
+          </p>
+        )}
         <p className="mt-1 text-[12px] text-muted">{tradeDate}</p>
       </header>
 
       <section className={`${block} ${s.tier === "VERY_STRONG" ? "edge-glow" : ""}`}>
         <div className="flex items-end justify-between gap-3">
           <div className="space-y-2">
-            <Direction outcome={s.outcome} size="lg" />
+            <Direction outcome={s.outcome} label={o.text} size="lg" />
+            {!o.certain && <p className="text-[12px] text-muted">{t.signal.outcomeUncertain}</p>}
             <p className={`text-[12.5px] font-medium ${s.tier === "VERY_STRONG" ? "text-phosphor" : "text-mint"}`}>{t.signal.tierSignal(t.tier[s.tier] ?? s.tier)}</p>
           </div>
           <ScoreGauge score={s.score} size="xl" label={t.card.signalScore} />
@@ -77,7 +94,7 @@ export function SignalDetail({ signal: s, onOpenWallet }: { signal: Signal; onOp
             {c.level !== "NONE" && <ScoreGauge score={c.score} label={t.signal.consensusScore} />}
           </div>
           <p className="mt-2 text-[13px] leading-relaxed text-muted">
-            {t.signal.consensusSummary(c.uniqueWallets, c.outcome, usd(c.combinedUsd))}
+            {t.signal.consensusSummary(c.uniqueWallets, c.outcome === s.outcome && o.certain ? o.text : c.outcome, usd(c.combinedUsd))}
             {c.opposing.uniqueWallets > 0 && t.signal.opposingSummary(c.opposing.uniqueWallets, usd(c.opposing.combinedUsd))}
           </p>
           {c.opposing.combinedUsd > 0 && (

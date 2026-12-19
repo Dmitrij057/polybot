@@ -8,6 +8,7 @@ import type {
   LeaderboardFile,
   PerformanceFile,
   SignalsFile,
+  SportsRefCache,
   WalletsFile,
   WorkerState,
 } from "./types.js";
@@ -216,6 +217,7 @@ export function defaultState(): WorkerState {
     lastSuccessAt: null,
     checkpoints: { globalTradesTs: null, globalBacklog: [], leaderboardAt: null, walletActivity: {} },
     globalFeedStats: null,
+    sportsRef: { leagues: {}, leaguesFetchedAt: null, teams: {} },
     processedTrades: {},
     sentSignals: {},
     consensusAlerts: {},
@@ -241,6 +243,26 @@ const isBacklogSegment = (v: unknown): v is GlobalBacklogSegment =>
   numOrNull(v.createdAt) !== null &&
   typeof v.silent === "boolean";
 
+function validateSportsRef(raw: unknown): SportsRefCache {
+  const out: SportsRefCache = { leagues: {}, leaguesFetchedAt: null, teams: {} };
+  if (!isObj(raw)) return out;
+  out.leaguesFetchedAt = numOrNull(raw.leaguesFetchedAt);
+  if (isObj(raw.leagues)) {
+    for (const [id, v] of Object.entries(raw.leagues)) {
+      if (Array.isArray(v) && typeof v[0] === "string" && typeof v[1] === "string" && (typeof v[2] === "string" || v[2] === null)) out.leagues[id] = [v[0], v[1], v[2]];
+    }
+  }
+  if (isObj(raw.teams)) {
+    for (const [code, v] of Object.entries(raw.teams)) {
+      if (!isObj(v) || numOrNull(v.fetchedAt) === null || !isObj(v.names)) continue;
+      const names: Record<string, string> = {};
+      for (const [k, n] of Object.entries(v.names)) if (typeof n === "string") names[k] = n;
+      out.teams[code] = { fetchedAt: v.fetchedAt as number, names };
+    }
+  }
+  return out;
+}
+
 /** Validates state and fills missing fields with defaults (forward compatible). */
 export function validateState(raw: unknown): WorkerState | null {
   if (!isObj(raw) || raw.version !== 1 || typeof raw.baselineCompleted !== "boolean") return null;
@@ -261,6 +283,7 @@ export function validateState(raw: unknown): WorkerState | null {
       walletActivity: isObj(cp.walletActivity) ? (cp.walletActivity as Record<string, number>) : {},
     },
     globalFeedStats: isObj(raw.globalFeedStats) ? (raw.globalFeedStats as unknown as GlobalFeedStats) : null,
+    sportsRef: validateSportsRef(raw.sportsRef),
     processedTrades: isObj(raw.processedTrades) ? (raw.processedTrades as Record<string, number>) : {},
     sentSignals: isObj(raw.sentSignals) ? (raw.sentSignals as Record<string, number>) : {},
     consensusAlerts: isObj(raw.consensusAlerts) ? (raw.consensusAlerts as WorkerState["consensusAlerts"]) : {},

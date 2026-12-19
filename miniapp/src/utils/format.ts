@@ -1,4 +1,5 @@
 import { t } from "../i18n";
+import type { Signal } from "../types";
 
 const NBSP = "\u00a0";
 
@@ -43,3 +44,34 @@ export function walletName(name: string | null, address: string): string {
 }
 
 export const marketCategory = (c: string): string => t.marketCategory[c] ?? c;
+
+type Presentable = Pick<Signal, "outcome" | "presentation" | "market">;
+
+/** "Баскетбол · NBA" for sports signals, otherwise the market category. */
+export function signalCategory(s: Presentable): string {
+  const p = s.presentation;
+  const line = p ? [p.sport ?? (p.league ? marketCategory("Sports") : null), p.league].filter(Boolean).join(" · ") : "";
+  return line || marketCategory(s.market.category);
+}
+
+/** Match / event title for sports signals, otherwise the market question. */
+export const signalTitle = (s: Presentable): string => s.presentation?.eventTitle ?? s.market.question;
+
+/** Readable outcome built by the worker; raw outcome for signals stored before it existed. */
+export function outcomeLabel(s: Presentable): { text: string; raw: string | null; certain: boolean } {
+  const p = s.presentation;
+  return p ? { text: p.outcomeLabel, raw: s.outcome, certain: p.outcomeCertain } : { text: s.outcome ?? "?", raw: s.outcome, certain: true };
+}
+
+/** "19 декабря, 04:00 · завершён (131-104)" in the user's time zone; null when unknown. */
+export function eventWhen(s: Presentable, nowMs = Date.now()): string | null {
+  const p = s.presentation;
+  if (!p) return null;
+  const startMs = p.startTime ? Date.parse(p.startTime) : Number.NaN;
+  const start = Number.isFinite(startMs) ? new Date(startMs).toLocaleString(t.locale, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : null;
+  // The stored status is a snapshot; an "upcoming" match whose start has passed has started.
+  const status = p.status === "upcoming" && Number.isFinite(startMs) && startMs <= nowMs ? "started" : p.status;
+  const score = (status === "ended" || status === "live") && p.score ? ` (${p.score})` : "";
+  const parts = [start, status ? `${t.signal.eventStatus[status] ?? status}${score}` : null].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}

@@ -37,6 +37,26 @@ export interface NormalizedTrade {
   source: "trades" | "activity";
 }
 
+/** Sports structure of a market as served by Gamma (absent fields are null). */
+export interface MarketSportsData {
+  /** Gamma `sportsMarketType`: moneyline, spreads, totals, both_teams_to_score, … */
+  marketType: string | null;
+  /** Handicap / total line (spreads: from the point of view of the team named in the question). */
+  line: number | null;
+  groupItemTitle: string | null;
+  /** Event (match) title, e.g. "Rockets vs. Grizzlies". */
+  eventTitle: string | null;
+  /** Polymarket series of the event (resolved to a league through /sports). */
+  seriesId: string | null;
+  /** First segment of the event slug: the Polymarket league code (nba-hou-mem-… → nba). */
+  slugCode: string | null;
+  /** Scheduled start, ISO 8601. */
+  startTime: string | null;
+  live: boolean | null;
+  ended: boolean | null;
+  score: string | null;
+}
+
 export interface MarketInfo {
   conditionId: string;
   marketId: string | null;
@@ -55,6 +75,8 @@ export interface MarketInfo {
   volume: number | null;
   liquidity: number | null;
   image: string | null;
+  /** Sports structure (null for non-sports markets; undefined in entries cached before it existed). */
+  sports?: MarketSportsData | null;
   fetchedAt: number;
 }
 
@@ -223,6 +245,33 @@ export interface SignalScoreResult {
   dataCompleteness: number;
 }
 
+/** Event status at the time the presentation was built. "started" = start time passed, live state unknown. */
+export type EventStatus = "upcoming" | "live" | "started" | "ended";
+
+/**
+ * Human-readable description of a signal's market and outcome, built once by the worker
+ * from Gamma data and shared verbatim by Telegram and the Mini App (one source of truth).
+ */
+export interface SignalPresentation {
+  /** Sport in Russian ("Баскетбол"), null when it cannot be determined reliably. */
+  sport: string | null;
+  /** League / discipline as named by Polymarket ("NBA", "Premier League", "CS2"), null if unknown. */
+  league: string | null;
+  /** Match / event title with full team names where Polymarket provides them. */
+  eventTitle: string | null;
+  /** Full description of the bought outcome ("Победа Memphis Grizzlies"). */
+  outcomeLabel: string;
+  /** False when the meaning of the outcome could not be determined: show the raw name + a note. */
+  outcomeCertain: boolean;
+  /** Raw outcome name as served by the API. */
+  outcomeRaw: string | null;
+  startTime: string | null;
+  status: EventStatus | null;
+  score: string | null;
+  /** Unix seconds when this presentation was computed. */
+  builtAt: number;
+}
+
 export interface Signal {
   id: string;
   kind: "TRADE" | "CONSENSUS";
@@ -260,6 +309,8 @@ export interface Signal {
   /** Other trades merged into this alert (consensus alerts). */
   relatedTradeKeys: string[];
   notified: boolean;
+  /** Readable market/outcome description (absent on signals created before it existed). */
+  presentation?: SignalPresentation;
 }
 
 export type ObservationStatus = "OK" | "UNAVAILABLE" | "NO_LIQUIDITY";
@@ -347,6 +398,17 @@ export interface GlobalBacklogSegment {
   silent: boolean;
 }
 
+/** League entry from Gamma /sports, compacted: [code, name, sport key or null]. */
+export type SportsLeagueRef = [code: string, name: string, sport: string | null];
+
+export interface SportsRefCache {
+  /** seriesId → league; refreshed from /sports at most once per day, only when needed. */
+  leagues: Record<string, SportsLeagueRef>;
+  leaguesFetchedAt: number | null;
+  /** league code → { short or full team name (lower case) → full name }. */
+  teams: Record<string, { fetchedAt: number; names: Record<string, string> }>;
+}
+
 /** Per-run diagnostics of the global trade feed (persisted for inspection). */
 export interface GlobalFeedStats {
   at: number;
@@ -385,6 +447,8 @@ export interface WorkerState {
     leaderboardAt: number | null;
     walletActivity: Record<string, number>;
   };
+  /** Cached Polymarket sports reference data (/sports leagues, /teams names). */
+  sportsRef: SportsRefCache;
   /** Diagnostics of the last global-feed read (absent before the first run). */
   globalFeedStats: GlobalFeedStats | null;
   processedTrades: Record<string, number>;

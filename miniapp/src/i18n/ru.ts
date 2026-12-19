@@ -139,6 +139,9 @@ export const ru = {
   },
 
   signal: {
+    outcomeUncertain: "Точное значение исхода не определено",
+    start: "Начало",
+    eventStatus: { upcoming: "предстоящий", live: "идёт сейчас", started: "начался", ended: "завершён" } as Record<string, string>,
     consensusAlert: "Консенсус",
     tradeAlert: "Сделка",
     tierSignal: (tier: string) => `${tier} сигнал`,
