@@ -8,7 +8,7 @@ import { t } from "../i18n";
 import type { CryptoData } from "../types/crypto";
 import type { AssetForecast, ForecastFile, HorizonForecast, HorizonId, ValidationSeries } from "../types/crypto-forecast";
 import { dec } from "../utils/format";
-import { dateTime, duration, fundingPct, pctRaw, priceUsd, signedPctRaw, usdBig } from "../utils/cryptoFormat";
+import { dateTime, duration, forecastExpired, fundingPct, pctRaw, priceUsd, signedPctRaw, usdBig } from "../utils/cryptoFormat";
 
 const F = () => t.crypto.forecast;
 const block = "rounded-[20px] border border-line bg-raised/60 p-4";
@@ -84,7 +84,7 @@ function ForecastCard({ f }: { f: HorizonForecast }) {
             <Stat label={F().regimeLabel} value={f.regime ? F().regime[f.regime] : "—"} text hint={`${F().next}: ${dateTime(f.nextIssueAt)}`} />
           </div>
           {left > 0 && left < 0.25 * (f.target - f.origin) && <p className="mt-3 text-[12px] text-warn">{F().stale(duration(left))}</p>}
-          {left <= 0 && <p className="mt-3 text-[12px] text-warn">{F().stale(duration(0))}</p>}
+          {forecastExpired(f, now) && <p className="mt-3 text-[12px] text-warn">{F().horizonPassed(dateTime(f.target))}</p>}
           {!f.onTime && left > 0 && <p className="mt-1.5 text-[11.5px] text-muted">{F().late}</p>}
         </>
       )}

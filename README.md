@@ -430,8 +430,12 @@ Mini App, сообщения о сигналах, ответы бота и ув�
 ### Как включить в production
 
 1. Settings → Secrets and variables → Actions → **Variables**: `CRYPTO_ENABLED` = `true`.
-2. (Необязательно) добавить адреса в `data/crypto-watchlist.json` или переменную `CRYPTO_WATCH_WALLETS`.
-3. Следующий запуск «Poll Signals» создаст `data/crypto-*.json` и `miniapp/public/data/crypto-*.json`; Mini App покажет данные после ближайшего деплоя (не реже раза в 30 минут). Отключение — `CRYPTO_ENABLED=false`, данные сохраняются.
+2. (Рекомендуется) там же: `CRYPTO_CANDLE_SOURCES` = `binance-vision,hyperliquid` и `CRYPTO_DERIVATIVES_SOURCES` = `hyperliquid`. `api.binance.com` и `fapi.binance.com` отвечают HTTP 451 с серверов GitHub Actions (проверено workflow «Crypto source probe»). Со значениями по умолчанию модуль всё равно переходит на `data-api.binance.vision` и Hyperliquid, но каждый запуск пишет две ошибки 451, а в разделе «Рынок → Источники» Binance futures/spot горят красным. Прогнозы от этих переменных не зависят: модели всегда используют Binance spot через `data-api.binance.vision`.
+3. (Необязательно) добавить адреса в `data/crypto-watchlist.json` или переменную `CRYPTO_WATCH_WALLETS`. Без адресов вкладка Smart Money пуста.
+4. Actions → **Poll Signals** → Run workflow (`dry_run` выключен). Запуск создаст `data/crypto-*.json` и `miniapp/public/data/crypto-*.json` и закоммитит их в `main`.
+5. После успешного запуска сам стартует **Deploy Mini App**. Если в его шаге `decide` получилось `deploy=false` (новых сигналов Polymarket нет, а прошлый деплой был меньше 30 минут назад), запустите «Deploy Mini App» вручную.
+
+Отключение — `CRYPTO_ENABLED=false`, данные сохраняются. Cron `*/5` на GitHub фактически срабатывает раз в несколько часов, поэтому прогнозы на короткие горизонты (5м–4ч) большую часть времени уже истекли: Mini App приглушает их и помечает «истёк» до следующего запуска.
 
 Проверка источников без записи данных: `npm run build -w worker && npm run crypto -w worker` (флаги: `--wallet 0x…`, `--assets BTC,ETH`, `--accumulate` — сохранить только историю в `data/crypto-*.json` без файлов Mini App, `--persist` — также файлы Mini App для локального просмотра).
 
