@@ -1,4 +1,119 @@
 {
-  "updatedAt": 1797602714250,
-  "signals": []
+  "updatedAt": 1797775278876,
+  "signals": [
+    {
+      "id": "cs_13ae9df5b5d9e57f",
+      "key": "SOL:1h:BULLISH",
+      "asset": "SOL",
+      "direction": "BULLISH",
+      "timeframe": "1h",
+      "detectedAt": 1797775278876,
+      "detectedPrice": 60.285,
+      "priceSource": "hyperliquid",
+      "windowEnd": 1797775199999,
+      "factors": [
+        {
+          "id": "VOLUME_SPIKE",
+          "direction": 0,
+          "strength": 0.667,
+          "points": 16.7,
+          "role": "neutral",
+          "value": 3.7493742032137454,
+          "threshold": 2.5,
+          "metrics": {
+            "ratio": 3.7493742032137454,
+            "volume": 363262.184,
+            "medianVolume": 96886.084,
+            "robustZ": 2.309025092425338,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Объём за 1 час в 3,7 раза выше медианы собственных 82 предыдущих окон (порог ×2,5)."
+        },
+        {
+          "id": "PRICE_MOVE",
+          "direction": 1,
+          "strength": 0.661,
+          "points": 13.2,
+          "role": "support",
+          "value": 2.963219704486536,
+          "threshold": 2,
+          "metrics": {
+            "returnPct": 0.020819453697535018,
+            "sigmaPct": 0.007025956821903151,
+            "z": 2.963219704486536,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Цена за 1 час: +2,08% — это 3,0σ при обычном колебании 0,70% (порог 2,0σ, выборка 82 окон)."
+        },
+        {
+          "id": "FUNDING_EXTREME",
+          "direction": 1,
+          "strength": 0.689,
+          "points": 10.3,
+          "role": "support",
+          "value": -0.0004696744,
+          "threshold": -0.0003,
+          "metrics": {
+            "rate8h": -0.0004696744,
+            "z": -6.040649516320052,
+            "samples": 720,
+            "avg": 0.000030160086666666566
+          },
+          "note": "crowded_shorts",
+          "source": "hyperliquid",
+          "explanation": "Funding Rate -0,0470% за 8 ч: шорты переполнены — риск сквиза вверх (контрарный фактор)."
+        }
+      ],
+      "unavailableFactors": [
+        "OI_CHANGE"
+      ],
+      "score": 40,
+      "strength": "WEAK",
+      "explanation": [
+        "SOL: бычий сигнал на интервале 1 час — совпали 3 фактора, оценка 40 из 100.",
+        "Объём за 1 час в 3,7 раза выше медианы собственных 82 предыдущих окон (порог ×2,5).",
+        "Цена за 1 час: +2,08% — это 3,0σ при обычном колебании 0,70% (порог 2,0σ, выборка 82 окон).",
+        "Funding Rate -0,0470% за 8 ч: шорты переполнены — риск сквиза вверх (контрарный фактор).",
+        "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
+      ],
+      "status": "ACTIVE",
+      "statusReason": null,
+      "validUntil": 1797782478876,
+      "endedAt": null,
+      "lastConfirmedAt": 1797775278876,
+      "confirmations": 1,
+      "invalidationPrice": 59.437880385983135,
+      "outcomes": [
+        {
+          "horizon": "1h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "4h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "24h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        }
+      ],
+      "sources": [
+        "binance-vision",
+        "hyperliquid"
+      ]
+    }
+  ]
 }
