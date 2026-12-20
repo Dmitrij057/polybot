@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1797775278876,
+  "updatedAt": 1797790490400,
   "signals": [
     {
       "id": "cs_13ae9df5b5d9e57f",
@@ -80,10 +80,10 @@
         "Funding Rate -0,0470% за 8 ч: шорты переполнены — риск сквиза вверх (контрарный фактор).",
         "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
       ],
-      "status": "ACTIVE",
-      "statusReason": null,
+      "status": "EXPIRED",
+      "statusReason": "time",
       "validUntil": 1797782478876,
-      "endedAt": null,
+      "endedAt": 1797782478876,
       "lastConfirmedAt": 1797775278876,
       "confirmations": 1,
       "invalidationPrice": 59.437880385983135,
@@ -93,13 +93,13 @@
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "4h",
-          "price": null,
-          "measuredAt": null,
-          "changePct": null,
+          "price": 60.029,
+          "measuredAt": 1797790490400,
+          "changePct": -0.004246495811561668,
           "missed": false
         },
         {

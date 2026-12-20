@@ -1,28 +1,28 @@
 {
-  "generatedAt": 1797775278876,
-  "pending": 21,
+  "generatedAt": 1797790490400,
+  "pending": 15,
   "series": [
     {
       "asset": "BTC",
       "horizon": "5m",
       "live": {
         "all": {
-          "n": 4,
-          "logLoss": 0.8420240036387497,
-          "logLossBase": 0.96724221092234,
-          "brier": 0.4860013940518626,
-          "brierBase": 0.5744411440089751,
-          "accuracy": 1,
-          "directionalAccuracy": 1,
-          "directionalN": 1,
-          "rangeCoverage": 0.75,
-          "maePct": 0.07412847372208942,
+          "n": 5,
+          "logLoss": 0.9289067252041274,
+          "logLossBase": 1.0181398191342277,
+          "brier": 0.5467947015951687,
+          "brierBase": 0.6104201568944461,
+          "accuracy": 0.8,
+          "directionalAccuracy": 0.5,
+          "directionalN": 2,
+          "rangeCoverage": 0.6,
+          "maePct": 0.2751052428388029,
           "calibration": [
             {
               "from": 0.2,
-              "n": 7,
-              "predicted": 0.27822212853342226,
-              "observed": 0
+              "n": 9,
+              "predicted": 0.27948995489310474,
+              "observed": 0.1111111111111111
             },
             {
               "from": 0.3,
@@ -32,9 +32,9 @@
             },
             {
               "from": 0.4,
-              "n": 3,
-              "predicted": 0.4472654936667026,
-              "observed": 1
+              "n": 4,
+              "predicted": 0.4434854466740302,
+              "observed": 0.75
             }
           ]
         },
@@ -96,26 +96,52 @@
                 "observed": 1
               }
             ]
+          },
+          "trend_up": {
+            "n": 1,
+            "logLoss": 1.2764376114656384,
+            "logLossBase": 1.2217302519817785,
+            "brier": 0.7899679317683934,
+            "brierBase": 0.7543362084363302,
+            "accuracy": 0,
+            "directionalAccuracy": 0,
+            "directionalN": 1,
+            "rangeCoverage": 0,
+            "maePct": 1.0790123193056567,
+            "calibration": [
+              {
+                "from": 0.2,
+                "n": 2,
+                "predicted": 0.2839273471519935,
+                "observed": 0.5
+              },
+              {
+                "from": 0.4,
+                "n": 1,
+                "predicted": 0.43214530569601306,
+                "observed": 0
+              }
+            ]
           }
         },
         "byBasis": {
           "model": {
-            "n": 4,
-            "logLoss": 0.8420240036387497,
-            "logLossBase": 0.96724221092234,
-            "brier": 0.4860013940518626,
-            "brierBase": 0.5744411440089751,
-            "accuracy": 1,
-            "directionalAccuracy": 1,
-            "directionalN": 1,
-            "rangeCoverage": 0.75,
-            "maePct": 0.07412847372208942,
+            "n": 5,
+            "logLoss": 0.9289067252041274,
+            "logLossBase": 1.0181398191342277,
+            "brier": 0.5467947015951687,
+            "brierBase": 0.6104201568944461,
+            "accuracy": 0.8,
+            "directionalAccuracy": 0.5,
+            "directionalN": 2,
+            "rangeCoverage": 0.6,
+            "maePct": 0.2751052428388029,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 7,
-                "predicted": 0.27822212853342226,
-                "observed": 0
+                "n": 9,
+                "predicted": 0.27948995489310474,
+                "observed": 0.1111111111111111
               },
               {
                 "from": 0.3,
@@ -125,16 +151,16 @@
               },
               {
                 "from": 0.4,
-                "n": 3,
-                "predicted": 0.4472654936667026,
-                "observed": 1
+                "n": 4,
+                "predicted": 0.4434854466740302,
+                "observed": 0.75
               }
             ]
           }
         },
         "expired": 0,
         "firstResolved": 1797603000000,
-        "lastResolved": 1797753600000
+        "lastResolved": 1797775500000
       },
       "backtest": {
         "decision": "model",
@@ -384,25 +410,46 @@
             "resolvedAt": 1797775278876
           },
           "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797775500000,
+          "price": 47083,
+          "p": [
+            0.27902954367304067,
+            0.43214530569601306,
+            0.2888251506309464
+          ],
+          "basis": "model",
+          "lo": 46917.66708488286,
+          "hi": 47247.905015440454,
+          "regime": "trend_up",
+          "outcome": {
+            "price": 46574.9,
+            "r": -0.010850232276625724,
+            "y": 0,
+            "resolvedAt": 1797790490400
+          },
+          "expired": false
         }
       ],
-      "pending": 1
+      "pending": 0
     },
     {
       "asset": "BTC",
       "horizon": "15m",
       "live": {
         "all": {
-          "n": 6,
-          "logLoss": 1.2038264647473378,
-          "logLossBase": 1.227146634511536,
-          "brier": 0.7391713077780842,
-          "brierBase": 0.7567471696456884,
-          "accuracy": 0.16666666666666666,
-          "directionalAccuracy": 0.5,
-          "directionalN": 6,
-          "rangeCoverage": 0.6666666666666666,
-          "maePct": 0.2331587414497893,
+          "n": 7,
+          "logLoss": 1.1872546623416278,
+          "logLossBase": 1.227027582960817,
+          "brier": 0.7277834850935131,
+          "brierBase": 0.7566773604635765,
+          "accuracy": 0.2857142857142857,
+          "directionalAccuracy": 0.5714285714285714,
+          "directionalN": 7,
+          "rangeCoverage": 0.5714285714285714,
+          "maePct": 0.37139064283275774,
           "calibration": [
             {
               "from": 0.2,
@@ -412,9 +459,9 @@
             },
             {
               "from": 0.3,
-              "n": 5,
-              "predicted": 0.32445125010875625,
-              "observed": 0.2
+              "n": 8,
+              "predicted": 0.3277820313179727,
+              "observed": 0.25
             },
             {
               "from": 0.4,
@@ -446,50 +493,16 @@
             ]
           },
           "range": {
-            "n": 5,
-            "logLoss": 1.2169352042211408,
-            "logLossBase": 1.2273133066825426,
-            "brier": 0.7482973344824728,
-            "brierBase": 0.7568449025006452,
-            "accuracy": 0.2,
-            "directionalAccuracy": 0.6,
-            "directionalN": 5,
-            "rangeCoverage": 0.6,
-            "maePct": 0.2536940142253827,
-            "calibration": [
-              {
-                "from": 0.2,
-                "n": 8,
-                "predicted": 0.26747048716702315,
-                "observed": 0.5
-              },
-              {
-                "from": 0.3,
-                "n": 2,
-                "predicted": 0.3111281252718906,
-                "observed": 0
-              },
-              {
-                "from": 0.4,
-                "n": 5,
-                "predicted": 0.4475959704240067,
-                "observed": 0.2
-              }
-            ]
-          }
-        },
-        "byBasis": {
-          "model": {
             "n": 6,
-            "logLoss": 1.2038264647473378,
+            "logLoss": 1.1954166448355121,
             "logLossBase": 1.227146634511536,
-            "brier": 0.7391713077780842,
+            "brier": 0.7334905368997418,
             "brierBase": 0.7567471696456884,
-            "accuracy": 0.16666666666666666,
-            "directionalAccuracy": 0.5,
+            "accuracy": 0.3333333333333333,
+            "directionalAccuracy": 0.6666666666666666,
             "directionalN": 6,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.2331587414497893,
+            "rangeCoverage": 0.5,
+            "maePct": 0.41154202037624704,
             "calibration": [
               {
                 "from": 0.2,
@@ -512,9 +525,43 @@
             ]
           }
         },
+        "byBasis": {
+          "model": {
+            "n": 7,
+            "logLoss": 1.1872546623416278,
+            "logLossBase": 1.227027582960817,
+            "brier": 0.7277834850935131,
+            "brierBase": 0.7566773604635765,
+            "accuracy": 0.2857142857142857,
+            "directionalAccuracy": 0.5714285714285714,
+            "directionalN": 7,
+            "rangeCoverage": 0.5714285714285714,
+            "maePct": 0.37139064283275774,
+            "calibration": [
+              {
+                "from": 0.2,
+                "n": 8,
+                "predicted": 0.26747048716702315,
+                "observed": 0.5
+              },
+              {
+                "from": 0.3,
+                "n": 8,
+                "predicted": 0.3277820313179727,
+                "observed": 0.25
+              },
+              {
+                "from": 0.4,
+                "n": 5,
+                "predicted": 0.4475959704240067,
+                "observed": 0.2
+              }
+            ]
+          }
+        },
         "expired": 0,
         "firstResolved": 1797603300000,
-        "lastResolved": 1797732900000
+        "lastResolved": 1797776100000
       },
       "backtest": {
         "decision": "model",
@@ -806,37 +853,58 @@
             "resolvedAt": 1797753326351
           },
           "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797776100000,
+          "price": 47083,
+          "p": [
+            0.3369489486106731,
+            0.33065838575527184,
+            0.33239266563405506
+          ],
+          "basis": "model",
+          "lo": 46926.37853200304,
+          "hi": 47239.40407780836,
+          "regime": "range",
+          "outcome": {
+            "price": 46516.61,
+            "r": -0.012102548575244192,
+            "y": 0,
+            "resolvedAt": 1797790490400
+          },
+          "expired": false
         }
       ],
-      "pending": 1
+      "pending": 0
     },
     {
       "asset": "BTC",
       "horizon": "1h",
       "live": {
         "all": {
-          "n": 6,
-          "logLoss": 0.864719942269588,
-          "logLossBase": 0.9638615152823964,
-          "brier": 0.4961736729395787,
-          "brierBase": 0.5713091610148006,
-          "accuracy": 0.6666666666666666,
-          "directionalAccuracy": 0.5,
-          "directionalN": 2,
-          "rangeCoverage": 0.6666666666666666,
-          "maePct": 0.4743436709448708,
+          "n": 7,
+          "logLoss": 0.8894651521665572,
+          "logLossBase": 1.0122486184520425,
+          "brier": 0.5150101460703234,
+          "brierBase": 0.6053585247759378,
+          "accuracy": 0.5714285714285714,
+          "directionalAccuracy": 0.6666666666666666,
+          "directionalN": 3,
+          "rangeCoverage": 0.5714285714285714,
+          "maePct": 0.6818993711235412,
           "calibration": [
             {
               "from": 0.2,
-              "n": 10,
-              "predicted": 0.2245097173628897,
-              "observed": 0.1
+              "n": 11,
+              "predicted": 0.23029720253873476,
+              "observed": 0.09090909090909091
             },
             {
               "from": 0.3,
-              "n": 3,
-              "predicted": 0.3333333333333333,
-              "observed": 0.3333333333333333
+              "n": 5,
+              "predicted": 0.3423655891405629,
+              "observed": 0.4
             },
             {
               "from": 0.5,
@@ -894,22 +962,28 @@
             ]
           },
           "range": {
-            "n": 2,
-            "logLoss": 1.0819976065163845,
-            "logLossBase": 1.0520126222536934,
-            "brier": 0.6518312707675762,
-            "brierBase": 0.6328105451541916,
-            "accuracy": 0.5,
-            "directionalAccuracy": 0,
-            "directionalN": 1,
-            "rangeCoverage": 0.5,
-            "maePct": 0.45028632109274835,
+            "n": 3,
+            "logLoss": 1.0673105415270472,
+            "logLossBase": 1.1355321606591022,
+            "brier": 0.6438971754633146,
+            "brierBase": 0.6917585992170477,
+            "accuracy": 0.3333333333333333,
+            "directionalAccuracy": 0.5,
+            "directionalN": 2,
+            "rangeCoverage": 0.3333333333333333,
+            "maePct": 0.9426020714603532,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 4,
-                "predicted": 0.215780147581484,
-                "observed": 0.25
+                "n": 5,
+                "predicted": 0.23025852892462426,
+                "observed": 0.2
+              },
+              {
+                "from": 0.3,
+                "n": 2,
+                "predicted": 0.35591397285140736,
+                "observed": 0.5
               },
               {
                 "from": 0.5,
@@ -922,28 +996,28 @@
         },
         "byBasis": {
           "model": {
-            "n": 6,
-            "logLoss": 0.864719942269588,
-            "logLossBase": 0.9638615152823964,
-            "brier": 0.4961736729395787,
-            "brierBase": 0.5713091610148006,
-            "accuracy": 0.6666666666666666,
-            "directionalAccuracy": 0.5,
-            "directionalN": 2,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.4743436709448708,
+            "n": 7,
+            "logLoss": 0.8894651521665572,
+            "logLossBase": 1.0122486184520425,
+            "brier": 0.5150101460703234,
+            "brierBase": 0.6053585247759378,
+            "accuracy": 0.5714285714285714,
+            "directionalAccuracy": 0.6666666666666666,
+            "directionalN": 3,
+            "rangeCoverage": 0.5714285714285714,
+            "maePct": 0.6818993711235412,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 10,
-                "predicted": 0.2245097173628897,
-                "observed": 0.1
+                "n": 11,
+                "predicted": 0.23029720253873476,
+                "observed": 0.09090909090909091
               },
               {
                 "from": 0.3,
-                "n": 3,
-                "predicted": 0.3333333333333333,
-                "observed": 0.3333333333333333
+                "n": 5,
+                "predicted": 0.3423655891405629,
+                "observed": 0.4
               },
               {
                 "from": 0.5,
@@ -956,7 +1030,7 @@
         },
         "expired": 0,
         "firstResolved": 1797606000000,
-        "lastResolved": 1797735600000
+        "lastResolved": 1797778800000
       },
       "backtest": {
         "decision": "model",
@@ -1246,6 +1320,27 @@
             "r": -0.00707504826110063,
             "y": 0,
             "resolvedAt": 1797753326351
+          },
+          "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797778800000,
+          "price": 47083,
+          "p": [
+            0.35418482005181096,
+            0.35764312565100376,
+            0.28817205429718523
+          ],
+          "basis": "model",
+          "lo": 46831.18960985453,
+          "hi": 47332.72663817329,
+          "regime": "range",
+          "outcome": {
+            "price": 46176.95,
+            "r": -0.019431245849459062,
+            "y": 0,
+            "resolvedAt": 1797790490400
           },
           "expired": false
         }
@@ -1955,28 +2050,28 @@
       "horizon": "5m",
       "live": {
         "all": {
-          "n": 4,
-          "logLoss": 0.8623655111969128,
-          "logLossBase": 0.9636576412415634,
-          "brier": 0.5009327083244066,
-          "brierBase": 0.5718840615774927,
-          "accuracy": 1,
-          "directionalAccuracy": 1,
-          "directionalN": 1,
-          "rangeCoverage": 0.75,
-          "maePct": 0.15095278274877885,
+          "n": 5,
+          "logLoss": 0.9310716019272025,
+          "logLossBase": 1.016418649408464,
+          "brier": 0.5483086468028329,
+          "brierBase": 0.6091631953446284,
+          "accuracy": 0.8,
+          "directionalAccuracy": 0.5,
+          "directionalN": 2,
+          "rangeCoverage": 0.6,
+          "maePct": 0.4156428279590406,
           "calibration": [
             {
               "from": 0.2,
-              "n": 6,
-              "predicted": 0.2785408673688078,
-              "observed": 0
+              "n": 7,
+              "predicted": 0.2815241157832292,
+              "observed": 0.14285714285714285
             },
             {
               "from": 0.3,
-              "n": 3,
-              "predicted": 0.33970761629448626,
-              "observed": 0.3333333333333333
+              "n": 5,
+              "predicted": 0.3439398485227402,
+              "observed": 0.2
             },
             {
               "from": 0.4,
@@ -2020,27 +2115,27 @@
             ]
           },
           "range": {
-            "n": 2,
-            "logLoss": 0.838311783559142,
-            "logLossBase": 0.8699235836060746,
-            "brier": 0.4837516287215017,
-            "brierBase": 0.5063829170596048,
-            "accuracy": 1,
-            "directionalAccuracy": null,
-            "directionalN": 0,
-            "rangeCoverage": 1,
-            "maePct": 0.05706019724943731,
+            "n": 3,
+            "logLoss": 0.9608398439888818,
+            "logLossBase": 0.9891032830960719,
+            "brier": 0.568438552719847,
+            "brierBase": 0.5903485215107934,
+            "accuracy": 0.6666666666666666,
+            "directionalAccuracy": 0,
+            "directionalN": 1,
+            "rangeCoverage": 0.6666666666666666,
+            "maePct": 0.5295078010996541,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 3,
-                "predicted": 0.2721143013085896,
-                "observed": 0
+                "n": 4,
+                "predicted": 0.27894162754888163,
+                "observed": 0.25
               },
               {
                 "from": 0.3,
-                "n": 1,
-                "predicted": 0.317933324078215,
+                "n": 3,
+                "predicted": 0.3395032392694857,
                 "observed": 0
               },
               {
@@ -2054,28 +2149,28 @@
         },
         "byBasis": {
           "model": {
-            "n": 4,
-            "logLoss": 0.8623655111969128,
-            "logLossBase": 0.9636576412415634,
-            "brier": 0.5009327083244066,
-            "brierBase": 0.5718840615774927,
-            "accuracy": 1,
-            "directionalAccuracy": 1,
-            "directionalN": 1,
-            "rangeCoverage": 0.75,
-            "maePct": 0.15095278274877885,
+            "n": 5,
+            "logLoss": 0.9310716019272025,
+            "logLossBase": 1.016418649408464,
+            "brier": 0.5483086468028329,
+            "brierBase": 0.6091631953446284,
+            "accuracy": 0.8,
+            "directionalAccuracy": 0.5,
+            "directionalN": 2,
+            "rangeCoverage": 0.6,
+            "maePct": 0.4156428279590406,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 6,
-                "predicted": 0.2785408673688078,
-                "observed": 0
+                "n": 7,
+                "predicted": 0.2815241157832292,
+                "observed": 0.14285714285714285
               },
               {
                 "from": 0.3,
-                "n": 3,
-                "predicted": 0.33970761629448626,
-                "observed": 0.3333333333333333
+                "n": 5,
+                "predicted": 0.3439398485227402,
+                "observed": 0.2
               },
               {
                 "from": 0.4,
@@ -2088,7 +2183,7 @@
         },
         "expired": 0,
         "firstResolved": 1797603000000,
-        "lastResolved": 1797753600000
+        "lastResolved": 1797775500000
       },
       "backtest": {
         "decision": "model",
@@ -2338,25 +2433,46 @@
             "resolvedAt": 1797775278876
           },
           "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797775500000,
+          "price": 1564.19,
+          "p": [
+            0.29942360626975767,
+            0.3785855071474648,
+            0.3219908865827774
+          ],
+          "basis": "model",
+          "lo": 1559.186257045902,
+          "hi": 1569.2454052597088,
+          "regime": "range",
+          "outcome": {
+            "price": 1541.11,
+            "r": -0.014865182110843412,
+            "y": 0,
+            "resolvedAt": 1797790490400
+          },
+          "expired": false
         }
       ],
-      "pending": 1
+      "pending": 0
     },
     {
       "asset": "ETH",
       "horizon": "15m",
       "live": {
         "all": {
-          "n": 6,
-          "logLoss": 0.9585437677612599,
-          "logLossBase": 1.0517059440658076,
-          "brier": 0.5694656144655665,
-          "brierBase": 0.6338845966706438,
-          "accuracy": 0.6666666666666666,
-          "directionalAccuracy": 1,
-          "directionalN": 3,
-          "rangeCoverage": 0.6666666666666666,
-          "maePct": 0.17025557591344412,
+          "n": 7,
+          "logLoss": 0.9880747557949128,
+          "logLossBase": 1.0790558005513813,
+          "brier": 0.5897639838336017,
+          "brierBase": 0.6531078409237866,
+          "accuracy": 0.5714285714285714,
+          "directionalAccuracy": 0.75,
+          "directionalN": 4,
+          "rangeCoverage": 0.5714285714285714,
+          "maePct": 0.36996532351553,
           "calibration": [
             {
               "from": 0.2,
@@ -2366,9 +2482,9 @@
             },
             {
               "from": 0.3,
-              "n": 1,
-              "predicted": 0.3132849718458542,
-              "observed": 0
+              "n": 4,
+              "predicted": 0.32832124296146353,
+              "observed": 0.25
             },
             {
               "from": 0.4,
@@ -2380,16 +2496,16 @@
         },
         "byRegime": {
           "range": {
-            "n": 5,
-            "logLoss": 1.0057158801287547,
-            "logLossBase": 1.0134562613235174,
-            "brier": 0.603918633061399,
-            "brierBase": 0.6069952019713651,
-            "accuracy": 0.6,
-            "directionalAccuracy": 1,
-            "directionalN": 2,
-            "rangeCoverage": 0.8,
-            "maePct": 0.11825219858365221,
+            "n": 6,
+            "logLoss": 1.0323066807734338,
+            "logLossBase": 1.0517393743470682,
+            "brier": 0.6218578942248013,
+            "brierBase": 0.6339038860499115,
+            "accuracy": 0.5,
+            "directionalAccuracy": 0.6666666666666666,
+            "directionalN": 3,
+            "rangeCoverage": 0.6666666666666666,
+            "maePct": 0.35991413367438446,
             "calibration": [
               {
                 "from": 0.2,
@@ -2399,9 +2515,9 @@
               },
               {
                 "from": 0.3,
-                "n": 1,
-                "predicted": 0.3132849718458542,
-                "observed": 0
+                "n": 4,
+                "predicted": 0.32832124296146353,
+                "observed": 0.25
               },
               {
                 "from": 0.4,
@@ -2440,16 +2556,16 @@
         },
         "byBasis": {
           "model": {
-            "n": 6,
-            "logLoss": 0.9585437677612599,
-            "logLossBase": 1.0517059440658076,
-            "brier": 0.5694656144655665,
-            "brierBase": 0.6338845966706438,
-            "accuracy": 0.6666666666666666,
-            "directionalAccuracy": 1,
-            "directionalN": 3,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.17025557591344412,
+            "n": 7,
+            "logLoss": 0.9880747557949128,
+            "logLossBase": 1.0790558005513813,
+            "brier": 0.5897639838336017,
+            "brierBase": 0.6531078409237866,
+            "accuracy": 0.5714285714285714,
+            "directionalAccuracy": 0.75,
+            "directionalN": 4,
+            "rangeCoverage": 0.5714285714285714,
+            "maePct": 0.36996532351553,
             "calibration": [
               {
                 "from": 0.2,
@@ -2459,9 +2575,9 @@
               },
               {
                 "from": 0.3,
-                "n": 1,
-                "predicted": 0.3132849718458542,
-                "observed": 0
+                "n": 4,
+                "predicted": 0.32832124296146353,
+                "observed": 0.25
               },
               {
                 "from": 0.4,
@@ -2474,7 +2590,7 @@
         },
         "expired": 0,
         "firstResolved": 1797603300000,
-        "lastResolved": 1797732900000
+        "lastResolved": 1797776100000
       },
       "backtest": {
         "decision": "model",
@@ -2766,31 +2882,58 @@
             "resolvedAt": 1797753326351
           },
           "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797776100000,
+          "price": 1564.19,
+          "p": [
+            0.3118413593840164,
+            0.3686834669113063,
+            0.3194751737046773
+          ],
+          "basis": "model",
+          "lo": 1560.029594034445,
+          "hi": 1568.3845475914413,
+          "regime": "range",
+          "outcome": {
+            "price": 1539.66,
+            "r": -0.015806505291132013,
+            "y": 0,
+            "resolvedAt": 1797790490400
+          },
+          "expired": false
         }
       ],
-      "pending": 1
+      "pending": 0
     },
     {
       "asset": "ETH",
       "horizon": "1h",
       "live": {
         "all": {
-          "n": 6,
-          "logLoss": 1.1309392658164674,
-          "logLossBase": 1.1248352384187743,
-          "brier": 0.6930493350027058,
-          "brierBase": 0.6855874911569645,
-          "accuracy": 0.3333333333333333,
+          "n": 7,
+          "logLoss": 1.1146325869482987,
+          "logLossBase": 1.1494988248528863,
+          "brier": 0.6822232641786945,
+          "brierBase": 0.7027629162854918,
+          "accuracy": 0.2857142857142857,
           "directionalAccuracy": 1,
-          "directionalN": 4,
-          "rangeCoverage": 0.6666666666666666,
-          "maePct": 0.6881480107350186,
+          "directionalN": 5,
+          "rangeCoverage": 0.5714285714285714,
+          "maePct": 0.9529785724353071,
           "calibration": [
             {
               "from": 0.2,
-              "n": 12,
-              "predicted": 0.2566622076627951,
-              "observed": 0.3333333333333333
+              "n": 13,
+              "predicted": 0.2571740906007005,
+              "observed": 0.3076923076923077
+            },
+            {
+              "from": 0.3,
+              "n": 2,
+              "predicted": 0.36834165707221744,
+              "observed": 0.5
             },
             {
               "from": 0.4,
@@ -2866,22 +3009,28 @@
             ]
           },
           "range": {
-            "n": 3,
-            "logLoss": 1.1223040221956824,
-            "logLossBase": 1.1248352384187743,
-            "brier": 0.6858907974114993,
-            "brierBase": 0.6855874911569645,
-            "accuracy": 0.3333333333333333,
+            "n": 4,
+            "logLoss": 1.0959261450815834,
+            "logLossBase": 1.1679965146784705,
+            "brier": 0.6687348078672811,
+            "brierBase": 0.7156444851318872,
+            "accuracy": 0.25,
             "directionalAccuracy": 1,
-            "directionalN": 2,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.4191596490920413,
+            "directionalN": 3,
+            "rangeCoverage": 0.5,
+            "maePct": 0.9498602224782906,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 6,
-                "predicted": 0.25531983166542566,
-                "observed": 0.3333333333333333
+                "n": 7,
+                "predicted": 0.2564622394068741,
+                "observed": 0.2857142857142857
+              },
+              {
+                "from": 0.3,
+                "n": 2,
+                "predicted": 0.36834165707221744,
+                "observed": 0.5
               },
               {
                 "from": 0.4,
@@ -2900,22 +3049,28 @@
         },
         "byBasis": {
           "model": {
-            "n": 6,
-            "logLoss": 1.1309392658164674,
-            "logLossBase": 1.1248352384187743,
-            "brier": 0.6930493350027058,
-            "brierBase": 0.6855874911569645,
-            "accuracy": 0.3333333333333333,
+            "n": 7,
+            "logLoss": 1.1146325869482987,
+            "logLossBase": 1.1494988248528863,
+            "brier": 0.6822232641786945,
+            "brierBase": 0.7027629162854918,
+            "accuracy": 0.2857142857142857,
             "directionalAccuracy": 1,
-            "directionalN": 4,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.6881480107350186,
+            "directionalN": 5,
+            "rangeCoverage": 0.5714285714285714,
+            "maePct": 0.9529785724353071,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 12,
-                "predicted": 0.2566622076627951,
-                "observed": 0.3333333333333333
+                "n": 13,
+                "predicted": 0.2571740906007005,
+                "observed": 0.3076923076923077
+              },
+              {
+                "from": 0.3,
+                "n": 2,
+                "predicted": 0.36834165707221744,
+                "observed": 0.5
               },
               {
                 "from": 0.4,
@@ -2934,7 +3089,7 @@
         },
         "expired": 0,
         "firstResolved": 1797606000000,
-        "lastResolved": 1797735600000
+        "lastResolved": 1797778800000
       },
       "backtest": {
         "decision": "model",
@@ -3224,6 +3379,27 @@
             "r": -0.008203849827148715,
             "y": 0,
             "resolvedAt": 1797753326351
+          },
+          "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797778800000,
+          "price": 1564.19,
+          "p": [
+            0.3617534003687636,
+            0.37492991377567136,
+            0.2633166858555651
+          ],
+          "basis": "model",
+          "lo": 1554.393274767976,
+          "hi": 1573.9478569869068,
+          "regime": "range",
+          "outcome": {
+            "price": 1524.51,
+            "r": -0.025695071168197844,
+            "y": 0,
+            "resolvedAt": 1797790490400
           },
           "expired": false
         }
@@ -3899,16 +4075,16 @@
       "horizon": "5m",
       "live": {
         "all": {
-          "n": 4,
-          "logLoss": 1.0157605906986609,
-          "logLossBase": 1.0629797151567852,
-          "brier": 0.6072253512138679,
-          "brierBase": 0.6420452920098986,
-          "accuracy": 0.5,
-          "directionalAccuracy": 0.5,
-          "directionalN": 2,
-          "rangeCoverage": 1,
-          "maePct": 0.08216317098152706,
+          "n": 5,
+          "logLoss": 1.024799422731384,
+          "logLossBase": 1.0868246018634733,
+          "brier": 0.6142567703607739,
+          "brierBase": 0.658751395247984,
+          "accuracy": 0.4,
+          "directionalAccuracy": 0.6666666666666666,
+          "directionalN": 3,
+          "rangeCoverage": 0.8,
+          "maePct": 0.36267946809538537,
           "calibration": [
             {
               "from": 0.2,
@@ -3918,9 +4094,9 @@
             },
             {
               "from": 0.3,
-              "n": 7,
-              "predicted": 0.3297240036732066,
-              "observed": 0.2857142857142857
+              "n": 10,
+              "predicted": 0.3308068025712446,
+              "observed": 0.3
             },
             {
               "from": 0.4,
@@ -3994,20 +4170,40 @@
                 "observed": 1
               }
             ]
+          },
+          "trend_up": {
+            "n": 1,
+            "logLoss": 1.0609547508622765,
+            "logLossBase": 1.182204148690225,
+            "brier": 0.642382446948398,
+            "brierBase": 0.7255758082003257,
+            "accuracy": 0,
+            "directionalAccuracy": 1,
+            "directionalN": 1,
+            "rangeCoverage": 0,
+            "maePct": 1.4847446565508184,
+            "calibration": [
+              {
+                "from": 0.3,
+                "n": 3,
+                "predicted": 0.3333333333333333,
+                "observed": 0.3333333333333333
+              }
+            ]
           }
         },
         "byBasis": {
           "model": {
-            "n": 4,
-            "logLoss": 1.0157605906986609,
-            "logLossBase": 1.0629797151567852,
-            "brier": 0.6072253512138679,
-            "brierBase": 0.6420452920098986,
-            "accuracy": 0.5,
-            "directionalAccuracy": 0.5,
-            "directionalN": 2,
-            "rangeCoverage": 1,
-            "maePct": 0.08216317098152706,
+            "n": 5,
+            "logLoss": 1.024799422731384,
+            "logLossBase": 1.0868246018634733,
+            "brier": 0.6142567703607739,
+            "brierBase": 0.658751395247984,
+            "accuracy": 0.4,
+            "directionalAccuracy": 0.6666666666666666,
+            "directionalN": 3,
+            "rangeCoverage": 0.8,
+            "maePct": 0.36267946809538537,
             "calibration": [
               {
                 "from": 0.2,
@@ -4017,9 +4213,9 @@
               },
               {
                 "from": 0.3,
-                "n": 7,
-                "predicted": 0.3297240036732066,
-                "observed": 0.2857142857142857
+                "n": 10,
+                "predicted": 0.3308068025712446,
+                "observed": 0.3
               },
               {
                 "from": 0.4,
@@ -4032,7 +4228,7 @@
         },
         "expired": 0,
         "firstResolved": 1797603000000,
-        "lastResolved": 1797753600000
+        "lastResolved": 1797775500000
       },
       "backtest": {
         "decision": "model",
@@ -4270,25 +4466,46 @@
             "resolvedAt": 1797775278876
           },
           "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797775500000,
+          "price": 61.29,
+          "p": [
+            0.3461251892019225,
+            0.3498943722507967,
+            0.30398043854728085
+          ],
+          "basis": "model",
+          "lo": 61.04902445481029,
+          "hi": 61.53075334149713,
+          "regime": "trend_up",
+          "outcome": {
+            "price": 60.38,
+            "r": -0.014958773218947579,
+            "y": 0,
+            "resolvedAt": 1797790490400
+          },
+          "expired": false
         }
       ],
-      "pending": 1
+      "pending": 0
     },
     {
       "asset": "SOL",
       "horizon": "15m",
       "live": {
         "all": {
-          "n": 6,
-          "logLoss": 1.0115619385501733,
-          "logLossBase": 1.0612839580677018,
-          "brier": 0.6084473155810689,
-          "brierBase": 0.6408118993721253,
-          "accuracy": 0.6666666666666666,
+          "n": 7,
+          "logLoss": 1.0093019043178717,
+          "logLossBase": 1.0809771718228744,
+          "brier": 0.6067512321196745,
+          "brierBase": 0.6544990917754167,
+          "accuracy": 0.7142857142857143,
           "directionalAccuracy": 1,
-          "directionalN": 3,
-          "rangeCoverage": 0.6666666666666666,
-          "maePct": 0.19883740157160493,
+          "directionalN": 4,
+          "rangeCoverage": 0.5714285714285714,
+          "maePct": 0.3825384379972069,
           "calibration": [
             {
               "from": 0.2,
@@ -4298,9 +4515,9 @@
             },
             {
               "from": 0.3,
-              "n": 6,
-              "predicted": 0.3358124051329631,
-              "observed": 0.5
+              "n": 9,
+              "predicted": 0.3349860478664199,
+              "observed": 0.4444444444444444
             },
             {
               "from": 0.4,
@@ -4368,20 +4585,40 @@
                 "observed": 1
               }
             ]
+          },
+          "trend_up": {
+            "n": 1,
+            "logLoss": 0.9957416989240635,
+            "logLossBase": 1.1991364543539103,
+            "brier": 0.596574731351308,
+            "brierBase": 0.7366222461951646,
+            "accuracy": 1,
+            "directionalAccuracy": 1,
+            "directionalN": 1,
+            "rangeCoverage": 0,
+            "maePct": 1.4847446565508184,
+            "calibration": [
+              {
+                "from": 0.3,
+                "n": 3,
+                "predicted": 0.3333333333333334,
+                "observed": 0.3333333333333333
+              }
+            ]
           }
         },
         "byBasis": {
           "model": {
-            "n": 6,
-            "logLoss": 1.0115619385501733,
-            "logLossBase": 1.0612839580677018,
-            "brier": 0.6084473155810689,
-            "brierBase": 0.6408118993721253,
-            "accuracy": 0.6666666666666666,
+            "n": 7,
+            "logLoss": 1.0093019043178717,
+            "logLossBase": 1.0809771718228744,
+            "brier": 0.6067512321196745,
+            "brierBase": 0.6544990917754167,
+            "accuracy": 0.7142857142857143,
             "directionalAccuracy": 1,
-            "directionalN": 3,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.19883740157160493,
+            "directionalN": 4,
+            "rangeCoverage": 0.5714285714285714,
+            "maePct": 0.3825384379972069,
             "calibration": [
               {
                 "from": 0.2,
@@ -4391,9 +4628,9 @@
               },
               {
                 "from": 0.3,
-                "n": 6,
-                "predicted": 0.3358124051329631,
-                "observed": 0.5
+                "n": 9,
+                "predicted": 0.3349860478664199,
+                "observed": 0.4444444444444444
               },
               {
                 "from": 0.4,
@@ -4406,7 +4643,7 @@
         },
         "expired": 0,
         "firstResolved": 1797603300000,
-        "lastResolved": 1797732900000
+        "lastResolved": 1797776100000
       },
       "backtest": {
         "decision": "model",
@@ -4692,37 +4929,58 @@
             "resolvedAt": 1797753326351
           },
           "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797776100000,
+          "price": 61.29,
+          "p": [
+            0.36944932273353215,
+            0.3248538679959812,
+            0.30569680927048676
+          ],
+          "basis": "model",
+          "lo": 61.03972191252833,
+          "hi": 61.53808665968988,
+          "regime": "trend_up",
+          "outcome": {
+            "price": 60.38,
+            "r": -0.014958773218947579,
+            "y": 0,
+            "resolvedAt": 1797790490400
+          },
+          "expired": false
         }
       ],
-      "pending": 1
+      "pending": 0
     },
     {
       "asset": "SOL",
       "horizon": "1h",
       "live": {
         "all": {
-          "n": 6,
-          "logLoss": 1.0560297280347442,
-          "logLossBase": 1.0576999121104764,
-          "brier": 0.6383679769174873,
-          "brierBase": 0.638245508931257,
-          "accuracy": 0.5,
-          "directionalAccuracy": 0.6666666666666666,
-          "directionalN": 3,
-          "rangeCoverage": 0.6666666666666666,
-          "maePct": 0.5434452574846553,
+          "n": 7,
+          "logLoss": 1.0387608051158368,
+          "logLossBase": 1.080040966280374,
+          "brier": 0.6262716130920515,
+          "brierBase": 0.6538241722480737,
+          "accuracy": 0.5714285714285714,
+          "directionalAccuracy": 0.75,
+          "directionalN": 4,
+          "rangeCoverage": 0.5714285714285714,
+          "maePct": 0.7688193342829334,
           "calibration": [
             {
               "from": 0.2,
-              "n": 9,
-              "predicted": 0.26578912155224055,
-              "observed": 0.2222222222222222
+              "n": 10,
+              "predicted": 0.26868886676825404,
+              "observed": 0.2
             },
             {
               "from": 0.3,
-              "n": 4,
-              "predicted": 0.3252491640279098,
-              "observed": 0.25
+              "n": 6,
+              "predicted": 0.33436834706654395,
+              "observed": 0.3333333333333333
             },
             {
               "from": 0.4,
@@ -4760,28 +5018,28 @@
             ]
           },
           "trend_up": {
-            "n": 3,
-            "logLoss": 0.9966824437556627,
-            "logLossBase": 1.0055780963770187,
-            "brier": 0.5936748363697762,
-            "brierBase": 0.6018996369234407,
-            "accuracy": 0.6666666666666666,
-            "directionalAccuracy": 0,
-            "directionalN": 1,
-            "rangeCoverage": 1,
-            "maePct": 0.3109486077371988,
+            "n": 4,
+            "logLoss": 0.9812986497173454,
+            "logLossBase": 1.057705395107704,
+            "brier": 0.5836794848121912,
+            "brierBase": 0.638248765729824,
+            "accuracy": 0.75,
+            "directionalAccuracy": 0.5,
+            "directionalN": 2,
+            "rangeCoverage": 0.75,
+            "maePct": 0.7634774045710493,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 5,
-                "predicted": 0.2757054994453728,
-                "observed": 0.2
+                "n": 6,
+                "predicted": 0.2788856784898733,
+                "observed": 0.16666666666666666
               },
               {
                 "from": 0.3,
-                "n": 1,
-                "predicted": 0.3009966561116394,
-                "observed": 0
+                "n": 3,
+                "predicted": 0.33540336079975464,
+                "observed": 0.3333333333333333
               },
               {
                 "from": 0.4,
@@ -4826,28 +5084,28 @@
         },
         "byBasis": {
           "model": {
-            "n": 6,
-            "logLoss": 1.0560297280347442,
-            "logLossBase": 1.0576999121104764,
-            "brier": 0.6383679769174873,
-            "brierBase": 0.638245508931257,
-            "accuracy": 0.5,
-            "directionalAccuracy": 0.6666666666666666,
-            "directionalN": 3,
-            "rangeCoverage": 0.6666666666666666,
-            "maePct": 0.5434452574846553,
+            "n": 7,
+            "logLoss": 1.0387608051158368,
+            "logLossBase": 1.080040966280374,
+            "brier": 0.6262716130920515,
+            "brierBase": 0.6538241722480737,
+            "accuracy": 0.5714285714285714,
+            "directionalAccuracy": 0.75,
+            "directionalN": 4,
+            "rangeCoverage": 0.5714285714285714,
+            "maePct": 0.7688193342829334,
             "calibration": [
               {
                 "from": 0.2,
-                "n": 9,
-                "predicted": 0.26578912155224055,
-                "observed": 0.2222222222222222
+                "n": 10,
+                "predicted": 0.26868886676825404,
+                "observed": 0.2
               },
               {
                 "from": 0.3,
-                "n": 4,
-                "predicted": 0.3252491640279098,
-                "observed": 0.25
+                "n": 6,
+                "predicted": 0.33436834706654395,
+                "observed": 0.3333333333333333
               },
               {
                 "from": 0.4,
@@ -4866,7 +5124,7 @@
         },
         "expired": 0,
         "firstResolved": 1797606000000,
-        "lastResolved": 1797735600000
+        "lastResolved": 1797778800000
       },
       "backtest": {
         "decision": "model",
@@ -5150,6 +5408,27 @@
             "r": -0.008361252724683433,
             "y": 0,
             "resolvedAt": 1797753326351
+          },
+          "expired": false
+        },
+        {
+          "origin": 1797775200000,
+          "target": 1797778800000,
+          "price": 61.29,
+          "p": [
+            0.39252805460931045,
+            0.31268537167831395,
+            0.29478657371237565
+          ],
+          "basis": "model",
+          "lo": 60.80736553812694,
+          "hi": 61.77210120101026,
+          "regime": "trend_up",
+          "outcome": {
+            "price": 59.99,
+            "r": -0.021438815832638573,
+            "y": 0,
+            "resolvedAt": 1797790490400
           },
           "expired": false
         }
