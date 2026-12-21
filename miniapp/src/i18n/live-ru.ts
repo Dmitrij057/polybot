@@ -6,6 +6,11 @@ const fundPct = (v: number) => `${(v * 100).toLocaleString("ru-RU", { maximumFra
 
 export const liveRu = {
   coinsLabel: "Монеты",
+  picker: {
+    coin: "Монета",
+    search: "Найти монету: BTC, Solana…",
+    nothing: (q: string) => `Нет монеты «${q}». Доступны 20 монет: попробуйте тикер, например SOL.`,
+  },
   names: {
     BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", BNB: "BNB", XRP: "XRP", DOGE: "Dogecoin", ADA: "Cardano", AVAX: "Avalanche", LINK: "Chainlink", TRX: "TRON",
     SUI: "Sui", DOT: "Polkadot", LTC: "Litecoin", BCH: "Bitcoin Cash", NEAR: "NEAR", APT: "Aptos", ARB: "Arbitrum", OP: "Optimism", PEPE: "Pepe", WIF: "dogwifhat",

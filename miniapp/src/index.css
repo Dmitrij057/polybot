@@ -364,3 +364,11 @@ input[type="range"].range::-moz-range-thumb {
   border: 2px solid var(--c-phosphor);
   box-shadow: 0 0 12px var(--c-glow);
 }
+
+/* Live terminal coin search: the row shows focus instead of a ring around the bare input. */
+.search-row input:focus-visible {
+  outline: none;
+}
+.search-row:focus-within {
+  background: var(--c-raised);
+}

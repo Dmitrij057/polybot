@@ -1,25 +1,22 @@
 import { useMemo } from "react";
-import { Chips } from "../Chips";
 import { ema, type TfAnalysis } from "../../live/indicators";
 import { formatPrice } from "../../live/format";
-import { TFS, type Candle, type Sourced, type Tf } from "../../live/types";
+import type { Candle, Sourced, Tf } from "../../live/types";
 import { liveRu as L } from "../../i18n/live-ru";
 
 const W = 360;
 const H = 210;
 const SHOWN = 80;
-const TF_OPTIONS = TFS.map((value) => ({ value, label: L.tf[value] }));
 
 interface Props {
   tf: Tf;
-  onTf: (tf: Tf) => void;
   candles: Sourced<Candle[]> | undefined;
   analysis: TfAnalysis | undefined;
   error: string | undefined;
 }
 
 /** Candles of the chosen timeframe with EMA20/EMA50 and the nearest support/resistance. */
-export function PriceChart({ tf, onTf, candles, analysis, error }: Props) {
+export function PriceChart({ tf, candles, analysis, error }: Props) {
   const geo = useMemo(() => {
     const all = candles?.value ?? [];
     if (all.length < 2) return null;
@@ -55,7 +52,9 @@ export function PriceChart({ tf, onTf, candles, analysis, error }: Props) {
   return (
     <section className="glass space-y-3 rounded-[22px] p-4">
       <div className="flex items-baseline justify-between">
-        <h2 className="text-[17px] font-semibold tracking-[-0.01em]">{L.chart.title}</h2>
+        <h2 className="text-[17px] font-semibold tracking-[-0.01em]">
+          {L.chart.title} <span className="text-[13px] font-normal text-muted">{L.tf[tf]}</span>
+        </h2>
         <span className="flex items-center gap-3 text-[11.5px] text-muted">
           <span className="flex items-center gap-1">
             <span className="h-0.5 w-3 rounded bg-mint" aria-hidden />
@@ -67,7 +66,6 @@ export function PriceChart({ tf, onTf, candles, analysis, error }: Props) {
           </span>
         </span>
       </div>
-      <Chips label={L.tfLabel} options={TF_OPTIONS} value={tf} onChange={onTf} variant="segmented" />
       {error && !candles ? (
         <p className="text-[13px] text-no">{L.chart.error(error)}</p>
       ) : !geo ? (

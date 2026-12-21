@@ -1,15 +1,14 @@
 import { RefreshCw } from "lucide-react";
 import { useState } from "react";
-import { CoinStrip } from "../components/live/CoinStrip";
 import { DerivativesCard } from "../components/live/DerivativesCard";
 import { ForecastCard } from "../components/live/ForecastCard";
 import { IndicatorsCard } from "../components/live/IndicatorsCard";
+import { isKnownCoin, Pickers } from "../components/live/Pickers";
 import { PriceChart } from "../components/live/PriceChart";
 import { SignalCard } from "../components/live/SignalCard";
 import { useCoinView, useStripSignals, type useTickers } from "../hooks/useLiveMarket";
 import { useNow } from "../hooks/usePolling";
 import { liveRu as L } from "../i18n/live-ru";
-import { coinById } from "../live/coins";
 import { formatAge, formatPct, formatPrice } from "../live/format";
 import { TFS, type Tf } from "../live/types";
 import { haptic } from "../services/telegram";
@@ -39,7 +38,7 @@ interface Props {
 export function LiveCryptoScreen({ tickers, forecast }: Props) {
   const [coinId, setCoinId] = useState(() => {
     const saved = read("live.coin");
-    return saved && coinById(saved) ? saved : "BTC";
+    return isKnownCoin(saved) ? saved : "BTC";
   });
   const [tf, setTf] = useState<Tf>(() => {
     const saved = read("live.tf") as Tf | null;
@@ -57,21 +56,26 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
 
   return (
     <div className="space-y-3.5">
-      <CoinStrip
-        tickers={tickers.tickers}
-        dirs={dirs}
-        selected={coinId}
-        onSelect={(id) => {
+      <Pickers
+        coinId={coinId}
+        onCoin={(id) => {
           setCoinId(id);
           write("live.coin", id);
         }}
+        tf={tf}
+        onTf={(v) => {
+          setTf(v);
+          write("live.tf", v);
+        }}
+        tickers={tickers.tickers}
+        dirs={dirs}
       />
       {tickers.error && tickers.tickers.size === 0 && <p className="rounded-[14px] border border-no/40 p-3 text-[13px] text-no">{L.noTickers}</p>}
 
       <header className="flex items-end justify-between gap-3 px-1 pt-1">
         <div className="min-w-0">
-          <h1 className="text-[15px] text-muted">
-            <span className="font-semibold text-ink">{coinId}</span> {L.names[coinId]}
+          <h1 className="sr-only">
+            {coinId} {L.names[coinId]}
           </h1>
           <p className="num mt-0.5 text-[34px] font-semibold leading-none tracking-[-0.03em]">{formatPrice(price)}</p>
           <p className="mt-1.5 text-[12px] text-muted">
@@ -94,10 +98,6 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
       <SignalCard head={view.headline} signals={view.signals} />
       <PriceChart
         tf={tf}
-        onTf={(v) => {
-          setTf(v);
-          write("live.tf", v);
-        }}
         candles={view.candles[tf]}
         analysis={view.analyses[tf]}
         error={view.candleErrors[tf]}
