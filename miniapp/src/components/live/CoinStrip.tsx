@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { COINS } from "../../live/coins";
 import { formatPct, formatPrice } from "../../live/format";
 import type { Direction } from "../../live/signal";
@@ -16,8 +17,18 @@ interface Props {
 
 /** Horizontal coin picker: symbol, live price, 24h change and a dot with the 1h verdict. */
 export function CoinStrip({ tickers, dirs, selected, onSelect }: Props) {
+  const box = useRef<HTMLDivElement>(null);
+  // Bring the selected coin into view horizontally only, and only when the selection changes
+  // (scrollIntoView would also scroll the page vertically on every re-render).
+  useEffect(() => {
+    const el = box.current?.querySelector<HTMLElement>('[aria-checked="true"]');
+    const b = box.current;
+    if (!el || !b) return;
+    const left = el.offsetLeft - b.offsetLeft;
+    if (left < b.scrollLeft || left + el.offsetWidth > b.scrollLeft + b.clientWidth) b.scrollTo({ left: Math.max(0, left - 16), behavior: "smooth" });
+  }, [selected]);
   return (
-    <div role="radiogroup" aria-label={L.coinsLabel} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <div ref={box} role="radiogroup" aria-label={L.coinsLabel} className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
       {COINS.map((c) => {
         const t = tickers.get(c.id);
         const dir = dirs.get(c.id);
@@ -31,9 +42,6 @@ export function CoinStrip({ tickers, dirs, selected, onSelect }: Props) {
               if (active) return;
               haptic("select");
               onSelect(c.id);
-            }}
-            ref={(el) => {
-              if (active && el) el.scrollIntoView({ block: "nearest", inline: "nearest" });
             }}
             className={`min-w-[92px] shrink-0 rounded-[14px] border px-3 py-2 text-left transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-phosphor ${
               active ? "border-phosphor/50 bg-phosphor/[0.08]" : "border-line bg-surface hover:border-line-strong"
