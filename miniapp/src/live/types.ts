@@ -37,8 +37,9 @@ export interface Derivatives {
   hlFunding8h: number | null;
   oiUsd: number | null;
   oiChange24hPct: number | null;
-  /** OKX long/short account ratio. */
+  /** OKX long/short account ratio (from the worker's file, hours old at most 12). */
   longShortRatio: number | null;
+  longShortAt: number | null;
   fetchedAt: number;
   errors: string[];
 }

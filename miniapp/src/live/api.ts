@@ -98,13 +98,38 @@ export function parseOkxFunding(raw: unknown): { funding8h: number; nextFundingT
   return { funding8h: (rate * 8) / intervalH, nextFundingTime: next };
 }
 
-/** % change of open interest (USD) over 24 h from OKX hourly history rows [ts, oi, oiCcy, oiUsd], newest first. */
-export function oiChangePct(rows: unknown): number | null {
-  if (!Array.isArray(rows) || rows.length < 2) return null;
-  const parsed = rows.map((r: unknown[]) => ({ ts: num(r[0]), usd: num(r[3]) })).sort((a, b) => b.ts - a.ts);
-  const now = parsed[0] as { ts: number; usd: number };
-  const then = parsed.find((p) => p.ts <= now.ts - 24 * H);
-  return then && then.usd > 0 ? ((now.usd - then.usd) / then.usd) * 100 : null;
+/** OI history + long/short ratio collected by the worker (public/data/crypto-oi.json): OKX serves them without browser CORS. */
+export interface OiFile {
+  generatedAt: number;
+  coins: Record<string, { oi: Array<[number, number]>; ls: [number, number] | null; error?: string }>;
+}
+
+const OI_MATCH_TOLERANCE_MS = 90 * 60_000;
+const LS_MAX_AGE_MS = 12 * H;
+
+/** Adds the 24 h OI change (live OI vs the worker's point nearest to 24 h ago) and the latest long/short ratio. */
+export function applyOiHistory(d: Derivatives, file: OiFile | null, coinId: string, nowMs: number): Derivatives {
+  const c = file?.coins[coinId];
+  if (!c) return d;
+  let oiChange24hPct: number | null = null;
+  if (d.oiUsd !== null) {
+    const target = nowMs - 24 * H;
+    let best: [number, number] | null = null;
+    for (const p of c.oi) if (!best || Math.abs(p[0] - target) < Math.abs(best[0] - target)) best = p;
+    if (best && Math.abs(best[0] - target) <= OI_MATCH_TOLERANCE_MS && best[1] > 0) oiChange24hPct = ((d.oiUsd - best[1]) / best[1]) * 100;
+  }
+  const lsFresh = c.ls && nowMs - c.ls[0] <= LS_MAX_AGE_MS ? c.ls : null;
+  return { ...d, oiChange24hPct, longShortRatio: lsFresh?.[1] ?? null, longShortAt: lsFresh?.[0] ?? null };
+}
+
+/** The worker's OI file from this site (null if missing). */
+export async function fetchOiFile(f: FetchFn = defaultFetch): Promise<OiFile | null> {
+  try {
+    const body = (await getJson(f, `${import.meta.env.BASE_URL}data/crypto-oi.json?t=${Math.floor(Date.now() / 300_000)}`)) as OiFile;
+    return body && typeof body.coins === "object" ? body : null;
+  } catch {
+    return null;
+  }
 }
 
 /* ---------------- fetchers ---------------- */
@@ -148,14 +173,12 @@ export async function fetchTickers(f: FetchFn = defaultFetch): Promise<Sourced<T
   throw new Error(errors.join("; "));
 }
 
-/** Perpetual-futures context. Every part is independent: one failing leaves the rest. */
+/** Live perpetual-futures context (funding, OI). Every part is independent: one failing leaves the rest. OI change and long/short come from applyOiHistory. */
 export async function fetchDerivatives(coin: Coin, f: FetchFn = defaultFetch): Promise<Derivatives> {
   const id = coin.okxSwap;
-  const [funding, oi, oiHist, ls, hl] = await Promise.allSettled([
+  const [funding, oi, hl] = await Promise.allSettled([
     okx(f, `/public/funding-rate?instId=${id}`).then((data) => parseOkxFunding({ data })),
     okx(f, `/public/open-interest?instType=SWAP&instId=${id}`).then((d) => num((d[0] as Record<string, unknown>)?.oiUsd)),
-    okx(f, `/rubik/stat/contracts/open-interest-history?instId=${id}&period=1H&limit=25`).then(oiChangePct),
-    okx(f, `/rubik/stat/contracts/long-short-account-ratio-contract?instId=${id}&period=1H&limit=1`).then((d) => num((d[0] as unknown[])?.[1])),
     getJson(f, HL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "metaAndAssetCtxs" }) }).then((raw) => {
       const [meta, ctxs] = raw as [{ universe: Array<{ name: string }> }, Array<{ funding: string }>];
       const i = meta.universe.findIndex((u) => u.name === coin.hl);
@@ -174,8 +197,9 @@ export async function fetchDerivatives(coin: Coin, f: FetchFn = defaultFetch): P
     funding8h: fund?.funding8h ?? null,
     nextFundingTime: fund?.nextFundingTime ?? null,
     oiUsd: val(oi, "OKX OI"),
-    oiChange24hPct: val(oiHist, "OKX OI history"),
-    longShortRatio: val(ls, "OKX long/short"),
+    oiChange24hPct: null,
+    longShortRatio: null,
+    longShortAt: null,
     hlFunding8h: val(hl, "Hyperliquid"),
     fetchedAt: Date.now(),
     errors,

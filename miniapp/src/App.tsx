@@ -19,12 +19,18 @@ import { SignalsScreen } from "./screens/SignalsScreen";
 import { SmartMoneyScreen } from "./screens/SmartMoneyScreen";
 import { WalletScreen } from "./screens/WalletScreen";
 import type { Signal } from "./types";
+import { useTickers } from "./hooks/useLiveMarket";
+
+/** Polymarket is paused: its tabs are hidden (code kept). Set to true to bring them back. */
+const POLYMARKET_ENABLED = false;
+const VISIBLE_TABS: readonly Tab[] = POLYMARKET_ENABLED ? ["signals", "wallets", "crypto", "profile"] : ["crypto", "profile"];
 
 // The Crypto section is a separate chunk: Polymarket users never download it.
 const CryptoScreen = lazy(() => import("./screens/CryptoScreen").then((m) => ({ default: m.CryptoScreen })));
 const CryptoSignalScreen = lazy(() => import("./screens/CryptoSignalScreen").then((m) => ({ default: m.CryptoSignalScreen })));
 const CryptoWalletScreen = lazy(() => import("./screens/CryptoWalletScreen").then((m) => ({ default: m.CryptoWalletScreen })));
 const CryptoForecastScreen = lazy(() => import("./screens/CryptoForecastScreen").then((m) => ({ default: m.CryptoForecastScreen })));
+const LiveCryptoScreen = lazy(() => import("./screens/LiveCryptoScreen").then((m) => ({ default: m.LiveCryptoScreen })));
 const CryptoContextScreen = lazy(() => import("./screens/CryptoContextScreen").then((m) => ({ default: m.CryptoContextScreen })));
 
 type Route =
@@ -67,7 +73,7 @@ function useDarkScheme(): boolean {
 export default function App() {
   const { data, loading, failed, reload } = useAppData();
   const { settings, update, favorites, toggleFavorite } = useSettings();
-  const [tab, setTab] = useState<Tab>("signals");
+  const [tab, setTab] = useState<Tab>(POLYMARKET_ENABLED ? "signals" : "crypto");
   const [stack, setStack] = useState<Route[]>([]);
   const [cryptoView, setCryptoView] = useState<CryptoView>("forecast");
   const dark = useDarkScheme();
@@ -84,6 +90,7 @@ export default function App() {
   const sheetSignal = top?.kind === "signal" ? top.signal : null;
   const base = [...stack].reverse().find((r) => r.kind !== "signal") as Exclude<Route, { kind: "signal" }> | undefined;
   const baseKey = base ? routeKey(base) : `tab:${tab}`;
+  const tickers = useTickers();
   const crypto = useCryptoData(tab === "crypto" || (base !== undefined && base.kind.startsWith("crypto")));
 
   // Remember scroll per screen: returning to the feed lands where the user left it.
@@ -129,6 +136,8 @@ export default function App() {
     content = <CryptoForecastScreen asset={base.asset} data={crypto.data} />;
   } else if (base?.kind === "cryptoContext") {
     content = <CryptoContextScreen data={crypto.data} />;
+  } else if (tab === "crypto" && !POLYMARKET_ENABLED) {
+    content = <LiveCryptoScreen tickers={tickers} forecast={crypto.data.forecast} />;
   } else if (tab === "crypto") {
     content = (
       <CryptoScreen
@@ -157,7 +166,11 @@ export default function App() {
       <MatrixCanvas enabled={settings.ambient && dark} />
       <div className="pt-safe relative z-10 min-h-dvh">
         <div className="sticky top-[calc(var(--safe-top,0px)+env(safe-area-inset-top,0px))] z-20 mx-auto max-w-xl px-4 pt-2">
-          <AppHeader loading={loading} failed={failed} updatedAt={data.updatedAt} onOpenProfile={openProfile} />
+          {POLYMARKET_ENABLED ? (
+            <AppHeader loading={loading} failed={failed} updatedAt={data.updatedAt} onOpenProfile={openProfile} />
+          ) : (
+            <AppHeader loading={tickers.fetchedAt === null && !tickers.error} failed={tickers.error !== null && tickers.fetchedAt === null} updatedAt={tickers.fetchedAt} onOpenProfile={openProfile} />
+          )}
         </div>
         <main className="pb-nav mx-auto max-w-xl px-4 pt-4">
           {base && !inTelegram() && (
@@ -171,6 +184,7 @@ export default function App() {
         </main>
       </div>
       <BottomNav
+        tabs={VISIBLE_TABS}
         tab={tab}
         onChange={(next) => {
           haptic("select");

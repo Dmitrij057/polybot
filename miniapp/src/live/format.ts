@@ -5,7 +5,7 @@ export function formatPrice(v: number | null | undefined): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return "—";
   const abs = Math.abs(v);
   let digits: number;
-  if (abs >= 1000) digits = 2;
+  if (abs >= 10) digits = 2;
   else if (abs >= 1) digits = 4;
   else if (abs === 0) digits = 2;
   else digits = Math.min(12, Math.max(4, 3 - Math.floor(Math.log10(abs))));

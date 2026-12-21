@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fetchCandles, fetchDerivatives, fetchTickers, oiChangePct, parseBinanceKlines, parseBinanceTickers, parseOkxCandles, parseOkxFunding, type FetchFn } from "./api";
+import { applyOiHistory, fetchCandles, fetchDerivatives, fetchTickers, parseBinanceKlines, parseBinanceTickers, parseOkxCandles, parseOkxFunding, type FetchFn } from "./api";
 import { coinById } from "./coins";
 
 const BTC = coinById("BTC")!;
@@ -20,8 +20,6 @@ const OKX_CANDLES = {
 const OKX_FUNDING = { code: "0", msg: "", data: [{ fundingRate: "0.0000351718284464", fundingTime: "1797868800000", nextFundingTime: "1797897600000", instId: "BTC-USDT-SWAP" }] };
 const OKX_FUNDING_4H = { code: "0", msg: "", data: [{ fundingRate: "0.0001", fundingTime: "1797868800000", nextFundingTime: "1797883200000" }] };
 const OKX_OI = { code: "0", msg: "", data: [{ instId: "BTC-USDT-SWAP", oi: "3214560.8", oiCcy: "32145.6", oiUsd: "1447240285.01", ts: "1797859218124" }] };
-const OI_HIST = Array.from({ length: 25 }, (_, i) => [String(1797858000000 - i * 3_600_000), "1", "1", String(i === 24 ? 1000 : i === 0 ? 1100 : 1050)]);
-const OKX_LS = { code: "0", msg: "", data: [["1797858000000", "2.4561260426320667"]] };
 const HL_CTX = [
   { universe: [{ name: "BTC" }, { name: "kPEPE" }] },
   [
@@ -63,10 +61,6 @@ describe("parsers", () => {
     expect(parseOkxFunding(OKX_FUNDING)).toEqual({ funding8h: 0.0000351718284464, nextFundingTime: 1797897600000 });
     expect(parseOkxFunding(OKX_FUNDING_4H)?.funding8h).toBeCloseTo(0.0002, 12);
   });
-  it("oi change over 24h", () => {
-    expect(oiChangePct(OI_HIST)).toBeCloseTo(10, 6);
-    expect(oiChangePct([])).toBeNull();
-  });
 });
 
 describe("fetchCandles", () => {
@@ -105,14 +99,11 @@ describe("fetchDerivatives", () => {
   const ok: Array<[RegExp, () => Promise<Response>]> = [
     [/funding-rate/, () => json(OKX_FUNDING)],
     [/public\/open-interest/, () => json(OKX_OI)],
-    [/open-interest-history/, () => json({ code: "0", data: OI_HIST })],
-    [/long-short/, () => json(OKX_LS)],
     [/hyperliquid/, () => json(HL_CTX)],
   ];
   it("collects every part", async () => {
     const d = await fetchDerivatives(BTC, fakeFetch(ok));
-    expect(d).toMatchObject({ funding8h: 0.0000351718284464, oiUsd: 1447240285.01, longShortRatio: 2.4561260426320667, errors: [] });
-    expect(d.oiChange24hPct).toBeCloseTo(10, 6);
+    expect(d).toMatchObject({ funding8h: 0.0000351718284464, oiUsd: 1447240285.01, oiChange24hPct: null, longShortRatio: null, errors: [] });
     expect(d.hlFunding8h).toBeCloseTo(0.0001, 12);
   });
   it("keeps other fields when funding fails", async () => {
@@ -125,5 +116,30 @@ describe("fetchDerivatives", () => {
   it("reads kPEPE funding for PEPE", async () => {
     const d = await fetchDerivatives(PEPE, fakeFetch(ok));
     expect(d.hlFunding8h).toBeCloseTo(-0.0004, 12);
+  });
+});
+
+describe("applyOiHistory", () => {
+  const H = 3_600_000;
+  const now = 1797860000000;
+  const base = { funding8h: null, nextFundingTime: null, hlFunding8h: null, oiUsd: 1100, oiChange24hPct: null, longShortRatio: null, longShortAt: null, fetchedAt: now, errors: [] };
+  const file = { generatedAt: now - 3 * H, coins: { BTC: { oi: [[now - 25 * H, 900], [now - 24 * H - 10 * 60_000, 1000], [now - 23 * H, 1050]] as Array<[number, number]>, ls: [now - 3 * H, 2.4] as [number, number] } } };
+  it("compares live OI with the point nearest to 24 h ago", () => {
+    const d = applyOiHistory(base, file, "BTC", now);
+    expect(d.oiChange24hPct).toBeCloseTo(10, 6);
+    expect(d.longShortRatio).toBe(2.4);
+    expect(d.longShortAt).toBe(now - 3 * H);
+  });
+  it("no point within 90 minutes of 24 h ago → null", () => {
+    const old = { ...file, coins: { BTC: { oi: [[now - 40 * H, 1000]] as Array<[number, number]>, ls: null } } };
+    expect(applyOiHistory(base, old, "BTC", now).oiChange24hPct).toBeNull();
+  });
+  it("long/short older than 12 h is dropped", () => {
+    const stale = { ...file, coins: { BTC: { ...file.coins.BTC, ls: [now - 13 * H, 2] as [number, number] } } };
+    expect(applyOiHistory(base, stale, "BTC", now).longShortRatio).toBeNull();
+  });
+  it("missing file or live OI leaves fields empty", () => {
+    expect(applyOiHistory(base, null, "BTC", now).oiChange24hPct).toBeNull();
+    expect(applyOiHistory({ ...base, oiUsd: null }, file, "BTC", now).oiChange24hPct).toBeNull();
   });
 });

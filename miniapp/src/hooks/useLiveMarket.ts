@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { fetchCandles, fetchDerivatives, fetchTickers } from "../live/api";
+import { applyOiHistory, fetchCandles, fetchDerivatives, fetchOiFile, fetchTickers, type OiFile } from "../live/api";
 import { COINS, coinById, type Coin } from "../live/coins";
 import { analyzeTf, type TfAnalysis } from "../live/indicators";
 import { latestOnly, mapLimit, STALE } from "../live/latest";
@@ -9,6 +9,7 @@ import { usePolling } from "./usePolling";
 
 const REFRESH_MS = 15_000;
 const STRIP_REFRESH_MS = 60_000;
+const OI_FILE_TTL_MS = 5 * 60_000;
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export function useTickers(): { tickers: Map<string, Ticker>; fetchedAt: number | null; source: string | null; error: string | null } {
@@ -75,12 +76,18 @@ export function useCoinView(coinId: string): CoinView & { refresh: () => void } 
   const coin = coinById(coinId) ?? (COINS[0] as Coin);
   const [raw, setRaw] = useState<Raw>({ coinId: coin.id, candles: {}, candleErrors: {}, derivatives: null });
   const guard = useRef(latestOnly());
+  const oiCache = useRef<{ at: number; file: OiFile | null } | null>(null);
 
   const load = useCallback(async () => {
-    const round = Promise.all([Promise.allSettled(TFS.map((tf) => fetchCandles(coin, tf))), fetchDerivatives(coin)]);
+    const oiFile =
+      oiCache.current && Date.now() - oiCache.current.at < OI_FILE_TTL_MS
+        ? Promise.resolve(oiCache.current.file)
+        : fetchOiFile().then((file) => ((oiCache.current = { at: Date.now(), file }), file));
+    const round = Promise.all([Promise.allSettled(TFS.map((tf) => fetchCandles(coin, tf))), fetchDerivatives(coin), oiFile]);
     const res = await guard.current(round);
     if (res === STALE) return;
-    const [candleRes, derivatives] = res;
+    const [candleRes, liveDeriv, file] = res;
+    const derivatives = applyOiHistory(liveDeriv, file, coin.id, Date.now());
     setRaw((prev) => {
       const same = prev.coinId === coin.id;
       const candles: Raw["candles"] = same ? { ...prev.candles } : {};

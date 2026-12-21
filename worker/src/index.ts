@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadConfig } from "./config.js";
 import { loadCryptoConfig } from "./crypto/config.js";
 import { runCrypto } from "./crypto/runner.js";
+import { writeOiFile } from "./crypto/oi-snapshot.js";
 import { runOnce } from "./engine.js";
 import { PolymarketProvider } from "./polymarket.js";
 import { JsonFileStorage, SupabaseStorage, type StorageAdapter } from "./storage.js";
@@ -67,6 +68,17 @@ async function main(): Promise<number> {
       const cryptoReport = await runCrypto({ cfg: cryptoCfg, http: cryptoHttp, storage, dataDir, publicDir, persist: !dryRun || args.has("--persist") });
       log.info(`crypto: ${cryptoReport.signalsCreated} new signals, ${cryptoReport.errors.length} errors, ${cryptoHttp.requestCount} requests`);
       if (dryRun) console.log(JSON.stringify({ crypto: { ...cryptoReport, overview: undefined } }, null, 2));
+      // OI history + long/short for the Mini App's live terminal (OKX serves these without browser CORS).
+      if (publicDir && (!dryRun || args.has("--persist"))) {
+        try {
+          const oi = await writeOiFile(cryptoHttp, publicDir, Date.now());
+          const failed = Object.entries(oi.coins).filter(([, c]) => c.error);
+          log.info(`crypto oi snapshot: ${Object.keys(oi.coins).length - failed.length}/${Object.keys(oi.coins).length} coins`);
+          if (failed.length > 0) log.warn(`crypto oi snapshot failures: ${failed.map(([k, c]) => `${k}: ${c.error}`).slice(0, 3).join("; ")}`);
+        } catch (err) {
+          log.warn(`crypto oi snapshot failed: ${errorMessage(err)}`);
+        }
+      }
     }
   } catch (err) {
     log.error(`crypto run failed: ${errorMessage(err)}`);

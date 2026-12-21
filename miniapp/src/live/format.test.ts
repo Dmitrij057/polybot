@@ -7,6 +7,7 @@ describe("formatPrice", () => {
   it("keeps cents for big prices", () => expect(nb(formatPrice(45929.53))).toBe("45 929,53"));
   it("keeps 4 significant digits for tiny prices", () => expect(formatPrice(0.0000123456)).toBe("0,00001235"));
   it("keeps 4 decimals around 1", () => expect(formatPrice(1.23456)).toBe("1,2346"));
+  it("cents between 10 and 1000", () => expect(formatPrice(57.65)).toBe("57,65"));
   it("dash for null", () => expect(formatPrice(null)).toBe("—"));
 });
 

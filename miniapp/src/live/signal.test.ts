@@ -5,7 +5,7 @@ import type { Derivatives } from "./types";
 
 const bull: TfAnalysis = { tf: "1h", last: 110, trend: "up", ema20: 105, ema50: 100, rsi: 60, macdHist: 2, macdHistPrev: 1, atrPct: 1, bbPos: 0.5, volRatio: 2, lastBodySign: 1, support: 100, resistance: 120, change24hPct: 3 };
 const bear: TfAnalysis = { ...bull, last: 90, trend: "down", ema20: 95, ema50: 100, rsi: 40, macdHist: -2, macdHistPrev: -1, volRatio: 2, lastBodySign: -1, change24hPct: -3 };
-const deriv = (p: Partial<Derivatives>): Derivatives => ({ funding8h: null, nextFundingTime: null, hlFunding8h: null, oiUsd: null, oiChange24hPct: null, longShortRatio: null, fetchedAt: 0, errors: [], ...p });
+const deriv = (p: Partial<Derivatives>): Derivatives => ({ funding8h: null, nextFundingTime: null, hlFunding8h: null, oiUsd: null, oiChange24hPct: null, longShortRatio: null, longShortAt: null, fetchedAt: 0, errors: [], ...p });
 
 describe("scoreTf", () => {
   it("bullish setup → strong LONG", () => {

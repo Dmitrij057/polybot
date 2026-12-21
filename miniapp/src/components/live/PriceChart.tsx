@@ -7,7 +7,6 @@ import { liveRu as L } from "../../i18n/live-ru";
 
 const W = 360;
 const H = 210;
-const PAD_R = 58;
 const SHOWN = 80;
 const TF_OPTIONS = TFS.map((value) => ({ value, label: L.tf[value] }));
 
@@ -33,7 +32,9 @@ export function PriceChart({ tf, onTf, candles, analysis, error }: Props) {
     const pad = (hi - lo) * 0.06 || hi * 0.001;
     lo -= pad;
     hi += pad;
-    const plotW = W - PAD_R;
+    const label = formatPrice(c.at(-1)?.c ?? null);
+    const padR = Math.max(52, Math.round(label.length * 6.4 + 10));
+    const plotW = W - padR;
     const step = plotW / c.length;
     const x = (i: number) => i * step + step / 2;
     const y = (v: number) => H - ((v - lo) / (hi - lo)) * H;
@@ -43,8 +44,13 @@ export function PriceChart({ tf, onTf, candles, analysis, error }: Props) {
         .filter(Boolean)
         .join(" ");
     const inRange = (v: number | null | undefined): v is number => v !== null && v !== undefined && v > lo && v < hi;
-    return { c, x, y, step, plotW, e20: line(e20), e50: line(e50), last: (c.at(-1) as Candle).c, lo, hi, inRange };
-  }, [candles]);
+    // Level captions only where they do not collide with each other or the price tag.
+    const lastY = y((c.at(-1) as Candle).c);
+    const sY = analysis?.support != null ? y(analysis.support) : null;
+    const rY = analysis?.resistance != null ? y(analysis.resistance) : null;
+    const free = (v: number | null, other: number | null) => v !== null && Math.abs(v - lastY) > 14 && (other === null || Math.abs(v - other) > 14);
+    return { c, x, y, step, plotW, padR, label, showSupport: free(sY, rY), showResistance: free(rY, sY), e20: line(e20), e50: line(e50), last: (c.at(-1) as Candle).c, lo, hi, inRange };
+  }, [candles, analysis]);
 
   return (
     <section className="glass space-y-3 rounded-[22px] p-4">
@@ -84,22 +90,24 @@ export function PriceChart({ tf, onTf, candles, analysis, error }: Props) {
           <polyline points={geo.e20} fill="none" className="stroke-mint" strokeWidth={1.3} />
           <polyline points={geo.e50} fill="none" className="stroke-warn" strokeWidth={1.3} />
           {[
-            { v: analysis?.support, label: L.chart.support, cls: "stroke-yes fill-yes" },
-            { v: analysis?.resistance, label: L.chart.resistance, cls: "stroke-no fill-no" },
-          ].map(({ v, label, cls }) =>
+            { v: analysis?.support, label: L.chart.support, cls: "stroke-yes fill-yes", show: geo.showSupport },
+            { v: analysis?.resistance, label: L.chart.resistance, cls: "stroke-no fill-no", show: geo.showResistance },
+          ].map(({ v, label, cls, show }) =>
             geo.inRange(v) ? (
               <g key={label} className={cls}>
                 <line x1={0} x2={geo.plotW} y1={geo.y(v)} y2={geo.y(v)} strokeDasharray="3 4" strokeWidth={1} opacity={0.7} />
-                <text x={4} y={geo.y(v) - 4} fontSize={9.5} strokeWidth={0} opacity={0.9}>
-                  {label}
-                </text>
+                {show && (
+                  <text x={4} y={geo.y(v) - 4} fontSize={9.5} strokeWidth={0} opacity={0.9}>
+                    {label}
+                  </text>
+                )}
               </g>
             ) : null,
           )}
           <line x1={0} x2={geo.plotW} y1={geo.y(geo.last)} y2={geo.y(geo.last)} className="stroke-ink" strokeWidth={0.6} opacity={0.35} />
-          <rect x={geo.plotW + 3} y={geo.y(geo.last) - 9} width={PAD_R - 4} height={18} rx={5} className="fill-ink" />
-          <text x={geo.plotW + 3 + (PAD_R - 4) / 2} y={geo.y(geo.last) + 3.5} fontSize={10} textAnchor="middle" className="num fill-bg" fontWeight={600}>
-            {formatPrice(geo.last)}
+          <rect x={geo.plotW + 3} y={geo.y(geo.last) - 9} width={geo.padR - 4} height={18} rx={5} className="fill-ink" />
+          <text x={geo.plotW + 3 + (geo.padR - 4) / 2} y={geo.y(geo.last) + 3.5} fontSize={10} textAnchor="middle" className="num fill-bg" fontWeight={600}>
+            {geo.label}
           </text>
           <text x={W - 2} y={10} fontSize={9.5} textAnchor="end" className="num fill-muted">
             {formatPrice(geo.hi)}
