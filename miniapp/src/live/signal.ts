@@ -1,9 +1,10 @@
 import type { TfAnalysis } from "./indicators";
+import type { ToolKey, ToolReading } from "./tools";
 import type { Derivatives, Tf } from "./types";
 
 export type Direction = "LONG" | "SHORT" | "NEUTRAL";
 export type Grade = "weak" | "moderate" | "strong";
-export type ReasonKey = "trend" | "rsi" | "macd" | "volume" | "bands" | "funding" | "oi";
+export type ReasonKey = "trend" | "rsi" | "macd" | "volume" | "bands" | "funding" | "oi" | Exclude<ToolKey, "regime">;
 
 export interface Reason {
   key: ReasonKey;
@@ -42,8 +43,19 @@ function classify(score: number): Pick<TfSignal, "direction" | "strength" | "gra
   };
 }
 
-/** Rule-based, explainable score of one timeframe: weighted votes of trend, momentum, volume, bands and derivatives. */
-export function scoreTf(a: TfAnalysis, d: Derivatives | null): TfSignal {
+export interface ToolsArg {
+  readings: readonly ToolReading[];
+  accepted: readonly ToolKey[];
+}
+
+const TOOL_WEIGHT = 10;
+const REGIME_SCALE: Record<"range" | "trend", Partial<Record<ReasonKey, number>>> = {
+  range: { trend: 0.5, macd: 0.5, rsi: 1.5, bands: 1.5 },
+  trend: { trend: 1.5, macd: 1.5, rsi: 0.5, bands: 0.5 },
+};
+
+/** Rule-based, explainable score of one timeframe: weighted votes of trend, momentum, volume, bands, derivatives and accepted tools. */
+export function scoreTf(a: TfAnalysis, d: Derivatives | null, tools?: ToolsArg): TfSignal {
   const reasons: Reason[] = [];
   const add = (key: ReasonKey, weight: number, vote: number, value: number) => reasons.push({ key, weight, vote: clamp(vote), value });
 
@@ -56,6 +68,18 @@ export function scoreTf(a: TfAnalysis, d: Derivatives | null): TfSignal {
   if (d?.oiChange24hPct !== null && d?.oiChange24hPct !== undefined && a.change24hPct !== null) {
     const o = d.oiChange24hPct;
     add("oi", 10, o > OI_MOVE_PCT ? 0.5 * sign(a.change24hPct) : o < -OI_MOVE_PCT ? -0.25 * sign(a.change24hPct) : 0, o);
+  }
+
+  if (tools) {
+    for (const t of tools.readings) {
+      if (!tools.accepted.includes(t.key)) continue;
+      if (t.key === "regime") {
+        const scale = t.label === "range" || t.label === "trend" ? REGIME_SCALE[t.label] : null;
+        if (scale) for (const r of reasons) r.vote = clamp(r.vote * (scale[r.key] ?? 1));
+      } else {
+        add(t.key, TOOL_WEIGHT, t.vote, t.value);
+      }
+    }
   }
 
   const wsum = reasons.reduce((s, r) => s + r.weight, 0);

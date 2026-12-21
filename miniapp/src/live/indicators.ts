@@ -66,6 +66,44 @@ export function atr(c: readonly Candle[], period = 14): number[] {
   return out;
 }
 
+/** Wilder's ADX; NaN until 2·period candles. */
+export function adx(c: readonly Candle[], period = 14): number[] {
+  const n = c.length;
+  const out = new Array<number>(n).fill(NaN);
+  if (n <= 2 * period) return out;
+  let tr = 0;
+  let pdm = 0;
+  let mdm = 0;
+  const dx: number[] = [];
+  for (let i = 1; i < n; i++) {
+    const x = c[i] as Candle;
+    const p = c[i - 1] as Candle;
+    const up = x.h - p.h;
+    const down = p.l - x.l;
+    const t = Math.max(x.h - x.l, Math.abs(x.h - p.c), Math.abs(x.l - p.c));
+    const pd = up > down && up > 0 ? up : 0;
+    const md = down > up && down > 0 ? down : 0;
+    if (i <= period) {
+      tr += t;
+      pdm += pd;
+      mdm += md;
+      if (i < period) continue;
+    } else {
+      tr = tr - tr / period + t;
+      pdm = pdm - pdm / period + pd;
+      mdm = mdm - mdm / period + md;
+    }
+    const pdi = tr > 0 ? (100 * pdm) / tr : 0;
+    const mdi = tr > 0 ? (100 * mdm) / tr : 0;
+    const v = pdi + mdi > 0 ? (100 * Math.abs(pdi - mdi)) / (pdi + mdi) : 0;
+    dx.push(v);
+    const k = dx.length;
+    if (k === period) out[i] = dx.reduce((s, y) => s + y, 0) / period;
+    else if (k > period) out[i] = ((out[i - 1] as number) * (period - 1) + v) / period;
+  }
+  return out;
+}
+
 /** Bollinger bands (population standard deviation). */
 export function bollinger(closes: readonly number[], period = 20, k = 2): { mid: number[]; upper: number[]; lower: number[] } {
   const mid = new Array<number>(closes.length).fill(NaN);

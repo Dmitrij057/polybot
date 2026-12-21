@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
+import type { Verdict } from "../../live/backtest";
 import { topReasons, type Direction, type TfSignal } from "../../live/signal";
+import type { StatLine } from "../../live/stats";
 import { TFS, type Tf } from "../../live/types";
 import { haptic } from "../../services/telegram";
 import { liveRu as L } from "../../i18n/live-ru";
@@ -11,11 +13,15 @@ interface Props {
   tf: Tf;
   onTf: (tf: Tf) => void;
   signals: Partial<Record<Tf, TfSignal>>;
+  /** Historical accuracy of the selected tf's signal (null: none to show). */
+  stat: StatLine | null;
+  verdicts: Partial<Record<Tf, Verdict>>;
 }
 
 /** Verdict of the selected timeframe: direction in big type, a −100…+100 scale and the reasons behind it. */
-export function SignalCard({ tf, onTf, signals }: Props) {
+export function SignalCard({ tf, onTf, signals, stat, verdicts }: Props) {
   const head = signals[tf];
+  const noEdge = stat?.bucket.verdict === "none";
   const reasons = head ? topReasons(head) : [];
   const pos = head ? (head.score + 100) / 2 : 50; // 0…100 %
   return (
@@ -25,8 +31,13 @@ export function SignalCard({ tf, onTf, signals }: Props) {
         <p className="mt-2 text-[14px] text-muted">{L.signal.unavailable}</p>
       ) : (
         <>
-      <p className={`mt-1 text-[40px] font-semibold leading-none tracking-[-0.04em] ${TONE[head.direction]}`}>{L.signal.direction[head.direction]}</p>
+      <p className={`mt-1 font-semibold leading-none tracking-[-0.04em] ${noEdge ? "text-[34px] text-ink" : `text-[40px] ${TONE[head.direction]}`}`}>{noEdge ? L.stat.noEdge : L.signal.direction[head.direction]}</p>
       <p className="mt-1.5 text-[13px] text-muted">{L.signal.strength(head.strength, head.grade)}</p>
+      {stat && (
+        <p className={`mt-2 text-[13px] leading-snug ${stat.bucket.verdict === "edge" ? "text-ink" : "text-muted"}`}>
+          {stat.bucket.verdict === "edge" ? L.stat.edge(stat.bucket, stat.dir, stat.horizon, stat.scope) : stat.bucket.verdict === "none" ? L.stat.none(stat.bucket, stat.dir, stat.horizon, stat.scope) : L.stat.few}
+        </p>
+      )}
 
       <div className="mt-4" aria-hidden>
         <div className="relative h-2 rounded-full bg-gradient-to-r from-no/50 via-line to-yes/50">
@@ -64,6 +75,7 @@ export function SignalCard({ tf, onTf, signals }: Props) {
         {TFS.map((v) => {
           const s = signals[v];
           const active = v === tf;
+          const cellNoEdge = verdicts[v] === "none" && s && s.direction !== "NEUTRAL";
           return (
             <button
               key={v}
@@ -77,7 +89,7 @@ export function SignalCard({ tf, onTf, signals }: Props) {
               className={`min-w-0 rounded-[12px] border px-0.5 py-1.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-phosphor ${active ? "border-line-strong bg-raised" : "border-transparent hover:bg-raised"}`}
             >
               <div className={`text-[11.5px] ${active ? "text-ink" : "text-muted"}`}>{L.tf[v]}</div>
-              <div className={`mt-0.5 text-[12px] font-semibold tracking-[-0.02em] ${s ? TONE[s.direction] : "text-muted"}`}>{s ? L.signal.direction[s.direction] : "—"}</div>
+              <div className={`mt-0.5 truncate text-[12px] font-semibold tracking-[-0.02em] ${s && !cellNoEdge ? TONE[s.direction] : "text-muted"}`}>{cellNoEdge ? L.stat.noEdgeShort : s ? L.signal.direction[s.direction] : "—"}</div>
               <div className="num text-[11.5px] text-muted">{s ? (s.score > 0 ? `+${s.score}` : s.score) : ""}</div>
             </button>
           );

@@ -6,10 +6,13 @@ import { IndicatorsCard } from "../components/live/IndicatorsCard";
 import { isKnownCoin, Pickers } from "../components/live/Pickers";
 import { PriceChart } from "../components/live/PriceChart";
 import { SignalCard } from "../components/live/SignalCard";
+import { ToolsCard } from "../components/live/ToolsCard";
 import { useCoinView, useStripSignals, type useTickers } from "../hooks/useLiveMarket";
 import { useNow } from "../hooks/usePolling";
 import { liveRu as L } from "../i18n/live-ru";
 import { formatAge, formatPct, formatPrice } from "../live/format";
+import { statFor, verdictsByTf } from "../live/stats";
+import { ACCEPTED_TOOLS } from "../live/tools";
 import { TFS, type Tf } from "../live/types";
 import { haptic } from "../services/telegram";
 import type { ForecastFile } from "../types/crypto-forecast";
@@ -102,7 +105,10 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
           write("live.tf", v);
         }}
         signals={view.signals}
+        stat={statFor(view.stats, coinId, tf, view.techSignals[tf], ACCEPTED_TOOLS[tf] ?? [], view.signals[tf])}
+        verdicts={verdictsByTf(view.stats, coinId, view.techSignals, ACCEPTED_TOOLS, view.signals)}
       />
+      <ToolsCard tf={tf} coinId={coinId} readings={view.tools[tf]} direction={view.signals[tf]?.direction} report={view.toolReport} />
       <PriceChart
         tf={tf}
         candles={view.candles[tf]}

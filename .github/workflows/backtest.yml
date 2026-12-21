@@ -1,0 +1,48 @@
+name: Signal Backtest
+
+# Measures the live signal's historical accuracy and evaluates the forecasting tools.
+# Writes miniapp/public/data/signal-stats.json and tool-report.json; the Pages deploy picks them up.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Run backtest
+        timeout-minutes: 30
+        run: npm run backtest -w miniapp -- --out-dir public/data
+      - name: Commit results
+        run: |
+          git config user.name "smart-money-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add miniapp/public/data/signal-stats.json miniapp/public/data/tool-report.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "data: daily signal backtest $(date -u +'%Y-%m-%d') [skip ci]"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main || { git rebase --abort; exit 1; }
+            sleep $((i * 5))
+          done
+          exit 1

@@ -122,15 +122,20 @@ export function applyOiHistory(d: Derivatives, file: OiFile | null, coinId: stri
   return { ...d, oiChange24hPct, longShortRatio: lsFresh?.[1] ?? null, longShortAt: lsFresh?.[0] ?? null };
 }
 
-/** The worker's OI file from this site (null if missing). */
-export async function fetchOiFile(f: FetchFn = defaultFetch): Promise<OiFile | null> {
+/** A JSON file from this site's data/ folder (null if missing or malformed); `bucketMs` busts the cache that often. */
+export async function fetchDataFile<T>(name: string, valid: (x: unknown) => boolean, bucketMs = 300_000, f: FetchFn = defaultFetch): Promise<T | null> {
   try {
-    const body = (await getJson(f, `${import.meta.env.BASE_URL}data/crypto-oi.json?t=${Math.floor(Date.now() / 300_000)}`)) as OiFile;
-    return body && typeof body.coins === "object" ? body : null;
+    const body = await getJson(f, `${import.meta.env.BASE_URL}data/${name}?t=${Math.floor(Date.now() / bucketMs)}`);
+    return valid(body) ? (body as T) : null;
   } catch {
     return null;
   }
 }
+
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;
+
+/** The worker's OI file from this site (null if missing). */
+export const fetchOiFile = (f: FetchFn = defaultFetch) => fetchDataFile<OiFile>("crypto-oi.json", (x) => isObj(x) && isObj(x.coins), 300_000, f);
 
 /* ---------------- fetchers ---------------- */
 

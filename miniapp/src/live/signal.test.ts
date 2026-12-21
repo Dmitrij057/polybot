@@ -73,3 +73,22 @@ describe("topReasons", () => {
     expect(topReasons(mixed).map((x) => x.key)).toEqual(["trend", "rsi"]);
   });
 });
+
+describe("scoreTf with tools", () => {
+  const r = (key: "htf" | "regime", vote: number, label: "up" | "range" | "trend" = "up") => ({ key, vote, value: 0, label });
+  it("no accepted tools → same score as before", () => {
+    expect(scoreTf(bull, null, { readings: [r("htf", -1)], accepted: [] }).score).toBe(scoreTf(bull, null).score);
+  });
+  it("accepted htf adds a weight-10 reason", () => {
+    const flat: TfAnalysis = { ...bull, trend: "flat", last: 101, rsi: 50, macdHist: 0, volRatio: 1, bbPos: 0.5 };
+    const s = scoreTf(flat, null, { readings: [r("htf", 1)], accepted: ["htf"] });
+    expect(s.reasons.find((x) => x.key === "htf")).toMatchObject({ weight: 10, vote: 1 });
+    expect(s.score).toBeGreaterThan(scoreTf(flat, null).score);
+  });
+  it("accepted regime range halves the trend vote and boosts bands", () => {
+    const s = scoreTf({ ...bull, bbPos: 0.97 }, null, { readings: [r("regime", 0, "range")], accepted: ["regime"] });
+    expect(s.reasons.find((x) => x.key === "trend")?.vote).toBe(0.5);
+    expect(s.reasons.find((x) => x.key === "bands")?.vote).toBe(-0.75);
+    expect(s.reasons.map((x) => x.key as string)).not.toContain("regime");
+  });
+});

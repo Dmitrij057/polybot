@@ -10,7 +10,7 @@ on:
   # Commits made with GITHUB_TOKEN by the poll workflow do not trigger `push`
   # workflows, so data updates are deployed through workflow_run instead.
   workflow_run:
-    workflows: ["Poll Signals"]
+    workflows: ["Poll Signals", "Signal Backtest"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
@@ -44,9 +44,12 @@ jobs:
           EVENT: ${{ github.event_name }}
           CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           RUN_STARTED: ${{ github.event.workflow_run.run_started_at }}
+          RUN_NAME: ${{ github.event.workflow_run.name }}
         run: |
           if [ "$EVENT" != "workflow_run" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$CONCLUSION" != "success" ]; then echo "Poll run did not succeed"; echo "deploy=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # The daily backtest runs once a day: always publish its results.
+          if [ "$RUN_NAME" = "Signal Backtest" ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           started=$(date -d "$RUN_STARTED" +%s)
           signals=$(git log -1 --format=%ct -- miniapp/public/data/signals.json || echo 0)
           data=$(git log -1 --format=%ct -- miniapp/public/data || echo 0)
