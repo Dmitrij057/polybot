@@ -165,7 +165,7 @@ export default function App() {
       <div className="app-backdrop" aria-hidden />
       <MatrixCanvas enabled={settings.ambient && dark} />
       <div className="pt-safe relative z-10 min-h-dvh">
-        <div className="sticky top-[calc(var(--safe-top,0px)+env(safe-area-inset-top,0px))] z-20 mx-auto max-w-xl px-4 pt-2">
+        <div className="sticky top-[max(var(--safe-top,0px),env(safe-area-inset-top,0px))] z-20 mx-auto max-w-xl px-4 pt-2">
           {POLYMARKET_ENABLED ? (
             <AppHeader loading={loading} failed={failed} updatedAt={data.updatedAt} onOpenProfile={openProfile} />
           ) : (
