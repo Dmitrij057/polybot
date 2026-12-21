@@ -12,11 +12,12 @@ const TABS: Array<{ id: Tab; label: string; Icon: typeof Activity }> = [
 ];
 
 /** Floating glass navigation above Telegram's bottom safe area. */
-export function BottomNav({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void }) {
+export function BottomNav({ tab, onChange, tabs }: { tab: Tab; onChange: (t: Tab) => void; tabs?: readonly Tab[] }) {
+  const shown = tabs ? TABS.filter((x) => tabs.includes(x.id)) : TABS;
   return (
     <nav className="bottom-safe pointer-events-none fixed inset-x-0 z-30 px-4" aria-label={t.nav.label}>
       <div className="glass pointer-events-auto mx-auto flex max-w-sm gap-1 rounded-[22px] bg-solid/80 p-1.5 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)]">
-        {TABS.map(({ id, label, Icon }) => {
+        {shown.map(({ id, label, Icon }) => {
           const active = id === tab;
           return (
             <button

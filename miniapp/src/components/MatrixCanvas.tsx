@@ -24,9 +24,9 @@ interface Column {
 }
 
 const LAYERS = [
-  { size: 9, speed: 2.2, alpha: 0.09, spacing: 22 },
-  { size: 12, speed: 3.4, alpha: 0.14, spacing: 30 },
-  { size: 15, speed: 5.0, alpha: 0.2, spacing: 46 },
+  { size: 9, speed: 2.2, alpha: 0.12, spacing: 20 },
+  { size: 12, speed: 3.4, alpha: 0.18, spacing: 28 },
+  { size: 15, speed: 5.0, alpha: 0.26, spacing: 42 },
 ] as const;
 
 const FRAME_MS = 1000 / 30;
@@ -52,7 +52,7 @@ export function MatrixCanvas({ enabled }: { enabled: boolean }) {
     let activeLayers: number = LAYERS.length;
 
     const spawn = (layer: Omit<Layer, "cols">, x: number, initial: boolean): Column => {
-      const len = 5 + Math.floor(Math.random() * 10);
+      const len = 6 + Math.floor(Math.random() * 11);
       return {
         x,
         y: initial ? Math.random() * h * 1.2 - h * 0.4 : -Math.random() * h * 0.5,
@@ -65,7 +65,7 @@ export function MatrixCanvas({ enabled }: { enabled: boolean }) {
     const setup = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = window.innerWidth;
-      h = Math.round(window.innerHeight * 0.66);
+      h = Math.round(window.innerHeight * 0.8);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.height = `${h}px`;
@@ -77,7 +77,7 @@ export function MatrixCanvas({ enabled }: { enabled: boolean }) {
         const cols: Column[] = [];
         for (let i = 0; i < count; i++) {
           // Not every slot gets a column: sparse rain reads as depth, not noise.
-          if (Math.random() < 0.35) continue;
+          if (Math.random() < 0.2) continue;
           cols.push(spawn(l, i * l.spacing + l.spacing / 2 + (Math.random() - 0.5) * 6, true));
         }
         return { ...l, cols };

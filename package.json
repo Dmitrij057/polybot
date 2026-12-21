@@ -12,7 +12,7 @@
   },
   "scripts": {
     "typecheck": "npm run typecheck -w worker && npm run typecheck -w miniapp",
-    "test": "npm run test -w worker",
+    "test": "npm run test -w worker && npm run test -w miniapp",
     "build": "npm run build -w worker && npm run build -w miniapp",
     "worker": "npm run start -w worker",
     "worker:dry": "npm run dry-run -w worker",
