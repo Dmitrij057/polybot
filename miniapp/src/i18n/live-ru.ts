@@ -1,0 +1,100 @@
+import type { Direction, Grade, Reason } from "../live/signal";
+import type { Tf } from "../live/types";
+
+const p1 = (v: number, d = 1) => v.toLocaleString("ru-RU", { maximumFractionDigits: d });
+const fundPct = (v: number) => `${(v * 100).toLocaleString("ru-RU", { maximumFractionDigits: 4 })}%`;
+
+export const liveRu = {
+  coinsLabel: "Монеты",
+  names: {
+    BTC: "Bitcoin", ETH: "Ethereum", SOL: "Solana", BNB: "BNB", XRP: "XRP", DOGE: "Dogecoin", ADA: "Cardano", AVAX: "Avalanche", LINK: "Chainlink", TRX: "TRON",
+    SUI: "Sui", DOT: "Polkadot", LTC: "Litecoin", BCH: "Bitcoin Cash", NEAR: "NEAR", APT: "Aptos", ARB: "Arbitrum", OP: "Optimism", PEPE: "Pepe", WIF: "dogwifhat",
+  } as Record<string, string>,
+  tf: { "15m": "15 мин", "1h": "1 час", "4h": "4 часа", "1d": "1 день" } satisfies Record<Tf, string>,
+  tfLabel: "Таймфрейм",
+  updated: (age: string, source: string) => `Обновлено ${age} назад, ${source}`,
+  source: { binance: "Binance", okx: "OKX", hyperliquid: "Hyperliquid" } as Record<string, string>,
+  refresh: "Обновить",
+  loading: "Загружаю данные с бирж…",
+  noTickers: "Не удалось получить цены с Binance и OKX. Проверьте интернет и нажмите «Обновить».",
+
+  signal: {
+    title: "Сигнал",
+    direction: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "Нейтрально" } satisfies Record<Direction, string>,
+    grade: { weak: "слабый", moderate: "умеренный", strong: "сильный" } satisfies Record<Grade, string>,
+    strength: (s: number, g: Grade) => `Сила ${s} из 100, ${liveRu.signal.grade[g]}`,
+    scaleShort: "Шорт",
+    scaleLong: "Лонг",
+    perTf: "По таймфреймам",
+    noReasons: "Индикаторы не дают перевеса ни в одну сторону.",
+    hint: "Сводный сигнал: 15 мин — 20%, 1 час — 35%, 4 часа — 45%. Причины — с часового графика.",
+    unavailable: "Недостаточно свечей для сигнала.",
+  },
+
+  reason(r: Reason): string {
+    const up = r.vote > 0;
+    switch (r.key) {
+      case "trend":
+        return r.vote === 1 ? "Цена выше EMA20 и EMA50: восходящий тренд" : r.vote === -1 ? "Цена ниже EMA20 и EMA50: нисходящий тренд" : up ? "Цена выше EMA50, но тренд не выражен" : "Цена ниже EMA50, но тренд не выражен";
+      case "rsi":
+        return r.value >= 70 ? `RSI ${p1(r.value, 0)}: перекупленность, возможен откат` : r.value <= 30 ? `RSI ${p1(r.value, 0)}: перепроданность, возможен отскок` : `RSI ${p1(r.value, 0)}: импульс ${up ? "на стороне покупателей" : "на стороне продавцов"}`;
+      case "macd":
+        return `MACD ${r.value > 0 ? "выше" : "ниже"} сигнальной линии, импульс ${Math.abs(r.vote) === 1 ? "усиливается" : "слабеет"}`;
+      case "volume":
+        return `Объём в ${p1(r.value)} раза выше среднего на ${up ? "растущей" : "падающей"} свече`;
+      case "bands":
+        return up ? "Цена у нижней полосы Боллинджера: возможен отскок" : "Цена у верхней полосы Боллинджера: возможен откат";
+      case "funding":
+        return up ? `Фандинг ${fundPct(r.value)}: шорты перегреты` : `Фандинг ${fundPct(r.value)}: лонги перегреты`;
+      case "oi":
+        return r.value > 0 ? `Открытый интерес +${p1(r.value)}% за сутки подтверждает движение` : `Открытый интерес ${p1(r.value)}% за сутки: движение без новых денег`;
+    }
+  },
+
+  chart: { title: "График", ema: "EMA20 / EMA50", support: "поддержка", resistance: "сопротивление", error: (e: string) => `Свечи не загрузились: ${e}` },
+
+  ind: {
+    title: "Индикаторы",
+    trend: "Тренд",
+    trendV: { up: "Восходящий", down: "Нисходящий", flat: "Боковик" },
+    rsi: "RSI (14)",
+    rsiV: (v: number) => (v >= 70 ? "перекупленность" : v <= 30 ? "перепроданность" : "нейтрально"),
+    macd: "MACD",
+    macdV: (h: number, prev: number) => `${h > 0 ? "бычий" : h < 0 ? "медвежий" : "нейтрально"}${h !== 0 ? (Math.abs(h) > Math.abs(prev) ? ", усиливается" : ", слабеет") : ""}`,
+    atr: "Волатильность (ATR)",
+    atrV: (pct: string) => `${pct} за свечу`,
+    vol: "Объём к среднему",
+    bb: "Полосы Боллинджера",
+    bbV: (pos: number) => (pos >= 0.95 ? "у верхней полосы" : pos <= 0.05 ? "у нижней полосы" : pos > 0.5 ? "в верхней половине" : "в нижней половине"),
+    support: "Поддержка",
+    resistance: "Сопротивление",
+    none: "не найдено",
+    away: (pct: string) => `${pct} от цены`,
+  },
+
+  deriv: {
+    title: "Фьючерсы",
+    funding: "Фандинг OKX, за 8 ч",
+    hlFunding: "Фандинг Hyperliquid, за 8 ч",
+    next: (inText: string) => `следующий через ${inText}`,
+    oi: "Открытый интерес",
+    oi24: "Изменение OI за сутки",
+    ls: "Лонг/шорт аккаунтов OKX",
+    lsV: (r: number) => (r > 1 ? `лонгов в ${p1(r, 2)} раза больше` : `шортов в ${p1(1 / r, 2)} раза больше`),
+    noData: "нет данных",
+    hot: { long: "лонги перегреты", short: "шорты перегреты" },
+    partial: "Часть данных не загрузилась",
+  },
+
+  forecast: {
+    title: "Прогноз модели",
+    note: (at: string) => `ML-модель считается на сервере раз в несколько часов. Расчёт от ${at}.`,
+    horizon: { "5m": "5 мин", "15m": "15 мин", "1h": "1 час", "4h": "4 часа", "24h": "24 часа", "7d": "7 дней" } as Record<string, string>,
+    down: "вниз",
+    flat: "на месте",
+    up: "вверх",
+    range: "Диапазон",
+  },
+
+  disclaimer: "Это аналитика по публичным данным бирж, а не инвестиционный совет. Сигналы считаются по правилам технического анализа и могут ошибаться.",
+};
