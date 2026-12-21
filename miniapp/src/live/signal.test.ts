@@ -52,3 +52,24 @@ describe("headline", () => {
     expect(h.topReasons.every((r) => r.vote > 0)).toBe(true);
   });
 });
+
+describe("topReasons", () => {
+  it("picks up to 3 reasons of the given timeframe that support its direction", async () => {
+    const { topReasons } = await import("./signal");
+    const s = scoreTf({ ...bear, tf: "4h" }, deriv({ funding8h: -0.001 }));
+    expect(s.direction).toBe("SHORT");
+    const r = topReasons(s);
+    expect(r.length).toBeLessThanOrEqual(3);
+    expect(r.every((x) => x.vote < 0)).toBe(true);
+    expect(r[0]?.key).toBe("trend");
+  });
+  it("neutral signal lists the strongest non-zero reasons either way", async () => {
+    const { topReasons } = await import("./signal");
+    const mixed: TfSignal = { tf: "1d", score: 0, direction: "NEUTRAL", strength: 0, grade: "weak", reasons: [
+      { key: "trend", weight: 30, vote: 0.5, value: 1 },
+      { key: "rsi", weight: 12.5, vote: -1, value: 75 },
+      { key: "bands", weight: 10, vote: 0, value: 0.5 },
+    ] };
+    expect(topReasons(mixed).map((x) => x.key)).toEqual(["trend", "rsi"]);
+  });
+});

@@ -25,6 +25,7 @@ export const liveRu = {
 
   signal: {
     title: "Сигнал",
+    titleFor: (tf: string) => `Сигнал, ${tf}`,
     direction: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "Нейтрально" } satisfies Record<Direction, string>,
     grade: { weak: "слабый", moderate: "умеренный", strong: "сильный" } satisfies Record<Grade, string>,
     strength: (s: number, g: Grade) => `Сила ${s} из 100, ${liveRu.signal.grade[g]}`,
@@ -32,7 +33,6 @@ export const liveRu = {
     scaleLong: "Лонг",
     perTf: "По таймфреймам",
     noReasons: "Индикаторы не дают перевеса ни в одну сторону.",
-    hint: "Сводный сигнал: 15 мин — 20%, 1 час — 35%, 4 часа — 45%. Причины — с часового графика.",
     unavailable: "Недостаточно свечей для сигнала.",
   },
 

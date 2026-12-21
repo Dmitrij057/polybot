@@ -44,7 +44,7 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
     const saved = read("live.tf") as Tf | null;
     return saved && TFS.includes(saved) ? saved : "1h";
   });
-  const dirs = useStripSignals();
+  const dirs = useStripSignals(tf);
   const view = useCoinView(coinId);
   const now = useNow(1000);
 
@@ -95,7 +95,14 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
         </button>
       </header>
 
-      <SignalCard head={view.headline} signals={view.signals} />
+      <SignalCard
+        tf={tf}
+        onTf={(v) => {
+          setTf(v);
+          write("live.tf", v);
+        }}
+        signals={view.signals}
+      />
       <PriceChart
         tf={tf}
         candles={view.candles[tf]}

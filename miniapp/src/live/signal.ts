@@ -63,6 +63,15 @@ export function scoreTf(a: TfAnalysis, d: Derivatives | null): TfSignal {
   return { tf: a.tf, score, ...classify(score), reasons };
 }
 
+/** Up to three reasons with the largest weighted vote that agree with the signal's direction (any side when neutral). */
+export function topReasons(s: TfSignal): Reason[] {
+  const want = s.direction === "LONG" ? 1 : s.direction === "SHORT" ? -1 : 0;
+  return s.reasons
+    .filter((r) => r.vote !== 0 && (want === 0 || sign(r.vote) === want))
+    .sort((x, y) => Math.abs(y.weight * y.vote) - Math.abs(x.weight * x.vote))
+    .slice(0, 3);
+}
+
 const HEADLINE_WEIGHTS: Partial<Record<Tf, number>> = { "15m": 0.2, "1h": 0.35, "4h": 0.45 };
 
 /** One verdict across 15m/1h/4h, with the three reasons (from 1h, else 4h, else 15m) that support it most. */
@@ -78,10 +87,6 @@ export function headline(signals: Partial<Record<Tf, TfSignal>>): TfSignal & { t
   const score = den > 0 ? Math.round(num / den) || 0 : 0;
   const cls = classify(score);
   const base = signals["1h"] ?? signals["4h"] ?? signals["15m"];
-  const want = cls.direction === "LONG" ? 1 : cls.direction === "SHORT" ? -1 : 0;
-  const topReasons = (base?.reasons ?? [])
-    .filter((r) => r.vote !== 0 && (want === 0 || sign(r.vote) === want))
-    .sort((x, y) => Math.abs(y.weight * y.vote) - Math.abs(x.weight * x.vote))
-    .slice(0, 3);
-  return { tf: base?.tf ?? "1h", score, ...cls, reasons: base?.reasons ?? [], topReasons };
+  const merged: TfSignal = { tf: base?.tf ?? "1h", score, ...cls, reasons: base?.reasons ?? [] };
+  return { ...merged, topReasons: topReasons(merged) };
 }
