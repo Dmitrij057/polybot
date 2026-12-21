@@ -59,7 +59,7 @@ function routeKey(r: Exclude<Route, { kind: "signal" }>): string {
   }
 }
 
-/** Is the resolved colour scheme dark? (Matrix rain is a dark-theme effect only.) */
+/** Is the resolved colour scheme dark? (Picks the palette of the background rain.) */
 function useDarkScheme(): boolean {
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme !== "light");
   useEffect(() => {
@@ -163,7 +163,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-backdrop" aria-hidden />
-      <MatrixCanvas enabled={settings.ambient && dark} />
+      <MatrixCanvas enabled={settings.ambient} dark={dark} />
       <div className="pt-safe relative z-10 min-h-dvh">
         <div className="sticky top-[max(var(--safe-top,0px),env(safe-area-inset-top,0px))] z-20 mx-auto max-w-xl px-4 pt-2">
           {POLYMARKET_ENABLED ? (

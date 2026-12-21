@@ -30,9 +30,15 @@ const LAYERS = [
 ] as const;
 
 const FRAME_MS = 1000 / 30;
+
+/** Glyph colours per theme: phosphor on black, deep emerald on the pale mint paper of the light theme. */
+const PALETTE = {
+  dark: { head: "190, 255, 225", tail: "0, 255, 135", headBoost: 2.2, alphaScale: 1 },
+  light: { head: "4, 120, 87", tail: "5, 150, 105", headBoost: 1.8, alphaScale: 1.45 },
+} as const;
 const glyph = () => (Math.random() < 0.5 ? "0" : "1");
 
-export function MatrixCanvas({ enabled }: { enabled: boolean }) {
+export function MatrixCanvas({ enabled, dark }: { enabled: boolean; dark: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -42,6 +48,7 @@ export function MatrixCanvas({ enabled }: { enabled: boolean }) {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const pal = dark ? PALETTE.dark : PALETTE.light;
     let w = 0;
     let h = 0;
     let layers: Layer[] = [];
@@ -99,11 +106,8 @@ export function MatrixCanvas({ enabled }: { enabled: boolean }) {
             const gy = c.y - k * lineH;
             if (gy < -lineH || gy > h) continue;
             const fade = 1 - k / c.len;
-            if (k === 0) {
-              ctx.fillStyle = `rgba(190, 255, 225, ${Math.min(1, layer.alpha * 2.2)})`;
-            } else {
-              ctx.fillStyle = `rgba(0, 255, 135, ${layer.alpha * fade * fade})`;
-            }
+            const a = layer.alpha * pal.alphaScale;
+            ctx.fillStyle = k === 0 ? `rgba(${pal.head}, ${Math.min(1, a * pal.headBoost)})` : `rgba(${pal.tail}, ${a * fade * fade})`;
             ctx.fillText(c.glyphs[k] ?? "0", c.x, gy);
           }
         }
@@ -164,7 +168,7 @@ export function MatrixCanvas({ enabled }: { enabled: boolean }) {
       reduced.removeEventListener("change", start);
       ctx.clearRect(0, 0, w, h);
     };
-  }, [enabled]);
+  }, [enabled, dark]);
 
   if (!enabled) return null;
   return <canvas ref={ref} className="matrix-canvas" aria-hidden />;
