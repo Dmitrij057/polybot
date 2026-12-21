@@ -1,4 +1,5 @@
 import WebApp from "@twa-dev/sdk";
+import { safeTop } from "../utils/safeArea";
 
 /** True when running inside Telegram (initData is present). */
 export const inTelegram = (): boolean => typeof window !== "undefined" && Boolean(WebApp.initData);
@@ -18,6 +19,10 @@ export function initTelegram(): void {
   WebApp.onEvent("safeAreaChanged", applySafeArea);
   WebApp.onEvent("contentSafeAreaChanged", applySafeArea);
   WebApp.onEvent("viewportChanged", applySafeArea);
+  (WebApp.onEvent as (e: string, cb: () => void) => void)("fullscreenChanged", applySafeArea);
+  // Some clients report the insets only after the first frames: re-read them a little later.
+  window.setTimeout(applySafeArea, 300);
+  window.setTimeout(applySafeArea, 1200);
 }
 
 let themePreference: "dark" | "light" | "system" = "system";
@@ -56,8 +61,8 @@ export function applyTheme(forced?: "dark" | "light" | "system"): void {
 
 function applySafeArea(): void {
   const root = document.documentElement;
-  const sa = (WebApp as unknown as { safeAreaInset?: Record<string, number>; contentSafeAreaInset?: Record<string, number> });
-  const top = (sa.safeAreaInset?.top ?? 0) + (sa.contentSafeAreaInset?.top ?? 0);
+  const sa = WebApp as unknown as { safeAreaInset?: Record<string, number>; contentSafeAreaInset?: Record<string, number>; isFullscreen?: boolean };
+  const top = safeTop({ device: sa.safeAreaInset?.top ?? 0, content: sa.contentSafeAreaInset?.top ?? 0, fullscreen: Boolean(sa.isFullscreen) });
   const bottom = (sa.safeAreaInset?.bottom ?? 0) + (sa.contentSafeAreaInset?.bottom ?? 0);
   root.style.setProperty("--safe-top", `${top}px`);
   root.style.setProperty("--safe-bottom", `${bottom}px`);

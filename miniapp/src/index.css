@@ -123,17 +123,17 @@ body {
 }
 
 .pt-safe {
-  padding-top: calc(var(--safe-top, 0px) + env(safe-area-inset-top, 0px));
+  padding-top: max(var(--safe-top, 0px), env(safe-area-inset-top, 0px));
 }
 .pb-safe {
-  padding-bottom: calc(var(--safe-bottom, 0px) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px));
 }
 .bottom-safe {
-  bottom: calc(var(--safe-bottom, 0px) + env(safe-area-inset-bottom, 0px) + 12px);
+  bottom: calc(max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 12px);
 }
 /* Room for the floating navigation so it never covers content. */
 .pb-nav {
-  padding-bottom: calc(var(--safe-bottom, 0px) + env(safe-area-inset-bottom, 0px) + 104px);
+  padding-bottom: calc(max(var(--safe-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 104px);
 }
 
 /* ---------- Atmosphere ---------- */

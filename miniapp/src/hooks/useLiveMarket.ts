@@ -3,13 +3,14 @@ import { applyOiHistory, fetchCandles, fetchDerivatives, fetchOiFile, fetchTicke
 import { COINS, coinById, type Coin } from "../live/coins";
 import { analyzeTf, type TfAnalysis } from "../live/indicators";
 import { latestOnly, mapLimit, STALE } from "../live/latest";
-import { headline, scoreTf, type Direction, type TfSignal } from "../live/signal";
+import { scoreTf, type Direction, type TfSignal } from "../live/signal";
 import { TFS, type Candle, type Derivatives, type Sourced, type Tf, type Ticker } from "../live/types";
 import { usePolling } from "./usePolling";
 
 const REFRESH_MS = 15_000;
 const STRIP_REFRESH_MS = 60_000;
 const OI_FILE_TTL_MS = 5 * 60_000;
+const EMPTY_DIRS = new Map<string, Direction>();
 const errText = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 export function useTickers(): { tickers: Map<string, Ticker>; fetchedAt: number | null; source: string | null; error: string | null } {
@@ -29,28 +30,33 @@ export function useTickers(): { tickers: Map<string, Ticker>; fetchedAt: number 
   return state;
 }
 
-/** 1h verdict of every coin for the dots of the coin strip (no derivatives: one candle request per coin). */
-export function useStripSignals(): Map<string, Direction> {
-  const [dirs, setDirs] = useState<Map<string, Direction>>(new Map());
+/** Verdict of every coin on the selected timeframe for the dots of the coin list (no derivatives: one candle request per coin). */
+export function useStripSignals(tf: Tf): Map<string, Direction> {
+  const [state, setState] = useState<{ tf: Tf; dirs: Map<string, Direction> }>({ tf, dirs: new Map() });
+  const guard = useRef(latestOnly());
   usePolling(
     async () => {
-      const res = await mapLimit(COINS, 4, async (c) => {
-        const a = analyzeTf("1h", (await fetchCandles(c, "1h", undefined, 120)).value);
-        return a ? scoreTf(a, null).direction : null;
-      });
-      setDirs((prev) => {
-        const next = new Map(prev);
+      const res = await guard.current(
+        mapLimit(COINS, 4, async (c) => {
+          const a = analyzeTf(tf, (await fetchCandles(c, tf, undefined, 120)).value);
+          return a ? scoreTf(a, null).direction : null;
+        }),
+      );
+      if (res === STALE) return;
+      setState((prev) => {
+        const next = new Map(prev.tf === tf ? prev.dirs : undefined);
         res.forEach((r, i) => {
           const id = (COINS[i] as Coin).id;
           if (r.status === "fulfilled" && r.value) next.set(id, r.value);
         });
-        return next;
+        return { tf, dirs: next };
       });
     },
     STRIP_REFRESH_MS,
-    [],
+    [tf],
   );
-  return dirs;
+  // Dots of another timeframe are not shown while the new ones load.
+  return state.tf === tf ? state.dirs : EMPTY_DIRS;
 }
 
 export interface CoinView {
@@ -59,7 +65,6 @@ export interface CoinView {
   candleErrors: Partial<Record<Tf, string>>;
   analyses: Partial<Record<Tf, TfAnalysis>>;
   signals: Partial<Record<Tf, TfSignal>>;
-  headline: ReturnType<typeof headline> | null;
   derivatives: Derivatives | null;
   loading: boolean;
 }
@@ -121,7 +126,6 @@ export function useCoinView(coinId: string): CoinView & { refresh: () => void } 
       candleErrors: current.candleErrors,
       analyses,
       signals,
-      headline: signals["15m"] || signals["1h"] || signals["4h"] ? headline(signals) : null,
       derivatives: current.derivatives,
       loading: !hasAny && Object.keys(current.candleErrors).length === 0,
     };
