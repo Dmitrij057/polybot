@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { loadConfig } from "./config.js";
 import { loadCryptoConfig } from "./crypto/config.js";
 import { runCrypto } from "./crypto/runner.js";
-import { writeOiFile } from "./crypto/oi-snapshot.js";
+import { appendDerivHistory, writeOiFile } from "./crypto/oi-snapshot.js";
 import { runOnce } from "./engine.js";
 import { PolymarketProvider } from "./polymarket.js";
 import { JsonFileStorage, SupabaseStorage, type StorageAdapter } from "./storage.js";
@@ -74,6 +74,8 @@ async function main(): Promise<number> {
           const oi = await writeOiFile(cryptoHttp, publicDir, Date.now());
           const failed = Object.entries(oi.coins).filter(([, c]) => c.error);
           log.info(`crypto oi snapshot: ${Object.keys(oi.coins).length - failed.length}/${Object.keys(oi.coins).length} coins`);
+          const added = await appendDerivHistory(oi, path.join(dataDir, "crypto-deriv-history.jsonl"));
+          log.info(`crypto deriv history: +${added} points`);
           if (failed.length > 0) log.warn(`crypto oi snapshot failures: ${failed.map(([k, c]) => `${k}: ${c.error}`).slice(0, 3).join("; ")}`);
         } catch (err) {
           log.warn(`crypto oi snapshot failed: ${errorMessage(err)}`);

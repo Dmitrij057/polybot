@@ -58,3 +58,35 @@ export async function writeOiFile(http: HttpClient, publicDir: string, nowMs: nu
   await atomicWriteJson(path.join(publicDir, "crypto-oi.json"), file);
   return file;
 }
+
+/** Appends each coin's latest OI point (and long/short) as JSON lines, skipping points already stored. Returns lines added. */
+export async function appendDerivHistory(file: OiFile, filePath: string): Promise<number> {
+  const { appendFile, readFile, mkdir } = await import("node:fs/promises");
+  let existing = "";
+  try {
+    existing = await readFile(filePath, "utf8");
+  } catch {
+    /* first run */
+  }
+  const seen = new Set<string>();
+  for (const line of existing.split("\n")) {
+    if (!line.trim()) continue;
+    try {
+      const x = JSON.parse(line) as { t: number; coin: string };
+      seen.add(`${x.coin}:${x.t}`);
+    } catch {
+      /* skip a damaged line */
+    }
+  }
+  const lines: string[] = [];
+  for (const [coin, c] of Object.entries(file.coins)) {
+    const last = c.oi.at(-1);
+    if (!last || seen.has(`${coin}:${last[0]}`)) continue;
+    const ls = c.ls && c.ls[0] === last[0] ? c.ls[1] : null;
+    lines.push(JSON.stringify({ t: last[0], coin, oiUsd: last[1], longShortRatio: ls }));
+  }
+  if (!lines.length) return 0;
+  await mkdir(path.dirname(filePath), { recursive: true });
+  await appendFile(filePath, lines.join("\n") + "\n");
+  return lines.length;
+}

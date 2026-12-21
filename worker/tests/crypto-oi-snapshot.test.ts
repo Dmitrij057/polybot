@@ -40,3 +40,19 @@ describe("buildOiFile", () => {
     expect(f.coins.ETH?.error).toContain("429");
   });
 });
+
+describe("appendDerivHistory", () => {
+  it("appends the latest point per coin once", async () => {
+    const { mkdtemp, readFile } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const { join } = await import("node:path");
+    const { appendDerivHistory } = await import("../src/crypto/oi-snapshot.js");
+    const p = join(await mkdtemp(join(tmpdir(), "deriv-")), "h.jsonl");
+    const file = { generatedAt: 0, coins: { BTC: { oi: [[1, 10], [2, 20]] as Array<[number, number]>, ls: [2, 1.5] as [number, number] }, ETH: { oi: [], ls: null, error: "x" } } };
+    expect(await appendDerivHistory(file, p)).toBe(1);
+    expect(await appendDerivHistory(file, p)).toBe(0);
+    const lines = (await readFile(p, "utf8")).trim().split("\n");
+    expect(lines).toHaveLength(1);
+    expect(JSON.parse(lines[0] as string)).toEqual({ t: 2, coin: "BTC", oiUsd: 20, longShortRatio: 1.5 });
+  });
+});
