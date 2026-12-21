@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { applyOiHistory, fetchCandles, fetchDataFile, fetchDerivatives, fetchOiFile, fetchTickers, type OiFile } from "../live/api";
-import type { StatsFile, ToolReport } from "../live/backtest";
+import { WINDOW, type StatsFile, type ToolReport } from "../live/backtest";
 import { ACCEPTED_TOOLS, HIGHER_TF, readTools, toWeekly, type ToolReading } from "../live/tools";
 import { COINS, coinById, type Coin } from "../live/coins";
 import { analyzeTf, closedOnly, type TfAnalysis } from "../live/indicators";
@@ -117,7 +117,11 @@ export function useCoinView(coinId: string): CoinView & { refresh: () => void } 
         : fetchOiFile().then((file) => ((oiCache.current = { at: Date.now(), file }), file));
     if (Date.now() - filesAt.current >= STATS_TTL_MS) {
       filesAt.current = Date.now();
-      void loadDataFiles().then(setFiles);
+      void loadDataFiles().then((next) => {
+        // A failed load keeps what we had and retries in 5 minutes instead of an hour.
+        if (!next.stats || !next.report) filesAt.current = Date.now() - STATS_TTL_MS + 5 * 60_000;
+        setFiles((prev) => ({ at: next.at, stats: next.stats ?? prev?.stats ?? null, report: next.report ?? prev?.report ?? null }));
+      });
     }
     const btcCoin = coin.id === BTC_ID ? null : coinById(BTC_ID);
     // 1d: 500 candles so the weekly higher timeframe has the 60 weeks its trend needs.
@@ -160,13 +164,17 @@ export function useCoinView(coinId: string): CoinView & { refresh: () => void } 
     const isBtc = coin.id === BTC_ID;
     for (const tf of TFS) {
       const c = current.candles[tf];
-      const a = c ? analyzeTf(tf, c.value) : null;
-      if (!a || !c) continue;
+      // The same 120 closed candles the backtest scored, so the shown statistic matches the signal.
+      const win = c ? closedOnly(c.value).slice(-WINDOW) : null;
+      const a = win ? analyzeTf(tf, win) : null;
+      if (!a || !win) continue;
       analyses[tf] = a;
       const h = HIGHER_TF[tf];
-      const higher = h === "1w" ? (current.candles["1d"] ? toWeekly(current.candles["1d"].value) : null) : (current.candles[h]?.value ?? null);
-      const btc = isBtc ? (current.candles[tf]?.value ?? null) : (current.btc[tf] ?? null);
-      const readings = readTools({ tf, candles: closedOnly(c.value), higher, btc, isBtc });
+      const higherAll = h === "1w" ? (current.candles["1d"] ? toWeekly(current.candles["1d"].value) : null) : (current.candles[h]?.value ?? null);
+      const btcAll = isBtc ? (current.candles[tf]?.value ?? null) : (current.btc[tf] ?? null);
+      const higher = higherAll ? closedOnly(higherAll).slice(-WINDOW) : null;
+      const btc = btcAll ? closedOnly(btcAll).slice(-WINDOW) : null;
+      const readings = readTools({ tf, candles: win, higher, btc, isBtc });
       tools[tf] = readings;
       const arg = { readings, accepted: ACCEPTED_TOOLS[tf] ?? [] };
       signals[tf] = scoreTf(a, current.derivatives, arg);

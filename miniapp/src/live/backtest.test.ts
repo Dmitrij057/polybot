@@ -80,3 +80,22 @@ describe("evaluateTools", () => {
     expect(res.find((r) => r.tool === "htf" && r.tf === "1h")?.accepted).toBe(false);
   });
 });
+
+describe("review fixes", () => {
+  const now = T0 + 400 * DAY;
+  it("pooled buckets count co-timed coins once for significance", () => {
+    // 20 coins × 40 shared timestamps, 60 % wins: n = 800 would pass, 40 clusters must not.
+    const xs: Sample[] = [];
+    for (let k = 0; k < 40; k++) for (let c = 0; c < 20; c++) xs.push(sample(T0 + k * DAY, 60, k < 24 ? 0.01 : -0.01));
+    const all = xs.map((x) => ({ ...x }));
+    const b = bucketStats(xs, all.map((x, i) => ({ ...x, r: i % 2 ? 0.01 : -0.01 })), "LONG", now);
+    expect(b.n).toBe(800);
+    expect(b.nEff).toBe(40);
+    expect(b.verdict).toBe("none");
+  });
+  it("skips a sample whose horizon spans a gap in the candles", () => {
+    const c = candles(400).filter((_, i) => i !== 130); // gap inside the first horizon
+    const s = sampleSeries("1h", c, null, null, false, []);
+    expect(s[0]?.t).not.toBe(c[119]?.t);
+  });
+});

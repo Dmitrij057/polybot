@@ -58,6 +58,9 @@ export function sampleSeries(tf: Tf, candles: readonly Candle[], higher: readonl
   const out: Sample[] = [];
   for (let i = WINDOW - 1; i + bars < c.length; i += bars) {
     const now = c[i] as Candle;
+    const ahead = c[i + bars] as Candle;
+    // A gap in the history would silently stretch the horizon: skip such points.
+    if (ahead.t - now.t !== bars * TF_MS[tf]) continue;
     const win = c.slice(i - WINDOW + 1, i + 1);
     const a = analyzeTf(tf, win);
     if (!a) continue;
@@ -73,13 +76,15 @@ export function sampleSeries(tf: Tf, candles: readonly Candle[], higher: readonl
     });
     const base = scoreTf(a, null);
     const signal = accepted.length ? scoreTf(a, null, { readings, accepted }) : base;
-    out.push({ t: now.t, a, readings, base, signal, r: (c[i + bars] as Candle).c / now.c - 1 });
+    out.push({ t: now.t, a, readings, base, signal, r: ahead.c / now.c - 1 });
   }
   return out;
 }
 
 export interface Bucket {
   n: number;
+  /** Distinct timestamps: coins sampled at the same moment move together, so they count once for significance. */
+  nEff: number;
   hit: number;
   base: number;
   edge: number;
@@ -92,10 +97,13 @@ const dirSign = (d: Direction) => (d === "LONG" ? 1 : d === "SHORT" ? -1 : 0);
 const won = (r: number, s: number) => r * s > 0;
 const share = (xs: readonly Sample[], s: number) => (xs.length ? xs.filter((x) => won(x.r, s)).length / xs.length : 0);
 
-export function verdictOf(n: number, hit: number, base: number): Verdict {
-  if (n < MIN_N) return "few";
+const clusters = (xs: readonly Sample[]) => new Set(xs.map((x) => x.t)).size;
+
+/** Verdict from the hit rate against the base rate; `nEff` (independent moments) sets the significance. */
+export function verdictOf(n: number, hit: number, base: number, nEff = n): Verdict {
+  if (nEff < MIN_N) return "few";
   const edge = hit - base;
-  const se = Math.sqrt((base * (1 - base)) / n);
+  const se = Math.sqrt((base * (1 - base)) / nEff);
   return edge >= MIN_EDGE && se > 0 && edge / se >= Z_CRIT - 1e-9 ? "edge" : "none";
 }
 
@@ -103,6 +111,7 @@ export function verdictOf(n: number, hit: number, base: number): Verdict {
 export function bucketStats(samples: readonly Sample[], all: readonly Sample[], dir: Side, nowMs: number): Bucket {
   const s = dir === "LONG" ? 1 : -1;
   const n = samples.length;
+  const nEff = clusters(samples);
   const hit = share(samples, s);
   const base = share(all, s);
   const since = nowMs - RECENT_DAYS * DAY;
@@ -110,11 +119,12 @@ export function bucketStats(samples: readonly Sample[], all: readonly Sample[], 
   const ra = all.filter((x) => x.t >= since);
   return {
     n,
+    nEff,
     hit,
     base,
     edge: hit - base,
     avgMovePct: n ? (samples.reduce((acc, x) => acc + x.r * s, 0) / n) * 100 : 0,
-    verdict: verdictOf(n, hit, base),
+    verdict: verdictOf(n, hit, base, nEff),
     recent: { n: rs.length, hit: share(rs, s), base: share(ra, s) },
   };
 }
@@ -165,7 +175,8 @@ export function buildStats(byCoin: ByCoin, nowMs: number, accepted: Partial<Reco
 export interface ToolEval {
   tool: ToolKey;
   tf: Tf;
-  /** Test split. For regime: "agree" = signals rescored with the regime scaling, "disagree" = plain signals. */
+  /** Test split. For regime: "agree" = signals rescored with the regime scaling, "disagree" = plain signals, on the same points.
+   *  Acceptance compares edges over the market (not raw hit rates); z counts co-timed samples once. */
   nAgree: number;
   nDisagree: number;
   hitAgree: number;
@@ -182,51 +193,52 @@ export interface ToolReport {
   results: ToolEval[];
 }
 
-interface Split {
-  nA: number;
-  hA: number;
-  nD: number;
-  hD: number;
+interface Arm {
+  n: number;
+  hits: number;
+  /** Sum of (won − base rate of that direction): the edge over always taking that side. */
+  excess: number;
+  times: Set<number>;
+}
+const arm = (): Arm => ({ n: 0, hits: 0, excess: 0, times: new Set() });
+
+function push(a: Arm, x: Sample, s: number, baseUp: number) {
+  const w = won(x.r, s);
+  a.n++;
+  if (w) a.hits++;
+  a.excess += (w ? 1 : 0) - (s > 0 ? baseUp : 1 - baseUp);
+  a.times.add(x.t);
 }
 
-function twoProp(x: Split): number {
-  if (!x.nA || !x.nD) return 0;
-  const p1 = x.hA / x.nA;
-  const p2 = x.hD / x.nD;
-  const p = (x.hA + x.hD) / (x.nA + x.nD);
-  const se = Math.sqrt(p * (1 - p) * (1 / x.nA + 1 / x.nD));
-  return se > 0 ? (p1 - p2) / se : 0;
+/** Difference of the two arms' edges over the market, z with co-timed samples counted once. */
+function compare(a: Arm, d: Arm): { diff: number; z: number } {
+  if (!a.n || !d.n) return { diff: 0, z: 0 };
+  const diff = a.excess / a.n - d.excess / d.n;
+  const se = Math.sqrt(0.25 * (1 / a.times.size + 1 / d.times.size));
+  return { diff, z: se > 0 ? diff / se : 0 };
 }
 
-const rate = (h: number, n: number) => (n ? h / n : 0);
+const rate = (a: Arm) => (a.n ? a.hits / a.n : 0);
 
-function splitTool(xs: readonly Sample[], tool: ToolKey): Split {
-  const out: Split = { nA: 0, hA: 0, nD: 0, hD: 0 };
+/** Agree/disagree arms of one tool; for regime: rescored signals against plain ones on the same points. */
+function arms(xs: readonly Sample[], tool: ToolKey): { a: Arm; d: Arm } {
+  const a = arm();
+  const d = arm();
+  const baseUp = xs.length ? xs.filter((x) => x.r > 0).length / xs.length : 0.5;
   for (const x of xs) {
     const s = dirSign(x.base.direction);
-    if (!s) continue;
     if (tool === "regime") {
-      out.nD++;
-      if (won(x.r, s)) out.hD++;
-      const re = scoreTf(x.a, null, { readings: x.readings, accepted: ["regime"] });
-      const rs = dirSign(re.direction);
-      if (rs) {
-        out.nA++;
-        if (won(x.r, rs)) out.hA++;
-      }
+      if (s) push(d, x, s, baseUp);
+      const rs = dirSign(scoreTf(x.a, null, { readings: x.readings, accepted: ["regime"] }).direction);
+      if (rs) push(a, x, rs, baseUp);
       continue;
     }
+    if (!s) continue;
     const v = Math.sign(x.readings.find((r) => r.key === tool)?.vote ?? 0);
     if (!v) continue;
-    if (v === s) {
-      out.nA++;
-      if (won(x.r, s)) out.hA++;
-    } else {
-      out.nD++;
-      if (won(x.r, s)) out.hD++;
-    }
+    push(v === s ? a : d, x, s, baseUp);
   }
-  return out;
+  return { a, d };
 }
 
 /** Each tool per tf, pooled over coins, on a 70/30 time split. */
@@ -240,17 +252,16 @@ export function evaluateTools(byCoin: ByCoin, nowMs = Date.now()): ToolReport {
     const dev = pool.filter((x) => x.t < splitAt);
     const test = pool.filter((x) => x.t >= splitAt);
     for (const tool of TOOL_KEYS) {
-      const d = splitTool(dev, tool);
-      const t = splitTool(test, tool);
-      const diff = rate(t.hA, t.nA) - rate(t.hD, t.nD);
-      const devDiff = rate(d.hA, d.nA) - rate(d.hD, d.nD);
-      const z = twoProp(t);
+      const dv = arms(dev, tool);
+      const ts = arms(test, tool);
+      const { diff, z } = compare(ts.a, ts.d);
+      const devDiff = compare(dv.a, dv.d).diff;
       const devSameSign = Math.sign(devDiff) === Math.sign(diff) && diff !== 0;
       const accepted =
         tool === "regime"
-          ? diff >= REGIME_MIN_DIFF && z >= Z_CRIT && devSameSign && t.nA >= TOOL_MIN_N
-          : diff >= TOOL_MIN_DIFF && z >= Z_CRIT && t.nA >= TOOL_MIN_N && t.nD >= TOOL_MIN_N && devSameSign;
-      results.push({ tool, tf, nAgree: t.nA, nDisagree: t.nD, hitAgree: rate(t.hA, t.nA), hitDisagree: rate(t.hD, t.nD), z, devDiff, devSameSign, accepted });
+          ? diff >= REGIME_MIN_DIFF && z >= Z_CRIT && devSameSign && ts.a.n >= TOOL_MIN_N
+          : diff >= TOOL_MIN_DIFF && z >= Z_CRIT && ts.a.n >= TOOL_MIN_N && ts.d.n >= TOOL_MIN_N && devSameSign;
+      results.push({ tool, tf, nAgree: ts.a.n, nDisagree: ts.d.n, hitAgree: rate(ts.a), hitDisagree: rate(ts.d), z, devDiff, devSameSign, accepted });
     }
   }
   return { generatedAt: new Date(nowMs).toISOString(), results };

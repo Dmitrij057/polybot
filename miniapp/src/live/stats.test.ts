@@ -4,7 +4,7 @@ import type { Bucket, StatsFile } from "./backtest";
 import type { TfSignal } from "./signal";
 import { statFor, verdictsByTf } from "./stats";
 
-const b = (n: number, verdict: Bucket["verdict"] = "edge"): Bucket => ({ n, hit: 0.58, base: 0.52, edge: 0.06, avgMovePct: 2.1, verdict, recent: { n: 5, hit: 0.6, base: 0.5 } });
+const b = (n: number, verdict: Bucket["verdict"] = "edge"): Bucket => ({ n, nEff: n, hit: 0.58, base: 0.52, edge: 0.06, avgMovePct: 2.1, verdict, recent: { n: 5, hit: 0.6, base: 0.5 } });
 const file = (coinN: number, accepted: string[] = []): StatsFile => ({
   generatedAt: "2026-12-21T00:00:00Z",
   acceptedTools: { "1h": accepted as never },
@@ -50,5 +50,16 @@ describe("stat copy", () => {
     expect(L.stat.few).toBe("Мало истории для оценки");
     expect(L.stat.none(b(54, "none"), "SHORT", "7d", "coin")).toMatch(/54 случая$/);
     expect(L.stat.none(b(21, "none"), "SHORT", "7d", "coin")).toMatch(/21 случай$/);
+  });
+});
+
+describe("malformed files", () => {
+  it("a bucket without numbers is ignored, broken report rows are skipped", async () => {
+    const { toolEffect } = await import("./stats");
+    const f = file(40);
+    (f.coins.BTC!["1h"]!.LONG as Record<string, unknown>).strong = { verdict: "edge" };
+    (f.pooled["1h"]!.LONG as Record<string, unknown>).strong = null;
+    expect(statFor(f, "BTC", "1h", sig(60), [])).toBeNull();
+    expect(toolEffect({ generatedAt: "", results: [null, { tool: "htf", tf: "1h" }] as never }, "htf", "1h")).toBeNull();
   });
 });

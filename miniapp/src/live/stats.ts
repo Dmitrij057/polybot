@@ -12,6 +12,12 @@ export interface StatLine {
   dir: Side;
 }
 
+const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
+const validBucket = (b: unknown): b is Bucket => {
+  const x = b as Partial<Bucket> | null;
+  return !!x && num(x.n) && num(x.hit) && num(x.base) && num(x.avgMovePct) && (x.verdict === "edge" || x.verdict === "none" || x.verdict === "few");
+};
+
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
 
 /** Historical accuracy of a technical signal like `tech`; null when not comparable (neutral, no data, other tool set). */
@@ -24,9 +30,9 @@ export function statFor(file: StatsFile | null, coinId: string, tf: Tf, tech: Tf
   const g = tech.grade as ScoredGrade;
   const horizon = file.horizons?.[tf];
   const coin = file.coins?.[coinId]?.[tf]?.[dir]?.[g];
-  if (coin && coin.n >= MIN_N && horizon) return { bucket: coin, scope: "coin", horizon, dir };
+  if (validBucket(coin) && coin.n >= MIN_N && horizon) return { bucket: coin, scope: "coin", horizon, dir };
   const pool = file.pooled?.[tf]?.[dir]?.[g];
-  return pool && horizon ? { bucket: pool, scope: "pool", horizon, dir } : null;
+  return validBucket(pool) && horizon ? { bucket: pool, scope: "pool", horizon, dir } : null;
 }
 
 export function verdictsByTf(file: StatsFile | null, coinId: string, tech: Partial<Record<Tf, TfSignal>>, accepted: Partial<Record<Tf, readonly ToolKey[]>>, shown?: Partial<Record<Tf, TfSignal>>): Partial<Record<Tf, Verdict>> {
@@ -39,5 +45,5 @@ export function verdictsByTf(file: StatsFile | null, coinId: string, tech: Parti
 }
 
 export function toolEffect(report: ToolReport | null, tool: ToolKey, tf: Tf): ToolEval | null {
-  return report?.results?.find((r) => r.tool === tool && r.tf === tf) ?? null;
+  return report?.results?.find((r) => !!r && r.tool === tool && r.tf === tf && num(r.hitAgree) && num(r.hitDisagree) && num(r.nAgree) && num(r.nDisagree)) ?? null;
 }

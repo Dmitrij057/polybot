@@ -39,7 +39,6 @@ async function main() {
     console.error("BTC history failed:", e);
   }
 
-  const { sampleSeries } = await import("../live/backtest");
   const byCoin: ByCoin = {};
   const errors: Record<string, string> = {};
   for (const coin of coins) {
