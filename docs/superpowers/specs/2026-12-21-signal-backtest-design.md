@@ -1,4 +1,4 @@
-# Signal backtest (accuracy measurement) — design
+# Signal backtest and forecasting tools — design
 
 Date: 2026-12-21. Status: approach approved by the user in chat ("Да"), spec
 awaiting review.
@@ -15,9 +15,10 @@ The user wants "more accurate forecasts". Findings before designing:
 - The rule-based LONG/SHORT signal the user sees in the live terminal has
   **never been measured**.
 
-So phase 1 (this spec) builds the measurement. New tools come later
-(phase 2, separate spec), one at a time, each kept only if it improves the
-measured accuracy out of sample.
+So this spec builds the measurement first, and on top of it a set of new
+forecasting tools. Each tool is evaluated by the same harness and enters the
+signal only if it measurably improves accuracy out of sample (the user:
+"инструменты которые влияют на результат").
 
 The user holds positions from a few hours to several days depending on the
 signal, so each timeframe gets its own evaluation horizon.
@@ -109,13 +110,65 @@ NEUTRAL signals are not scored.
   verdict is `none`.
 - Copy lives in `i18n/live-ru.ts`.
 
-## Out of scope (phase 2+)
+## New tools
 
-- New indicators and data sources, such as multi-timeframe confirmation,
-  market regime, BTC as leading indicator, volume profile, liquidations and
-  orderbook. Each will be evaluated with this harness on a dev/test time
-  split.
-- Collecting funding / OI history for a later derivatives evaluation.
+Only tools computable from Binance klines qualify, because only those can be
+checked on years of history. Each lives in `miniapp/src/live/tools.ts` as a
+pure function of the candles (plus BTC candles where noted). Each tool
+returns a vote from −1 (bearish) to +1 (bullish), or 0 when it has no
+opinion, and a short reason for the UI.
+
+| Tool | Inputs | Vote |
+|------|--------|------|
+| `htf` — higher timeframe | Next tf up (15m→1h, 1h→4h, 4h→1d, 1d→weekly built from daily). | Trend of that tf: up +1, down −1, flat 0. |
+| `regime` — trend vs range | ADX(14) of the same tf. | Not a direction. In a range (ADX < 20) it scales the trend and MACD votes by 0.5 and the RSI and bands votes by 1.5. In a trend (ADX > 25) the opposite. |
+| `btc` — BTC as leader | BTC candles of the same tf (not used for BTC itself). | BTC's technical score / 100. |
+| `flow` — taker flow | Taker-buy share of quote volume over the last 12 candles, against its own 120-candle mean. | (share − mean) / 0.05, clamped to ±1. |
+| `vprofile` — volume levels | Volume-by-price over the last 120 candles, 24 bins. | +0.5 within 0.5 ATR above a high-volume node, −0.5 within 0.5 ATR below one. |
+| `divergence` — RSI divergence | The last two swing highs and lows on price and RSI. | Bearish divergence −1, bullish +1. |
+
+### Evaluation
+
+- The history is split by time: the first 70 % is dev, the last 30 % is test.
+- For each tool, on base signals that are not NEUTRAL:
+  - compare the hit rate where the tool **agrees** with the signal against
+    the rate where it **disagrees** (for `regime`: the score with the
+    scaling against the score without it);
+  - do this per tf, pooled over the coins.
+- A tool is **accepted** for a tf when, on test, agreeing signals beat
+  disagreeing ones by at least 3 pp, with a two-proportion z ≥ 1.96 and
+  n ≥ 100 on each side, and the dev split points the same way.
+  `regime` is accepted when it raises the test edge by at least 1 pp at
+  z ≥ 1.96.
+- The report goes to `miniapp/public/data/tool-report.json`, with per tool
+  and tf: n, hit when agreeing, hit when disagreeing, z, and accepted yes/no.
+- Accepted tools join the score as reasons of weight 10 (`regime` as its
+  scaling). The list is a constant, `ACCEPTED_TOOLS` in `tools.ts`. It is
+  changed by a commit after the user sees the report, not automatically, so
+  the signal does not shift day to day on noise.
+- The daily backtest then measures the final signal (base plus accepted
+  tools), and that is the statistic the app shows.
+
+### In the app
+
+New card «Инструменты» under the signal card, for the selected coin and tf.
+It has one row per tool with:
+
+- its reading, e.g. «Старший ТФ (4 ч): тренд вверх»;
+- whether it agrees with the signal;
+- its measured effect, e.g. «когда согласен: верно 61 % против 49 %»;
+- for a tool that did not pass: muted, with «не влияет на результат»,
+  so the user sees what was tried.
+
+## Data collection for later
+
+The worker already fetches funding, OI and long/short every cron run. It
+will also append them to `data/crypto-deriv-history.jsonl`, so derivatives
+can be evaluated with this harness once months of history exist.
+
+## Out of scope
+
+- Liquidations and orderbook (no free history).
 - ML model extension to 20 coins.
 - Entry / stop / target levels.
 
@@ -126,8 +179,11 @@ NEUTRAL signals are not scored.
   - bucket statistics: hit, base, edge, the z-test and verdict thresholds;
   - recent-window filtering;
   - the kline pager, against a fake HTTP;
+  - each tool: hand-built candle series with a known vote (higher-tf trend,
+    ADX range vs trend, taker share, volume node, divergence);
+  - acceptance rule thresholds;
   - the stats lookup used by the UI: per-coin vs pooled fallback, the
     technical-score bucket;
-  - SignalCard copy for the three verdicts.
+  - SignalCard copy for the three verdicts, and the tools card rows.
 - One manual live run here, to check the request count, the run time and
   that the numbers look sane before enabling the cron.
