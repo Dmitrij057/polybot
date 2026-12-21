@@ -2,213 +2,237 @@
   "version": 1,
   "status": {
     "derivatives": {
-      "updatedAt": 1797802856918,
+      "updatedAt": 1797813914427,
       "error": null
     },
     "macro": {
-      "updatedAt": 1797802856918,
+      "updatedAt": 1797813914427,
       "error": null
     },
     "onchain": {
-      "updatedAt": 1797802856918,
+      "updatedAt": 1797813914427,
       "error": null
     },
     "news": {
-      "updatedAt": 1797802856918,
+      "updatedAt": 1797813914427,
       "error": null
     },
     "crossVenue": {
-      "updatedAt": 1797802856918,
+      "updatedAt": 1797813914427,
       "error": null
     },
     "orderflow": {
-      "updatedAt": 1797802856918,
+      "updatedAt": 1797813914427,
       "error": null
     }
   },
   "derivatives": {
     "BTC": {
       "okx": {
-        "oiUsd": 1422250787.769845,
-        "oiChange1hPct": -0.7529864379664112,
-        "oiChange4hPct": -1.6563936517687394,
-        "funding8h": 0.0000431252284559,
-        "nextFundingTime": 1797811200000,
-        "longShortRatio": 2.2,
-        "takerBuyShare1h": 0.4154901970686479,
+        "oiUsd": 1397389024.9126458,
+        "oiChange1hPct": -0.3738978888734991,
+        "oiChange4hPct": -2.446892561358746,
+        "funding8h": 0.0000259661754662,
+        "nextFundingTime": 1797840000000,
+        "longShortRatio": 2.18,
+        "takerBuyShare1h": 0.45059698302863627,
         "liquidations1h": {
-          "longUsd": 464321.76692000014,
-          "shortUsd": 0,
-          "count": 100,
-          "coveredMinutes": 3
-        }
-      },
-      "hyperliquid": {
-        "funding1h": 0.0000125,
-        "oiUsd": 2083526987.6270354,
-        "markPx": 46357,
-        "premium": -0.0004312482480539923
-      }
-    },
-    "ETH": {
-      "okx": {
-        "oiUsd": 1070950834.1883619,
-        "oiChange1hPct": -0.3382248529736847,
-        "oiChange4hPct": -1.2757912597933059,
-        "funding8h": 1.505323337e-7,
-        "nextFundingTime": 1797811200000,
-        "longShortRatio": 2.05,
-        "takerBuyShare1h": 0.43901061415193443,
-        "liquidations1h": {
-          "longUsd": 1210569.1425099997,
-          "shortUsd": 294.98112,
-          "count": 100,
-          "coveredMinutes": 40
-        }
-      },
-      "hyperliquid": {
-        "funding1h": 0.0000080848,
-        "oiUsd": 1134512772.2874098,
-        "markPx": 1537.16,
-        "premium": -0.0004551779745879457
-      }
-    },
-    "SOL": {
-      "okx": {
-        "oiUsd": 161863097.0120001,
-        "oiChange1hPct": -1.7809784589697726,
-        "oiChange4hPct": -0.7587690651177497,
-        "funding8h": 0.0000067107464146,
-        "nextFundingTime": 1797811200000,
-        "longShortRatio": 2.89,
-        "takerBuyShare1h": 0.3963896585820083,
-        "liquidations1h": {
-          "longUsd": 342207.9130999998,
-          "shortUsd": 0,
-          "count": 63,
+          "longUsd": 136830.10329,
+          "shortUsd": 4121.46671,
+          "count": 33,
           "coveredMinutes": 60
         }
       },
       "hyperliquid": {
-        "funding1h": 0.0000067274,
-        "oiUsd": 276985294.8987002,
-        "markPx": 59.585,
-        "premium": -0.0005032290530906842
+        "funding1h": 1.25e-7,
+        "oiUsd": 2067550764.15082,
+        "markPx": 46103,
+        "premium": -0.0005203026427038394
+      }
+    },
+    "ETH": {
+      "okx": {
+        "oiUsd": 1059117755.5764022,
+        "oiChange1hPct": -0.22934901631546273,
+        "oiChange4hPct": -1.4090840035268255,
+        "funding8h": 0.0000068590914063,
+        "nextFundingTime": 1797840000000,
+        "longShortRatio": 2.03,
+        "takerBuyShare1h": 0.43945215333182536,
+        "liquidations1h": {
+          "longUsd": 131783.90016999998,
+          "shortUsd": 19784.50005,
+          "count": 60,
+          "coveredMinutes": 60
+        }
+      },
+      "hyperliquid": {
+        "funding1h": 3.268e-7,
+        "oiUsd": 1109103932.9127,
+        "markPx": 1526.5,
+        "premium": -0.0005826933527128632
+      }
+    },
+    "SOL": {
+      "okx": {
+        "oiUsd": 157217683.75040013,
+        "oiChange1hPct": -0.11369546292898738,
+        "oiChange4hPct": -4.599829411600749,
+        "funding8h": 0.0000246929911201,
+        "nextFundingTime": 1797840000000,
+        "longShortRatio": 2.88,
+        "takerBuyShare1h": 0.4191008542707354,
+        "liquidations1h": {
+          "longUsd": 26327.310100000002,
+          "shortUsd": 204.53310000000002,
+          "count": 17,
+          "coveredMinutes": 60
+        }
+      },
+      "hyperliquid": {
+        "funding1h": 0.0000063814,
+        "oiUsd": 268396633.4888,
+        "markPx": 58.915,
+        "premium": -0.0005309917670829494
       }
     }
   },
   "orderflow": {
     "BTC": {
-      "bidUsd05": 11594331.031301297,
-      "askUsd05": 10398654.779869596,
-      "bidUsd1": 12773853.009690478,
-      "askUsd1": 12095649.073506188,
-      "imbalance1": 0.027270507222680835,
-      "spreadBps": 0.0021567707021760128,
+      "bidUsd05": 13666193.99298921,
+      "askUsd05": 11221182.619340893,
+      "bidUsd1": 13666193.99298921,
+      "askUsd1": 12779074.941514097,
+      "imbalance1": 0.03354547286594932,
+      "spreadBps": 0.002168554122402361,
       "trades": {
-        "windowSec": 44,
-        "buyShare": 0.29148321455411585,
+        "windowSec": 86,
+        "buyShare": 0.5956549791263838,
         "largeCount": 0,
         "largeBuyUsd": 0,
         "largeSellUsd": 0,
         "largeThresholdUsd": 250000
       },
-      "cvd1hUsd": -2144977.9007142996,
+      "cvd1hUsd": 3718249.4983753012,
       "absorption": null
     },
     "ETH": {
-      "bidUsd05": 6429818.309695,
-      "askUsd05": 5069261.198469995,
-      "bidUsd1": 8058388.076742006,
-      "askUsd1": 6771506.772621994,
-      "imbalance1": 0.0867761583741237,
-      "spreadBps": 0.0650455155994816,
+      "bidUsd05": 6201296.2786810035,
+      "askUsd05": 5695937.404392001,
+      "bidUsd1": 8201089.296397016,
+      "askUsd1": 7327279.302885001,
+      "imbalance1": 0.05627184774274472,
+      "spreadBps": 0.0654743782388761,
       "trades": {
-        "windowSec": 44,
-        "buyShare": 0.3369404574526914,
+        "windowSec": 162,
+        "buyShare": 0.40402405907792793,
         "largeCount": 0,
         "largeBuyUsd": 0,
         "largeSellUsd": 0,
         "largeThresholdUsd": 100000
       },
-      "cvd1hUsd": -887078.8871340007,
+      "cvd1hUsd": 967057.8389680006,
       "absorption": null
     },
     "SOL": {
-      "bidUsd05": 1237585.19298,
-      "askUsd05": 881358.8384100001,
-      "bidUsd1": 1935123.7708999994,
-      "askUsd1": 1539559.1086800005,
-      "imbalance1": 0.1138419464247087,
-      "spreadBps": 1.6777116013753897,
+      "bidUsd05": 1068195.44637,
+      "askUsd05": 1052446.4605999996,
+      "bidUsd1": 1321276.4367200003,
+      "askUsd1": 1519937.33669,
+      "imbalance1": -0.0699211378704421,
+      "spreadBps": 1.6964967342446546,
       "trades": {
-        "windowSec": 172,
-        "buyShare": 0.49811001734989957,
-        "largeCount": 1,
-        "largeBuyUsd": 67474.29331000001,
-        "largeSellUsd": 0,
+        "windowSec": 802,
+        "buyShare": 0.6138990396955267,
+        "largeCount": 5,
+        "largeBuyUsd": 122530.37034,
+        "largeSellUsd": 256025.82974000002,
         "largeThresholdUsd": 50000
       },
-      "cvd1hUsd": -962887.68025,
-      "absorption": null
+      "cvd1hUsd": 1250150.5508000003,
+      "absorption": "buy_absorbed"
     }
   },
   "crossVenue": {
     "BTC": {
-      "binance": 46324.78,
-      "coinbaseUsd": 46341.12,
-      "usdtUsd": 0.99925,
-      "coinbasePremiumBps": 11.035546514163958,
-      "hyperliquidMark": 46357,
-      "maxDivergencePct": 0.14466090369785461
+      "binance": 46130.55,
+      "coinbaseUsd": 46078.6,
+      "usdtUsd": 0.9992,
+      "coinbasePremiumBps": -3.2641288874452687,
+      "hyperliquidMark": 46103,
+      "maxDivergencePct": 0.052952997703926453
     },
     "ETH": {
-      "binance": 1535.49,
-      "coinbaseUsd": 1536.65,
-      "usdtUsd": 0.99925,
-      "coinbasePremiumBps": 15.065891112192382,
-      "hyperliquidMark": 1537.16,
-      "maxDivergencePct": 0.1838979935705434
+      "binance": 1527.79,
+      "coinbaseUsd": 1525.96,
+      "usdtUsd": 0.9992,
+      "coinbasePremiumBps": -3.9812710103011355,
+      "hyperliquidMark": 1526.5,
+      "maxDivergencePct": 0.03982856693490333
     },
     "SOL": {
-      "binance": 59.54,
-      "coinbaseUsd": 59.57,
-      "usdtUsd": 0.99925,
-      "coinbasePremiumBps": 12.548040523170329,
-      "hyperliquidMark": 59.585,
-      "maxDivergencePct": 0.15069246173797377
+      "binance": 58.99,
+      "coinbaseUsd": 58.91,
+      "usdtUsd": 0.9992,
+      "coinbasePremiumBps": -5.566073472441766,
+      "hyperliquidMark": 58.915,
+      "maxDivergencePct": 0.05569173315227099
     }
   },
   "macro": {
-    "totalMarketCapUsd": 1728899097835.025,
-    "marketCapChange24hPct": -5.002560959017596,
-    "btcDominance": 54.21569451377486,
-    "ethDominance": 10.940694528141009,
+    "totalMarketCapUsd": 1711873522456.2356,
+    "marketCapChange24hPct": -6.163856302938024,
+    "btcDominance": 54.150671069959145,
+    "ethDominance": 10.904501403775281,
     "fearGreed": {
-      "value": 13,
+      "value": 14,
       "label": "Extreme Fear",
-      "date": 1797724800000
+      "date": 1797811200000
     },
     "dollarIndex": null,
-    "us10y": null,
+    "us10y": {
+      "value": 4.99,
+      "date": "2026-12-17",
+      "change5": 0.0600000000000005
+    },
     "ethBtc": {
-      "value": 0.033222620296342174,
-      "change7dPct": 8.495211451915436
+      "value": 0.03319296763320692,
+      "change7dPct": 7.494960256860231
     },
     "correlations": {
-      "ETH": 0.873886797599342,
-      "SOL": 0.8652567482987569
+      "ETH": 0.8795598575661971,
+      "SOL": 0.8612494140578011
     }
   },
   "onchain": {
     "btcFeeSatVb": 1,
-    "ethGasGwei": 0.088823025,
-    "solTps": 2207.1833333333334,
-    "stablecoinsUsd": 281098130507.00977,
-    "stablecoinsChange1dPct": 0.3907493236039564,
-    "stablecoinsChange7dPct": -0.40974112818524333
+    "ethGasGwei": 0.062595723,
+    "solTps": 1445.84,
+    "stablecoinsUsd": 281105428501.509,
+    "stablecoinsChange1dPct": 0.39722033336967333,
+    "stablecoinsChange7dPct": -0.40329557771576624
   },
   "news": [
+    {
+      "title": "Adam Back tweet about Satoshi moving his bitcoin sparks Sunday speculations",
+      "link": "https://www.coindesk.com/markets/2026/12/20/adam-back-tweet-about-satoshi-moving-his-bitcoin-sparks-sunday-speculations",
+      "source": "CoinDesk",
+      "publishedAt": 1797812522000,
+      "assets": [
+        "BTC"
+      ],
+      "tags": []
+    },
+    {
+      "title": "U.S. Senate confirms SEC, CFTC nominees who will have say over crypto rules",
+      "link": "https://www.coindesk.com/policy/2026/12/20/u-s-senate-confirms-sec-cftc-nominees-who-will-have-say-over-crypto-rules",
+      "source": "CoinDesk",
+      "publishedAt": 1797805287000,
+      "assets": [],
+      "tags": [
+        "regulation"
+      ]
+    },
     {
       "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
       "link": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -288,22 +312,6 @@
         "BTC",
         "ETH"
       ],
-      "tags": []
-    },
-    {
-      "title": "Army sergeant who won $400,000 on Polymarket Maduro trade convicted of wire fraud",
-      "link": "https://www.coindesk.com/policy/2026/12/18/army-sergeant-who-won-usd400-000-on-polymarket-maduro-trade-convicted-of-wire-fraud",
-      "source": "CoinDesk",
-      "publishedAt": 1797637348000,
-      "assets": [],
-      "tags": []
-    },
-    {
-      "title": "Binance restricts KuCoin transactions following EU sanctions",
-      "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1797631548000,
-      "assets": [],
       "tags": []
     }
   ],
@@ -1099,6 +1107,72 @@
       "bookDepthUsd1": 3474682.87958,
       "largeTradeNetUsd": 67474.29331000001,
       "totalMarketCapUsd": 1728899097835.025
+    },
+    {
+      "t": 1797811200000,
+      "asset": "BTC",
+      "price": 46130.55,
+      "okxOiUsd": 1397389024.9126458,
+      "okxFunding8h": 0.0000259661754662,
+      "okxLongShort": 2.18,
+      "okxTakerBuyShare": 0.45059698302863627,
+      "liqLongUsd1h": 136830.10329,
+      "liqShortUsd1h": 4121.46671,
+      "hlFunding1h": 1.25e-7,
+      "hlOiUsd": 2067550764.15082,
+      "bookImbalance1": 0.03354547286594932,
+      "spreadBps": 0.002168554122402361,
+      "coinbasePremiumBps": -3.2641288874452687,
+      "btcDominance": 54.150671069959145,
+      "fearGreed": 14,
+      "stablecoinsUsd": 281105428501.509,
+      "bookDepthUsd1": 26445268.93450331,
+      "largeTradeNetUsd": 0,
+      "totalMarketCapUsd": 1711873522456.2356
+    },
+    {
+      "t": 1797811200000,
+      "asset": "ETH",
+      "price": 1527.79,
+      "okxOiUsd": 1059117755.5764022,
+      "okxFunding8h": 0.0000068590914063,
+      "okxLongShort": 2.03,
+      "okxTakerBuyShare": 0.43945215333182536,
+      "liqLongUsd1h": 131783.90016999998,
+      "liqShortUsd1h": 19784.50005,
+      "hlFunding1h": 3.268e-7,
+      "hlOiUsd": 1109103932.9127,
+      "bookImbalance1": 0.05627184774274472,
+      "spreadBps": 0.0654743782388761,
+      "coinbasePremiumBps": -3.9812710103011355,
+      "btcDominance": 54.150671069959145,
+      "fearGreed": 14,
+      "stablecoinsUsd": 281105428501.509,
+      "bookDepthUsd1": 15528368.599282017,
+      "largeTradeNetUsd": 0,
+      "totalMarketCapUsd": 1711873522456.2356
+    },
+    {
+      "t": 1797811200000,
+      "asset": "SOL",
+      "price": 58.99,
+      "okxOiUsd": 157217683.75040013,
+      "okxFunding8h": 0.0000246929911201,
+      "okxLongShort": 2.88,
+      "okxTakerBuyShare": 0.4191008542707354,
+      "liqLongUsd1h": 26327.310100000002,
+      "liqShortUsd1h": 204.53310000000002,
+      "hlFunding1h": 0.0000063814,
+      "hlOiUsd": 268396633.4888,
+      "bookImbalance1": -0.0699211378704421,
+      "spreadBps": 1.6964967342446546,
+      "coinbasePremiumBps": -5.566073472441766,
+      "btcDominance": 54.150671069959145,
+      "fearGreed": 14,
+      "stablecoinsUsd": 281105428501.509,
+      "bookDepthUsd1": 2841213.7734100004,
+      "largeTradeNetUsd": -133495.45940000002,
+      "totalMarketCapUsd": 1711873522456.2356
     }
   ],
   "okxContracts": {
