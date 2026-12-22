@@ -1,6 +1,1524 @@
 {
-  "updatedAt": 1797936302236,
+  "updatedAt": 1797961431953,
   "signals": [
+    {
+      "id": "sig_e54978d2b8d31a74",
+      "kind": "CONSENSUS",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xd4c09180b6b1ae040ef00e8afd7103f9cd75c5fa7432d3f998e3080e1bfcd021:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:861672970818843198759699622764686809588380067087907482241451940301298991105:BUY",
+      "txHash": "0xd4c09180b6b1ae040ef00e8afd7103f9cd75c5fa7432d3f998e3080e1bfcd021",
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "walletName": "keeptheblueflagflyinghigh",
+      "walletCategory": "EXPERT",
+      "walletScore": 92.2,
+      "walletStats": {
+        "realizedPnl": 2498721.71,
+        "winRate": 0.9878542510121457,
+        "closedMarkets": 992,
+        "roi": 0.8583384796800857,
+        "leaderboardPnl": 1302489.65195
+      },
+      "market": {
+        "conditionId": "0x01e7b08ad519b5e5560847cb75d865b615000000000000000000000000000000",
+        "marketId": "7693999",
+        "question": "Delaware vs. Miami (OH)",
+        "slug": "cfb-del-miaoh-2026-12-22",
+        "eventSlug": "cfb-del-miaoh-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:30:00Z",
+        "url": "https://polymarket.com/event/cfb-del-miaoh-2026-12-22"
+      },
+      "outcome": "Miami (OH)",
+      "outcomeIndex": 1,
+      "tokenId": "861672970818843198759699622764686809588380067087907482241451940301298991105",
+      "side": "BUY",
+      "entryPrice": 0.38,
+      "sizeShares": 37218.421053,
+      "usd": 14143,
+      "tradeTimestamp": 1797961281,
+      "context": {
+        "midpoint": 0.385,
+        "bestBid": 0.38,
+        "bestAsk": 0.39,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 149845.96519344
+      },
+      "score": 86.9,
+      "tier": "VERY_STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 92.2,
+          "normalized": 0.922,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 14143.00000014,
+          "normalized": 0.5287193432676462,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 59.9113737755212,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.38,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 149845.96519344,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 71.2,
+          "normalized": 0.7120000000000001,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 2.5,
+          "normalized": 1,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01e7b08ad519b5e5560847cb75d865b615000000000000000000000000000000:i1",
+        "conditionId": "0x01e7b08ad519b5e5560847cb75d865b615000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Miami (OH)",
+        "participants": [
+          {
+            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+            "name": "keeptheblueflagflyinghigh",
+            "category": "EXPERT",
+            "walletScore": 92.2,
+            "usd": 14143.00000014,
+            "trades": 1,
+            "avgPrice": 0.38,
+            "firstTs": 1797961281,
+            "lastTs": 1797961281
+          },
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 94,
+            "usd": 3852.7460839200003,
+            "trades": 1,
+            "avgPrice": 0.38,
+            "firstTs": 1797961280,
+            "lastTs": 1797961280
+          },
+          {
+            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
+            "name": "antec",
+            "category": "EXPERT",
+            "walletScore": 68.6,
+            "usd": 39.5618,
+            "trades": 1,
+            "avgPrice": 0.38,
+            "firstTs": 1797961280,
+            "lastTs": 1797961280
+          }
+        ],
+        "uniqueWallets": 3,
+        "combinedUsd": 18035.31,
+        "avgWalletScore": 84.9,
+        "spanSec": 1,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 71.2,
+        "level": "STRONG",
+        "components": {
+          "count": 0.667,
+          "quality": 0.849,
+          "volume": 0.328,
+          "timing": 1,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [
+        "tx:0x0a3f3de49e216014e3ef7bbe3c1f29e740e98c69934c75bcc1e28749ea32b779:0x5268527977f700f9bf9b6d5cd843859e4e70135d:861672970818843198759699622764686809588380067087907482241451940301298991105:BUY"
+      ],
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Delaware vs. Miami (OH)",
+        "outcomeLabel": "Победа Miami (OH)",
+        "outcomeCertain": true,
+        "outcomeRaw": "Miami (OH)",
+        "startTime": "2026-12-22T18:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_535cc6607dbd9349",
+      "kind": "CONSENSUS",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0x059be7055624eb21ad04613e58d64254b7c8bc99bc0f42083a04cdd337ddaa1b:0x5268527977f700f9bf9b6d5cd843859e4e70135d:525161983624874487933009601685071896417998137825200381260563798467064889345:BUY",
+      "txHash": "0x059be7055624eb21ad04613e58d64254b7c8bc99bc0f42083a04cdd337ddaa1b",
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "walletName": "HomeRunHazard",
+      "walletCategory": "EXPERT",
+      "walletScore": 94,
+      "walletStats": {
+        "realizedPnl": 1747150.8,
+        "winRate": 1,
+        "closedMarkets": 1000,
+        "roi": 0.918562290194059,
+        "leaderboardPnl": 3241965.682641
+      },
+      "market": {
+        "conditionId": "0x01293b2c9901f1aa90ce320adc068c9db0000000000000000000000000000000",
+        "marketId": "7694016",
+        "question": "Spread: Delaware (-2.5)",
+        "slug": "cfb-del-miaoh-2026-12-22-spread-away-2pt5",
+        "eventSlug": "cfb-del-miaoh-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:30:00Z",
+        "url": "https://polymarket.com/event/cfb-del-miaoh-2026-12-22/cfb-del-miaoh-2026-12-22-spread-away-2pt5"
+      },
+      "outcome": "Miami (OH)",
+      "outcomeIndex": 1,
+      "tokenId": "525161983624874487933009601685071896417998137825200381260563798467064889345",
+      "side": "BUY",
+      "entryPrice": 0.43,
+      "sizeShares": 8814,
+      "usd": 3790.02,
+      "tradeTimestamp": 1797959273,
+      "context": {
+        "midpoint": 0.425,
+        "bestBid": 0.42,
+        "bestAsk": 0.43,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 111211.99679767998
+      },
+      "score": 80.8,
+      "tier": "VERY_STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 94,
+          "normalized": 0.94,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3790.02,
+          "normalized": 0.2659086558734624,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 21.765872230814864,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.43,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 111211.99679767998,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 50.3,
+          "normalized": 0.503,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 35.96666666666667,
+          "normalized": 0.9392270531400966,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01293b2c9901f1aa90ce320adc068c9db0000000000000000000000000000000:i1",
+        "conditionId": "0x01293b2c9901f1aa90ce320adc068c9db0000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Miami (OH)",
+        "participants": [
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 94,
+            "usd": 3790.02,
+            "trades": 1,
+            "avgPrice": 0.43,
+            "firstTs": 1797959273,
+            "lastTs": 1797959273
+          },
+          {
+            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
+            "name": "antec",
+            "category": "EXPERT",
+            "walletScore": 68.6,
+            "usd": 113.4504,
+            "trades": 9,
+            "avgPrice": 0.420000001547205,
+            "firstTs": 1797960273,
+            "lastTs": 1797961323
+          }
+        ],
+        "uniqueWallets": 2,
+        "combinedUsd": 3903.47,
+        "avgWalletScore": 81.3,
+        "spanSec": 2050,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 50.3,
+        "level": "EMERGING",
+        "components": {
+          "count": 0.333,
+          "quality": 0.813,
+          "volume": 0,
+          "timing": 1,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Delaware vs. Miami (OH)",
+        "outcomeLabel": "Miami (OH) с форой +2,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Miami (OH)",
+        "startTime": "2026-12-22T18:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_ac49e1a005149ebd",
+      "kind": "CONSENSUS",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xdea3dfdfea24a717e114aae5d57518732ef5b16866d1653db35181ca29d0e1b1:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+      "txHash": "0xdea3dfdfea24a717e114aae5d57518732ef5b16866d1653db35181ca29d0e1b1",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 91,
+      "walletStats": {
+        "realizedPnl": 14144582.18,
+        "winRate": 0.9446327683615819,
+        "closedMarkets": 893,
+        "roi": 0.32801925784418534,
+        "leaderboardPnl": 8691556.588221
+      },
+      "market": {
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000200",
+        "marketId": "7846035",
+        "question": "Will Lazio Rome win on 2026-12-22?",
+        "slug": "isc-int-laz-2026-12-22-laz",
+        "eventSlug": "isc-int-laz-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T20:00:00Z",
+        "url": "https://polymarket.com/event/isc-int-laz-2026-12-22/isc-int-laz-2026-12-22-laz"
+      },
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "tokenId": "1238508286116662047730170576725212909654573869867501545087676888444070527489",
+      "side": "BUY",
+      "entryPrice": 0.77,
+      "sizeShares": 8521.739131,
+      "usd": 6561.74,
+      "tradeTimestamp": 1797958698,
+      "context": {
+        "midpoint": 0.775,
+        "bestBid": 0.77,
+        "bestAsk": 0.78,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 183201.72558086005
+      },
+      "score": 76,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 91,
+          "normalized": 0.91,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 6561.739130870001,
+          "normalized": 0.3754525262395095,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 1.3460121301064336,
+          "normalized": 0.6071728528521286,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.77,
+          "normalized": 0.72,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 183201.72558086005,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 52.4,
+          "normalized": 0.524,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 45.55,
+          "normalized": 0.9114492753623189,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000200:i1",
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000200",
+        "outcomeIndex": 1,
+        "outcome": "No",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 91,
+            "usd": 20576.786332720534,
+            "trades": 7,
+            "avgPrice": 0.7700000000116206,
+            "firstTs": 1797957042,
+            "lastTs": 1797959822
+          },
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "PROFESSIONAL",
+            "walletScore": 63.8,
+            "usd": 2141.69,
+            "trades": 1,
+            "avgPrice": 0.79,
+            "firstTs": 1797934883,
+            "lastTs": 1797934883
+          }
+        ],
+        "uniqueWallets": 2,
+        "combinedUsd": 22718.48,
+        "avgWalletScore": 77.4,
+        "spanSec": 24939,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 52.4,
+        "level": "EMERGING",
+        "components": {
+          "count": 0.333,
+          "quality": 0.774,
+          "volume": 0.387,
+          "timing": 0.82,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [
+        "tx:0x3617e9fe51a502b7deebf19f96cce97d4ec6c8970fdba56d05d36ef7fe0a13d2:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+        "tx:0x6d55765135d63f3e29ae07cc248551a943d4b589cec5dc1a963dcf93b5e8be57:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+        "tx:0x980f5fd8d39d718802ff7ae08375fefc1e901edec8698a86557e6b7a61a2b3e5:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+        "tx:0xd0bec76253af915f0819c5d2fc96e5ee03d25bfd8e7bd141d8ad6232135fae55:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+        "tx:0x18c55408dd3af7ebfb3a63a45334176c7da3a7aa6dfed6fceb0f4d4da4c982e0:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+        "tx:0x3be7b266d9e56da904fa4243abb5c4e55baa69737e3d163eaf41864ee9b65e6a:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY"
+      ],
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Supercoppa Italiana",
+        "eventTitle": "Inter Milano vs. Lazio Rome",
+        "outcomeLabel": "Lazio Rome не побеждает (ничья или поражение)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-22T20:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_1da68996f9b1af03",
+      "kind": "TRADE",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xf9af36e24b4316852780a4b24664c648bf62d6b884bb974d1142b11cee0a601d:0x5268527977f700f9bf9b6d5cd843859e4e70135d:841883987648331373691778493982273670976558338810721373577935858914111258625:BUY",
+      "txHash": "0xf9af36e24b4316852780a4b24664c648bf62d6b884bb974d1142b11cee0a601d",
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "walletName": "HomeRunHazard",
+      "walletCategory": "EXPERT",
+      "walletScore": 94,
+      "walletStats": {
+        "realizedPnl": 1747150.8,
+        "winRate": 1,
+        "closedMarkets": 1000,
+        "roi": 0.918562290194059,
+        "leaderboardPnl": 3241965.682641
+      },
+      "market": {
+        "conditionId": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
+        "marketId": "7694041",
+        "question": "Delaware vs. Miami (OH): O/U 57.5",
+        "slug": "cfb-del-miaoh-2026-12-22-total-57pt5",
+        "eventSlug": "cfb-del-miaoh-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:30:00Z",
+        "url": "https://polymarket.com/event/cfb-del-miaoh-2026-12-22/cfb-del-miaoh-2026-12-22-total-57pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "841883987648331373691778493982273670976558338810721373577935858914111258625",
+      "side": "BUY",
+      "entryPrice": 0.46,
+      "sizeShares": 9498.15,
+      "usd": 4369.15,
+      "tradeTimestamp": 1797960164,
+      "context": {
+        "midpoint": 0.46499999999999997,
+        "bestBid": 0.46,
+        "bestAsk": 0.47,
+        "spread": 0.009999999999999953,
+        "liquidityUsd": 100424.98571684
+      },
+      "score": 73.8,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 94,
+          "normalized": 0.94,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 4369.149,
+          "normalized": 0.2942876834478678,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 25.091777587293087,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.46,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.009999999999999953,
+          "normalized": 0.9000000000000005,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 100424.98571684,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 21.116666666666667,
+          "normalized": 0.9822705314009662,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.004999999999999949,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000:i1",
+        "conditionId": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 94,
+            "usd": 6757.2801,
+            "trades": 2,
+            "avgPrice": 0.4635341602903215,
+            "firstTs": 1797959852,
+            "lastTs": 1797960164
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 6757.28,
+        "avgWalletScore": 94,
+        "spanSec": 312,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.94,
+          "volume": 0.077,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Delaware vs. Miami (OH)",
+        "outcomeLabel": "Тотал меньше 57,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-22T18:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_8c77dff1973d4f3b",
+      "kind": "TRADE",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xd90788905c07a3817a18b03c59758eebb3c356a5d71aa9b4ce95da89952ffe01:0x5268527977f700f9bf9b6d5cd843859e4e70135d:520733310777841702882957017959758164066191201510378870842888573554811469824:BUY",
+      "txHash": "0xd90788905c07a3817a18b03c59758eebb3c356a5d71aa9b4ce95da89952ffe01",
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "walletName": "HomeRunHazard",
+      "walletCategory": "EXPERT",
+      "walletScore": 94,
+      "walletStats": {
+        "realizedPnl": 1747150.8,
+        "winRate": 1,
+        "closedMarkets": 1000,
+        "roi": 0.918562290194059,
+        "leaderboardPnl": 3241965.682641
+      },
+      "market": {
+        "conditionId": "0x0126b97ffdf6fc48c38c70ad18a8d75cc9000000000000000000000000000000",
+        "marketId": "7694015",
+        "question": "Spread: Delaware (-3.5)",
+        "slug": "cfb-del-miaoh-2026-12-22-spread-away-3pt5",
+        "eventSlug": "cfb-del-miaoh-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:30:00Z",
+        "url": "https://polymarket.com/event/cfb-del-miaoh-2026-12-22/cfb-del-miaoh-2026-12-22-spread-away-3pt5"
+      },
+      "outcome": "Delaware",
+      "outcomeIndex": 0,
+      "tokenId": "520733310777841702882957017959758164066191201510378870842888573554811469824",
+      "side": "BUY",
+      "entryPrice": 0.5,
+      "sizeShares": 7200,
+      "usd": 3600,
+      "tradeTimestamp": 1797959178,
+      "context": {
+        "midpoint": 0.495,
+        "bestBid": 0.49,
+        "bestAsk": 0.5,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 224025.51333823998
+      },
+      "score": 73.1,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 94,
+          "normalized": 0.94,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3600,
+          "normalized": 0.2556430013917228,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 20.674598031391263,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.5,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 224025.51333823998,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 37.55,
+          "normalized": 0.9346376811594203,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x0126b97ffdf6fc48c38c70ad18a8d75cc9000000000000000000000000000000:i0",
+        "conditionId": "0x0126b97ffdf6fc48c38c70ad18a8d75cc9000000000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Delaware",
+        "participants": [
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 94,
+            "usd": 3600,
+            "trades": 1,
+            "avgPrice": 0.5,
+            "firstTs": 1797959178,
+            "lastTs": 1797959178
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3600,
+        "avgWalletScore": 94,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.94,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Delaware vs. Miami (OH)",
+        "outcomeLabel": "Delaware с форой −3,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Delaware",
+        "startTime": "2026-12-22T18:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_18e7a9f54cae8b67",
+      "kind": "TRADE",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0x1e0c694a7c87f67bad46a61524a1ee9dd22b1f234063f50e5659d521331d5a4f:0x5268527977f700f9bf9b6d5cd843859e4e70135d:841883987648331373691778493982273670976558338810721373577935858914111258625:BUY",
+      "txHash": "0x1e0c694a7c87f67bad46a61524a1ee9dd22b1f234063f50e5659d521331d5a4f",
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "walletName": "HomeRunHazard",
+      "walletCategory": "EXPERT",
+      "walletScore": 94,
+      "walletStats": {
+        "realizedPnl": 1747150.8,
+        "winRate": 1,
+        "closedMarkets": 1000,
+        "roi": 0.918562290194059,
+        "leaderboardPnl": 3241965.682641
+      },
+      "market": {
+        "conditionId": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
+        "marketId": "7694041",
+        "question": "Delaware vs. Miami (OH): O/U 57.5",
+        "slug": "cfb-del-miaoh-2026-12-22-total-57pt5",
+        "eventSlug": "cfb-del-miaoh-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:30:00Z",
+        "url": "https://polymarket.com/event/cfb-del-miaoh-2026-12-22/cfb-del-miaoh-2026-12-22-total-57pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "841883987648331373691778493982273670976558338810721373577935858914111258625",
+      "side": "BUY",
+      "entryPrice": 0.47,
+      "sizeShares": 5081.13,
+      "usd": 2388.13,
+      "tradeTimestamp": 1797959852,
+      "context": {
+        "midpoint": 0.46499999999999997,
+        "bestBid": 0.46,
+        "bestAsk": 0.47,
+        "spread": 0.009999999999999953,
+        "liquidityUsd": 100424.98571684
+      },
+      "score": 72.3,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 94,
+          "normalized": 0.94,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2388.1311,
+          "normalized": 0.17373267907696138,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 13.714902927434514,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.47,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.009999999999999953,
+          "normalized": 0.9000000000000005,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 100424.98571684,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 26.316666666666666,
+          "normalized": 0.9671980676328502,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000:i1",
+        "conditionId": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 94,
+            "usd": 6757.2801,
+            "trades": 2,
+            "avgPrice": 0.4635341602903215,
+            "firstTs": 1797959852,
+            "lastTs": 1797960164
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 6757.28,
+        "avgWalletScore": 94,
+        "spanSec": 312,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.94,
+          "volume": 0.077,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Delaware vs. Miami (OH)",
+        "outcomeLabel": "Тотал меньше 57,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-22T18:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_5f06f6080ee10b17",
+      "kind": "TRADE",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0x7d0640821564663dd94ff2d8a06b08d3370d5d3de01890837a9d4e6ce3e94ec9:0x076daa87c4fe1a85402a9b6b8e0a866224388d4c:872635423510808903647008596612681545537017394075505323433110300390510821376:BUY",
+      "txHash": "0x7d0640821564663dd94ff2d8a06b08d3370d5d3de01890837a9d4e6ce3e94ec9",
+      "wallet": "0x076daa87c4fe1a85402a9b6b8e0a866224388d4c",
+      "walletName": "omnibus-076daa",
+      "walletCategory": "EXPERT",
+      "walletScore": 93.3,
+      "walletStats": {
+        "realizedPnl": 262127.28,
+        "winRate": 0.9696048632218845,
+        "closedMarkets": 987,
+        "roi": 0.5718249353931841,
+        "leaderboardPnl": 1980813.997777
+      },
+      "market": {
+        "conditionId": "0x01ede4e6cd4bf3276ec4be96a68ad82f8c000000000000000000000000000000",
+        "marketId": "7976093",
+        "question": "Spread: Kansas Jayhawks (-31.5)",
+        "slug": "cbb-indst-kan-2026-12-22-spread-home-31pt5",
+        "eventSlug": "cbb-indst-kan-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T23:00:00Z",
+        "url": "https://polymarket.com/event/cbb-indst-kan-2026-12-22/cbb-indst-kan-2026-12-22-spread-home-31pt5"
+      },
+      "outcome": "Kansas Jayhawks",
+      "outcomeIndex": 0,
+      "tokenId": "872635423510808903647008596612681545537017394075505323433110300390510821376",
+      "side": "BUY",
+      "entryPrice": 0.53,
+      "sizeShares": 5522,
+      "usd": 2926.66,
+      "tradeTimestamp": 1797955919,
+      "context": {
+        "midpoint": 0.555,
+        "bestBid": 0.55,
+        "bestAsk": 0.56,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 14100.5196
+      },
+      "score": 67.5,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 93.3,
+          "normalized": 0.9329999999999999,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2926.6600000000003,
+          "normalized": 0.21431650440359593,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 46.75269348213595,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.53,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 14100.5196,
+          "normalized": 0.6302677996249544,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 91.86666666666666,
+          "normalized": 0.7771980676328503,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.025000000000000022,
+          "normalized": 0.833333333333333,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01ede4e6cd4bf3276ec4be96a68ad82f8c000000000000000000000000000000:i0",
+        "conditionId": "0x01ede4e6cd4bf3276ec4be96a68ad82f8c000000000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Kansas Jayhawks",
+        "participants": [
+          {
+            "wallet": "0x076daa87c4fe1a85402a9b6b8e0a866224388d4c",
+            "name": "omnibus-076daa",
+            "category": "EXPERT",
+            "walletScore": 93.3,
+            "usd": 2926.6600000000003,
+            "trades": 1,
+            "avgPrice": 0.53,
+            "firstTs": 1797955919,
+            "lastTs": 1797955919
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2926.66,
+        "avgWalletScore": 93.3,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.933,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Баскетбол",
+        "league": "College Basketball",
+        "eventTitle": "Indiana State Sycamores vs. Kansas Jayhawks",
+        "outcomeLabel": "Kansas Jayhawks с форой −31,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Kansas Jayhawks",
+        "startTime": "2026-12-22T23:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_cabc146afee7c8e4",
+      "kind": "TRADE",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xf2ce85f2d06fd83a09b3d09bfd3275889ad54906be3d16e1a377216ecb9315ec:0xd218e474776403a330142299f7796e8ba32eb5c9:596635577336615321183381296806278844149484378060605859491399023239026966529:BUY",
+      "txHash": "0xf2ce85f2d06fd83a09b3d09bfd3275889ad54906be3d16e1a377216ecb9315ec",
+      "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
+      "walletName": "cigarettes",
+      "walletCategory": "EXPERT",
+      "walletScore": 75,
+      "walletStats": {
+        "realizedPnl": 51552.8,
+        "winRate": 0.7665036674816625,
+        "closedMarkets": 936,
+        "roi": 0.1546830330448983,
+        "leaderboardPnl": 229965.56655
+      },
+      "market": {
+        "conditionId": "0x0151af0b88215dfd4e9b663bd93e74491c000000000000000000000000000000",
+        "marketId": "7694040",
+        "question": "Delaware vs. Miami (OH): O/U 55.5",
+        "slug": "cfb-del-miaoh-2026-12-22-total-55pt5",
+        "eventSlug": "cfb-del-miaoh-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:30:00Z",
+        "url": "https://polymarket.com/event/cfb-del-miaoh-2026-12-22/cfb-del-miaoh-2026-12-22-total-55pt5"
+      },
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "tokenId": "596635577336615321183381296806278844149484378060605859491399023239026966529",
+      "side": "BUY",
+      "entryPrice": 0.4,
+      "sizeShares": 8600,
+      "usd": 3440,
+      "tradeTimestamp": 1797960090,
+      "context": {
+        "midpoint": 0.405,
+        "bestBid": 0.4,
+        "bestAsk": 0.41,
+        "spread": 0.009999999999999953,
+        "liquidityUsd": 32120.2524
+      },
+      "score": 65.6,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 75,
+          "normalized": 0.75,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3440,
+          "normalized": 0.2465698257546288,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 85.79573750814062,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.4,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.009999999999999953,
+          "normalized": 0.9000000000000005,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 32120.2524,
+          "normalized": 0.7856520551074601,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 22.35,
+          "normalized": 0.9786956521739131,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x0151af0b88215dfd4e9b663bd93e74491c000000000000000000000000000000:i1",
+        "conditionId": "0x0151af0b88215dfd4e9b663bd93e74491c000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Under",
+        "participants": [
+          {
+            "wallet": "0xd218e474776403a330142299f7796e8ba32eb5c9",
+            "name": "cigarettes",
+            "category": "EXPERT",
+            "walletScore": 75,
+            "usd": 3440,
+            "trades": 1,
+            "avgPrice": 0.4,
+            "firstTs": 1797960090,
+            "lastTs": 1797960090
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 3440,
+        "avgWalletScore": 75,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.75,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "College Football",
+        "eventTitle": "Delaware vs. Miami (OH)",
+        "outcomeLabel": "Тотал меньше 55,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Under",
+        "startTime": "2026-12-22T18:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_5b4d3c6ce6160d1a",
+      "kind": "CONSENSUS",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xa89ddcae90d44479502eb1eef30ad2d32ae0e58dd5f9f4912dbae42d8d6775ad:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:612176135656845600137626758047315502145641934971239125835351251954014617601:BUY",
+      "txHash": "0xa89ddcae90d44479502eb1eef30ad2d32ae0e58dd5f9f4912dbae42d8d6775ad",
+      "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e",
+      "walletName": "fantasy7788",
+      "walletCategory": "ELITE",
+      "walletScore": 98.1,
+      "walletStats": {
+        "realizedPnl": 17780323.91,
+        "winRate": 0.9560439560439561,
+        "closedMarkets": 273,
+        "roi": 0.7885199303205498,
+        "leaderboardPnl": 1246081.51404
+      },
+      "market": {
+        "conditionId": "0x015a7abae0778e800bebe787224dae4d1d000000000000000000000000000000",
+        "marketId": "7969050",
+        "question": "Valorant: BBL Esports vs Eternal Fire (BO5) - TESFED Turkish Cup Playoffs",
+        "slug": "val-bbl1-ef-2026-12-22",
+        "eventSlug": "val-bbl1-ef-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T21:00:00Z",
+        "url": "https://polymarket.com/event/val-bbl1-ef-2026-12-22"
+      },
+      "outcome": "Eternal Fire",
+      "outcomeIndex": 1,
+      "tokenId": "612176135656845600137626758047315502145641934971239125835351251954014617601",
+      "side": "BUY",
+      "entryPrice": 0.65,
+      "sizeShares": 9345.838154,
+      "usd": 6074.79,
+      "tradeTimestamp": 1797956001,
+      "context": {
+        "midpoint": 0.405,
+        "bestBid": 0.39,
+        "bestAsk": 0.42,
+        "spread": 0.02999999999999997,
+        "liquidityUsd": 2120.50938598
+      },
+      "score": 65.3,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 98.1,
+          "normalized": 0.981,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 6074.7948000999995,
+          "normalized": 0.3600637653713369,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.20405727793440445,
+          "normalized": 0,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.65,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.02999999999999997,
+          "normalized": 0.7000000000000003,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 2120.50938598,
+          "normalized": 0.27269101052908307,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 43.6,
+          "normalized": 0.436,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 90.5,
+          "normalized": 0.7811594202898551,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.245,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x015a7abae0778e800bebe787224dae4d1d000000000000000000000000000000:i1",
+        "conditionId": "0x015a7abae0778e800bebe787224dae4d1d000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Eternal Fire",
+        "participants": [
+          {
+            "wallet": "0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e",
+            "name": "fantasy7788",
+            "category": "ELITE",
+            "walletScore": 98.1,
+            "usd": 84201.29990132281,
+            "trades": 6,
+            "avgPrice": 0.46918959170668656,
+            "firstTs": 1797943461,
+            "lastTs": 1797956001
+          },
+          {
+            "wallet": "0x8c0b024c17831a0dde038547b7e791ae6a0d7aa5",
+            "name": "THEHIGHLIFE",
+            "category": "ELITE",
+            "walletScore": 99.9,
+            "usd": 4475.46931062,
+            "trades": 1,
+            "avgPrice": 0.42,
+            "firstTs": 1797951563,
+            "lastTs": 1797951563
+          },
+          {
+            "wallet": "0x076daa87c4fe1a85402a9b6b8e0a866224388d4c",
+            "name": "omnibus-076daa",
+            "category": "EXPERT",
+            "walletScore": 93.3,
+            "usd": 26.61011,
+            "trades": 1,
+            "avgPrice": 0.3799999979,
+            "firstTs": 1797957804,
+            "lastTs": 1797957804
+          }
+        ],
+        "uniqueWallets": 3,
+        "combinedUsd": 88703.38,
+        "avgWalletScore": 97.1,
+        "spanSec": 14343,
+        "opposing": {
+          "uniqueWallets": 2,
+          "combinedUsd": 27591.02,
+          "qualitySum": 1.734
+        },
+        "score": 43.6,
+        "level": "EMERGING",
+        "components": {
+          "count": 0.667,
+          "quality": 0.971,
+          "volume": 0.735,
+          "timing": 0.909,
+          "oppositionShare": 0.373
+        }
+      },
+      "relatedTradeKeys": [
+        "tx:0x832ed09a78613115b531f04583e0e6c90022bdca3188a7672c78581c5b54d6ea:0x0259b2054f046fe0ee8f3e075fdb85fc3ba9769e:612176135656845600137626758047315502145641934971239125835351251954014617601:BUY"
+      ],
+      "notified": true,
+      "presentation": {
+        "sport": "Киберспорт",
+        "league": "Valorant",
+        "eventTitle": "Valorant: BBL Esports vs Eternal Fire (BO5) - TESFED Turkish Cup Playoffs",
+        "outcomeLabel": "Победа Eternal Fire",
+        "outcomeCertain": true,
+        "outcomeRaw": "Eternal Fire",
+        "startTime": "2026-12-22T15:00:00.000Z",
+        "status": "live",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
+    {
+      "id": "sig_59e1cb4710f8d9bf",
+      "kind": "TRADE",
+      "createdAt": 1797961431,
+      "tradeKey": "tx:0xa89ddcae90d44479502eb1eef30ad2d32ae0e58dd5f9f4912dbae42d8d6775ad:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:612176135656845600137626758047315502145641934971239125835351251954014617600:BUY",
+      "txHash": "0xa89ddcae90d44479502eb1eef30ad2d32ae0e58dd5f9f4912dbae42d8d6775ad",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 91,
+      "walletStats": {
+        "realizedPnl": 14144582.18,
+        "winRate": 0.9446327683615819,
+        "closedMarkets": 893,
+        "roi": 0.32801925784418534,
+        "leaderboardPnl": 8691556.588221
+      },
+      "market": {
+        "conditionId": "0x015a7abae0778e800bebe787224dae4d1d000000000000000000000000000000",
+        "marketId": "7969050",
+        "question": "Valorant: BBL Esports vs Eternal Fire (BO5) - TESFED Turkish Cup Playoffs",
+        "slug": "val-bbl1-ef-2026-12-22",
+        "eventSlug": "val-bbl1-ef-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T21:00:00Z",
+        "url": "https://polymarket.com/event/val-bbl1-ef-2026-12-22"
+      },
+      "outcome": "BBL Esports",
+      "outcomeIndex": 0,
+      "tokenId": "612176135656845600137626758047315502145641934971239125835351251954014617600",
+      "side": "BUY",
+      "entryPrice": 0.35,
+      "sizeShares": 8792.838154,
+      "usd": 3077.49,
+      "tradeTimestamp": 1797956001,
+      "context": {
+        "midpoint": 0.595,
+        "bestBid": 0.58,
+        "bestAsk": 0.61,
+        "spread": 0.030000000000000027,
+        "liquidityUsd": 3066.52500002
+      },
+      "score": 53.3,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 91,
+          "normalized": 0.91,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3077.4933538999994,
+          "normalized": 0.22434588700180216,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 0.6312874227479552,
+          "normalized": 0.3340922283572394,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.35,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.030000000000000027,
+          "normalized": 0.6999999999999997,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 3066.52500002,
+          "normalized": 0.3423147489588349,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 14.2,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 90.5,
+          "normalized": 0.7811594202898551,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.245,
+          "normalized": 0,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x015a7abae0778e800bebe787224dae4d1d000000000000000000000000000000:i0",
+        "conditionId": "0x015a7abae0778e800bebe787224dae4d1d000000000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "BBL Esports",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 91,
+            "usd": 19341.022055729998,
+            "trades": 2,
+            "avgPrice": 0.5013588660358368,
+            "firstTs": 1797944040,
+            "lastTs": 1797956001
+          },
+          {
+            "wallet": "0x6bab41a0dc40d6dd4c1a915b8c01969479fd1292",
+            "name": "Dropper",
+            "category": "ELITE",
+            "walletScore": 82.4,
+            "usd": 8249.9945,
+            "trades": 1,
+            "avgPrice": 0.55,
+            "firstTs": 1797944040,
+            "lastTs": 1797944040
+          }
+        ],
+        "uniqueWallets": 2,
+        "combinedUsd": 27591.02,
+        "avgWalletScore": 86.7,
+        "spanSec": 11961,
+        "opposing": {
+          "uniqueWallets": 3,
+          "combinedUsd": 88703.38,
+          "qualitySum": 2.913
+        },
+        "score": 14.2,
+        "level": "NONE",
+        "components": {
+          "count": 0.333,
+          "quality": 0.867,
+          "volume": 0.437,
+          "timing": 0.929,
+          "oppositionShare": 0.627
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Киберспорт",
+        "league": "Valorant",
+        "eventTitle": "Valorant: BBL Esports vs Eternal Fire (BO5) - TESFED Turkish Cup Playoffs",
+        "outcomeLabel": "Победа BBL Esports",
+        "outcomeCertain": true,
+        "outcomeRaw": "BBL Esports",
+        "startTime": "2026-12-22T15:00:00.000Z",
+        "status": "live",
+        "score": null,
+        "builtAt": 1797961431
+      }
+    },
     {
       "id": "sig_809a4946374c1baf",
       "kind": "TRADE",
@@ -1008,9 +2526,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -1176,9 +2694,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -1731,9 +3249,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -1874,9 +3392,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2028,9 +3546,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Utah",
         "startTime": "2026-12-22T02:00:00.000Z",
-        "status": "live",
-        "score": "0-2",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "1-5",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2193,9 +3711,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Nuggets",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2374,9 +3892,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Lakers",
         "startTime": "2026-12-22T03:00:00.000Z",
-        "status": "live",
-        "score": "20-32",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "108-109",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2517,9 +4035,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Clippers",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2671,9 +4189,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2814,9 +4332,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -2998,9 +4516,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -3141,9 +4659,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -3284,9 +4802,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Clippers",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -3438,9 +4956,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -3581,9 +5099,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -3735,9 +5253,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -3878,9 +5396,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -4021,9 +5539,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -4164,9 +5682,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -4318,9 +5836,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -4604,9 +6122,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -4747,9 +6265,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5068,9 +6586,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T03:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "126-88",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5211,9 +6729,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-22T02:00:00.000Z",
-        "status": "live",
-        "score": "0-2",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "1-5",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5354,9 +6872,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5497,9 +7015,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5640,9 +7158,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5783,9 +7301,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -5926,9 +7444,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -6223,9 +7741,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -6652,9 +8170,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -6795,9 +8313,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -7246,9 +8764,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -7389,9 +8907,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -7961,9 +9479,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797936302
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -8271,9 +9789,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -8997,9 +10515,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -9140,9 +10658,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -9283,9 +10801,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -9594,9 +11112,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Patriots",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -9880,9 +11398,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Chiefs",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "live",
-        "score": "13-20",
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "23-20",
+        "builtAt": 1797961431
       }
     },
     {
@@ -28932,1691 +30450,6 @@
         "status": "ended",
         "score": "31-30",
         "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_533ce61a8b8cdfc3",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xa35532bc9f40940c04541b02074353c487d8fda1e7fed3865742751d84dbed95:0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747:510841735720971034984739356007726959575786263305475649665621110179619667968:BUY",
-      "txHash": "0xa35532bc9f40940c04541b02074353c487d8fda1e7fed3865742751d84dbed95",
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "walletName": "juice-fruit",
-      "walletCategory": "ELITE",
-      "walletScore": 96,
-      "walletStats": {
-        "realizedPnl": 6252750.43,
-        "winRate": 0.978494623655914,
-        "closedMarkets": 94,
-        "roi": 0.5635775847206962,
-        "leaderboardPnl": 1567970.447154
-      },
-      "market": {
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "marketId": "7626650",
-        "question": "Broncos vs. Raiders",
-        "slug": "nfl-den-lv-2026-12-20",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20"
-      },
-      "outcome": "Broncos",
-      "outcomeIndex": 0,
-      "tokenId": "510841735720971034984739356007726959575786263305475649665621110179619667968",
-      "side": "BUY",
-      "entryPrice": 0.74,
-      "sizeShares": 3474.846154,
-      "usd": 2571.39,
-      "tradeTimestamp": 1797801035,
-      "context": {
-        "midpoint": 0.675,
-        "bestBid": 0.67,
-        "bestAsk": 0.68,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 314057.83939984
-      },
-      "score": 63.8,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 96,
-          "normalized": 0.96,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2571.38615396,
-          "normalized": 0.18848809733475502,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.030471407343614487,
-          "normalized": 0,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.74,
-          "normalized": 0.8400000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 314057.83939984,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 38.7,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 29.966666666666665,
-          "normalized": 0.9566183574879227,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.06499999999999995,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000:i0",
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Broncos",
-        "participants": [
-          {
-            "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-            "name": "juice-fruit",
-            "category": "ELITE",
-            "walletScore": 96,
-            "usd": 244336.11459063995,
-            "trades": 21,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797800750,
-            "lastTs": 1797801318
-          },
-          {
-            "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-            "name": "BreakTheBank",
-            "category": "ELITE",
-            "walletScore": 99.9,
-            "usd": 75707.69230791999,
-            "trades": 2,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797801813,
-            "lastTs": 1797801876
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2250,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797802713,
-            "lastTs": 1797802713
-          },
-          {
-            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
-            "name": "antec",
-            "category": "EXPERT",
-            "walletScore": 68.6,
-            "usd": 17,
-            "trades": 1,
-            "avgPrice": 0.68,
-            "firstTs": 1797802823,
-            "lastTs": 1797802823
-          }
-        ],
-        "uniqueWallets": 4,
-        "combinedUsd": 322310.81,
-        "avgWalletScore": 86.9,
-        "spanSec": 2073,
-        "opposing": {
-          "uniqueWallets": 4,
-          "combinedUsd": 34438.59,
-          "qualitySum": 3.472
-        },
-        "score": 38.7,
-        "level": "NONE",
-        "components": {
-          "count": 1,
-          "quality": 0.869,
-          "volume": 1,
-          "timing": 1,
-          "oppositionShare": 0.5
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Победа Denver Broncos",
-        "outcomeCertain": true,
-        "outcomeRaw": "Broncos",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
-        "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_a646f87a6cbfcb44",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x75a490279cfa801161007ac356bd49178c6f6e05a7ad1250f63b9d9a97a134d2:0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747:510841735720971034984739356007726959575786263305475649665621110179619667968:BUY",
-      "txHash": "0x75a490279cfa801161007ac356bd49178c6f6e05a7ad1250f63b9d9a97a134d2",
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "walletName": "juice-fruit",
-      "walletCategory": "ELITE",
-      "walletScore": 96,
-      "walletStats": {
-        "realizedPnl": 6252750.43,
-        "winRate": 0.978494623655914,
-        "closedMarkets": 94,
-        "roi": 0.5635775847206962,
-        "leaderboardPnl": 1567970.447154
-      },
-      "market": {
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "marketId": "7626650",
-        "question": "Broncos vs. Raiders",
-        "slug": "nfl-den-lv-2026-12-20",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20"
-      },
-      "outcome": "Broncos",
-      "outcomeIndex": 0,
-      "tokenId": "510841735720971034984739356007726959575786263305475649665621110179619667968",
-      "side": "BUY",
-      "entryPrice": 0.74,
-      "sizeShares": 3474.884616,
-      "usd": 2571.41,
-      "tradeTimestamp": 1797801035,
-      "context": {
-        "midpoint": 0.675,
-        "bestBid": 0.67,
-        "bestAsk": 0.68,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 314057.83939984
-      },
-      "score": 63.8,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 96,
-          "normalized": 0.96,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2571.41461584,
-          "normalized": 0.18849030636206737,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.030471744622221165,
-          "normalized": 0,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.74,
-          "normalized": 0.8400000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 314057.83939984,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 38.7,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 29.966666666666665,
-          "normalized": 0.9566183574879227,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.06499999999999995,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000:i0",
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Broncos",
-        "participants": [
-          {
-            "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-            "name": "juice-fruit",
-            "category": "ELITE",
-            "walletScore": 96,
-            "usd": 244336.11459063995,
-            "trades": 21,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797800750,
-            "lastTs": 1797801318
-          },
-          {
-            "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-            "name": "BreakTheBank",
-            "category": "ELITE",
-            "walletScore": 99.9,
-            "usd": 75707.69230791999,
-            "trades": 2,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797801813,
-            "lastTs": 1797801876
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2250,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797802713,
-            "lastTs": 1797802713
-          },
-          {
-            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
-            "name": "antec",
-            "category": "EXPERT",
-            "walletScore": 68.6,
-            "usd": 17,
-            "trades": 1,
-            "avgPrice": 0.68,
-            "firstTs": 1797802823,
-            "lastTs": 1797802823
-          }
-        ],
-        "uniqueWallets": 4,
-        "combinedUsd": 322310.81,
-        "avgWalletScore": 86.9,
-        "spanSec": 2073,
-        "opposing": {
-          "uniqueWallets": 4,
-          "combinedUsd": 34438.59,
-          "qualitySum": 3.472
-        },
-        "score": 38.7,
-        "level": "NONE",
-        "components": {
-          "count": 1,
-          "quality": 0.869,
-          "volume": 1,
-          "timing": 1,
-          "oppositionShare": 0.5
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Победа Denver Broncos",
-        "outcomeCertain": true,
-        "outcomeRaw": "Broncos",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
-        "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_f9f62e21c88eef02",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xc54b47e246d482f62dcbb439db29f8101a0b176354a862e24061dfb91f2315e2:0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747:510841735720971034984739356007726959575786263305475649665621110179619667968:BUY",
-      "txHash": "0xc54b47e246d482f62dcbb439db29f8101a0b176354a862e24061dfb91f2315e2",
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "walletName": "juice-fruit",
-      "walletCategory": "ELITE",
-      "walletScore": 96,
-      "walletStats": {
-        "realizedPnl": 6252750.43,
-        "winRate": 0.978494623655914,
-        "closedMarkets": 94,
-        "roi": 0.5635775847206962,
-        "leaderboardPnl": 1567970.447154
-      },
-      "market": {
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "marketId": "7626650",
-        "question": "Broncos vs. Raiders",
-        "slug": "nfl-den-lv-2026-12-20",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20"
-      },
-      "outcome": "Broncos",
-      "outcomeIndex": 0,
-      "tokenId": "510841735720971034984739356007726959575786263305475649665621110179619667968",
-      "side": "BUY",
-      "entryPrice": 0.74,
-      "sizeShares": 3474.884616,
-      "usd": 2571.41,
-      "tradeTimestamp": 1797801035,
-      "context": {
-        "midpoint": 0.675,
-        "bestBid": 0.67,
-        "bestAsk": 0.68,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 314057.83939984
-      },
-      "score": 63.8,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 96,
-          "normalized": 0.96,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2571.41461584,
-          "normalized": 0.18849030636206737,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.030471744622221165,
-          "normalized": 0,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.74,
-          "normalized": 0.8400000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 314057.83939984,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 38.7,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 29.966666666666665,
-          "normalized": 0.9566183574879227,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.06499999999999995,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000:i0",
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Broncos",
-        "participants": [
-          {
-            "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-            "name": "juice-fruit",
-            "category": "ELITE",
-            "walletScore": 96,
-            "usd": 244336.11459063995,
-            "trades": 21,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797800750,
-            "lastTs": 1797801318
-          },
-          {
-            "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-            "name": "BreakTheBank",
-            "category": "ELITE",
-            "walletScore": 99.9,
-            "usd": 75707.69230791999,
-            "trades": 2,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797801813,
-            "lastTs": 1797801876
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2250,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797802713,
-            "lastTs": 1797802713
-          },
-          {
-            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
-            "name": "antec",
-            "category": "EXPERT",
-            "walletScore": 68.6,
-            "usd": 17,
-            "trades": 1,
-            "avgPrice": 0.68,
-            "firstTs": 1797802823,
-            "lastTs": 1797802823
-          }
-        ],
-        "uniqueWallets": 4,
-        "combinedUsd": 322310.81,
-        "avgWalletScore": 86.9,
-        "spanSec": 2073,
-        "opposing": {
-          "uniqueWallets": 4,
-          "combinedUsd": 34438.59,
-          "qualitySum": 3.472
-        },
-        "score": 38.7,
-        "level": "NONE",
-        "components": {
-          "count": 1,
-          "quality": 0.869,
-          "volume": 1,
-          "timing": 1,
-          "oppositionShare": 0.5
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Победа Denver Broncos",
-        "outcomeCertain": true,
-        "outcomeRaw": "Broncos",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
-        "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_0810d14ee2579a6a",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xb73bfe40e5c9438ab71c89329877c829e70c8efc318c0346d63966769cbe3f57:0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747:510841735720971034984739356007726959575786263305475649665621110179619667968:BUY",
-      "txHash": "0xb73bfe40e5c9438ab71c89329877c829e70c8efc318c0346d63966769cbe3f57",
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "walletName": "juice-fruit",
-      "walletCategory": "ELITE",
-      "walletScore": 96,
-      "walletStats": {
-        "realizedPnl": 6252750.43,
-        "winRate": 0.978494623655914,
-        "closedMarkets": 94,
-        "roi": 0.5635775847206962,
-        "leaderboardPnl": 1567970.447154
-      },
-      "market": {
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "marketId": "7626650",
-        "question": "Broncos vs. Raiders",
-        "slug": "nfl-den-lv-2026-12-20",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20"
-      },
-      "outcome": "Broncos",
-      "outcomeIndex": 0,
-      "tokenId": "510841735720971034984739356007726959575786263305475649665621110179619667968",
-      "side": "BUY",
-      "entryPrice": 0.74,
-      "sizeShares": 3474.884616,
-      "usd": 2571.41,
-      "tradeTimestamp": 1797801033,
-      "context": {
-        "midpoint": 0.675,
-        "bestBid": 0.67,
-        "bestAsk": 0.68,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 314057.83939984
-      },
-      "score": 63.8,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 96,
-          "normalized": 0.96,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2571.41461584,
-          "normalized": 0.18849030636206737,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.030471744622221165,
-          "normalized": 0,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.74,
-          "normalized": 0.8400000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 314057.83939984,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 38.7,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 30,
-          "normalized": 0.9565217391304348,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.06499999999999995,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000:i0",
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Broncos",
-        "participants": [
-          {
-            "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-            "name": "juice-fruit",
-            "category": "ELITE",
-            "walletScore": 96,
-            "usd": 244336.11459063995,
-            "trades": 21,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797800750,
-            "lastTs": 1797801318
-          },
-          {
-            "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-            "name": "BreakTheBank",
-            "category": "ELITE",
-            "walletScore": 99.9,
-            "usd": 75707.69230791999,
-            "trades": 2,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797801813,
-            "lastTs": 1797801876
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2250,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797802713,
-            "lastTs": 1797802713
-          },
-          {
-            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
-            "name": "antec",
-            "category": "EXPERT",
-            "walletScore": 68.6,
-            "usd": 17,
-            "trades": 1,
-            "avgPrice": 0.68,
-            "firstTs": 1797802823,
-            "lastTs": 1797802823
-          }
-        ],
-        "uniqueWallets": 4,
-        "combinedUsd": 322310.81,
-        "avgWalletScore": 86.9,
-        "spanSec": 2073,
-        "opposing": {
-          "uniqueWallets": 4,
-          "combinedUsd": 34438.59,
-          "qualitySum": 3.472
-        },
-        "score": 38.7,
-        "level": "NONE",
-        "components": {
-          "count": 1,
-          "quality": 0.869,
-          "volume": 1,
-          "timing": 1,
-          "oppositionShare": 0.5
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Победа Denver Broncos",
-        "outcomeCertain": true,
-        "outcomeRaw": "Broncos",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
-        "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_937396e730b4982e",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x7b1d1a64d162d7b9b22d725ef5426739b86b0e692db5176d239a3dca63e23b07:0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747:510841735720971034984739356007726959575786263305475649665621110179619667968:BUY",
-      "txHash": "0x7b1d1a64d162d7b9b22d725ef5426739b86b0e692db5176d239a3dca63e23b07",
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "walletName": "juice-fruit",
-      "walletCategory": "ELITE",
-      "walletScore": 96,
-      "walletStats": {
-        "realizedPnl": 6252750.43,
-        "winRate": 0.978494623655914,
-        "closedMarkets": 94,
-        "roi": 0.5635775847206962,
-        "leaderboardPnl": 1567970.447154
-      },
-      "market": {
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "marketId": "7626650",
-        "question": "Broncos vs. Raiders",
-        "slug": "nfl-den-lv-2026-12-20",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20"
-      },
-      "outcome": "Broncos",
-      "outcomeIndex": 0,
-      "tokenId": "510841735720971034984739356007726959575786263305475649665621110179619667968",
-      "side": "BUY",
-      "entryPrice": 0.74,
-      "sizeShares": 3475.461539,
-      "usd": 2571.84,
-      "tradeTimestamp": 1797801033,
-      "context": {
-        "midpoint": 0.675,
-        "bestBid": 0.67,
-        "bestAsk": 0.68,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 314057.83939984
-      },
-      "score": 63.8,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 96,
-          "normalized": 0.96,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2571.8415388599997,
-          "normalized": 0.18852343843601055,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.0304768037399374,
-          "normalized": 0,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.74,
-          "normalized": 0.8400000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 314057.83939984,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 38.7,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 30,
-          "normalized": 0.9565217391304348,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.06499999999999995,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000:i0",
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Broncos",
-        "participants": [
-          {
-            "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-            "name": "juice-fruit",
-            "category": "ELITE",
-            "walletScore": 96,
-            "usd": 244336.11459063995,
-            "trades": 21,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797800750,
-            "lastTs": 1797801318
-          },
-          {
-            "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-            "name": "BreakTheBank",
-            "category": "ELITE",
-            "walletScore": 99.9,
-            "usd": 75707.69230791999,
-            "trades": 2,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797801813,
-            "lastTs": 1797801876
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2250,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797802713,
-            "lastTs": 1797802713
-          },
-          {
-            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
-            "name": "antec",
-            "category": "EXPERT",
-            "walletScore": 68.6,
-            "usd": 17,
-            "trades": 1,
-            "avgPrice": 0.68,
-            "firstTs": 1797802823,
-            "lastTs": 1797802823
-          }
-        ],
-        "uniqueWallets": 4,
-        "combinedUsd": 322310.81,
-        "avgWalletScore": 86.9,
-        "spanSec": 2073,
-        "opposing": {
-          "uniqueWallets": 4,
-          "combinedUsd": 34438.59,
-          "qualitySum": 3.472
-        },
-        "score": 38.7,
-        "level": "NONE",
-        "components": {
-          "count": 1,
-          "quality": 0.869,
-          "volume": 1,
-          "timing": 1,
-          "oppositionShare": 0.5
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Победа Denver Broncos",
-        "outcomeCertain": true,
-        "outcomeRaw": "Broncos",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
-        "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_1c2017898f8007e9",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xf118f31717e7a605d773fda28f46eb63ec56660943171b43f30ae5d58f998a05:0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747:510841735720971034984739356007726959575786263305475649665621110179619667968:BUY",
-      "txHash": "0xf118f31717e7a605d773fda28f46eb63ec56660943171b43f30ae5d58f998a05",
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "walletName": "juice-fruit",
-      "walletCategory": "ELITE",
-      "walletScore": 96,
-      "walletStats": {
-        "realizedPnl": 6252750.43,
-        "winRate": 0.978494623655914,
-        "closedMarkets": 94,
-        "roi": 0.5635775847206962,
-        "leaderboardPnl": 1567970.447154
-      },
-      "market": {
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "marketId": "7626650",
-        "question": "Broncos vs. Raiders",
-        "slug": "nfl-den-lv-2026-12-20",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20"
-      },
-      "outcome": "Broncos",
-      "outcomeIndex": 0,
-      "tokenId": "510841735720971034984739356007726959575786263305475649665621110179619667968",
-      "side": "BUY",
-      "entryPrice": 0.74,
-      "sizeShares": 3213.923077,
-      "usd": 2378.3,
-      "tradeTimestamp": 1797801036,
-      "context": {
-        "midpoint": 0.675,
-        "bestBid": 0.67,
-        "bestAsk": 0.68,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 314057.83939984
-      },
-      "score": 63.6,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 96,
-          "normalized": 0.96,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2378.30307698,
-          "normalized": 0.17290965908821082,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.028183336732066976,
-          "normalized": 0,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.74,
-          "normalized": 0.8400000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 314057.83939984,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 38.7,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 29.95,
-          "normalized": 0.9566666666666667,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.06499999999999995,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000:i0",
-        "conditionId": "0x0121204d14e666a5ffed16d51926f603db000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Broncos",
-        "participants": [
-          {
-            "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-            "name": "juice-fruit",
-            "category": "ELITE",
-            "walletScore": 96,
-            "usd": 244336.11459063995,
-            "trades": 21,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797800750,
-            "lastTs": 1797801318
-          },
-          {
-            "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-            "name": "BreakTheBank",
-            "category": "ELITE",
-            "walletScore": 99.9,
-            "usd": 75707.69230791999,
-            "trades": 2,
-            "avgPrice": 0.7400000000000001,
-            "firstTs": 1797801813,
-            "lastTs": 1797801876
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2250,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797802713,
-            "lastTs": 1797802713
-          },
-          {
-            "wallet": "0x893575c7d99542163c6b6e8a0fe5af0b6d217daa",
-            "name": "antec",
-            "category": "EXPERT",
-            "walletScore": 68.6,
-            "usd": 17,
-            "trades": 1,
-            "avgPrice": 0.68,
-            "firstTs": 1797802823,
-            "lastTs": 1797802823
-          }
-        ],
-        "uniqueWallets": 4,
-        "combinedUsd": 322310.81,
-        "avgWalletScore": 86.9,
-        "spanSec": 2073,
-        "opposing": {
-          "uniqueWallets": 4,
-          "combinedUsd": 34438.59,
-          "qualitySum": 3.472
-        },
-        "score": 38.7,
-        "level": "NONE",
-        "components": {
-          "count": 1,
-          "quality": 0.869,
-          "volume": 1,
-          "timing": 1,
-          "oppositionShare": 0.5
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Победа Denver Broncos",
-        "outcomeCertain": true,
-        "outcomeRaw": "Broncos",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
-        "builtAt": 1797813891
-      }
-    },
-    {
-      "id": "sig_29231bf58dc1fd0c",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xd601ab11465f91960e6737cf8e9959277eea51432ade07f0c3b28735d131e7cd:0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e:658217623039655214309279449968856259948356765171965256753149522147736027137:BUY",
-      "txHash": "0xd601ab11465f91960e6737cf8e9959277eea51432ade07f0c3b28735d131e7cd",
-      "wallet": "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e",
-      "walletName": "Robloxlegend2008",
-      "walletCategory": "ELITE",
-      "walletScore": 80.4,
-      "walletStats": {
-        "realizedPnl": 12953179.29,
-        "winRate": 0.6895491803278688,
-        "closedMarkets": 979,
-        "roi": 0.1313960861928874,
-        "leaderboardPnl": -169221.370355
-      },
-      "market": {
-        "conditionId": "0x017489b88f06aa05b5b05e3701592007f4000000000000000000000000000000",
-        "marketId": "7626516",
-        "question": "Suns vs. Grizzlies",
-        "slug": "nba-phx-mem-2026-12-20",
-        "eventSlug": "nba-phx-mem-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:00:00Z",
-        "url": "https://polymarket.com/event/nba-phx-mem-2026-12-20"
-      },
-      "outcome": "Grizzlies",
-      "outcomeIndex": 1,
-      "tokenId": "658217623039655214309279449968856259948356765171965256753149522147736027137",
-      "side": "BUY",
-      "entryPrice": 0.64,
-      "sizeShares": 14049.771875,
-      "usd": 8991.85,
-      "tradeTimestamp": 1797800372,
-      "context": {
-        "midpoint": 0.655,
-        "bestBid": 0.65,
-        "bestAsk": 0.66,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 434959.0233997
-      },
-      "score": 63.3,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 80.4,
-          "normalized": 0.804,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 8991.854000000001,
-          "normalized": 0.4383314544869215,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.2816996867167921,
-          "normalized": 0.043057466094920394,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.64,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 434959.0233997,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 41.016666666666666,
-          "normalized": 0.9245893719806764,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.015000000000000013,
-          "normalized": 0.9444444444444443,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x017489b88f06aa05b5b05e3701592007f4000000000000000000000000000000:i1",
-        "conditionId": "0x017489b88f06aa05b5b05e3701592007f4000000000000000000000000000000",
-        "outcomeIndex": 1,
-        "outcome": "Grizzlies",
-        "participants": [
-          {
-            "wallet": "0x6ac5bb06a9eb05641fd5e82640268b92f3ab4b6e",
-            "name": "Robloxlegend2008",
-            "category": "ELITE",
-            "walletScore": 80.4,
-            "usd": 177570.60700048303,
-            "trades": 5,
-            "avgPrice": 0.6475025874484533,
-            "firstTs": 1797800372,
-            "lastTs": 1797800438
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 177570.61,
-        "avgWalletScore": 80.4,
-        "spanSec": 66,
-        "opposing": {
-          "uniqueWallets": 2,
-          "combinedUsd": 12091.28,
-          "qualitySum": 1.807
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.804,
-          "volume": 0.913,
-          "timing": 0,
-          "oppositionShare": 0.692
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Баскетбол",
-        "league": "NBA",
-        "eventTitle": "Phoenix Suns vs. Memphis Grizzlies",
-        "outcomeLabel": "Победа Memphis Grizzlies",
-        "outcomeCertain": true,
-        "outcomeRaw": "Grizzlies",
-        "startTime": "2026-12-20T21:00:00.000Z",
-        "status": "ended",
-        "score": "105-96",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_123c0c54db9e02ed",
-      "kind": "CONSENSUS",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xe21fc5097512bd1b1d57614e60b3933a59f0581739e9b48cd2235ea94d537b31:0xd9e0aaca471f489be338fd0f91a26e8669a805f2:710240240584076986601223225867900911034671220192609773833560599009010122752:BUY",
-      "txHash": "0xe21fc5097512bd1b1d57614e60b3933a59f0581739e9b48cd2235ea94d537b31",
-      "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-      "walletName": "0xD9E0AACa471f48F91A26E8669A805f2",
-      "walletCategory": "EXPERT",
-      "walletScore": 83.2,
-      "walletStats": {
-        "realizedPnl": 474222.01,
-        "winRate": 0.8128342245989305,
-        "closedMarkets": 743,
-        "roi": 0.14225680785548553,
-        "leaderboardPnl": 1953694.061151
-      },
-      "market": {
-        "conditionId": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000",
-        "marketId": "7626608",
-        "question": "Jaguars vs. Texans",
-        "slug": "nfl-jax-hou-2026-12-20",
-        "eventSlug": "nfl-jax-hou-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T18:00:00Z",
-        "url": "https://polymarket.com/event/nfl-jax-hou-2026-12-20"
-      },
-      "outcome": "Jaguars",
-      "outcomeIndex": 0,
-      "tokenId": "710240240584076986601223225867900911034671220192609773833560599009010122752",
-      "side": "BUY",
-      "entryPrice": 0.6899999999,
-      "sizeShares": 3021.608696,
-      "usd": 2084.91,
-      "tradeTimestamp": 1797798848,
-      "context": {
-        "midpoint": null,
-        "bestBid": 0.999,
-        "bestAsk": null,
-        "spread": null,
-        "liquidityUsd": null
-      },
-      "score": 63,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 83.2,
-          "normalized": 0.8320000000000001,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2084.909999937839,
-          "normalized": 0.14663324023749116,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 1.9861579252818062,
-          "normalized": 0.7474950850925304,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.6899999999,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": null,
-          "normalized": null,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": null,
-          "normalized": null,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 47.2,
-          "normalized": 0.47200000000000003,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 66.41666666666667,
-          "normalized": 0.8509661835748792,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": null,
-          "normalized": null,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000:i0",
-        "conditionId": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Jaguars",
-        "participants": [
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 4213.44599993784,
-            "trades": 2,
-            "avgPrice": 0.7051553098799537,
-            "firstTs": 1797798848,
-            "lastTs": 1797799196
-          },
-          {
-            "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-            "name": "RN1",
-            "category": "EXPERT",
-            "walletScore": 93.9,
-            "usd": 2824.5,
-            "trades": 1,
-            "avgPrice": 0.75,
-            "firstTs": 1797795353,
-            "lastTs": 1797795353
-          },
-          {
-            "wallet": "0x076daa87c4fe1a85402a9b6b8e0a866224388d4c",
-            "name": "omnibus-076daa",
-            "category": "EXPERT",
-            "walletScore": 93.3,
-            "usd": 75.543043,
-            "trades": 1,
-            "avgPrice": 0.6899999984,
-            "firstTs": 1797798849,
-            "lastTs": 1797798849
-          }
-        ],
-        "uniqueWallets": 3,
-        "combinedUsd": 7113.49,
-        "avgWalletScore": 90.1,
-        "spanSec": 3843,
-        "opposing": {
-          "uniqueWallets": 1,
-          "combinedUsd": 77146.73,
-          "qualitySum": 0.96
-        },
-        "score": 47.2,
-        "level": "EMERGING",
-        "components": {
-          "count": 0.667,
-          "quality": 0.901,
-          "volume": 0.09,
-          "timing": 0.998,
-          "oppositionShare": 0.262
-        }
-      },
-      "relatedTradeKeys": [
-        "tx:0xb6b8d78f12afc4af6c5714a4390b26d01ab8faaea2e3d9330c18989da0b395e4:0xd9e0aaca471f489be338fd0f91a26e8669a805f2:710240240584076986601223225867900911034671220192609773833560599009010122752:BUY"
-      ],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Jacksonville Jaguars vs. Houston Texans",
-        "outcomeLabel": "Победа Jacksonville Jaguars",
-        "outcomeCertain": true,
-        "outcomeRaw": "Jaguars",
-        "startTime": "2026-12-20T18:00:00.000Z",
-        "status": "ended",
-        "score": "16-10",
-        "builtAt": 1797802833
-      }
-    },
-    {
-      "id": "sig_8c918bd4b835c4fa",
-      "kind": "CONSENSUS",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x59a0a9ec1a60ff0b9b388e3dc435f4ee063dff0ebcaced029af122bc043ccbe2:0xf705fa045201391d9632b7f3cde06a5e24453ca7:901537698608610631828028023141649992545336762532007136130549493179644641280:BUY",
-      "txHash": "0x59a0a9ec1a60ff0b9b388e3dc435f4ee063dff0ebcaced029af122bc043ccbe2",
-      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7",
-      "walletName": null,
-      "walletCategory": "EXPERT",
-      "walletScore": 65.6,
-      "walletStats": {
-        "realizedPnl": 664789.15,
-        "winRate": 0.44713375796178345,
-        "closedMarkets": 785,
-        "roi": 0.09934032123039496,
-        "leaderboardPnl": 2918871.491005
-      },
-      "market": {
-        "conditionId": "0x01fe4093c47e93bb5a293d2bb14ec2f063000000000000000000000000000000",
-        "marketId": "7906094",
-        "question": "Will Bitcoin dip to $45,000 in December?",
-        "slug": "will-bitcoin-dip-to-45k-in-december-2026-from-december-18",
-        "eventSlug": "what-price-will-bitcoin-hit-in-december-2026",
-        "category": "Crypto",
-        "endDate": "2027-01-01T05:00:00Z",
-        "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-in-december-2026/will-bitcoin-dip-to-45k-in-december-2026-from-december-18"
-      },
-      "outcome": "Yes",
-      "outcomeIndex": 0,
-      "tokenId": "901537698608610631828028023141649992545336762532007136130549493179644641280",
-      "side": "BUY",
-      "entryPrice": 0.73,
-      "sizeShares": 4181,
-      "usd": 3052.13,
-      "tradeTimestamp": 1797800339,
-      "context": {
-        "midpoint": 0.775,
-        "bestBid": 0.77,
-        "bestAsk": 0.78,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 25679.808500000003
-      },
-      "score": 62,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 65.6,
-          "normalized": 0.6559999999999999,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 3052.13,
-          "normalized": 0.22269425772206125,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 1.3996860938879045,
-          "normalized": 0.6212758279408007,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.73,
-          "normalized": 0.8800000000000001,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 25679.808500000003,
-          "normalized": 0.7434156789205393,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 40.8,
-          "normalized": 0.408,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 41.56666666666667,
-          "normalized": 0.9229951690821256,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.04500000000000004,
-          "normalized": 0.6111111111111107,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x01fe4093c47e93bb5a293d2bb14ec2f063000000000000000000000000000000:i0",
-        "conditionId": "0x01fe4093c47e93bb5a293d2bb14ec2f063000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Yes",
-        "participants": [
-          {
-            "wallet": "0x6916cc00aa1c3e75ecf4081df7cae7d2f3592fd4",
-            "name": "x6916Cc00AA1c3e75ECf4081DF7caE7D2f3592fd4",
-            "category": "EXPERT",
-            "walletScore": 75.4,
-            "usd": 3363.27,
-            "trades": 1,
-            "avgPrice": 0.71,
-            "firstTs": 1797734039,
-            "lastTs": 1797734039
-          },
-          {
-            "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7",
-            "name": null,
-            "category": "EXPERT",
-            "walletScore": 65.6,
-            "usd": 3292.396807,
-            "trades": 2,
-            "avgPrice": 0.7315835097817951,
-            "firstTs": 1797775224,
-            "lastTs": 1797800339
-          }
-        ],
-        "uniqueWallets": 2,
-        "combinedUsd": 6655.67,
-        "avgWalletScore": 70.5,
-        "spanSec": 66300,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 40.8,
-        "level": "EMERGING",
-        "components": {
-          "count": 0.333,
-          "quality": 0.705,
-          "volume": 0.073,
-          "timing": 0.47,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": null,
-        "league": null,
-        "eventTitle": null,
-        "outcomeLabel": "Да",
-        "outcomeCertain": true,
-        "outcomeRaw": "Yes",
-        "startTime": null,
-        "status": null,
-        "score": null,
-        "builtAt": 1797802833
-      }
-    },
-    {
-      "id": "sig_39e220b2baecffa4",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x903f102ae786bafb1b868ac08adc5a1319741c732220c56d9074cdcff23461eb:0xd9e0aaca471f489be338fd0f91a26e8669a805f2:680735748813407097740366713520302812080254672149469597061718394655154896896:BUY",
-      "txHash": "0x903f102ae786bafb1b868ac08adc5a1319741c732220c56d9074cdcff23461eb",
-      "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-      "walletName": "0xD9E0AACa471f48F91A26E8669A805f2",
-      "walletCategory": "EXPERT",
-      "walletScore": 83.2,
-      "walletStats": {
-        "realizedPnl": 474222.01,
-        "winRate": 0.8128342245989305,
-        "closedMarkets": 743,
-        "roi": 0.14225680785548553,
-        "leaderboardPnl": 1953694.061151
-      },
-      "market": {
-        "conditionId": "0x0181486443d177b1931572e473fd4b6e68000000000000000000000000000000",
-        "marketId": "7626638",
-        "question": "Jets vs. Cardinals",
-        "slug": "nfl-nyj-ari-2026-12-20",
-        "eventSlug": "nfl-nyj-ari-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:05:00Z",
-        "url": "https://polymarket.com/event/nfl-nyj-ari-2026-12-20"
-      },
-      "outcome": "Jets",
-      "outcomeIndex": 0,
-      "tokenId": "680735748813407097740366713520302812080254672149469597061718394655154896896",
-      "side": "BUY",
-      "entryPrice": 0.69,
-      "sizeShares": 3000,
-      "usd": 2070,
-      "tradeTimestamp": 1797802010,
-      "context": {
-        "midpoint": 0.885,
-        "bestBid": 0.88,
-        "bestAsk": 0.89,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 748905.4554000001
-      },
-      "score": 61.9,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 83.2,
-          "normalized": 0.8320000000000001,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2070,
-          "normalized": 0.14520087066294896,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 1.971954139725896,
-          "normalized": 0.7449065001044933,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.69,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 748905.4554000001,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 34.5,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 13.716666666666667,
-          "normalized": 1,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.19500000000000006,
-          "normalized": 0,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0181486443d177b1931572e473fd4b6e68000000000000000000000000000000:i0",
-        "conditionId": "0x0181486443d177b1931572e473fd4b6e68000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Jets",
-        "participants": [
-          {
-            "wallet": "0x67542c3219b37fd1610aad290676ff91cdbfe3bc",
-            "name": "gmpm2",
-            "category": "EXPERT",
-            "walletScore": 68.8,
-            "usd": 19800,
-            "trades": 1,
-            "avgPrice": 0.66,
-            "firstTs": 1797800037,
-            "lastTs": 1797800037
-          },
-          {
-            "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-            "name": "RN1",
-            "category": "EXPERT",
-            "walletScore": 93.9,
-            "usd": 5850,
-            "trades": 1,
-            "avgPrice": 0.78,
-            "firstTs": 1797802119,
-            "lastTs": 1797802119
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2070,
-            "trades": 1,
-            "avgPrice": 0.69,
-            "firstTs": 1797802010,
-            "lastTs": 1797802010
-          }
-        ],
-        "uniqueWallets": 3,
-        "combinedUsd": 27720,
-        "avgWalletScore": 82,
-        "spanSec": 2082,
-        "opposing": {
-          "uniqueWallets": 2,
-          "combinedUsd": 67294.84,
-          "qualitySum": 1.888
-        },
-        "score": 34.5,
-        "level": "NONE",
-        "components": {
-          "count": 0.667,
-          "quality": 0.82,
-          "volume": 0.438,
-          "timing": 1,
-          "oppositionShare": 0.434
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "New York Jets vs. Arizona Cardinals",
-        "outcomeLabel": "Победа New York Jets",
-        "outcomeCertain": true,
-        "outcomeRaw": "Jets",
-        "startTime": "2026-12-20T21:05:00.000Z",
-        "status": "ended",
-        "score": "35-14",
-        "builtAt": 1797834396
       }
     }
   ]
