@@ -1,6 +1,6 @@
 /** Refits the signal's weights on all history → src/live/model.json. Usage: npm run train -w miniapp (every half year; see README). */
 import { writeFile } from "node:fs/promises";
-import { HORIZONS, sampleMarket } from "../live/backtest";
+import { sampleMarket, targetBars } from "../live/backtest";
 import { MODEL_TFS, type ModelFile } from "../live/signal";
 import { TF_MS } from "../live/types";
 import { walkForward } from "./fit";
@@ -32,7 +32,7 @@ async function main() {
     const series = await loadMarket(tf, SINCE, now, errors);
     // Weights fitted on a different set of coins than the app shows would be a silent change of the model.
     if (Object.keys(errors).length) throw new Error(`${tf}: ${JSON.stringify(errors)}`);
-    const { bars } = HORIZONS[tf];
+    const bars = targetBars(tf);
     const rows = sampleMarket(tf, series, Math.max(1, Math.floor(bars / 4)), SINCE, now).map((s) => ({ t: s.t + TF_MS[tf], x: s.readings.map((r) => r.x), up: s.r > 0 }));
     model.versions[tf] = walkForward(rows, starts, bars * TF_MS[tf], LAMBDA).map((v) => ({
       from: v.from,

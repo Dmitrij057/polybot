@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COINS } from "./coins";
-import { frameSignals, isStale, loadFrame, withFrame, type MarketFrame } from "./market";
+import { isStale, loadFrame, signalsOf, withFrame, type MarketFrame } from "./market";
 import type { Candle } from "./types";
 
 const H = 3_600_000;
@@ -45,12 +45,19 @@ describe("isStale", () => {
   });
 });
 
-describe("frameSignals", () => {
-  it("scores every coin of the frame with the current weights", async () => {
-    const f = (await loadFrame("1h", async (c) => candles(COINS.indexOf(c)))) as MarketFrame;
-    const s = frameSignals(f);
-    expect(s.size).toBe(COINS.length);
-    expect(s.get("BTC")?.reasons).toHaveLength(5);
+describe("signalsOf", () => {
+  const frame = async (tf: "15m" | "1h" | "4h") => (await loadFrame(tf, async (c) => candles(COINS.indexOf(c)))) as MarketFrame;
+  it("scores every coin, 1 hour and 4 hours as one signal", async () => {
+    const s = signalsOf({ "15m": await frame("15m"), "1h": await frame("1h"), "4h": await frame("4h") });
+    expect(s["15m"]?.size).toBe(COINS.length);
+    expect(s["1h"]?.size).toBe(COINS.length);
+    expect(s["1h"]?.get("BTC")?.reasons).toHaveLength(5);
+    expect(s["1h"]?.get("SOL")?.score).toBe(s["4h"]?.get("SOL")?.score);
+  });
+  it("no day signal until both timeframes have loaded", async () => {
+    const s = signalsOf({ "1h": await frame("1h") });
+    expect(s["1h"]).toBeUndefined();
+    expect(s["4h"]).toBeUndefined();
   });
 });
 

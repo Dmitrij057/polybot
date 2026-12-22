@@ -8,12 +8,12 @@ const b = (n: number, over: Partial<Bucket> = {}): Bucket => ({ n, nEff: n, hit:
 const file = (coin: Bucket, pool: Bucket = b(1240)): StatsFile => ({
   generatedAt: "2026-12-22T00:00:00Z",
   model: "m1",
-  horizons: { "15m": "4h", "1h": "24h", "4h": "24h" },
-  pooled: { "1h": { LONG: pool } },
-  coins: { BTC: { "1h": { LONG: coin, SHORT: b(60, { hit: 0.5 }) } } },
+  horizons: { "15m": "4h", day: "24h" },
+  pooled: { day: { LONG: pool } },
+  coins: { BTC: { day: { LONG: coin, SHORT: b(60, { hit: 0.5 }) } } },
   errors: {},
 });
-const sig = (score: number): TfSignal => ({ tf: "1h", score, direction: score >= 25 ? "LONG" : score <= -25 ? "SHORT" : "NEUTRAL", strength: Math.abs(score), reasons: [] });
+const sig = (score: number): TfSignal => ({ tf: "1h", score, direction: score >= 25 ? "LONG" : score <= -25 ? "SHORT" : "NEUTRAL", strength: Math.abs(score), reasons: [], other: null });
 
 describe("statFor", () => {
   it("judges by all coins and adds the coin's own record", () => {
@@ -21,6 +21,9 @@ describe("statFor", () => {
     expect(s).toMatchObject({ verdict: "edge", horizon: "24h", dir: "LONG", bucket: { n: 1240 } });
     expect(s?.coin?.n).toBe(120);
     expect(s?.coin?.hit).toBeCloseTo(0.55, 10);
+  });
+  it("1 hour and 4 hours share the record of the day signal", () => {
+    expect(statFor(file(b(60)), "BTC", "4h", { ...sig(60), tf: "4h" }, "m1")?.bucket.n).toBe(1240);
   });
   it("no edge when the coin's own record contradicts the pool", () => {
     expect(statFor(file(b(200, { hit: 0.47 })), "BTC", "1h", sig(60), "m1")?.verdict).toBe("none");
@@ -32,12 +35,12 @@ describe("statFor", () => {
   it("null for neutral, a missing file, another timeframe or statistics of another model", () => {
     expect(statFor(file(b(60)), "BTC", "1h", sig(0), "m1")).toBeNull();
     expect(statFor(null, "BTC", "1h", sig(60), "m1")).toBeNull();
-    expect(statFor(file(b(60)), "BTC", "4h", { ...sig(60), tf: "4h" }, "m1")).toBeNull();
+    expect(statFor(file(b(60)), "BTC", "15m", { ...sig(60), tf: "15m" }, "m1")).toBeNull();
     expect(statFor(file(b(60)), "BTC", "1h", sig(60), "m2")).toBeNull();
   });
   it("a bucket without numbers is ignored", () => {
     const f = file(b(60));
-    (f.pooled["1h"] as Record<string, unknown>).LONG = { verdict: "edge" };
+    (f.pooled.day as Record<string, unknown>).LONG = { verdict: "edge" };
     expect(statFor(f, "BTC", "1h", sig(60), "m1")).toBeNull();
   });
   it("verdictsByTf collects per-tf verdicts", () => {

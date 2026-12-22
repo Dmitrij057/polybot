@@ -1,7 +1,7 @@
 import { COINS, type Coin } from "./coins";
 import { marketFactors, WINDOW, type FactorReading } from "./factors";
 import { mapLimit } from "./latest";
-import { MODEL, scoreFactors, versionAt, type TfSignal } from "./signal";
+import { scoreSetup, SETUP_IDS, SETUPS, type ModelTf, type TfSignal } from "./signal";
 import { TF_MS, type Candle, type Tf } from "./types";
 
 /** Factor readings of all coins at one closed candle. */
@@ -44,8 +44,20 @@ export function withFrame<F extends Partial<Record<Tf, MarketFrame>>>(frames: F,
   return rest as F;
 }
 
-/** Signals of every coin in the frame. */
-export function frameSignals(f: MarketFrame): Map<string, TfSignal> {
-  const v = versionAt(f.tf, f.t + TF_MS[f.tf], MODEL);
-  return new Map(v ? [...f.factors].map(([id, r]) => [id, scoreFactors(f.tf, r, v)]) : []);
+export type SignalsByTf = Partial<Record<Tf, ReadonlyMap<string, TfSignal>>>;
+
+/** Signals of every coin; a setup waits until all its timeframes have loaded. */
+export function signalsOf(frames: Partial<Record<ModelTf, MarketFrame>>): SignalsByTf {
+  const out: Partial<Record<Tf, Map<string, TfSignal>>> = {};
+  for (const id of SETUP_IDS) {
+    const { tfs } = SETUPS[id];
+    const fs = tfs.map((tf) => frames[tf]).filter((f) => f !== undefined);
+    if (fs.length < tfs.length) continue;
+    const at = Math.max(...fs.map((f) => f.t + TF_MS[f.tf]));
+    for (const coin of COINS) {
+      const s = scoreSetup(id, Object.fromEntries(fs.map((f) => [f.tf, f.factors.get(coin.id)])), at);
+      if (s) for (const tf of tfs) (out[tf] ??= new Map()).set(coin.id, s[tf] as TfSignal);
+    }
+  }
+  return out;
 }

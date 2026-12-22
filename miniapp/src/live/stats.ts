@@ -1,5 +1,5 @@
 import type { Bucket, BySide, Side, StatsFile, Verdict } from "./backtest";
-import { isModelTf, type TfSignal } from "./signal";
+import { isModelTf, setupOf, type TfSignal } from "./signal";
 import type { Tf } from "./types";
 
 export interface CoinRecord {
@@ -11,7 +11,7 @@ export interface StatLine {
   /** Signals of the same direction, all coins together. */
   bucket: Bucket;
   verdict: Verdict;
-  /** Every signal of this coin on this timeframe. */
+  /** Every such signal of this coin, both directions. */
   coin: CoinRecord | null;
   /** Horizon label from the file: 4h, 24h. */
   horizon: string;
@@ -41,10 +41,11 @@ function recordOf(m: BySide | undefined): CoinRecord | null {
 export function statFor(file: StatsFile | null, coinId: string, tf: Tf, signal: TfSignal | undefined, modelId: string): StatLine | null {
   if (!file || !signal || signal.direction === "NEUTRAL" || !isModelTf(tf) || file.model !== modelId) return null;
   const dir = signal.direction;
-  const bucket = file.pooled?.[tf]?.[dir];
-  const horizon = file.horizons?.[tf];
+  const setup = setupOf(tf);
+  const bucket = file.pooled?.[setup]?.[dir];
+  const horizon = file.horizons?.[setup];
   if (!validBucket(bucket) || !horizon) return null;
-  const coin = recordOf(file.coins?.[coinId]?.[tf]);
+  const coin = recordOf(file.coins?.[coinId]?.[setup]);
   const failed = coin !== null && coin.n >= COIN_MIN_N && coin.hit <= coin.base;
   return { bucket, verdict: failed ? "none" : bucket.verdict, coin, horizon, dir };
 }

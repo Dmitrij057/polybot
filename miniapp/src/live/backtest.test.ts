@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { bucketStats, buildStats, sampleMarket, type Sample } from "./backtest";
+import { bucketStats, buildStats, sampleMarket, sampleSetup, type Sample } from "./backtest";
 import { COINS } from "./coins";
 import type { ModelFile, TfSignal } from "./signal";
+import { tape } from "./tape";
 import type { Candle } from "./types";
 
 const H = 3_600_000;
@@ -15,8 +16,8 @@ const candles = (n: number, seed = 0): Candle[] =>
   });
 const market = (n: number) => new Map(COINS.map((c, i) => [c.id, candles(n, i)]));
 
-const sig = (score: number): TfSignal => ({ tf: "1h", score, direction: score >= 25 ? "LONG" : score <= -25 ? "SHORT" : "NEUTRAL", strength: Math.abs(score), reasons: [] });
-const sample = (t: number, score: number, r: number): Sample => ({ t, signal: sig(score), r });
+const sig = (score: number): TfSignal => ({ tf: "1h", score, direction: score >= 25 ? "LONG" : score <= -25 ? "SHORT" : "NEUTRAL", strength: Math.abs(score), reasons: [], other: null });
+const sample = (t: number, score: number, r: number): Sample => ({ coin: "BTC", t, signal: sig(score), r });
 
 describe("sampleMarket", () => {
   it("evaluates every coin at the same closed candle and measures the forward return", () => {
@@ -82,23 +83,56 @@ describe("bucketStats", () => {
     expect(bucketStats(together, base, "LONG", now)).toMatchObject({ n: 800, nEff: 40, verdict: "none" });
     expect(bucketStats(apart, base, "LONG", now).verdict).toBe("edge");
   });
+  it("cases whose horizons overlap count once and as one group", () => {
+    // 40 separate days, five overlapping cases in each, 60 % of the days won.
+    const xs = Array.from({ length: 200 }, (_, i) => sample(T0 + Math.floor(i / 5) * 2 * DAY + (i % 5) * 5 * H, 60, Math.floor(i / 5) % 5 < 3 ? 0.01 : -0.01));
+    const base = xs.map((x, i) => ({ ...x, r: i % 2 ? 0.01 : -0.01 }));
+    expect(bucketStats(xs, base, "LONG", now).verdict).toBe("edge"); // as if independent
+    expect(bucketStats(xs, base, "LONG", now, { horizonMs: DAY, stepMs: 5 * H })).toMatchObject({ n: 42, nEff: 40, hit: 0.6, verdict: "none" });
+  });
   it("recent counts only the last 90 days", () => {
     const longs = Array.from({ length: 100 }, (_, i) => sample(T0 + i * 4 * DAY, 60, 0.01));
     expect(bucketStats(longs, all, "LONG", now).recent.n).toBe(longs.filter((s) => s.t >= now - 90 * DAY).length);
   });
 });
 
-describe("buildStats", () => {
-  const model: ModelFile = { id: "m1", versions: { "1h": [{ from: T0 + 200 * H, bias: 0.1, w: { run: 0, btcStretch: 0, calm: 0, shake: 0, ethBtc: 0 } }] } };
-  const file = buildStats({ "1h": sampleMarket("1h", market(400), 24, 0, Infinity) }, T0 + 400 * H, model, { WIF: "HTTP 500" });
-  it("scores each moment only with weights known by then", () => {
-    const n = file.pooled["1h"]?.LONG?.n ?? 0;
-    const all = sampleMarket("1h", market(400), 24, 0, Infinity);
-    expect(n).toBe(all.filter((x) => x.t + H >= T0 + 200 * H).length);
-    expect(n).toBeLessThan(all.length);
+const flat = { run: 0, btcStretch: 0, calm: 0, shake: 0, ethBtc: 0 };
+const every = (ms: number, n: number) => new Map(COINS.map((c, k) => [c.id, candles(n, k).map((x, i) => ({ ...x, t: T0 + i * ms }))]));
+
+describe("sampleSetup", () => {
+  const model: ModelFile = { id: "m1", versions: { "1h": [{ from: T0 + 600 * H, bias: 0.1, w: flat }], "4h": [{ from: 0, bias: 0.1, w: flat }] } };
+  const h1 = every(H, 1000);
+  const tapes = { "1h": tape("1h", h1), "4h": tape("4h", every(4 * H, 250)) };
+  const s = sampleSetup("day", tapes, model, 0, T0 + 1000 * H);
+  it("starts when both timeframes have a full window and weights known by then", () => {
+    expect(s[0]?.t).toBeGreaterThanOrEqual(T0 + 600 * H);
+    expect(s[0]?.t).toBeLessThan(T0 + 605 * H);
+    expect(s[0]?.signal).toMatchObject({ score: 50, direction: "LONG" });
   });
-  it("names the model it measured, the horizon and the failed coins", () => {
-    expect(file).toMatchObject({ model: "m1", horizons: { "1h": "24h" }, errors: { WIF: "HTTP 500" } });
-    expect(file.coins.BTC?.["1h"]?.LONG?.n).toBeGreaterThan(0);
+  it("looks at every fifth candle, so every hour of the day gets its turn", () => {
+    const ts = s.filter((x) => x.coin === "BTC").map((x) => x.t);
+    ts.slice(1).forEach((t, i) => expect(t - (ts[i] as number)).toBe(5 * H));
+    expect(new Set(ts.map((t) => (t / H) % 24)).size).toBe(24);
+  });
+  it("measures the move over the day after the candle closed", () => {
+    const c = h1.get("SOL") as Candle[];
+    const x = s.find((y) => y.coin === "SOL") as Sample;
+    const i = c.findIndex((y) => y.t + H === x.t);
+    expect(x.r).toBeCloseTo((c[i + 24]?.c as number) / (c[i]?.c as number) - 1, 12);
+  });
+  it("leaves out moments whose day has not passed yet", () => {
+    expect(s.every((x) => x.t + 24 * H <= T0 + 1000 * H)).toBe(true);
+  });
+});
+
+describe("buildStats", () => {
+  const xs = ["BTC", "ETH"].flatMap((coin) => Array.from({ length: 40 }, (_, i) => ({ ...sample(T0 + i * DAY, i % 2 ? 60 : 0, i % 4 ? 0.01 : -0.01), coin })));
+  const file = buildStats({ day: xs }, T0 + 400 * DAY, "m1", { WIF: "HTTP 500" });
+  it("pools the coins and keeps each one's own record", () => {
+    expect(file.pooled.day?.LONG?.n).toBe(Math.round((40 * 5) / 24));
+    expect(file.coins.BTC?.day?.LONG?.n).toBe(Math.round((20 * 5) / 24));
+  });
+  it("names the model it measured, the horizons and the failed coins", () => {
+    expect(file).toMatchObject({ model: "m1", horizons: { "15m": "4h", day: "24h" }, errors: { WIF: "HTTP 500" } });
   });
 });

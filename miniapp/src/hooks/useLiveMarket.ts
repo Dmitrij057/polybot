@@ -1,12 +1,13 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { applyOiHistory, fetchCandles, fetchDataFile, fetchDerivatives, fetchOiFile, fetchTickers, type OiFile } from "../live/api";
 import type { StatsFile } from "../live/backtest";
+import type { JournalFile } from "../live/journal";
 import { COINS, coinById, type Coin } from "../live/coins";
 import { WINDOW } from "../live/factors";
 import { analyzeTf, closedOnly, type TfAnalysis } from "../live/indicators";
 import { latestOnly, STALE } from "../live/latest";
-import { FRAME_CANDLES, frameSignals, isStale, loadFrame, withFrame, type MarketFrame } from "../live/market";
-import { MODEL_TFS, noSignal, type ModelTf, type TfSignal } from "../live/signal";
+import { FRAME_CANDLES, isStale, loadFrame, signalsOf, withFrame, type MarketFrame, type SignalsByTf } from "../live/market";
+import { MODEL_TFS, noSignal, type ModelTf } from "../live/signal";
 import { TFS, type Candle, type Derivatives, type Sourced, type Tf, type Ticker } from "../live/types";
 import { usePolling } from "./usePolling";
 
@@ -32,8 +33,6 @@ export function useTickers(): { tickers: Map<string, Ticker>; fetchedAt: number 
   return state;
 }
 
-export type SignalsByTf = Partial<Record<Tf, ReadonlyMap<string, TfSignal>>>;
-
 /** Signals of all coins on every timeframe. The market is reloaded only when a new candle has closed, the selected timeframe first. */
 export function useSignals(tf: Tf): SignalsByTf {
   const [frames, setFrames] = useState<Partial<Record<ModelTf, MarketFrame>>>({});
@@ -51,11 +50,7 @@ export function useSignals(tf: Tf): SignalsByTf {
     REFRESH_MS,
     [],
   );
-  return useMemo(() => {
-    const out: SignalsByTf = { "1d": new Map(COINS.map((c) => [c.id, noSignal("1d")])) };
-    for (const f of Object.values(frames)) out[f.tf] = frameSignals(f);
-    return out;
-  }, [frames]);
+  return useMemo(() => ({ ...signalsOf(frames), "1d": new Map(COINS.map((c) => [c.id, noSignal("1d")])) }), [frames]);
 }
 
 export interface CoinView {
@@ -69,6 +64,22 @@ export interface CoinView {
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null;
 const loadStats = () => fetchDataFile<StatsFile>("signal-stats.json", (x) => isObj(x) && isObj(x.pooled) && isObj(x.coins) && isObj(x.horizons), STATS_TTL_MS);
+
+const JOURNAL_TTL_MS = 5 * 60_000;
+
+/** Signals given since the journal began and how they ended; null until loaded. */
+export function useJournal(): JournalFile | null {
+  const [file, setFile] = useState<JournalFile | null>(null);
+  usePolling(
+    async () => {
+      const next = await fetchDataFile<JournalFile>("signal-journal.json", (x) => isObj(x) && isObj(x.totals) && Array.isArray(x.open) && Array.isArray(x.last), JOURNAL_TTL_MS);
+      if (next) setFile(next);
+    },
+    JOURNAL_TTL_MS,
+    [],
+  );
+  return file;
+}
 
 interface Raw {
   coinId: string;

@@ -5,9 +5,10 @@ import { FactorsCard } from "../components/live/FactorsCard";
 import { ForecastCard } from "../components/live/ForecastCard";
 import { IndicatorsCard } from "../components/live/IndicatorsCard";
 import { isKnownCoin, Pickers } from "../components/live/Pickers";
+import { JournalCard } from "../components/live/JournalCard";
 import { PriceChart } from "../components/live/PriceChart";
 import { SignalCard } from "../components/live/SignalCard";
-import { useCoinView, useSignals, type useTickers } from "../hooks/useLiveMarket";
+import { useCoinView, useJournal, useSignals, type useTickers } from "../hooks/useLiveMarket";
 import { useNow } from "../hooks/usePolling";
 import { liveRu as L } from "../i18n/live-ru";
 import { formatAge, formatPct, formatPrice } from "../live/format";
@@ -51,6 +52,7 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
   const dirs = useMemo(() => new Map<string, Direction>([...(byTf[tf] ?? [])].map(([id, s]) => [id, s.direction])), [byTf, tf]);
   const signals = useMemo(() => Object.fromEntries(TFS.flatMap((v) => (byTf[v]?.has(coinId) ? [[v, byTf[v].get(coinId)]] : []))) as Partial<Record<Tf, TfSignal>>, [byTf, coinId]);
   const view = useCoinView(coinId);
+  const journal = useJournal();
   const now = useNow(1000);
 
   const ticker = tickers.tickers.get(coinId);
@@ -112,6 +114,7 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
         verdicts={verdictsByTf(view.stats, coinId, signals, MODEL.id)}
       />
       <FactorsCard tf={tf} signal={signals[tf]} />
+      <JournalCard file={journal} coinId={coinId} tf={tf} />
       <PriceChart
         tf={tf}
         candles={view.candles[tf]}

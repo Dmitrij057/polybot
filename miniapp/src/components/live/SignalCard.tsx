@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
-import { HORIZONS, type Verdict } from "../../live/backtest";
-import { chance, isModelTf, topReasons, type Direction, type TfSignal } from "../../live/signal";
+import type { Verdict } from "../../live/backtest";
+import { chance, isModelTf, setupOf, SETUPS, topReasons, type Direction, type TfSignal } from "../../live/signal";
 import type { StatLine } from "../../live/stats";
 import { TFS, type Tf } from "../../live/types";
 import { haptic } from "../../services/telegram";
@@ -28,13 +28,13 @@ export function SignalCard({ coinId, tf, onTf, signals, stat, verdicts }: Props)
   const pos = head ? (head.score + 100) / 2 : 50; // 0…100 %
   return (
     <section className="glass rounded-[22px] p-4" aria-live="polite">
-      <h2 className="text-[13px] text-muted">{L.signal.titleFor(L.tf[tf])}</h2>
+      <h2 className="text-[13px] text-muted">{L.signal.titleFor(tf)}</h2>
       {!head ? (
         <p className="mt-2 text-[14px] text-muted">{L.signal.unavailable}</p>
       ) : (
         <>
       <p className={`mt-1 font-semibold leading-none tracking-[-0.04em] ${noEdge ? "text-[34px] text-ink" : `text-[40px] ${TONE[head.direction]}`}`}>{noEdge ? L.stat.noEdge : L.signal.direction[head.direction]}</p>
-      <p className="mt-1.5 text-[13px] text-muted">{isModelTf(tf) ? L.signal.chance(chance(head), head.direction, HORIZONS[tf].label) : L.signal.noModel}</p>
+      <p className="mt-1.5 text-[13px] text-muted">{isModelTf(tf) ? L.signal.chance(chance(head), head.direction, SETUPS[setupOf(tf)].label) : L.signal.noModel}</p>
       {stat && (
         <p className={`mt-2 text-[13px] leading-snug ${stat.verdict === "edge" ? "text-ink" : "text-muted"}`}>
           {stat.verdict === "edge" ? L.stat.edge(stat, coinId) : stat.verdict === "none" ? L.stat.none(stat, coinId) : L.stat.few}
@@ -61,7 +61,7 @@ export function SignalCard({ coinId, tf, onTf, signals, stat, verdicts }: Props)
       </div>
 
       <ul className="mt-4 space-y-2">
-        {reasons.length === 0 ? (
+        {reasons.length === 0 && !head.other ? (
           <li className="text-[13.5px] text-muted">{L.signal.noReasons}</li>
         ) : (
           reasons.map((r) => (
@@ -70,6 +70,12 @@ export function SignalCard({ coinId, tf, onTf, signals, stat, verdicts }: Props)
               <span>{L.reason(r)}</span>
             </li>
           ))
+        )}
+        {head.other && (
+          <li className="flex gap-2.5 text-[13.5px] leading-snug">
+            <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${head.other.points > 0 ? "bg-yes" : "bg-no"}`} aria-hidden />
+            <span>{L.other(head.other)}</span>
+          </li>
         )}
       </ul>
         </>

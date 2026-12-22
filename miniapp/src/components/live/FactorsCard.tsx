@@ -36,6 +36,7 @@ export function FactorsCard({ tf, signal }: { tf: Tf; signal: TfSignal | undefin
               </li>
             );
           })}
+          {signal.other && <li className="border-b border-line py-2.5 text-[13px] leading-snug">{L.other(signal.other)}</li>}
         </ul>
       )}
       <p className="mt-2.5 text-[11.5px] leading-snug text-muted">{L.factor.note}</p>

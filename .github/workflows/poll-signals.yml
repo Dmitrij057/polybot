@@ -80,6 +80,13 @@ jobs:
           CRYPTO_CONTEXT_ENABLED: ${{ vars.CRYPTO_CONTEXT_ENABLED }}
         run: npm run start -w worker
 
+      # Independent of the worker: a failure on either side must not cost the other its data.
+      - name: Continue the signal journal
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        continue-on-error: true
+        timeout-minutes: 2
+        run: npm run journal -w miniapp -- --log ../data/signal-journal.jsonl --out public/data/signal-journal.json
+
       # Runs even if the worker failed or timed out: alerts may already have been sent and the
       # dedup state checkpoint (written atomically right after sending) must not be lost.
       - name: Commit updated data
@@ -89,6 +96,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/*.json miniapp/public/data/*.json
           if [ -f data/crypto-deriv-history.jsonl ]; then git add data/crypto-deriv-history.jsonl; fi
+          if [ -f data/signal-journal.jsonl ]; then git add data/signal-journal.jsonl; fi
           if git diff --cached --quiet; then
             echo "No data changes"
             exit 0

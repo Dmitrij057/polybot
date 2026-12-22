@@ -1,5 +1,6 @@
 import type { FactorKey } from "../live/factors";
-import type { Direction, Reason } from "../live/signal";
+import type { Totals } from "../live/journal";
+import { isModelTf, setupOf, SETUPS, type Direction, type ModelTf, type Reason, type TfSignal } from "../live/signal";
 import type { StatLine } from "../live/stats";
 import type { Tf } from "../live/types";
 
@@ -20,6 +21,10 @@ function plural(n: number, one: string, few: string, many: string): string {
 const cases = (n: number) => `${n.toLocaleString("ru-RU")} ${plural(n, "случай", "случая", "случаев")}`;
 const HORIZON: Record<string, string> = { "4h": "4 ч", "24h": "24 ч" };
 const hz = (h: string) => HORIZON[h] ?? h;
+/** Chance it takes to enter, %, by horizon. */
+const entry = (h: string) => p1(50 + (Object.values(SETUPS).find((s) => s.label === h)?.enterAt ?? 0) / 10);
+const TF_GENITIVE: Record<ModelTf, string> = { "15m": "15 минут", "1h": "1 часа", "4h": "4 часов" };
+const day = (t: number) => new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
 
 export const liveRu = {
   coinsLabel: "Монеты",
@@ -42,10 +47,10 @@ export const liveRu = {
 
   signal: {
     title: "Сигнал",
-    titleFor: (tf: string) => `Сигнал, ${tf}`,
+    titleFor: (tf: Tf) => (isModelTf(tf) && setupOf(tf) === "day" ? "Сигнал на сутки: 1 час + 4 часа" : `Сигнал, ${liveRu.tf[tf]}`),
     direction: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "Вне позиции" } satisfies Record<Direction, string>,
     directionShort: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "вне поз." } satisfies Record<Direction, string>,
-    chance: (p: number, d: Direction, h: string) => (d === "NEUTRAL" ? `Шанс роста за ${hz(h)}: ${p} %, перевеса нет` : `Шанс ${d === "LONG" ? "роста" : "падения"} за ${hz(h)}: ${p} %`),
+    chance: (p: number, d: Direction, h: string) => (d === "NEUTRAL" ? `Шанс роста за ${hz(h)}: ${p} %. Для входа нужно от ${entry(h)} % в одну из сторон` : `Шанс ${d === "LONG" ? "роста" : "падения"} за ${hz(h)}: ${p} %`),
     noModel: "На дневном графике ни один индикатор не прошёл проверку, поэтому сигнала здесь нет. Смотрите 15 минут, 1 час или 4 часа.",
     scaleShort: "Шорт",
     scaleLong: "Лонг",
@@ -55,6 +60,26 @@ export const liveRu = {
   },
 
   reason: (r: Reason) => `${liveRu.factor.fact(r.key, r.value)}. После такого цена чуть чаще ${r.points > 0 ? "росла" : "падала"}`,
+
+  other: (o: NonNullable<TfSignal["other"]>) => `Индикаторы ${TF_GENITIVE[o.tf]} вместе: ${liveRu.factor.effect(o.points)} к шансу роста`,
+
+  journal: {
+    title: "Проверка вживую",
+    empty: (since: number, h: string) => `Веду с ${day(since)}. Первые итоги появятся, когда у сигналов выйдет срок ${hz(h)}.`,
+    since: (since: number) => `с ${day(since)}`,
+    result: (t: Totals) =>
+      `${plural(t.closed, "Закрыт", "Закрыто", "Закрыто")} ${t.closed.toLocaleString("ru-RU")} ${plural(t.closed, "сигнал", "сигнала", "сигналов")}, верных ${pct1(t.wins / t.closed)}. Обещанный шанс был ${p1(t.chance)} %. Средний ход ${signed(t.avgMovePct, 2)} % до комиссии.`,
+    early: (n: number, h: string) =>
+      `Выводы делать рано: ${h === "24h" ? `${plural(n, "накоплены", "накоплено", "накоплено")} ${n} ${plural(n, "сутки", "разных суток", "разных суток")}` : `${plural(n, "накоплен", "накоплено", "накоплено")} ${n} ${plural(n, "отрезок", "отрезка", "отрезков")} по 4 часа`} из 30 нужных.`,
+    weak: "Вживую сигнал пока хуже монетки: входить по нему не стоит.",
+    coin: (coin: string) => `Последние по ${coin}`,
+    none: (coin: string) => `По ${coin} сигналов ещё не было.`,
+    open: "ещё открыт",
+    move: (v: number) => `${signed(v, 2)} %`,
+    won: "верно",
+    lost: "мимо",
+    note: "Сервер записывает сигналы раз в несколько часов по закрытым свечам: цена входа — закрытие свечи. У монеты открыт только один сигнал за раз.",
+  },
 
   stat: {
     edge: (s: StatLine, coin: string) =>
