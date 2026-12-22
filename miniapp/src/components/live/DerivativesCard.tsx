@@ -1,8 +1,11 @@
 import { formatCompactUsd, formatPct } from "../../live/format";
-import { FUNDING_HIGH, FUNDING_LOW } from "../../live/signal";
 import type { Derivatives } from "../../live/types";
 import { liveRu as L } from "../../i18n/live-ru";
 import { Row } from "./Row";
+
+/** Funding per 8 h beyond which one side is overcrowded. */
+const FUNDING_HIGH = 0.0005;
+const FUNDING_LOW = -0.0003;
 
 const fund = (v: number | null) => (v === null ? L.deriv.noData : `${(v * 100).toLocaleString("ru-RU", { minimumFractionDigits: 4, maximumFractionDigits: 4 })}%`);
 const fundTone = (v: number | null) => (v === null ? "muted" : v >= FUNDING_HIGH ? "no" : v <= FUNDING_LOW ? "yes" : undefined);

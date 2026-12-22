@@ -1,13 +1,15 @@
-import type { Bucket, Side } from "../live/backtest";
-import type { Direction, Grade, Reason } from "../live/signal";
-import type { ToolKey, ToolReading } from "../live/tools";
+import type { FactorKey } from "../live/factors";
+import type { Direction, Reason } from "../live/signal";
+import type { StatLine } from "../live/stats";
 import type { Tf } from "../live/types";
 
 const p1 = (v: number, d = 1) => v.toLocaleString("ru-RU", { maximumFractionDigits: d });
 const fundPct = (v: number) => `${(v * 100).toLocaleString("ru-RU", { maximumFractionDigits: 4 })}%`;
 
-const pct0 = (v: number) => `${Math.round(v * 100)} %`;
-const signed = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${p1(Math.abs(v))} %`;
+const pct1 = (v: number) => `${(v * 100).toLocaleString("ru-RU", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+const signed = (v: number, d = 1) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${p1(Math.abs(v), d)}`;
+/** Buying and selling on an exchange, both sides. */
+const FEE_PCT = 0.15;
 function plural(n: number, one: string, few: string, many: string): string {
   const m10 = n % 10;
   const m100 = n % 100;
@@ -15,11 +17,9 @@ function plural(n: number, one: string, few: string, many: string): string {
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
   return many;
 }
-const cases = (n: number) => `${n.toLocaleString("ru-RU")} ${plural(n, "случая", "случаев", "случаев")}`;
-const casesNom = (n: number) => `${n.toLocaleString("ru-RU")} ${plural(n, "случай", "случая", "случаев")}`;
-const HORIZON: Record<string, string> = { "4h": "4 ч", "24h": "24 ч", "3d": "3 дня", "7d": "7 дней" };
+const cases = (n: number) => `${n.toLocaleString("ru-RU")} ${plural(n, "случай", "случая", "случаев")}`;
+const HORIZON: Record<string, string> = { "4h": "4 ч", "24h": "24 ч" };
 const hz = (h: string) => HORIZON[h] ?? h;
-const scopeNote = (scope: "coin" | "pool") => (scope === "pool" ? ", по всем монетам" : "");
 
 export const liveRu = {
   coinsLabel: "Монеты",
@@ -43,9 +43,10 @@ export const liveRu = {
   signal: {
     title: "Сигнал",
     titleFor: (tf: string) => `Сигнал, ${tf}`,
-    direction: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "Нейтрально" } satisfies Record<Direction, string>,
-    grade: { weak: "слабый", moderate: "умеренный", strong: "сильный" } satisfies Record<Grade, string>,
-    strength: (s: number, g: Grade) => `Сила ${s} из 100, ${liveRu.signal.grade[g]}`,
+    direction: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "Вне позиции" } satisfies Record<Direction, string>,
+    directionShort: { LONG: "Лонг", SHORT: "Шорт", NEUTRAL: "вне поз." } satisfies Record<Direction, string>,
+    chance: (p: number, d: Direction, h: string) => (d === "NEUTRAL" ? `Шанс роста за ${hz(h)}: ${p} %, перевеса нет` : `Шанс ${d === "LONG" ? "роста" : "падения"} за ${hz(h)}: ${p} %`),
+    noModel: "На дневном графике ни один индикатор не прошёл проверку, поэтому сигнала здесь нет. Смотрите 15 минут, 1 час или 4 часа.",
     scaleShort: "Шорт",
     scaleLong: "Лонг",
     perTf: "По таймфреймам",
@@ -53,74 +54,43 @@ export const liveRu = {
     unavailable: "Недостаточно свечей для сигнала.",
   },
 
-  reason(r: Reason): string {
-    const up = r.vote > 0;
-    switch (r.key) {
-      case "trend":
-        return r.vote === 1 ? "Цена выше EMA20 и EMA50: восходящий тренд" : r.vote === -1 ? "Цена ниже EMA20 и EMA50: нисходящий тренд" : up ? "Цена выше EMA50, но тренд не выражен" : "Цена ниже EMA50, но тренд не выражен";
-      case "rsi":
-        return r.value >= 70 ? `RSI ${p1(r.value, 0)}: перекупленность, возможен откат` : r.value <= 30 ? `RSI ${p1(r.value, 0)}: перепроданность, возможен отскок` : `RSI ${p1(r.value, 0)}: импульс ${up ? "на стороне покупателей" : "на стороне продавцов"}`;
-      case "macd":
-        return `MACD ${r.value > 0 ? "выше" : "ниже"} сигнальной линии, импульс ${Math.abs(r.vote) === 1 ? "усиливается" : "слабеет"}`;
-      case "volume":
-        return `Объём в ${p1(r.value)} раза выше среднего на ${up ? "растущей" : "падающей"} свече`;
-      case "bands":
-        return up ? "Цена у нижней полосы Боллинджера: возможен отскок" : "Цена у верхней полосы Боллинджера: возможен откат";
-      case "funding":
-        return up ? `Фандинг ${fundPct(r.value)}: шорты перегреты` : `Фандинг ${fundPct(r.value)}: лонги перегреты`;
-      case "oi":
-        return r.value > 0 ? `Открытый интерес +${p1(r.value)}% за сутки подтверждает движение` : `Открытый интерес ${p1(r.value)}% за сутки: движение без новых денег`;
-      case "htf":
-        return up ? "Старший таймфрейм в восходящем тренде" : "Старший таймфрейм в нисходящем тренде";
-      case "btc":
-        return up ? "BTC на этом таймфрейме тянет вверх" : "BTC на этом таймфрейме тянет вниз";
-      case "flow":
-        return up ? "Покупатели активнее обычного: доля рыночных покупок выросла" : "Продавцы активнее обычного: доля рыночных продаж выросла";
-      case "vprofile":
-        return up ? "Цена над объёмным уровнем: он может держать как поддержка" : "Цена под объёмным уровнем: он может держать как сопротивление";
-      case "divergence":
-        return up ? "Бычья дивергенция RSI: цена ниже, импульс выше" : "Медвежья дивергенция RSI: цена выше, импульс ниже";
-    }
-  },
+  reason: (r: Reason) => `${liveRu.factor.fact(r.key, r.value)}. После такого цена чуть чаще ${r.points > 0 ? "росла" : "падала"}`,
 
   stat: {
-    edge: (b: Bucket, _dir: Side, h: string, scope: "coin" | "pool") =>
-      `Исторически: верно в ${pct0(b.hit)} из ${cases(b.n)} (рынок сам — ${pct0(b.base)}), в среднем ${signed(b.avgMovePct)} за ${hz(h)}${scopeNote(scope)}`,
-    none: (b: Bucket, dir: Side, h: string, scope: "coin" | "pool") =>
-      `Правила дают ${dir === "LONG" ? "лонг" : "шорт"}, но на истории за ${hz(h)} он не лучше рынка: ${pct0(b.hit)} против ${pct0(b.base)}, ${casesNom(b.n)}${scopeNote(scope)}`,
+    edge: (s: StatLine, coin: string) =>
+      `На истории такой сигнал верен в ${pct1(s.bucket.hit)} случаев, рынок сам — ${pct1(s.bucket.base)}. Срок ${hz(s.horizon)}, ${cases(s.bucket.n)} по всем монетам.${s.coin ? ` По ${coin}: ${pct1(s.coin.hit)} против ${pct1(s.coin.base)}.` : ""}`,
+    none: (s: StatLine, coin: string) => {
+      const own = s.bucket.verdict !== "none" && s.coin;
+      const r = own ? s.coin! : s.bucket;
+      return `Индикаторы дают ${s.dir === "LONG" ? "лонг" : "шорт"}, но на истории за ${hz(s.horizon)} он ${own ? `по ${coin} ` : ""}не лучше рынка: ${pct1(r.hit)} против ${pct1(r.base)}, ${cases(r.n)}.`;
+    },
     few: "Мало истории для оценки",
+    fee: (avg: number, h: string) => (avg >= FEE_PCT ? null : `Средний ход ${signed(avg, 2)} % за ${hz(h)} меньше комиссии (около ${p1(FEE_PCT, 2)} %): входить по каждому сигналу подряд невыгодно.`),
     noEdge: "Нет преимущества",
     noEdgeShort: "нет преим.",
   },
 
-  tools: {
-    title: "Инструменты",
-    name: { htf: "Старший таймфрейм", regime: "Режим рынка", btc: "BTC-поводырь", flow: "Поток сделок", vprofile: "Объёмные уровни", divergence: "Дивергенция RSI" } satisfies Record<ToolKey, string>,
-    reading(r: ToolReading, higherTf: string): string {
-      switch (r.key) {
-        case "htf":
-          return r.label === "none" ? `${higherTf}: мало данных` : `${higherTf}: ${r.label === "up" ? "тренд вверх" : r.label === "down" ? "тренд вниз" : "боковик"}`;
-        case "regime":
-          return r.label === "none" && r.value === 0 ? "нет данных" : `${r.label === "range" ? "боковик" : r.label === "trend" ? "тренд" : "переходный"}, ADX ${p1(r.value, 0)}`;
-        case "btc":
-          return r.label === "bull" ? "BTC в лонге" : r.label === "bear" ? "BTC в шорте" : r.label === "flat" ? "BTC без направления" : "нет данных";
-        case "flow":
-          return r.label === "none" ? "нет данных" : `покупки ${pct0(r.value)} объёма${r.label === "bull" ? ", выше обычного" : r.label === "bear" ? ", ниже обычного" : ""}`;
-        case "vprofile":
-          return r.label === "bull" ? "цена над объёмным уровнем" : r.label === "bear" ? "цена под объёмным уровнем" : "рядом нет уровней";
-        case "divergence":
-          return r.label === "bull" ? "бычья" : r.label === "bear" ? "медвежья" : "нет";
+  factor: {
+    title: "Что влияет на сигнал",
+    name: { run: "Перегрев монеты", btcStretch: "Перегрев BTC", calm: "Спокойствие монеты", shake: "Встряска рынка", ethBtc: "ETH против BTC" } satisfies Record<FactorKey, string>,
+    fact(key: FactorKey, v: number): string {
+      switch (key) {
+        case "run":
+          return `Монета ${v >= 0 ? "выросла" : "упала"} на ${p1(Math.abs(v))} % за 120 свечей`;
+        case "btcStretch":
+          return `BTC ${v >= 0 ? "выше" : "ниже"} своей средней на ${p1(Math.abs(v))} σ`;
+        case "calm":
+          return `Монета ${v <= 10 ? "спокойнее" : "беспокойнее"} большинства: ${v}-е место по спокойствию`;
+        case "shake":
+          return `Рынок ${v >= 1 ? "встряхнуло" : "затих"}: волатильность ×${p1(v)} к обычной`;
+        case "ethBtc":
+          return `ETH ${v >= 0 ? "обгоняет" : "отстаёт от"} BTC на ${p1(Math.abs(v))} п. п. за 24 свечи`;
       }
     },
-    agree: "за сигнал",
-    against: "против сигнала",
-    neutral: "без мнения",
-    used: (a: number, d: number) => `Учитывается в сигнале: когда согласен, верно ${pct0(a)} против ${pct0(d)}`,
-    usedRegime: (a: number, d: number) => `Учитывается в сигнале: с ним верно ${pct0(a)} против ${pct0(d)}`,
-    unused: (a: number, d: number) => `Не подтвердился на истории: когда согласен, ${pct0(a)} против ${pct0(d)}`,
-    unusedFew: "Не подтвердился: мало случаев для проверки",
-    notTested: "Проверка ещё не проводилась",
-    higherTf: { "15m": "1 ч", "1h": "4 ч", "4h": "1 д", "1d": "1 нед" } as Record<string, string>,
+    /** Contribution in percentage points of the chance. */
+    effect: (points: number) => `${signed(points / 10)} п. п.`,
+    unit: "вклад в шанс роста",
+    note: "Веса подобраны на истории с 2021 года. RSI, MACD, тренд и объём сверх этих пяти ничего не добавили, фандинг и открытый интерес устойчивого эффекта не дали, поэтому на сигнал они не влияют.",
   },
 
   chart: { title: "График", ema: "EMA20 / EMA50", support: "поддержка", resistance: "сопротивление", error: (e: string) => `Свечи не загрузились: ${e}` },
@@ -171,5 +141,5 @@ export const liveRu = {
     range: "Диапазон",
   },
 
-  disclaimer: "Это аналитика по публичным данным бирж, а не инвестиционный совет. Сигналы считаются по правилам технического анализа и могут ошибаться.",
+  disclaimer: "Это аналитика по публичным данным бирж, а не инвестиционный совет. Веса индикаторов подобраны на истории, сигнал ошибается почти так же часто, как угадывает.",
 };

@@ -1,43 +1,52 @@
 import { describe, expect, it } from "vitest";
-import { bucketStats, evaluateTools, sampleSeries, type Sample } from "./backtest";
-import type { TfAnalysis } from "./indicators";
-import type { TfSignal } from "./signal";
-import type { ToolKey, ToolReading } from "./tools";
+import { bucketStats, buildStats, sampleMarket, type Sample } from "./backtest";
+import { COINS } from "./coins";
+import type { ModelFile, TfSignal } from "./signal";
 import type { Candle } from "./types";
 
 const H = 3_600_000;
 const DAY = 86_400_000;
 const T0 = Date.UTC(2025, 0, 6);
 
-function candles(n: number): Candle[] {
-  return Array.from({ length: n }, (_, i) => {
-    const c = 100 + 10 * Math.sin(i / 9) + i * 0.05;
+const candles = (n: number, seed = 0): Candle[] =>
+  Array.from({ length: n }, (_, i) => {
+    const c = 100 + 10 * Math.sin(i / (9 + seed)) + i * 0.05;
     return { t: T0 + i * H, o: c - 0.2, h: c + 0.5, l: c - 0.5, c, quoteVol: 1000, takerBuyQuoteVol: 500, closed: true };
   });
-}
+const market = (n: number) => new Map(COINS.map((c, i) => [c.id, candles(n, i)]));
 
-const sig = (score: number): TfSignal => ({ tf: "1h", score, direction: score >= 25 ? "LONG" : score <= -25 ? "SHORT" : "NEUTRAL", strength: Math.abs(score), grade: Math.abs(score) > 50 ? "strong" : Math.abs(score) >= 25 ? "moderate" : "weak", reasons: [] });
-const A = {} as TfAnalysis;
-function sample(t: number, score: number, r: number, readings: ToolReading[] = []): Sample {
-  return { t, a: A, readings, base: sig(score), signal: sig(score), r };
-}
+const sig = (score: number): TfSignal => ({ tf: "1h", score, direction: score >= 25 ? "LONG" : score <= -25 ? "SHORT" : "NEUTRAL", strength: Math.abs(score), reasons: [] });
+const sample = (t: number, score: number, r: number): Sample => ({ t, signal: sig(score), r });
 
-describe("sampleSeries", () => {
-  it("steps by the horizon from index 119 and measures the forward return", () => {
-    const c = candles(400);
-    const s = sampleSeries("1h", c, null, null, false, []);
-    expect(s[0]?.t).toBe(c[119]?.t);
-    expect((s[1]?.t as number) - (s[0]?.t as number)).toBe(24 * H);
-    expect(s[0]?.r).toBeCloseTo((c[143]?.c as number) / (c[119]?.c as number) - 1, 12);
-    expect(s.length).toBe(Math.floor((400 - 1 - 119 - 24) / 24) + 1);
-    expect(s[0]?.readings).toHaveLength(6);
+describe("sampleMarket", () => {
+  it("evaluates every coin at the same closed candle and measures the forward return", () => {
+    const m = market(400);
+    const s = sampleMarket("1h", m, 24, 0, Infinity);
+    const btc = s.filter((x) => x.coin === "BTC");
+    const c = m.get("BTC") as Candle[];
+    const i = c.findIndex((x) => x.t === btc[0]?.t);
+    expect(i).toBeGreaterThanOrEqual(119);
+    expect(btc[0]?.r).toBeCloseTo((c[i + 24]?.c as number) / (c[i]?.c as number) - 1, 12);
+    expect((btc[1]?.t as number) - (btc[0]?.t as number)).toBe(24 * H);
+    expect(s.filter((x) => x.t === btc[0]?.t)).toHaveLength(COINS.length);
   });
-  it("cuts higher-tf candles at the evaluation time", () => {
-    const c = candles(400);
-    const higher = Array.from({ length: 200 }, (_, i) => ({ ...(c[0] as Candle), t: T0 + i * 4 * H, c: 100 + i }));
-    const s = sampleSeries("1h", c, higher, null, false, []);
-    // At index 119 the evaluation time is T0+120h: higher candles closing by then are t ≤ T0+116h → 30 candles (< 60) → no opinion.
-    expect(s[0]?.readings[0]?.label).toBe("none");
+  it("respects the time range", () => {
+    const s = sampleMarket("1h", market(400), 24, T0 + 200 * H, T0 + 300 * H);
+    expect(s.length).toBeGreaterThan(0);
+    expect(s.every((x) => x.t >= T0 + 200 * H && x.t < T0 + 300 * H)).toBe(true);
+  });
+  it("never looks past the evaluated candle", () => {
+    const a = market(400);
+    const b = new Map([...a].map(([id, c]) => [id, c.map((x, i) => (i > 200 ? { ...x, c: x.c * 3 } : x))]));
+    const upTo = T0 + 176 * H; // horizon ends before the changed candles
+    expect(sampleMarket("1h", b, 24, 0, upTo)).toEqual(sampleMarket("1h", a, 24, 0, upTo));
+  });
+  it("skips a coin whose window or horizon spans a gap", () => {
+    const m = market(400);
+    m.set("SOL", (m.get("SOL") as Candle[]).filter((_, i) => i !== 130));
+    const s = sampleMarket("1h", m, 24, T0 + 119 * H, T0 + 245 * H);
+    expect(s.some((x) => x.coin === "SOL")).toBe(false);
+    expect(s.some((x) => x.coin === "BTC")).toBe(true);
   });
 });
 
@@ -60,42 +69,36 @@ describe("bucketStats", () => {
     const shorts = Array.from({ length: 40 }, (_, i) => sample(T0 + i * DAY, -60, -0.01));
     expect(bucketStats(shorts, all, "SHORT", now).hit).toBe(1);
   });
+  it("coins that move together do not count as independent evidence", () => {
+    // 20 coins × 40 moments, 60 % wins. Together: 40 observations → none. Independent coins: 800 → edge.
+    const together: Sample[] = [];
+    const apart: Sample[] = [];
+    for (let k = 0; k < 40; k++)
+      for (let c = 0; c < 20; c++) {
+        together.push(sample(T0 + k * DAY, 60, k < 24 ? 0.01 : -0.01));
+        apart.push(sample(T0 + k * DAY, 60, (c + k) % 5 < 3 ? 0.01 : -0.01));
+      }
+    const base = together.map((x, i) => ({ ...x, r: i % 2 ? 0.01 : -0.01 }));
+    expect(bucketStats(together, base, "LONG", now)).toMatchObject({ n: 800, nEff: 40, verdict: "none" });
+    expect(bucketStats(apart, base, "LONG", now).verdict).toBe("edge");
+  });
   it("recent counts only the last 90 days", () => {
     const longs = Array.from({ length: 100 }, (_, i) => sample(T0 + i * 4 * DAY, 60, 0.01));
     expect(bucketStats(longs, all, "LONG", now).recent.n).toBe(longs.filter((s) => s.t >= now - 90 * DAY).length);
   });
 });
 
-describe("evaluateTools", () => {
-  const rd = (key: ToolKey, vote: number): ToolReading => ({ key, vote, value: 0, label: vote > 0 ? "bull" : "bear" });
-  it("accepts a tool whose agreement predicts wins, rejects noise", () => {
-    const samples: Sample[] = [];
-    for (let i = 0; i < 1600; i++) {
-      const agree = i % 2 === 0;
-      const win = agree ? i % 20 < 14 : (i - 1) % 20 < 9; // 70 % vs 45 %
-      samples.push(sample(T0 + i * H, 60, win ? 0.01 : -0.01, [rd("flow", agree ? 1 : -1), rd("htf", Math.floor(i / 20) % 2 ? 1 : -1)]));
-    }
-    const res = evaluateTools({ X: { "1h": samples } }).results;
-    expect(res.find((r) => r.tool === "flow" && r.tf === "1h")?.accepted).toBe(true);
-    expect(res.find((r) => r.tool === "htf" && r.tf === "1h")?.accepted).toBe(false);
+describe("buildStats", () => {
+  const model: ModelFile = { id: "m1", versions: { "1h": [{ from: T0 + 200 * H, bias: 0.1, w: { run: 0, btcStretch: 0, calm: 0, shake: 0, ethBtc: 0 } }] } };
+  const file = buildStats({ "1h": sampleMarket("1h", market(400), 24, 0, Infinity) }, T0 + 400 * H, model, { WIF: "HTTP 500" });
+  it("scores each moment only with weights known by then", () => {
+    const n = file.pooled["1h"]?.LONG?.n ?? 0;
+    const all = sampleMarket("1h", market(400), 24, 0, Infinity);
+    expect(n).toBe(all.filter((x) => x.t + H >= T0 + 200 * H).length);
+    expect(n).toBeLessThan(all.length);
   });
-});
-
-describe("review fixes", () => {
-  const now = T0 + 400 * DAY;
-  it("pooled buckets count co-timed coins once for significance", () => {
-    // 20 coins × 40 shared timestamps, 60 % wins: n = 800 would pass, 40 clusters must not.
-    const xs: Sample[] = [];
-    for (let k = 0; k < 40; k++) for (let c = 0; c < 20; c++) xs.push(sample(T0 + k * DAY, 60, k < 24 ? 0.01 : -0.01));
-    const all = xs.map((x) => ({ ...x }));
-    const b = bucketStats(xs, all.map((x, i) => ({ ...x, r: i % 2 ? 0.01 : -0.01 })), "LONG", now);
-    expect(b.n).toBe(800);
-    expect(b.nEff).toBe(40);
-    expect(b.verdict).toBe("none");
-  });
-  it("skips a sample whose horizon spans a gap in the candles", () => {
-    const c = candles(400).filter((_, i) => i !== 130); // gap inside the first horizon
-    const s = sampleSeries("1h", c, null, null, false, []);
-    expect(s[0]?.t).not.toBe(c[119]?.t);
+  it("names the model it measured, the horizon and the failed coins", () => {
+    expect(file).toMatchObject({ model: "m1", horizons: { "1h": "24h" }, errors: { WIF: "HTTP 500" } });
+    expect(file.coins.BTC?.["1h"]?.LONG?.n).toBeGreaterThan(0);
   });
 });

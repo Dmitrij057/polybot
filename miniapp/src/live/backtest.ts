@@ -1,89 +1,74 @@
-import { analyzeTf, type TfAnalysis } from "./indicators";
-import { scoreTf, type Direction, type TfSignal } from "./signal";
-import { readTools, TOOL_KEYS, type ToolKey, type ToolReading } from "./tools";
-import { TF_MS, TFS, type Candle, type Tf } from "./types";
+import { marketFactors, WINDOW, type FactorReading } from "./factors";
+import { MODEL_TFS, scoreFactors, versionAt, type ModelFile, type ModelTf, type TfSignal } from "./signal";
+import { TF_MS, type Candle } from "./types";
 
-export const HORIZONS: Record<Tf, { bars: number; label: string; days: number }> = {
-  "15m": { bars: 16, label: "4h", days: 365 },
-  "1h": { bars: 24, label: "24h", days: 730 },
-  "4h": { bars: 18, label: "3d", days: 1095 },
-  "1d": { bars: 7, label: "7d", days: 1460 },
+/** How long a signal is held, and how much history measures it. */
+export const HORIZONS: Record<ModelTf, { bars: number; label: string; days: number }> = {
+  "15m": { bars: 16, label: "4h", days: 730 },
+  "1h": { bars: 24, label: "24h", days: 1600 },
+  "4h": { bars: 6, label: "24h", days: 1600 },
 };
-export const WINDOW = 120;
 export const MIN_N = 30;
 export const MIN_EDGE = 0.02;
 export const Z_CRIT = 1.96;
 export const RECENT_DAYS = 90;
-export const DEV_SHARE = 0.7;
-export const TOOL_MIN_DIFF = 0.03;
-export const TOOL_MIN_N = 100;
-export const REGIME_MIN_DIFF = 0.01;
 const DAY = 86_400_000;
-const WEEK_MS = 7 * DAY;
 
 export type Side = "LONG" | "SHORT";
-export type ScoredGrade = "moderate" | "strong";
 export type Verdict = "edge" | "none" | "few";
 
-export interface Sample {
+export interface MarketSample {
+  coin: string;
   /** Open time of the evaluated (last closed) candle. */
   t: number;
-  a: TfAnalysis;
-  readings: ToolReading[];
-  /** Signal without any tool. */
-  base: TfSignal;
-  /** Signal with the accepted tools — what the app shows. */
-  signal: TfSignal;
+  readings: FactorReading[];
   /** Forward return over the horizon. */
   r: number;
 }
 
-/** Index of the first element with closeTime > limit (candles sorted by t). */
-function cut(c: readonly Candle[], periodMs: number, limit: number): number {
-  let lo = 0;
-  let hi = c.length;
-  while (lo < hi) {
-    const mid = (lo + hi) >> 1;
-    if ((c[mid] as Candle).t + periodMs <= limit) lo = mid + 1;
-    else hi = mid;
-  }
-  return lo;
+export interface Sample {
+  t: number;
+  signal: TfSignal;
+  r: number;
 }
 
-/** Non-overlapping evaluation points of one coin/tf: every `bars`-th closed candle from index WINDOW−1. */
-export function sampleSeries(tf: Tf, candles: readonly Candle[], higher: readonly Candle[] | null, btc: readonly Candle[] | null, isBtc: boolean, accepted: readonly ToolKey[]): Sample[] {
-  const c = candles.filter((x) => x.closed);
+/** All coins at every `step`-th candle of [fromMs, toMs): factors on the 120 candles closed by then, and what the price did next. */
+export function sampleMarket(tf: ModelTf, series: ReadonlyMap<string, readonly Candle[]>, step: number, fromMs: number, toMs: number): MarketSample[] {
+  const ms = TF_MS[tf];
   const bars = HORIZONS[tf].bars;
-  const higherMs = tf === "1d" ? WEEK_MS : TF_MS[TFS[TFS.indexOf(tf) + 1] as Tf];
-  const out: Sample[] = [];
-  for (let i = WINDOW - 1; i + bars < c.length; i += bars) {
-    const now = c[i] as Candle;
-    const ahead = c[i + bars] as Candle;
-    // A gap in the history would silently stretch the horizon: skip such points.
-    if (ahead.t - now.t !== bars * TF_MS[tf]) continue;
-    const win = c.slice(i - WINDOW + 1, i + 1);
-    const a = analyzeTf(tf, win);
-    if (!a) continue;
-    const evalAt = now.t + TF_MS[tf];
-    const hEnd = higher ? cut(higher, higherMs, evalAt) : 0;
-    const bEnd = btc ? cut(btc, TF_MS[tf], evalAt) : 0;
-    const readings = readTools({
-      tf,
-      candles: win,
-      higher: higher ? higher.slice(Math.max(0, hEnd - WINDOW), hEnd) : null,
-      btc: btc ? btc.slice(Math.max(0, bEnd - WINDOW), bEnd) : null,
-      isBtc,
-    });
-    const base = scoreTf(a, null);
-    const signal = accepted.length ? scoreTf(a, null, { readings, accepted }) : base;
-    out.push({ t: now.t, a, readings, base, signal, r: ahead.c / now.c - 1 });
+  const closed = new Map([...series].map(([id, c]) => [id, c.filter((x) => x.closed)]));
+  const index = new Map([...closed].map(([id, c]) => [id, new Map(c.map((x, i) => [x.t, i]))]));
+  const starts = [...closed.values()].filter((c) => c.length).map((c) => (c[0] as Candle).t);
+  const ends = [...closed.values()].filter((c) => c.length).map((c) => (c.at(-1) as Candle).t);
+  if (!starts.length) return [];
+  // The grid is tied to the clock, so the same moments are evaluated whatever the first candle is.
+  const grid = step * ms;
+  const first = Math.max(fromMs, Math.min(...starts) + (WINDOW - 1) * ms);
+  const last = Math.min(toMs - 1, Math.max(...ends) - bars * ms);
+  const out: MarketSample[] = [];
+  for (let t = Math.ceil(first / grid) * grid; t <= last; t += grid) {
+    const windows = new Map<string, Candle[]>();
+    const ahead = new Map<string, number>();
+    for (const [id, c] of closed) {
+      const i = index.get(id)?.get(t);
+      if (i === undefined || i < WINDOW - 1) continue;
+      // A gap would silently stretch the window or the horizon: leave the coin out.
+      if ((c[i - WINDOW + 1] as Candle).t !== t - (WINDOW - 1) * ms) continue;
+      windows.set(id, c.slice(i - WINDOW + 1, i + 1));
+      const end = c[i + bars];
+      if (end && end.t === t + bars * ms) ahead.set(id, end.c / (c[i] as Candle).c - 1);
+    }
+    for (const [coin, readings] of marketFactors(windows)) {
+      const r = ahead.get(coin);
+      if (r !== undefined) out.push({ coin, t, readings, r });
+    }
   }
   return out;
 }
 
 export interface Bucket {
   n: number;
-  /** Distinct timestamps: coins sampled at the same moment move together, so they count once for significance. */
+  /** Distinct moments: 20 coins at one moment are not 20 independent cases. */
   nEff: number;
   hit: number;
   base: number;
@@ -93,27 +78,25 @@ export interface Bucket {
   recent: { n: number; hit: number; base: number };
 }
 
-const dirSign = (d: Direction) => (d === "LONG" ? 1 : d === "SHORT" ? -1 : 0);
 const won = (r: number, s: number) => r * s > 0;
 const share = (xs: readonly Sample[], s: number) => (xs.length ? xs.filter((x) => won(x.r, s)).length / xs.length : 0);
 
-const clusters = (xs: readonly Sample[]) => new Set(xs.map((x) => x.t)).size;
-
-/** Verdict from the hit rate against the base rate; `nEff` (independent moments) sets the significance. */
-export function verdictOf(n: number, hit: number, base: number, nEff = n): Verdict {
-  if (nEff < MIN_N) return "few";
-  const edge = hit - base;
-  const se = Math.sqrt((base * (1 - base)) / nEff);
-  return edge >= MIN_EDGE && se > 0 && edge / se >= Z_CRIT - 1e-9 ? "edge" : "none";
+/** Moments and the standard error of the hit rate with coins of one moment treated as one cluster (they move together, but not in lockstep). */
+function clustered(xs: readonly Sample[], s: number, hit: number): { nEff: number; se: number } {
+  const sums = new Map<number, number>();
+  for (const x of xs) sums.set(x.t, (sums.get(x.t) ?? 0) + (won(x.r, s) ? 1 : 0) - hit);
+  const ss = [...sums.values()].reduce((a, v) => a + v * v, 0);
+  return { nEff: sums.size, se: xs.length ? Math.sqrt(ss) / xs.length : 0 };
 }
 
 /** Accuracy of `samples` (all with direction `dir`) against always taking `dir` on `all` samples of the same coin/tf (or pool). */
 export function bucketStats(samples: readonly Sample[], all: readonly Sample[], dir: Side, nowMs: number): Bucket {
   const s = dir === "LONG" ? 1 : -1;
   const n = samples.length;
-  const nEff = clusters(samples);
   const hit = share(samples, s);
   const base = share(all, s);
+  const edge = hit - base;
+  const { nEff, se } = clustered(samples, s, hit);
   const since = nowMs - RECENT_DAYS * DAY;
   const rs = samples.filter((x) => x.t >= since);
   const ra = all.filter((x) => x.t >= since);
@@ -122,147 +105,47 @@ export function bucketStats(samples: readonly Sample[], all: readonly Sample[], 
     nEff,
     hit,
     base,
-    edge: hit - base,
+    edge,
     avgMovePct: n ? (samples.reduce((acc, x) => acc + x.r * s, 0) / n) * 100 : 0,
-    verdict: verdictOf(n, hit, base, nEff),
+    verdict: nEff < MIN_N ? "few" : edge >= MIN_EDGE && edge >= Z_CRIT * se - 1e-9 ? "edge" : "none",
     recent: { n: rs.length, hit: share(rs, s), base: share(ra, s) },
   };
 }
 
-export type DirGradeMap = Partial<Record<Side, Partial<Record<ScoredGrade, Bucket>>>>;
+export type BySide = Partial<Record<Side, Bucket>>;
 
 export interface StatsFile {
   generatedAt: string;
-  acceptedTools: Partial<Record<Tf, ToolKey[]>>;
-  horizons: Record<Tf, string>;
-  pooled: Partial<Record<Tf, DirGradeMap>>;
-  coins: Record<string, Partial<Record<Tf, DirGradeMap>>>;
+  /** Id of the model measured. */
+  model: string;
+  horizons: Partial<Record<ModelTf, string>>;
+  pooled: Partial<Record<ModelTf, BySide>>;
+  coins: Record<string, Partial<Record<ModelTf, BySide>>>;
   errors: Record<string, string>;
 }
 
-function grid(samples: readonly Sample[], nowMs: number): DirGradeMap {
-  const out: DirGradeMap = {};
-  for (const dir of ["LONG", "SHORT"] as const) {
-    for (const g of ["moderate", "strong"] as const) {
-      const xs = samples.filter((x) => x.signal.direction === dir && x.signal.grade === g);
-      (out[dir] ??= {})[g] = bucketStats(xs, samples, dir, nowMs);
-    }
-  }
-  return out;
-}
+const bySide = (samples: readonly Sample[], nowMs: number): BySide =>
+  Object.fromEntries((["LONG", "SHORT"] as const).map((dir) => [dir, bucketStats(samples.filter((x) => x.signal.direction === dir), samples, dir, nowMs)]));
 
-export type ByCoin = Record<string, Partial<Record<Tf, Sample[]>>>;
-
-export function buildStats(byCoin: ByCoin, nowMs: number, accepted: Partial<Record<Tf, readonly ToolKey[]>>, errors: Record<string, string>): StatsFile {
+/** Accuracy of the signal the app would have shown: every moment is scored with the weights known by then. */
+export function buildStats(byTf: Partial<Record<ModelTf, MarketSample[]>>, nowMs: number, model: ModelFile, errors: Record<string, string>): StatsFile {
   const coins: StatsFile["coins"] = {};
   const pooled: StatsFile["pooled"] = {};
-  for (const tf of TFS) {
-    const pool: Sample[] = [];
-    for (const [coin, m] of Object.entries(byCoin)) {
-      const xs = m[tf];
-      if (!xs?.length) continue;
-      (coins[coin] ??= {})[tf] = grid(xs, nowMs);
-      pool.push(...xs);
+  const horizons: StatsFile["horizons"] = {};
+  for (const tf of MODEL_TFS) {
+    horizons[tf] = HORIZONS[tf].label;
+    const byCoin = new Map<string, Sample[]>();
+    for (const m of byTf[tf] ?? []) {
+      const v = versionAt(tf, m.t + TF_MS[tf], model);
+      if (!v) continue;
+      const s = { t: m.t, signal: scoreFactors(tf, m.readings, v), r: m.r };
+      const xs = byCoin.get(m.coin);
+      if (xs) xs.push(s);
+      else byCoin.set(m.coin, [s]);
     }
-    if (pool.length) pooled[tf] = grid(pool, nowMs);
+    if (!byCoin.size) continue;
+    pooled[tf] = bySide([...byCoin.values()].flat(), nowMs);
+    for (const [coin, xs] of byCoin) (coins[coin] ??= {})[tf] = bySide(xs, nowMs);
   }
-  const acceptedTools: StatsFile["acceptedTools"] = {};
-  for (const tf of TFS) acceptedTools[tf] = [...(accepted[tf] ?? [])];
-  const horizons = Object.fromEntries(TFS.map((tf) => [tf, HORIZONS[tf].label])) as Record<Tf, string>;
-  return { generatedAt: new Date(nowMs).toISOString(), acceptedTools, horizons, pooled, coins, errors };
-}
-
-export interface ToolEval {
-  tool: ToolKey;
-  tf: Tf;
-  /** Test split. For regime: "agree" = signals rescored with the regime scaling, "disagree" = plain signals, on the same points.
-   *  Acceptance compares edges over the market (not raw hit rates); z counts co-timed samples once. */
-  nAgree: number;
-  nDisagree: number;
-  hitAgree: number;
-  hitDisagree: number;
-  z: number;
-  /** hitAgree − hitDisagree on the dev split. */
-  devDiff: number;
-  devSameSign: boolean;
-  accepted: boolean;
-}
-
-export interface ToolReport {
-  generatedAt: string;
-  results: ToolEval[];
-}
-
-interface Arm {
-  n: number;
-  hits: number;
-  /** Sum of (won − base rate of that direction): the edge over always taking that side. */
-  excess: number;
-  times: Set<number>;
-}
-const arm = (): Arm => ({ n: 0, hits: 0, excess: 0, times: new Set() });
-
-function push(a: Arm, x: Sample, s: number, baseUp: number) {
-  const w = won(x.r, s);
-  a.n++;
-  if (w) a.hits++;
-  a.excess += (w ? 1 : 0) - (s > 0 ? baseUp : 1 - baseUp);
-  a.times.add(x.t);
-}
-
-/** Difference of the two arms' edges over the market, z with co-timed samples counted once. */
-function compare(a: Arm, d: Arm): { diff: number; z: number } {
-  if (!a.n || !d.n) return { diff: 0, z: 0 };
-  const diff = a.excess / a.n - d.excess / d.n;
-  const se = Math.sqrt(0.25 * (1 / a.times.size + 1 / d.times.size));
-  return { diff, z: se > 0 ? diff / se : 0 };
-}
-
-const rate = (a: Arm) => (a.n ? a.hits / a.n : 0);
-
-/** Agree/disagree arms of one tool; for regime: rescored signals against plain ones on the same points. */
-function arms(xs: readonly Sample[], tool: ToolKey): { a: Arm; d: Arm } {
-  const a = arm();
-  const d = arm();
-  const baseUp = xs.length ? xs.filter((x) => x.r > 0).length / xs.length : 0.5;
-  for (const x of xs) {
-    const s = dirSign(x.base.direction);
-    if (tool === "regime") {
-      if (s) push(d, x, s, baseUp);
-      const rs = dirSign(scoreTf(x.a, null, { readings: x.readings, accepted: ["regime"] }).direction);
-      if (rs) push(a, x, rs, baseUp);
-      continue;
-    }
-    if (!s) continue;
-    const v = Math.sign(x.readings.find((r) => r.key === tool)?.vote ?? 0);
-    if (!v) continue;
-    push(v === s ? a : d, x, s, baseUp);
-  }
-  return { a, d };
-}
-
-/** Each tool per tf, pooled over coins, on a 70/30 time split. */
-export function evaluateTools(byCoin: ByCoin, nowMs = Date.now()): ToolReport {
-  const results: ToolEval[] = [];
-  for (const tf of TFS) {
-    const pool = Object.values(byCoin).flatMap((m) => m[tf] ?? []);
-    if (!pool.length) continue;
-    const times = pool.map((x) => x.t).sort((a, b) => a - b);
-    const splitAt = times[Math.floor(times.length * DEV_SHARE)] as number;
-    const dev = pool.filter((x) => x.t < splitAt);
-    const test = pool.filter((x) => x.t >= splitAt);
-    for (const tool of TOOL_KEYS) {
-      const dv = arms(dev, tool);
-      const ts = arms(test, tool);
-      const { diff, z } = compare(ts.a, ts.d);
-      const devDiff = compare(dv.a, dv.d).diff;
-      const devSameSign = Math.sign(devDiff) === Math.sign(diff) && diff !== 0;
-      const accepted =
-        tool === "regime"
-          ? diff >= REGIME_MIN_DIFF && z >= Z_CRIT && devSameSign && ts.a.n >= TOOL_MIN_N
-          : diff >= TOOL_MIN_DIFF && z >= Z_CRIT && ts.a.n >= TOOL_MIN_N && ts.d.n >= TOOL_MIN_N && devSameSign;
-      results.push({ tool, tf, nAgree: ts.a.n, nDisagree: ts.d.n, hitAgree: rate(ts.a), hitDisagree: rate(ts.d), z, devDiff, devSameSign, accepted });
-    }
-  }
-  return { generatedAt: new Date(nowMs).toISOString(), results };
+  return { generatedAt: new Date(nowMs).toISOString(), model: model.id, horizons, pooled, coins, errors };
 }
