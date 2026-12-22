@@ -1,6 +1,864 @@
 {
-  "updatedAt": 1797910553969,
+  "updatedAt": 1797936302236,
   "signals": [
+    {
+      "id": "sig_809a4946374c1baf",
+      "kind": "TRADE",
+      "createdAt": 1797936302,
+      "tradeKey": "tx:0xec97aef2389753d0adf11cf07de6a339d924c0ffd734a2602b6ed0d1bc2c019c:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:927070902796272359576938712259430912218049058141488696458708369703790706688:BUY",
+      "txHash": "0xec97aef2389753d0adf11cf07de6a339d924c0ffd734a2602b6ed0d1bc2c019c",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 91,
+      "walletStats": {
+        "realizedPnl": 14144582.18,
+        "winRate": 0.9446327683615819,
+        "closedMarkets": 893,
+        "roi": 0.32801925784418534,
+        "leaderboardPnl": 8722356.885239001
+      },
+      "market": {
+        "conditionId": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000000",
+        "marketId": "7820655",
+        "question": "Will SC Braga win on 2026-12-22?",
+        "slug": "por-scb-acv-2026-12-22-scb",
+        "eventSlug": "por-scb-acv-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:45:00Z",
+        "url": "https://polymarket.com/event/por-scb-acv-2026-12-22/por-scb-acv-2026-12-22-scb"
+      },
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "tokenId": "927070902796272359576938712259430912218049058141488696458708369703790706688",
+      "side": "BUY",
+      "entryPrice": 0.66,
+      "sizeShares": 49064.6,
+      "usd": 32382.64,
+      "tradeTimestamp": 1797931977,
+      "context": {
+        "midpoint": 0.665,
+        "bestBid": 0.66,
+        "bestAsk": 0.67,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 98939.97993894
+      },
+      "score": 77,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 91,
+          "normalized": 0.91,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 32382.636000000002,
+          "normalized": 0.6940481893204665,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 6.642662865971352,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.66,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 98939.97993894,
+          "normalized": 0.9979886476760174,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 72.08333333333333,
+          "normalized": 0.8345410628019324,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000000:i0",
+        "conditionId": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Yes",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 91,
+            "usd": 32382.636000000002,
+            "trades": 1,
+            "avgPrice": 0.66,
+            "firstTs": 1797931977,
+            "lastTs": 1797931977
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 32382.64,
+        "avgWalletScore": 91,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.91,
+          "volume": 0.478,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Primeira Liga",
+        "eventTitle": "SC Braga vs. Académico de Viseu FC",
+        "outcomeLabel": "Победа SC Braga",
+        "outcomeCertain": true,
+        "outcomeRaw": "Yes",
+        "startTime": "2026-12-22T18:45:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797936302
+      }
+    },
+    {
+      "id": "sig_5b2b4e289a2ee21e",
+      "kind": "TRADE",
+      "createdAt": 1797936302,
+      "tradeKey": "tx:0x9d1a97514e701712593e5645c0602ba64f3ced5d199bcf1ff9203e310e92834a:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:927070902796272359576938712259430912218049058141488696458708369703790707201:BUY",
+      "txHash": "0x9d1a97514e701712593e5645c0602ba64f3ced5d199bcf1ff9203e310e92834a",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 91,
+      "walletStats": {
+        "realizedPnl": 14144582.18,
+        "winRate": 0.9446327683615819,
+        "closedMarkets": 893,
+        "roi": 0.32801925784418534,
+        "leaderboardPnl": 8722356.885239001
+      },
+      "market": {
+        "conditionId": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000200",
+        "marketId": "7820657",
+        "question": "Will Académico de Viseu FC win on 2026-12-22?",
+        "slug": "por-scb-acv-2026-12-22-acv",
+        "eventSlug": "por-scb-acv-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:45:00Z",
+        "url": "https://polymarket.com/event/por-scb-acv-2026-12-22/por-scb-acv-2026-12-22-acv"
+      },
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "tokenId": "927070902796272359576938712259430912218049058141488696458708369703790707201",
+      "side": "BUY",
+      "entryPrice": 0.86,
+      "sizeShares": 48900,
+      "usd": 42054,
+      "tradeTimestamp": 1797933824,
+      "context": {
+        "midpoint": 0.865,
+        "bestBid": 0.86,
+        "bestAsk": 0.87,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 183778.63484368
+      },
+      "score": 73,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 91,
+          "normalized": 0.91,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 42054,
+          "normalized": 0.7462036822260121,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 8.62655356918934,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.86,
+          "normalized": 0.3600000000000001,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 183778.63484368,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 41.3,
+          "normalized": 0.923768115942029,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000200:i1",
+        "conditionId": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000200",
+        "outcomeIndex": 1,
+        "outcome": "No",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 91,
+            "usd": 87108.32623152,
+            "trades": 2,
+            "avgPrice": 0.86,
+            "firstTs": 1797932057,
+            "lastTs": 1797933824
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 87108.33,
+        "avgWalletScore": 91,
+        "spanSec": 1767,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.91,
+          "volume": 0.73,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Primeira Liga",
+        "eventTitle": "SC Braga vs. Académico de Viseu FC",
+        "outcomeLabel": "Académico de Viseu FC не побеждает (ничья или поражение)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-22T18:45:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797936302
+      }
+    },
+    {
+      "id": "sig_eae4ac75700631af",
+      "kind": "TRADE",
+      "createdAt": 1797936302,
+      "tradeKey": "tx:0x8a2240836508cadaae268a7676784420fd302f9cead5d1d57e4237d87ee2826a:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:927070902796272359576938712259430912218049058141488696458708369703790707201:BUY",
+      "txHash": "0x8a2240836508cadaae268a7676784420fd302f9cead5d1d57e4237d87ee2826a",
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "walletName": "Substantial-Service",
+      "walletCategory": "EXPERT",
+      "walletScore": 91,
+      "walletStats": {
+        "realizedPnl": 14144582.18,
+        "winRate": 0.9446327683615819,
+        "closedMarkets": 893,
+        "roi": 0.32801925784418534,
+        "leaderboardPnl": 8722356.885239001
+      },
+      "market": {
+        "conditionId": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000200",
+        "marketId": "7820657",
+        "question": "Will Académico de Viseu FC win on 2026-12-22?",
+        "slug": "por-scb-acv-2026-12-22-acv",
+        "eventSlug": "por-scb-acv-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T18:45:00Z",
+        "url": "https://polymarket.com/event/por-scb-acv-2026-12-22/por-scb-acv-2026-12-22-acv"
+      },
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "tokenId": "927070902796272359576938712259430912218049058141488696458708369703790707201",
+      "side": "BUY",
+      "entryPrice": 0.86,
+      "sizeShares": 52388.751432,
+      "usd": 45054.33,
+      "tradeTimestamp": 1797932057,
+      "context": {
+        "midpoint": 0.865,
+        "bestBid": 0.86,
+        "bestAsk": 0.87,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 183778.63484368
+      },
+      "score": 72.7,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 91,
+          "normalized": 0.91,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 45054.32623152,
+          "normalized": 0.759957328306539,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 9.242011669756497,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.86,
+          "normalized": 0.3600000000000001,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 183778.63484368,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 70.75,
+          "normalized": 0.8384057971014492,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000200:i1",
+        "conditionId": "0x020cb41af29fec6ee75c192042e81a2011000300000000000000000000000200",
+        "outcomeIndex": 1,
+        "outcome": "No",
+        "participants": [
+          {
+            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+            "name": "Substantial-Service",
+            "category": "EXPERT",
+            "walletScore": 91,
+            "usd": 87108.32623152,
+            "trades": 2,
+            "avgPrice": 0.86,
+            "firstTs": 1797932057,
+            "lastTs": 1797933824
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 87108.33,
+        "avgWalletScore": 91,
+        "spanSec": 1767,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.91,
+          "volume": 0.73,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Primeira Liga",
+        "eventTitle": "SC Braga vs. Académico de Viseu FC",
+        "outcomeLabel": "Académico de Viseu FC не побеждает (ничья или поражение)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-22T18:45:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797936302
+      }
+    },
+    {
+      "id": "sig_71828682128ae2a3",
+      "kind": "TRADE",
+      "createdAt": 1797936302,
+      "tradeKey": "tx:0xa9956df627fdb119529f02230ef759fcc8eb7ee4747a5d49f1fa53531be867f6:0x821dab0565ebf5b327f51db06223fdcfe01acf16:1238508286116662047730170576725212909654573869867501545087676888444070526976:BUY",
+      "txHash": "0xa9956df627fdb119529f02230ef759fcc8eb7ee4747a5d49f1fa53531be867f6",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "PROFESSIONAL",
+      "walletScore": 63.8,
+      "walletStats": {
+        "realizedPnl": 25727.87,
+        "winRate": 0.6049180327868853,
+        "closedMarkets": 655,
+        "roi": 0.019309920049816933,
+        "leaderboardPnl": 5653604.497534
+      },
+      "market": {
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000000",
+        "marketId": "7846033",
+        "question": "Will Inter Milano win on 2026-12-22?",
+        "slug": "isc-int-laz-2026-12-22-int",
+        "eventSlug": "isc-int-laz-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T20:00:00Z",
+        "url": "https://polymarket.com/event/isc-int-laz-2026-12-22/isc-int-laz-2026-12-22-int"
+      },
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "tokenId": "1238508286116662047730170576725212909654573869867501545087676888444070526976",
+      "side": "BUY",
+      "entryPrice": 0.55,
+      "sizeShares": 17690.327274,
+      "usd": 9729.68,
+      "tradeTimestamp": 1797932777,
+      "context": {
+        "midpoint": 0.565,
+        "bestBid": 0.56,
+        "bestAsk": 0.57,
+        "spread": 0.009999999999999898,
+        "liquidityUsd": 91320.22609950001
+      },
+      "score": 65.7,
+      "tier": "STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 63.8,
+          "normalized": 0.638,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 9729.6800007,
+          "normalized": 0.45407036717168753,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 76.57344614257312,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.55,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.009999999999999898,
+          "normalized": 0.900000000000001,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 91320.22609950001,
+          "normalized": 0.982862882280436,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 58.75,
+          "normalized": 0.8731884057971014,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.014999999999999902,
+          "normalized": 0.9444444444444455,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000000:i0",
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Yes",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "PROFESSIONAL",
+            "walletScore": 63.8,
+            "usd": 13127.2700009,
+            "trades": 2,
+            "avgPrice": 0.55,
+            "firstTs": 1797932775,
+            "lastTs": 1797932777
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 13127.27,
+        "avgWalletScore": 63.8,
+        "spanSec": 2,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.638,
+          "volume": 0.247,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": true,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Supercoppa Italiana",
+        "eventTitle": "Inter Milano vs. Lazio Rome",
+        "outcomeLabel": "Победа Inter Milano",
+        "outcomeCertain": true,
+        "outcomeRaw": "Yes",
+        "startTime": "2026-12-22T20:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797936302
+      }
+    },
+    {
+      "id": "sig_e900d9b6b68e07f0",
+      "kind": "TRADE",
+      "createdAt": 1797936302,
+      "tradeKey": "tx:0x10f1423cd9d28c431018bf07a2247f52f819ab2f8317accbaabfb14e7bf820bf:0x821dab0565ebf5b327f51db06223fdcfe01acf16:1238508286116662047730170576725212909654573869867501545087676888444070526976:BUY",
+      "txHash": "0x10f1423cd9d28c431018bf07a2247f52f819ab2f8317accbaabfb14e7bf820bf",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "PROFESSIONAL",
+      "walletScore": 63.8,
+      "walletStats": {
+        "realizedPnl": 25727.87,
+        "winRate": 0.6049180327868853,
+        "closedMarkets": 655,
+        "roi": 0.019309920049816933,
+        "leaderboardPnl": 5653604.497534
+      },
+      "market": {
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000000",
+        "marketId": "7846033",
+        "question": "Will Inter Milano win on 2026-12-22?",
+        "slug": "isc-int-laz-2026-12-22-int",
+        "eventSlug": "isc-int-laz-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T20:00:00Z",
+        "url": "https://polymarket.com/event/isc-int-laz-2026-12-22/isc-int-laz-2026-12-22-int"
+      },
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "tokenId": "1238508286116662047730170576725212909654573869867501545087676888444070526976",
+      "side": "BUY",
+      "entryPrice": 0.55,
+      "sizeShares": 6177.436364,
+      "usd": 3397.59,
+      "tradeTimestamp": 1797932775,
+      "context": {
+        "midpoint": 0.565,
+        "bestBid": 0.56,
+        "bestAsk": 0.57,
+        "spread": 0.009999999999999898,
+        "liquidityUsd": 91320.22609950001
+      },
+      "score": 63.2,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 63.8,
+          "normalized": 0.638,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 3397.5900002000003,
+          "normalized": 0.24409406892145305,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 26.739335196650064,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.55,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.009999999999999898,
+          "normalized": 0.900000000000001,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 91320.22609950001,
+          "normalized": 0.982862882280436,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 58.78333333333333,
+          "normalized": 0.8730917874396136,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.014999999999999902,
+          "normalized": 0.9444444444444455,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000000:i0",
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Yes",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "PROFESSIONAL",
+            "walletScore": 63.8,
+            "usd": 13127.2700009,
+            "trades": 2,
+            "avgPrice": 0.55,
+            "firstTs": 1797932775,
+            "lastTs": 1797932777
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 13127.27,
+        "avgWalletScore": 63.8,
+        "spanSec": 2,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.638,
+          "volume": 0.247,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Supercoppa Italiana",
+        "eventTitle": "Inter Milano vs. Lazio Rome",
+        "outcomeLabel": "Победа Inter Milano",
+        "outcomeCertain": true,
+        "outcomeRaw": "Yes",
+        "startTime": "2026-12-22T20:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797936302
+      }
+    },
+    {
+      "id": "sig_3444e76598f115ff",
+      "kind": "TRADE",
+      "createdAt": 1797936302,
+      "tradeKey": "tx:0xf977aba5da6b0c1c7514d3c53ac13c71c9d8bd4b5510fb76ca5e8c3868114332:0x821dab0565ebf5b327f51db06223fdcfe01acf16:1238508286116662047730170576725212909654573869867501545087676888444070527489:BUY",
+      "txHash": "0xf977aba5da6b0c1c7514d3c53ac13c71c9d8bd4b5510fb76ca5e8c3868114332",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "PROFESSIONAL",
+      "walletScore": 63.8,
+      "walletStats": {
+        "realizedPnl": 25727.87,
+        "winRate": 0.6049180327868853,
+        "closedMarkets": 655,
+        "roi": 0.019309920049816933,
+        "leaderboardPnl": 5653604.497534
+      },
+      "market": {
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000200",
+        "marketId": "7846035",
+        "question": "Will Lazio Rome win on 2026-12-22?",
+        "slug": "isc-int-laz-2026-12-22-laz",
+        "eventSlug": "isc-int-laz-2026-12-22",
+        "category": "Sports",
+        "endDate": "2026-12-22T20:00:00Z",
+        "url": "https://polymarket.com/event/isc-int-laz-2026-12-22/isc-int-laz-2026-12-22-laz"
+      },
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "tokenId": "1238508286116662047730170576725212909654573869867501545087676888444070527489",
+      "side": "BUY",
+      "entryPrice": 0.79,
+      "sizeShares": 2711,
+      "usd": 2141.69,
+      "tradeTimestamp": 1797934883,
+      "context": {
+        "midpoint": 0.785,
+        "bestBid": 0.78,
+        "bestAsk": 0.79,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 143178.49002395
+      },
+      "score": 60.2,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 63.8,
+          "normalized": 0.638,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2141.69,
+          "normalized": 0.1519957435123651,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 16.855290601262194,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.79,
+          "normalized": 0.6399999999999999,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 143178.49002395,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 23.65,
+          "normalized": 0.9749275362318841,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000200:i1",
+        "conditionId": "0x02bcf8898681709b5147259671d340664a000300000000000000000000000200",
+        "outcomeIndex": 1,
+        "outcome": "No",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "PROFESSIONAL",
+            "walletScore": 63.8,
+            "usd": 2141.69,
+            "trades": 1,
+            "avgPrice": 0.79,
+            "firstTs": 1797934883,
+            "lastTs": 1797934883
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2141.69,
+        "avgWalletScore": 63.8,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.638,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Supercoppa Italiana",
+        "eventTitle": "Inter Milano vs. Lazio Rome",
+        "outcomeLabel": "Lazio Rome не побеждает (ничья или поражение)",
+        "outcomeCertain": true,
+        "outcomeRaw": "No",
+        "startTime": "2026-12-22T20:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1797936302
+      }
+    },
     {
       "id": "sig_dd3545a65f730c19",
       "kind": "CONSENSUS",
@@ -6960,9 +7818,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-22T00:30:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "ended",
+        "score": "122-128",
+        "builtAt": 1797936302
       }
     },
     {
@@ -7103,9 +7961,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-22T01:15:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1797910553
+        "status": "live",
+        "score": "13-20",
+        "builtAt": 1797936302
       }
     },
     {
@@ -29758,886 +30616,6 @@
         "startTime": "2026-12-20T21:05:00.000Z",
         "status": "ended",
         "score": "35-14",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_e8ddbc6836d00972",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x6c52d2e874e40898854eea426c9e2aacb36b4c0d7864ad24a7029d77f7eeca17:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:941032606854595164623617757007244949109049006569395695116056899358163993088:BUY",
-      "txHash": "0x6c52d2e874e40898854eea426c9e2aacb36b4c0d7864ad24a7029d77f7eeca17",
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "walletName": "keeptheblueflagflyinghigh",
-      "walletCategory": "EXPERT",
-      "walletScore": 93,
-      "walletStats": {
-        "realizedPnl": 1535602.62,
-        "winRate": 0.9504405286343612,
-        "closedMarkets": 910,
-        "roi": 0.48345654839103547,
-        "leaderboardPnl": 1193254.94264
-      },
-      "market": {
-        "conditionId": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000200",
-        "marketId": "7780294",
-        "question": "Will SSC Napoli win on 2026-12-20?",
-        "slug": "sea-ata-nap-2026-12-20-nap",
-        "eventSlug": "sea-ata-nap-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T19:45:00Z",
-        "url": "https://polymarket.com/event/sea-ata-nap-2026-12-20/sea-ata-nap-2026-12-20-nap"
-      },
-      "outcome": "Yes",
-      "outcomeIndex": 0,
-      "tokenId": "941032606854595164623617757007244949109049006569395695116056899358163993088",
-      "side": "BUY",
-      "entryPrice": 0.6180246225,
-      "sizeShares": 4050.469688,
-      "usd": 2503.29,
-      "tradeTimestamp": 1797801000,
-      "context": {
-        "midpoint": null,
-        "bestBid": null,
-        "bestAsk": 0.001,
-        "spread": null,
-        "liquidityUsd": null
-      },
-      "score": 61.6,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 93,
-          "normalized": 0.93,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2503.289999873893,
-          "normalized": 0.1831316415576882,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 15.063291138873945,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.6180246225,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": null,
-          "normalized": null,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": null,
-          "normalized": null,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 30.55,
-          "normalized": 0.9549275362318841,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": null,
-          "normalized": null,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000200:i0",
-        "conditionId": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000200",
-        "outcomeIndex": 0,
-        "outcome": "Yes",
-        "participants": [
-          {
-            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-            "name": "keeptheblueflagflyinghigh",
-            "category": "EXPERT",
-            "walletScore": 93,
-            "usd": 4668.029999904795,
-            "trades": 2,
-            "avgPrice": 0.6303398887529459,
-            "firstTs": 1797800358,
-            "lastTs": 1797801000
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 4668.03,
-        "avgWalletScore": 93,
-        "spanSec": 642,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.93,
-          "volume": 0,
-          "timing": 0,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Футбол",
-        "league": "Serie A",
-        "eventTitle": "Atalanta BC vs. SSC Napoli",
-        "outcomeLabel": "Победа SSC Napoli",
-        "outcomeCertain": true,
-        "outcomeRaw": "Yes",
-        "startTime": "2026-12-20T19:45:00.000Z",
-        "status": "ended",
-        "score": "2-2",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_e26c5aca314b8e14",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xc183232301585a9338c1750836eb46a9103ac82e843b5e31ac5ed0aafde2d34e:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:732257689648446458116962949023599917169231555619073717645378249815914184705:BUY",
-      "txHash": "0xc183232301585a9338c1750836eb46a9103ac82e843b5e31ac5ed0aafde2d34e",
-      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
-      "walletName": "Substantial-Service",
-      "walletCategory": "EXPERT",
-      "walletScore": 88.9,
-      "walletStats": {
-        "realizedPnl": 11920407.94,
-        "winRate": 0.914519906323185,
-        "closedMarkets": 863,
-        "roi": 0.27671801110630667,
-        "leaderboardPnl": 8048197.065587
-      },
-      "market": {
-        "conditionId": "0x019e717343690e78736b6a90bc9d03683e000000000000000000000000000000",
-        "marketId": "7931042",
-        "question": "Spread: Grizzlies (-6.5)",
-        "slug": "nba-phx-mem-2026-12-20-spread-home-6pt5",
-        "eventSlug": "nba-phx-mem-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:00:00Z",
-        "url": "https://polymarket.com/event/nba-phx-mem-2026-12-20/nba-phx-mem-2026-12-20-spread-home-6pt5"
-      },
-      "outcome": "Suns",
-      "outcomeIndex": 1,
-      "tokenId": "732257689648446458116962949023599917169231555619073717645378249815914184705",
-      "side": "BUY",
-      "entryPrice": 0.5300000001,
-      "sizeShares": 3895.802609,
-      "usd": 2064.78,
-      "tradeTimestamp": 1797800831,
-      "context": {
-        "midpoint": 0.555,
-        "bestBid": 0.55,
-        "bestAsk": 0.56,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 35823.2121
-      },
-      "score": 61.3,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 88.9,
-          "normalized": 0.889,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2064.7753831595805,
-          "normalized": 0.14469651145088636,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.42485531448705743,
-          "normalized": 0.19126087917254664,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.5300000001,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 35823.2121,
-          "normalized": 0.8062452569393854,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 33.36666666666667,
-          "normalized": 0.9467632850241546,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.024999999900000014,
-          "normalized": 0.8333333344444442,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x019e717343690e78736b6a90bc9d03683e000000000000000000000000000000:i1",
-        "conditionId": "0x019e717343690e78736b6a90bc9d03683e000000000000000000000000000000",
-        "outcomeIndex": 1,
-        "outcome": "Suns",
-        "participants": [
-          {
-            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
-            "name": "Substantial-Service",
-            "category": "EXPERT",
-            "walletScore": 88.9,
-            "usd": 2064.7753831595805,
-            "trades": 1,
-            "avgPrice": 0.5300000001,
-            "firstTs": 1797800831,
-            "lastTs": 1797800831
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 2064.78,
-        "avgWalletScore": 88.9,
-        "spanSec": 0,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.889,
-          "volume": 0,
-          "timing": 0,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Баскетбол",
-        "league": "NBA",
-        "eventTitle": "Phoenix Suns vs. Memphis Grizzlies",
-        "outcomeLabel": "Phoenix Suns с форой +6,5",
-        "outcomeCertain": true,
-        "outcomeRaw": "Suns",
-        "startTime": "2026-12-20T21:00:00.000Z",
-        "status": "ended",
-        "score": "105-96",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_58b08b8ccd55cb66",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0xfa1ebe015580d4aa64a178c5caaf7119378b76dd240eae4203b4697d59fbf6e7:0x45185b026c729f2caf1b01f6230db5d22e81db24:531865553586586955192160414950578851110842883127873753898480490958406287361:BUY",
-      "txHash": "0xfa1ebe015580d4aa64a178c5caaf7119378b76dd240eae4203b4697d59fbf6e7",
-      "wallet": "0x45185b026c729f2caf1b01f6230db5d22e81db24",
-      "walletName": "VirIntrepidus",
-      "walletCategory": "ELITE",
-      "walletScore": 94.9,
-      "walletStats": {
-        "realizedPnl": 3190753.05,
-        "winRate": 0.9801980198019802,
-        "closedMarkets": 103,
-        "roi": 0.7468160545900063,
-        "leaderboardPnl": 1314159.936267
-      },
-      "market": {
-        "conditionId": "0x012d0675d3b7ac70018c9f22064c5b4061000000000000000000000000000000",
-        "marketId": "7685012",
-        "question": "Spread: Jets (-3.5)",
-        "slug": "nfl-nyj-ari-2026-12-20-spread-away-3pt5",
-        "eventSlug": "nfl-nyj-ari-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:05:00Z",
-        "url": "https://polymarket.com/event/nfl-nyj-ari-2026-12-20/nfl-nyj-ari-2026-12-20-spread-away-3pt5"
-      },
-      "outcome": "Cardinals",
-      "outcomeIndex": 1,
-      "tokenId": "531865553586586955192160414950578851110842883127873753898480490958406287361",
-      "side": "BUY",
-      "entryPrice": 0.4700000001,
-      "sizeShares": 4716.981131,
-      "usd": 2216.98,
-      "tradeTimestamp": 1797800402,
-      "context": {
-        "midpoint": 0.195,
-        "bestBid": 0.19,
-        "bestAsk": 0.2,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 16881.0266
-      },
-      "score": 61.3,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 94.9,
-          "normalized": 0.9490000000000001,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2216.981132041698,
-          "normalized": 0.15889131283510327,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.26371858559884015,
-          "normalized": 0.019267788500866634,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.4700000001,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 16881.0266,
-          "normalized": 0.6642368212281914,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 40.516666666666666,
-          "normalized": 0.9260386473429951,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": -0.2750000001,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x012d0675d3b7ac70018c9f22064c5b4061000000000000000000000000000000:i1",
-        "conditionId": "0x012d0675d3b7ac70018c9f22064c5b4061000000000000000000000000000000",
-        "outcomeIndex": 1,
-        "outcome": "Cardinals",
-        "participants": [
-          {
-            "wallet": "0x45185b026c729f2caf1b01f6230db5d22e81db24",
-            "name": "VirIntrepidus",
-            "category": "ELITE",
-            "walletScore": 94.9,
-            "usd": 2216.981132041698,
-            "trades": 1,
-            "avgPrice": 0.4700000001,
-            "firstTs": 1797800402,
-            "lastTs": 1797800402
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 2216.98,
-        "avgWalletScore": 94.9,
-        "spanSec": 0,
-        "opposing": {
-          "uniqueWallets": 1,
-          "combinedUsd": 2416.67,
-          "qualitySum": 0.906
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.949,
-          "volume": 0,
-          "timing": 0,
-          "oppositionShare": 0.488
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "New York Jets vs. Arizona Cardinals",
-        "outcomeLabel": "Arizona Cardinals с форой +3,5",
-        "outcomeCertain": true,
-        "outcomeRaw": "Cardinals",
-        "startTime": "2026-12-20T21:05:00.000Z",
-        "status": "ended",
-        "score": "35-14",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_fafc2f5470b0dc5e",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x06165256b43e43e9f77d59000d1d56e34c5ef823957a45ee6c5285997a857a72:0x67542c3219b37fd1610aad290676ff91cdbfe3bc:680735748813407097740366713520302812080254672149469597061718394655154896896:BUY",
-      "txHash": "0x06165256b43e43e9f77d59000d1d56e34c5ef823957a45ee6c5285997a857a72",
-      "wallet": "0x67542c3219b37fd1610aad290676ff91cdbfe3bc",
-      "walletName": "gmpm2",
-      "walletCategory": "EXPERT",
-      "walletScore": 68.8,
-      "walletStats": {
-        "realizedPnl": 5043156.11,
-        "winRate": 0.5277777777777778,
-        "closedMarkets": 802,
-        "roi": 0.08282490706354921,
-        "leaderboardPnl": 2669168.470703
-      },
-      "market": {
-        "conditionId": "0x0181486443d177b1931572e473fd4b6e68000000000000000000000000000000",
-        "marketId": "7626638",
-        "question": "Jets vs. Cardinals",
-        "slug": "nfl-nyj-ari-2026-12-20",
-        "eventSlug": "nfl-nyj-ari-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:05:00Z",
-        "url": "https://polymarket.com/event/nfl-nyj-ari-2026-12-20"
-      },
-      "outcome": "Jets",
-      "outcomeIndex": 0,
-      "tokenId": "680735748813407097740366713520302812080254672149469597061718394655154896896",
-      "side": "BUY",
-      "entryPrice": 0.66,
-      "sizeShares": 30000,
-      "usd": 19800,
-      "tradeTimestamp": 1797800037,
-      "context": {
-        "midpoint": 0.885,
-        "bestBid": 0.88,
-        "bestAsk": 0.89,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 748905.4554000001
-      },
-      "score": 61.3,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 68.8,
-          "normalized": 0.688,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 19800,
-          "normalized": 0.595868939257732,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 1.3159584864027072,
-          "normalized": 0.5990284945316605,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.66,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 748905.4554000001,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 34.5,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 46.6,
-          "normalized": 0.9084057971014493,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.22499999999999998,
-          "normalized": 0,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x0181486443d177b1931572e473fd4b6e68000000000000000000000000000000:i0",
-        "conditionId": "0x0181486443d177b1931572e473fd4b6e68000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Jets",
-        "participants": [
-          {
-            "wallet": "0x67542c3219b37fd1610aad290676ff91cdbfe3bc",
-            "name": "gmpm2",
-            "category": "EXPERT",
-            "walletScore": 68.8,
-            "usd": 19800,
-            "trades": 1,
-            "avgPrice": 0.66,
-            "firstTs": 1797800037,
-            "lastTs": 1797800037
-          },
-          {
-            "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-            "name": "RN1",
-            "category": "EXPERT",
-            "walletScore": 93.9,
-            "usd": 5850,
-            "trades": 1,
-            "avgPrice": 0.78,
-            "firstTs": 1797802119,
-            "lastTs": 1797802119
-          },
-          {
-            "wallet": "0xd9e0aaca471f489be338fd0f91a26e8669a805f2",
-            "name": "0xD9E0AACa471f48F91A26E8669A805f2",
-            "category": "EXPERT",
-            "walletScore": 83.2,
-            "usd": 2070,
-            "trades": 1,
-            "avgPrice": 0.69,
-            "firstTs": 1797802010,
-            "lastTs": 1797802010
-          }
-        ],
-        "uniqueWallets": 3,
-        "combinedUsd": 27720,
-        "avgWalletScore": 82,
-        "spanSec": 2082,
-        "opposing": {
-          "uniqueWallets": 2,
-          "combinedUsd": 67294.84,
-          "qualitySum": 1.888
-        },
-        "score": 34.5,
-        "level": "NONE",
-        "components": {
-          "count": 0.667,
-          "quality": 0.82,
-          "volume": 0.438,
-          "timing": 1,
-          "oppositionShare": 0.434
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "New York Jets vs. Arizona Cardinals",
-        "outcomeLabel": "Победа New York Jets",
-        "outcomeCertain": true,
-        "outcomeRaw": "Jets",
-        "startTime": "2026-12-20T21:05:00.000Z",
-        "status": "ended",
-        "score": "35-14",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_a6d6baca1d7c5e28",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x3f3a2c345bd1e97f181ced18f335873615d7171d9caf0ea6f5de2348837e58bd:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:941032606854595164623617757007244949109049006569395695116056899358163993088:BUY",
-      "txHash": "0x3f3a2c345bd1e97f181ced18f335873615d7171d9caf0ea6f5de2348837e58bd",
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "walletName": "keeptheblueflagflyinghigh",
-      "walletCategory": "EXPERT",
-      "walletScore": 93,
-      "walletStats": {
-        "realizedPnl": 1535602.62,
-        "winRate": 0.9504405286343612,
-        "closedMarkets": 910,
-        "roi": 0.48345654839103547,
-        "leaderboardPnl": 1193254.94264
-      },
-      "market": {
-        "conditionId": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000200",
-        "marketId": "7780294",
-        "question": "Will SSC Napoli win on 2026-12-20?",
-        "slug": "sea-ata-nap-2026-12-20-nap",
-        "eventSlug": "sea-ata-nap-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T19:45:00Z",
-        "url": "https://polymarket.com/event/sea-ata-nap-2026-12-20/sea-ata-nap-2026-12-20-nap"
-      },
-      "outcome": "Yes",
-      "outcomeIndex": 0,
-      "tokenId": "941032606854595164623617757007244949109049006569395695116056899358163993088",
-      "side": "BUY",
-      "entryPrice": 0.6445811754,
-      "sizeShares": 3358.36677,
-      "usd": 2164.74,
-      "tradeTimestamp": 1797800358,
-      "context": {
-        "midpoint": null,
-        "bestBid": null,
-        "bestAsk": 0.001,
-        "spread": null,
-        "liquidityUsd": null
-      },
-      "score": 61,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 93,
-          "normalized": 0.93,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2164.7400000309017,
-          "normalized": 0.1541322041115755,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 13.026101195656175,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.6445811754,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": null,
-          "normalized": null,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": null,
-          "normalized": null,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 41.25,
-          "normalized": 0.9239130434782609,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": null,
-          "normalized": null,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000200:i0",
-        "conditionId": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000200",
-        "outcomeIndex": 0,
-        "outcome": "Yes",
-        "participants": [
-          {
-            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-            "name": "keeptheblueflagflyinghigh",
-            "category": "EXPERT",
-            "walletScore": 93,
-            "usd": 4668.029999904795,
-            "trades": 2,
-            "avgPrice": 0.6303398887529459,
-            "firstTs": 1797800358,
-            "lastTs": 1797801000
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 4668.03,
-        "avgWalletScore": 93,
-        "spanSec": 642,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.93,
-          "volume": 0,
-          "timing": 0,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Футбол",
-        "league": "Serie A",
-        "eventTitle": "Atalanta BC vs. SSC Napoli",
-        "outcomeLabel": "Победа SSC Napoli",
-        "outcomeCertain": true,
-        "outcomeRaw": "Yes",
-        "startTime": "2026-12-20T19:45:00.000Z",
-        "status": "ended",
-        "score": "2-2",
-        "builtAt": 1797834396
-      }
-    },
-    {
-      "id": "sig_272e582fa5e159fa",
-      "kind": "TRADE",
-      "createdAt": 1797802833,
-      "tradeKey": "tx:0x47dcadf850afd3781c607524b8240def880f7bf8fad0d70e7fc5db6e82caf445:0xf68a281980f8c13828e84e147e3822381d6e5b1b:629802141859271494160641125160661479392262361179086022722257688512465731585:BUY",
-      "txHash": "0x47dcadf850afd3781c607524b8240def880f7bf8fad0d70e7fc5db6e82caf445",
-      "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-      "walletName": "CUTJALENHURTS",
-      "walletCategory": "ELITE",
-      "walletScore": 90.6,
-      "walletStats": {
-        "realizedPnl": 3691327.8,
-        "winRate": 0.9327354260089686,
-        "closedMarkets": 893,
-        "roi": 0.16518712077156944,
-        "leaderboardPnl": 1818482.187592
-      },
-      "market": {
-        "conditionId": "0x01647493c87307a88bf55e03cb2d1ca44f000000000000000000000000000000",
-        "marketId": "7685312",
-        "question": "Spread: Broncos (-6.5)",
-        "slug": "nfl-den-lv-2026-12-20-spread-away-6pt5",
-        "eventSlug": "nfl-den-lv-2026-12-20",
-        "category": "Sports",
-        "endDate": "2026-12-20T21:25:00Z",
-        "url": "https://polymarket.com/event/nfl-den-lv-2026-12-20/nfl-den-lv-2026-12-20-spread-away-6pt5"
-      },
-      "outcome": "Raiders",
-      "outcomeIndex": 1,
-      "tokenId": "629802141859271494160641125160661479392262361179086022722257688512465731585",
-      "side": "BUY",
-      "entryPrice": 0.48,
-      "sizeShares": 4938.15,
-      "usd": 2370.31,
-      "tradeTimestamp": 1797801933,
-      "context": {
-        "midpoint": 0.565,
-        "bestBid": 0.56,
-        "bestAsk": 0.57,
-        "spread": 0.009999999999999898,
-        "liquidityUsd": 67455.54400000001
-      },
-      "score": 60.8,
-      "tier": "MODERATE",
-      "components": {
-        "walletQuality": {
-          "value": 90.6,
-          "normalized": 0.9059999999999999,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2370.312,
-          "normalized": 0.17223795814255155,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 0.5375333136529209,
-          "normalized": 0.2761065184199756,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.48,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.009999999999999898,
-          "normalized": 0.900000000000001,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 67455.54400000001,
-          "normalized": 0.925693123824583,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 0,
-          "normalized": 0,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 15,
-          "normalized": 1,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.08499999999999996,
-          "normalized": 0.16666666666666696,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x01647493c87307a88bf55e03cb2d1ca44f000000000000000000000000000000:i1",
-        "conditionId": "0x01647493c87307a88bf55e03cb2d1ca44f000000000000000000000000000000",
-        "outcomeIndex": 1,
-        "outcome": "Raiders",
-        "participants": [
-          {
-            "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-            "name": "CUTJALENHURTS",
-            "category": "ELITE",
-            "walletScore": 90.6,
-            "usd": 2370.312,
-            "trades": 1,
-            "avgPrice": 0.48,
-            "firstTs": 1797801933,
-            "lastTs": 1797801933
-          }
-        ],
-        "uniqueWallets": 1,
-        "combinedUsd": 2370.31,
-        "avgWalletScore": 90.6,
-        "spanSec": 0,
-        "opposing": {
-          "uniqueWallets": 1,
-          "combinedUsd": 6235.49,
-          "qualitySum": 0.949
-        },
-        "score": 0,
-        "level": "NONE",
-        "components": {
-          "count": 0,
-          "quality": 0.906,
-          "volume": 0,
-          "timing": 0,
-          "oppositionShare": 0.512
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": false,
-      "presentation": {
-        "sport": "Американский футбол",
-        "league": "NFL",
-        "eventTitle": "Denver Broncos vs. Las Vegas Raiders",
-        "outcomeLabel": "Las Vegas Raiders с форой +6,5",
-        "outcomeCertain": true,
-        "outcomeRaw": "Raiders",
-        "startTime": "2026-12-20T21:25:00.000Z",
-        "status": "ended",
-        "score": "31-30",
         "builtAt": 1797834396
       }
     }
