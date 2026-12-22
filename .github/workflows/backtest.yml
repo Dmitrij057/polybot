@@ -1,7 +1,7 @@
 name: Signal Backtest
 
-# Measures the live signal's historical accuracy and evaluates the forecasting tools.
-# Writes miniapp/public/data/signal-stats.json and tool-report.json; the Pages deploy picks them up.
+# Measures the live signal's historical accuracy.
+# Writes miniapp/public/data/signal-stats.json; the Pages deploy picks it up.
 on:
   schedule:
     - cron: "17 3 * * *"
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "smart-money-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add miniapp/public/data/signal-stats.json miniapp/public/data/tool-report.json
+          git add miniapp/public/data/signal-stats.json
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0

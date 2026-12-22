@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
-import type { Verdict } from "../../live/backtest";
-import { topReasons, type Direction, type TfSignal } from "../../live/signal";
+import { HORIZONS, type Verdict } from "../../live/backtest";
+import { chance, isModelTf, topReasons, type Direction, type TfSignal } from "../../live/signal";
 import type { StatLine } from "../../live/stats";
 import { TFS, type Tf } from "../../live/types";
 import { haptic } from "../../services/telegram";
@@ -10,6 +10,7 @@ const TONE: Record<Direction, string> = { LONG: "text-yes", SHORT: "text-no", NE
 const BG: Record<Direction, string> = { LONG: "bg-yes", SHORT: "bg-no", NEUTRAL: "bg-muted" };
 
 interface Props {
+  coinId: string;
   tf: Tf;
   onTf: (tf: Tf) => void;
   signals: Partial<Record<Tf, TfSignal>>;
@@ -18,10 +19,11 @@ interface Props {
   verdicts: Partial<Record<Tf, Verdict>>;
 }
 
-/** Verdict of the selected timeframe: direction in big type, a −100…+100 scale and the reasons behind it. */
-export function SignalCard({ tf, onTf, signals, stat, verdicts }: Props) {
+/** Verdict of the selected timeframe: long, short or out of position in big type, its chance, its record and the reasons behind it. */
+export function SignalCard({ coinId, tf, onTf, signals, stat, verdicts }: Props) {
   const head = signals[tf];
-  const noEdge = stat?.bucket.verdict === "none";
+  const noEdge = stat?.verdict === "none";
+  const fee = stat && !noEdge ? L.stat.fee(stat.bucket.avgMovePct, stat.horizon) : null;
   const reasons = head ? topReasons(head) : [];
   const pos = head ? (head.score + 100) / 2 : 50; // 0…100 %
   return (
@@ -32,13 +34,16 @@ export function SignalCard({ tf, onTf, signals, stat, verdicts }: Props) {
       ) : (
         <>
       <p className={`mt-1 font-semibold leading-none tracking-[-0.04em] ${noEdge ? "text-[34px] text-ink" : `text-[40px] ${TONE[head.direction]}`}`}>{noEdge ? L.stat.noEdge : L.signal.direction[head.direction]}</p>
-      <p className="mt-1.5 text-[13px] text-muted">{L.signal.strength(head.strength, head.grade)}</p>
+      <p className="mt-1.5 text-[13px] text-muted">{isModelTf(tf) ? L.signal.chance(chance(head), head.direction, HORIZONS[tf].label) : L.signal.noModel}</p>
       {stat && (
-        <p className={`mt-2 text-[13px] leading-snug ${stat.bucket.verdict === "edge" ? "text-ink" : "text-muted"}`}>
-          {stat.bucket.verdict === "edge" ? L.stat.edge(stat.bucket, stat.dir, stat.horizon, stat.scope) : stat.bucket.verdict === "none" ? L.stat.none(stat.bucket, stat.dir, stat.horizon, stat.scope) : L.stat.few}
+        <p className={`mt-2 text-[13px] leading-snug ${stat.verdict === "edge" ? "text-ink" : "text-muted"}`}>
+          {stat.verdict === "edge" ? L.stat.edge(stat, coinId) : stat.verdict === "none" ? L.stat.none(stat, coinId) : L.stat.few}
         </p>
       )}
+      {fee && <p className="mt-1 text-[12px] leading-snug text-muted">{fee}</p>}
 
+      {isModelTf(tf) && (
+        <>
       <div className="mt-4" aria-hidden>
         <div className="relative h-2 rounded-full bg-gradient-to-r from-no/50 via-line to-yes/50">
           <div className="absolute inset-y-[-3px] left-1/2 w-px bg-line-strong" />
@@ -61,13 +66,14 @@ export function SignalCard({ tf, onTf, signals, stat, verdicts }: Props) {
         ) : (
           reasons.map((r) => (
             <li key={r.key} className="flex gap-2.5 text-[13.5px] leading-snug">
-              <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${r.vote > 0 ? "bg-yes" : "bg-no"}`} aria-hidden />
+              <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${r.points > 0 ? "bg-yes" : "bg-no"}`} aria-hidden />
               <span>{L.reason(r)}</span>
             </li>
           ))
         )}
       </ul>
-
+        </>
+      )}
         </>
       )}
 
@@ -89,8 +95,8 @@ export function SignalCard({ tf, onTf, signals, stat, verdicts }: Props) {
               className={`min-w-0 rounded-[12px] border px-0.5 py-1.5 text-center transition-colors focus-visible:outline-2 focus-visible:outline-phosphor ${active ? "border-line-strong bg-raised" : "border-transparent hover:bg-raised"}`}
             >
               <div className={`text-[11.5px] ${active ? "text-ink" : "text-muted"}`}>{L.tf[v]}</div>
-              <div className={`mt-0.5 truncate text-[12px] font-semibold tracking-[-0.02em] ${s && !cellNoEdge ? TONE[s.direction] : "text-muted"}`}>{cellNoEdge ? L.stat.noEdgeShort : s ? L.signal.direction[s.direction] : "—"}</div>
-              <div className="num text-[11.5px] text-muted">{s ? (s.score > 0 ? `+${s.score}` : s.score) : ""}</div>
+              <div className={`mt-0.5 truncate text-[12px] font-semibold tracking-[-0.02em] ${s && !cellNoEdge ? TONE[s.direction] : "text-muted"}`}>{cellNoEdge ? L.stat.noEdgeShort : s ? L.signal.directionShort[s.direction] : "—"}</div>
+              <div className="num text-[11.5px] text-muted">{s && isModelTf(v) ? `${chance(s)} %` : ""}</div>
             </button>
           );
         })}

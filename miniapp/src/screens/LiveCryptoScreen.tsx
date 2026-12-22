@@ -1,18 +1,18 @@
 import { RefreshCw } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { DerivativesCard } from "../components/live/DerivativesCard";
+import { FactorsCard } from "../components/live/FactorsCard";
 import { ForecastCard } from "../components/live/ForecastCard";
 import { IndicatorsCard } from "../components/live/IndicatorsCard";
 import { isKnownCoin, Pickers } from "../components/live/Pickers";
 import { PriceChart } from "../components/live/PriceChart";
 import { SignalCard } from "../components/live/SignalCard";
-import { ToolsCard } from "../components/live/ToolsCard";
-import { useCoinView, useStripSignals, type useTickers } from "../hooks/useLiveMarket";
+import { useCoinView, useSignals, type useTickers } from "../hooks/useLiveMarket";
 import { useNow } from "../hooks/usePolling";
 import { liveRu as L } from "../i18n/live-ru";
 import { formatAge, formatPct, formatPrice } from "../live/format";
+import { MODEL, type Direction, type TfSignal } from "../live/signal";
 import { statFor, verdictsByTf } from "../live/stats";
-import { ACCEPTED_TOOLS } from "../live/tools";
 import { TFS, type Tf } from "../live/types";
 import { haptic } from "../services/telegram";
 import type { ForecastFile } from "../types/crypto-forecast";
@@ -47,7 +47,9 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
     const saved = read("live.tf") as Tf | null;
     return saved && TFS.includes(saved) ? saved : "1h";
   });
-  const dirs = useStripSignals(tf);
+  const byTf = useSignals(tf);
+  const dirs = useMemo(() => new Map<string, Direction>([...(byTf[tf] ?? [])].map(([id, s]) => [id, s.direction])), [byTf, tf]);
+  const signals = useMemo(() => Object.fromEntries(TFS.flatMap((v) => (byTf[v]?.has(coinId) ? [[v, byTf[v].get(coinId)]] : []))) as Partial<Record<Tf, TfSignal>>, [byTf, coinId]);
   const view = useCoinView(coinId);
   const now = useNow(1000);
 
@@ -104,11 +106,12 @@ export function LiveCryptoScreen({ tickers, forecast }: Props) {
           setTf(v);
           write("live.tf", v);
         }}
-        signals={view.signals}
-        stat={statFor(view.stats, coinId, tf, view.techSignals[tf], ACCEPTED_TOOLS[tf] ?? [], view.signals[tf])}
-        verdicts={verdictsByTf(view.stats, coinId, view.techSignals, ACCEPTED_TOOLS, view.signals)}
+        coinId={coinId}
+        signals={signals}
+        stat={statFor(view.stats, coinId, tf, signals[tf], MODEL.id)}
+        verdicts={verdictsByTf(view.stats, coinId, signals, MODEL.id)}
       />
-      <ToolsCard tf={tf} coinId={coinId} readings={view.tools[tf]} direction={view.signals[tf]?.direction} report={view.toolReport} />
+      <FactorsCard tf={tf} signal={signals[tf]} />
       <PriceChart
         tf={tf}
         candles={view.candles[tf]}

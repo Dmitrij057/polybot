@@ -1,16 +1,25 @@
-import type { Bucket, ScoredGrade, Side, StatsFile, ToolEval, ToolReport, Verdict } from "./backtest";
-import { MIN_N } from "./backtest";
-import type { TfSignal } from "./signal";
-import type { ToolKey } from "./tools";
+import type { Bucket, BySide, Side, StatsFile, Verdict } from "./backtest";
+import { isModelTf, type TfSignal } from "./signal";
 import type { Tf } from "./types";
 
+export interface CoinRecord {
+  n: number;
+  hit: number;
+  base: number;
+}
 export interface StatLine {
+  /** Signals of the same direction, all coins together. */
   bucket: Bucket;
-  scope: "coin" | "pool";
-  /** Horizon label from the file: 4h, 24h, 3d, 7d. */
+  verdict: Verdict;
+  /** Every signal of this coin on this timeframe. */
+  coin: CoinRecord | null;
+  /** Horizon label from the file: 4h, 24h. */
   horizon: string;
   dir: Side;
 }
+
+/** Cases of one coin needed to overrule what all coins together show. */
+const COIN_MIN_N = 100;
 
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v);
 const validBucket = (b: unknown): b is Bucket => {
@@ -18,32 +27,33 @@ const validBucket = (b: unknown): b is Bucket => {
   return !!x && num(x.n) && num(x.hit) && num(x.base) && num(x.avgMovePct) && (x.verdict === "edge" || x.verdict === "none" || x.verdict === "few");
 };
 
-const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
-
-/** Historical accuracy of a technical signal like `tech`; null when not comparable (neutral, no data, other tool set). */
-export function statFor(file: StatsFile | null, coinId: string, tf: Tf, tech: TfSignal | undefined, accepted: readonly ToolKey[], shown?: TfSignal): StatLine | null {
-  if (!file || !tech || tech.direction === "NEUTRAL" || tech.grade === "weak") return null;
-  // Derivatives can move the shown signal away from the technical one the backtest measured.
-  if (shown && shown.direction !== tech.direction) return null;
-  if (!sameSet(file.acceptedTools?.[tf] ?? [], accepted)) return null;
-  const dir = tech.direction;
-  const g = tech.grade as ScoredGrade;
-  const horizon = file.horizons?.[tf];
-  const coin = file.coins?.[coinId]?.[tf]?.[dir]?.[g];
-  if (validBucket(coin) && coin.n >= MIN_N && horizon) return { bucket: coin, scope: "coin", horizon, dir };
-  const pool = file.pooled?.[tf]?.[dir]?.[g];
-  return validBucket(pool) && horizon ? { bucket: pool, scope: "pool", horizon, dir } : null;
+function recordOf(m: BySide | undefined): CoinRecord | null {
+  const bs = Object.values(m ?? {}).filter(validBucket);
+  const n = bs.reduce((s, b) => s + b.n, 0);
+  if (!n) return null;
+  return { n, hit: bs.reduce((s, b) => s + b.hit * b.n, 0) / n, base: bs.reduce((s, b) => s + b.base * b.n, 0) / n };
 }
 
-export function verdictsByTf(file: StatsFile | null, coinId: string, tech: Partial<Record<Tf, TfSignal>>, accepted: Partial<Record<Tf, readonly ToolKey[]>>, shown?: Partial<Record<Tf, TfSignal>>): Partial<Record<Tf, Verdict>> {
+/**
+ * Historical accuracy of a signal like this one; null when there is nothing to compare (out of position, no data, statistics of another model).
+ * One model serves all coins, so they are judged together; a coin where it demonstrably did not work overrules that.
+ */
+export function statFor(file: StatsFile | null, coinId: string, tf: Tf, signal: TfSignal | undefined, modelId: string): StatLine | null {
+  if (!file || !signal || signal.direction === "NEUTRAL" || !isModelTf(tf) || file.model !== modelId) return null;
+  const dir = signal.direction;
+  const bucket = file.pooled?.[tf]?.[dir];
+  const horizon = file.horizons?.[tf];
+  if (!validBucket(bucket) || !horizon) return null;
+  const coin = recordOf(file.coins?.[coinId]?.[tf]);
+  const failed = coin !== null && coin.n >= COIN_MIN_N && coin.hit <= coin.base;
+  return { bucket, verdict: failed ? "none" : bucket.verdict, coin, horizon, dir };
+}
+
+export function verdictsByTf(file: StatsFile | null, coinId: string, signals: Partial<Record<Tf, TfSignal>>, modelId: string): Partial<Record<Tf, Verdict>> {
   const out: Partial<Record<Tf, Verdict>> = {};
-  for (const [tf, s] of Object.entries(tech) as Array<[Tf, TfSignal]>) {
-    const st = statFor(file, coinId, tf, s, accepted[tf] ?? [], shown?.[tf]);
-    if (st) out[tf] = st.bucket.verdict;
+  for (const [tf, s] of Object.entries(signals) as Array<[Tf, TfSignal]>) {
+    const st = statFor(file, coinId, tf, s, modelId);
+    if (st) out[tf] = st.verdict;
   }
   return out;
-}
-
-export function toolEffect(report: ToolReport | null, tool: ToolKey, tf: Tf): ToolEval | null {
-  return report?.results?.find((r) => !!r && r.tool === tool && r.tf === tf && num(r.hitAgree) && num(r.hitDisagree) && num(r.nAgree) && num(r.nDisagree)) ?? null;
 }

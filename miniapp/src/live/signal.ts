@@ -1,116 +1,80 @@
-import type { TfAnalysis } from "./indicators";
-import type { ToolKey, ToolReading } from "./tools";
-import type { Derivatives, Tf } from "./types";
+import type { FactorKey, FactorReading } from "./factors";
+import modelJson from "./model.json";
+import type { Tf } from "./types";
 
 export type Direction = "LONG" | "SHORT" | "NEUTRAL";
-export type Grade = "weak" | "moderate" | "strong";
-export type ReasonKey = "trend" | "rsi" | "macd" | "volume" | "bands" | "funding" | "oi" | Exclude<ToolKey, "regime">;
 
 export interface Reason {
-  key: ReasonKey;
-  /** −1 … 1: bearish … bullish. */
-  vote: number;
-  weight: number;
-  /** The indicator value behind the vote (for the explanation text). */
+  key: FactorKey;
+  /** Contribution to the score: + pushes up, − pushes down; 10 points = 1 p.p. of probability. */
+  points: number;
+  /** The indicator value behind it (for the explanation text). */
   value: number;
 }
 
 export interface TfSignal {
   tf: Tf;
-  /** −100 … 100. */
+  /** −100 … 100: 10 points per percentage point of the chance of growth above or below 50 %. */
   score: number;
   direction: Direction;
   strength: number;
-  grade: Grade;
   reasons: Reason[];
 }
 
+/** Timeframes where the factors beat the market on history. On 1d none did, so there is no signal there. */
+export const MODEL_TFS = ["15m", "1h", "4h"] as const;
+export type ModelTf = (typeof MODEL_TFS)[number];
+export const isModelTf = (tf: Tf): tf is ModelTf => (MODEL_TFS as readonly Tf[]).includes(tf);
+
+export interface ModelVersion {
+  /** Valid from this moment: fitted only on outcomes known before it. */
+  from: number;
+  bias: number;
+  /** Chance of growth = 50 % + 50 % × (bias + Σ w·x). */
+  w: Record<FactorKey, number>;
+}
+export interface ModelFile {
+  /** Changes with every refit; statistics measured on another model are not shown. */
+  id: string;
+  versions: Partial<Record<ModelTf, ModelVersion[]>>;
+}
+/** Written by `npm run train -w miniapp`. */
+export const MODEL = modelJson as ModelFile;
+
+/** Below: a 2.5 p.p. edge or less, out of position. */
 export const NEUTRAL_BELOW = 25;
-export const STRONG_ABOVE = 50;
-export const FUNDING_HIGH = 0.0005;
-export const FUNDING_LOW = -0.0003;
-const OI_MOVE_PCT = 3;
+const POINTS = 500;
 
-const clamp = (v: number, lo = -1, hi = 1) => Math.min(hi, Math.max(lo, v));
-const sign = (v: number) => (v > 0 ? 1 : v < 0 ? -1 : 0);
+/** The newest weights already known at `t`; null before the first ones. */
+export function versionAt(tf: Tf, t: number, model: ModelFile = MODEL): ModelVersion | null {
+  return (isModelTf(tf) && model.versions[tf]?.filter((v) => v.from <= t).at(-1)) || null;
+}
 
-function classify(score: number): Pick<TfSignal, "direction" | "strength" | "grade"> {
-  const a = Math.abs(score);
+/** Signal of one coin and timeframe from its factor readings. */
+export function scoreFactors(tf: Tf, readings: readonly FactorReading[], v: ModelVersion): TfSignal {
+  const reasons = readings.map((r) => ({ key: r.key, points: POINTS * v.w[r.key] * r.x, value: r.value }));
+  const raw = POINTS * v.bias + reasons.reduce((s, r) => s + r.points, 0);
+  const score = Math.round(Math.min(100, Math.max(-100, raw))) || 0;
+  const strength = Math.abs(score);
   return {
-    direction: a < NEUTRAL_BELOW ? "NEUTRAL" : score > 0 ? "LONG" : "SHORT",
-    strength: a,
-    grade: a > STRONG_ABOVE ? "strong" : a >= NEUTRAL_BELOW ? "moderate" : "weak",
+    tf,
+    score,
+    direction: strength < NEUTRAL_BELOW ? "NEUTRAL" : score > 0 ? "LONG" : "SHORT",
+    strength,
+    reasons,
   };
 }
 
-export interface ToolsArg {
-  readings: readonly ToolReading[];
-  accepted: readonly ToolKey[];
-}
+export const noSignal = (tf: Tf): TfSignal => ({ tf, score: 0, direction: "NEUTRAL", strength: 0, reasons: [] });
 
-const TOOL_WEIGHT = 10;
-const REGIME_SCALE: Record<"range" | "trend", Partial<Record<ReasonKey, number>>> = {
-  range: { trend: 0.5, macd: 0.5, rsi: 1.5, bands: 1.5 },
-  trend: { trend: 1.5, macd: 1.5, rsi: 0.5, bands: 0.5 },
-};
+/** Estimated chance, %, that the price goes the signal's way (that it grows, when out of position). */
+export const chance = (s: TfSignal): number => Math.round(50 + (s.direction === "SHORT" ? -s.score : s.score) / 10);
 
-/** Rule-based, explainable score of one timeframe: weighted votes of trend, momentum, volume, bands, derivatives and accepted tools. */
-export function scoreTf(a: TfAnalysis, d: Derivatives | null, tools?: ToolsArg): TfSignal {
-  const reasons: Reason[] = [];
-  const add = (key: ReasonKey, weight: number, vote: number, value: number) => reasons.push({ key, weight, vote: clamp(vote), value });
-
-  add("trend", 30, a.trend === "up" ? 1 : a.trend === "down" ? -1 : sign(a.last - a.ema50) * 0.5, a.ema50 > 0 ? ((a.last - a.ema50) / a.ema50) * 100 : 0);
-  add("rsi", 12.5, a.rsi >= 70 ? -0.5 : a.rsi <= 30 ? 0.5 : (a.rsi - 50) / 20, a.rsi);
-  add("macd", 12.5, sign(a.macdHist) * (Math.abs(a.macdHist) > Math.abs(a.macdHistPrev) ? 1 : 0.5), a.macdHist);
-  if (a.volRatio !== null) add("volume", 15, a.volRatio > 1 ? a.lastBodySign * Math.min(1, (a.volRatio - 1) / 1.5) : 0, a.volRatio);
-  add("bands", 10, a.bbPos >= 0.95 ? -0.5 : a.bbPos <= 0.05 ? 0.5 : 0, a.bbPos);
-  if (d?.funding8h !== null && d?.funding8h !== undefined) add("funding", 10, d.funding8h >= FUNDING_HIGH ? -1 : d.funding8h <= FUNDING_LOW ? 1 : 0, d.funding8h);
-  if (d?.oiChange24hPct !== null && d?.oiChange24hPct !== undefined && a.change24hPct !== null) {
-    const o = d.oiChange24hPct;
-    add("oi", 10, o > OI_MOVE_PCT ? 0.5 * sign(a.change24hPct) : o < -OI_MOVE_PCT ? -0.25 * sign(a.change24hPct) : 0, o);
-  }
-
-  if (tools) {
-    for (const t of tools.readings) {
-      if (!tools.accepted.includes(t.key)) continue;
-      if (t.key === "regime") {
-        const scale = t.label === "range" || t.label === "trend" ? REGIME_SCALE[t.label] : null;
-        if (scale) for (const r of reasons) r.vote = clamp(r.vote * (scale[r.key] ?? 1));
-      } else {
-        add(t.key, TOOL_WEIGHT, t.vote, t.value);
-      }
-    }
-  }
-
-  const wsum = reasons.reduce((s, r) => s + r.weight, 0);
-  const score = Math.round((100 * reasons.reduce((s, r) => s + r.weight * r.vote, 0)) / wsum) || 0;
-  return { tf: a.tf, score, ...classify(score), reasons };
-}
-
-/** Up to three reasons with the largest weighted vote that agree with the signal's direction (any side when neutral). */
+/** Up to three strongest reasons on the signal's side (any side when out of position). */
 export function topReasons(s: TfSignal): Reason[] {
   const want = s.direction === "LONG" ? 1 : s.direction === "SHORT" ? -1 : 0;
   return s.reasons
-    .filter((r) => r.vote !== 0 && (want === 0 || sign(r.vote) === want))
-    .sort((x, y) => Math.abs(y.weight * y.vote) - Math.abs(x.weight * x.vote))
+    .filter((r) => r.points !== 0 && (want === 0 || Math.sign(r.points) === want))
+    .sort((a, b) => Math.abs(b.points) - Math.abs(a.points))
     .slice(0, 3);
-}
-
-const HEADLINE_WEIGHTS: Partial<Record<Tf, number>> = { "15m": 0.2, "1h": 0.35, "4h": 0.45 };
-
-/** One verdict across 15m/1h/4h, with the three reasons (from 1h, else 4h, else 15m) that support it most. */
-export function headline(signals: Partial<Record<Tf, TfSignal>>): TfSignal & { topReasons: Reason[] } {
-  let num = 0;
-  let den = 0;
-  for (const [tf, w] of Object.entries(HEADLINE_WEIGHTS) as Array<[Tf, number]>) {
-    const s = signals[tf];
-    if (!s) continue;
-    num += w * s.score;
-    den += w;
-  }
-  const score = den > 0 ? Math.round(num / den) || 0 : 0;
-  const cls = classify(score);
-  const base = signals["1h"] ?? signals["4h"] ?? signals["15m"];
-  const merged: TfSignal = { tf: base?.tf ?? "1h", score, ...cls, reasons: base?.reasons ?? [] };
-  return { ...merged, topReasons: topReasons(merged) };
 }
