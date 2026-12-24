@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798126159945,
+  "updatedAt": 1798145361062,
   "signals": [
     {
       "id": "cs_8098d699ee46bc23",
@@ -61,10 +61,10 @@
         "Цена за 1 час: +2,07% — это 2,5σ при обычном колебании 0,84% (порог 2,0σ, выборка 82 окон).",
         "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
       ],
-      "status": "ACTIVE",
-      "statusReason": null,
+      "status": "INVALIDATED",
+      "statusReason": "price_against",
       "validUntil": 1798133359945,
-      "endedAt": null,
+      "endedAt": 1798145361062,
       "lastConfirmedAt": 1798126159945,
       "confirmations": 1,
       "invalidationPrice": 48672.04834214855,
@@ -74,14 +74,14 @@
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "4h",
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "24h",
@@ -155,10 +155,10 @@
         "Доля агрессивных покупок 63,1% объёма (норма 50%, порог отклонения 8%).",
         "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
       ],
-      "status": "ACTIVE",
-      "statusReason": null,
+      "status": "INVALIDATED",
+      "statusReason": "price_against",
       "validUntil": 1798133359945,
-      "endedAt": null,
+      "endedAt": 1798145361062,
       "lastConfirmedAt": 1798126159945,
       "confirmations": 1,
       "invalidationPrice": 1565.0500182946544,
@@ -168,14 +168,14 @@
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "4h",
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "24h",
@@ -250,10 +250,10 @@
         "Цена за 1 час: +2,10% — это 2,5σ при обычном колебании 0,85% (порог 2,0σ, выборка 82 окон).",
         "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
       ],
-      "status": "ACTIVE",
-      "statusReason": null,
+      "status": "INVALIDATED",
+      "statusReason": "price_against",
       "validUntil": 1798133359945,
-      "endedAt": null,
+      "endedAt": 1798145361062,
       "lastConfirmedAt": 1798126159945,
       "confirmations": 1,
       "invalidationPrice": 60.787140791661386,
@@ -263,14 +263,14 @@
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "4h",
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "24h",
