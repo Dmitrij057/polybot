@@ -1,23 +1,23 @@
 {
-  "generatedAt": 1798230124900,
+  "generatedAt": 1798244351672,
   "assets": [
     {
       "asset": "BTC",
-      "price": 49347.8,
+      "price": 49783,
       "priceSource": "hyperliquid",
-      "change24h": 0.020078716957022014,
-      "volume24hUsd": 1269371611.7153163,
+      "change24h": 0.010550273972658397,
+      "volume24hUsd": 1189139814.5577488,
       "candleSource": "binance-vision",
-      "lastCandleAt": 1798229999999,
-      "fundingRate8h": 0.0001,
+      "lastCandleAt": 1798244099999,
+      "fundingRate8h": 0.000043104,
       "fundingIntervalHours": 1,
       "nextFundingTime": null,
-      "fundingAvg30d": 0.00006603426000000036,
+      "fundingAvg30d": 0.00006602657000000036,
       "derivativesSource": "hyperliquid",
-      "openInterest": 49493.85832,
-      "openInterestUsd": 2442413021.6036963,
+      "openInterest": 49378.74618,
+      "openInterestUsd": 2458222121.07894,
       "oiChange1h": null,
-      "oiChange24h": 0.027952973823585525,
+      "oiChange24h": null,
       "oiSource": "hyperliquid:snapshots",
       "evaluations": [
         {
@@ -30,7 +30,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": -0.14925628840046373,
+              "value": -0.6877328041994586,
               "threshold": 2,
               "note": null
             },
@@ -39,7 +39,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.3016076327268742,
+              "value": 0.6577879631884644,
               "threshold": 2.5,
               "note": null
             },
@@ -57,16 +57,16 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.0001,
+              "value": 0.000043104,
               "threshold": 0.0005,
               "note": null
             },
             {
               "id": "TAKER_IMBALANCE",
               "available": true,
-              "triggered": true,
-              "direction": -1,
-              "value": 0.35936619264318637,
+              "triggered": false,
+              "direction": 0,
+              "value": 0.48819045071325595,
               "threshold": 0.08,
               "note": null
             }
@@ -82,7 +82,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": -0.0012322670740264755,
+              "value": 0.5540844382297085,
               "threshold": 2,
               "note": null
             },
@@ -91,25 +91,25 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.397709613847345,
+              "value": 0.7892032237354103,
               "threshold": 2.5,
               "note": null
             },
             {
               "id": "OI_CHANGE",
-              "available": false,
+              "available": true,
               "triggered": false,
               "direction": 0,
-              "value": null,
+              "value": -0.002325786348191805,
               "threshold": 0.04,
-              "note": "no_data"
+              "note": null
             },
             {
               "id": "FUNDING_EXTREME",
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.0001,
+              "value": 0.000043104,
               "threshold": 0.0005,
               "note": null
             },
@@ -118,7 +118,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.4678721295050353,
+              "value": 0.5272504321065854,
               "threshold": 0.08,
               "note": null
             }
@@ -129,21 +129,21 @@
     },
     {
       "asset": "ETH",
-      "price": 1574.76,
+      "price": 1584,
       "priceSource": "hyperliquid",
-      "change24h": 0.02627770534550189,
-      "volume24hUsd": 537819407.41918,
+      "change24h": 0.013921455570504282,
+      "volume24hUsd": 516857909.502383,
       "candleSource": "binance-vision",
-      "lastCandleAt": 1798229999999,
-      "fundingRate8h": 0.0000844048,
+      "lastCandleAt": 1798244099999,
+      "fundingRate8h": 0.0000976912,
       "fundingIntervalHours": 1,
       "nextFundingTime": null,
-      "fundingAvg30d": 0.00006623173000000029,
+      "fundingAvg30d": 0.00006612197555555584,
       "derivativesSource": "hyperliquid",
-      "openInterest": 656743.1326000005,
-      "openInterestUsd": 1034212815.4931767,
+      "openInterest": 654138.5009999998,
+      "openInterestUsd": 1036155385.5839998,
       "oiChange1h": null,
-      "oiChange24h": -0.021178086008679542,
+      "oiChange24h": null,
       "oiSource": "hyperliquid:snapshots",
       "evaluations": [
         {
@@ -156,7 +156,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": -0.048814434241938064,
+              "value": -0.898825406795766,
               "threshold": 2,
               "note": null
             },
@@ -165,7 +165,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.3192353438461116,
+              "value": 0.9693297285946858,
               "threshold": 2.5,
               "note": null
             },
@@ -183,7 +183,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.0000844048,
+              "value": 0.0000976912,
               "threshold": 0.0005,
               "note": null
             },
@@ -191,8 +191,8 @@
               "id": "TAKER_IMBALANCE",
               "available": true,
               "triggered": true,
-              "direction": -1,
-              "value": 0.4083581969442115,
+              "direction": 1,
+              "value": 0.6231804912474951,
               "threshold": 0.08,
               "note": null
             }
@@ -208,7 +208,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.0951513499999732,
+              "value": 0.43380600633058564,
               "threshold": 2,
               "note": null
             },
@@ -217,25 +217,25 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.4256022424498359,
+              "value": 0.875910717452927,
               "threshold": 2.5,
               "note": null
             },
             {
               "id": "OI_CHANGE",
-              "available": false,
+              "available": true,
               "triggered": false,
               "direction": 0,
-              "value": null,
+              "value": -0.003965982239797605,
               "threshold": 0.04,
-              "note": "no_data"
+              "note": null
             },
             {
               "id": "FUNDING_EXTREME",
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.0000844048,
+              "value": 0.0000976912,
               "threshold": 0.0005,
               "note": null
             },
@@ -244,7 +244,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.5010572531114927,
+              "value": 0.4799498223611131,
               "threshold": 0.08,
               "note": null
             }
@@ -255,21 +255,21 @@
     },
     {
       "asset": "SOL",
-      "price": 60.872,
+      "price": 61.233,
       "priceSource": "hyperliquid",
-      "change24h": 0.01755852842809369,
-      "volume24hUsd": 163209288.44437003,
+      "change24h": -0.0008167265599476892,
+      "volume24hUsd": 159919334.90137005,
       "candleSource": "binance-vision",
-      "lastCandleAt": 1798229999999,
-      "fundingRate8h": -0.0000402968,
+      "lastCandleAt": 1798244099999,
+      "fundingRate8h": 0.0001,
       "fundingIntervalHours": 1,
       "nextFundingTime": null,
-      "fundingAvg30d": 0.000047167474444444355,
+      "fundingAvg30d": 0.00004679474111111102,
       "derivativesSource": "hyperliquid",
-      "openInterest": 4903098.300000004,
-      "openInterestUsd": 298461399.7176002,
+      "openInterest": 4876383.44,
+      "openInterestUsd": 298595587.18152,
       "oiChange1h": null,
-      "oiChange24h": 0.006101312703403083,
+      "oiChange24h": null,
       "oiSource": "hyperliquid:snapshots",
       "evaluations": [
         {
@@ -282,7 +282,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": -0.14058297433742,
+              "value": -0.687153280216863,
               "threshold": 2,
               "note": null
             },
@@ -291,7 +291,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.303545930966541,
+              "value": 0.7301658402805496,
               "threshold": 2.5,
               "note": null
             },
@@ -309,16 +309,16 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": -0.0000402968,
+              "value": 0.0001,
               "threshold": 0.0005,
               "note": null
             },
             {
               "id": "TAKER_IMBALANCE",
               "available": true,
-              "triggered": true,
-              "direction": -1,
-              "value": 0.39061074484925973,
+              "triggered": false,
+              "direction": 0,
+              "value": 0.4902352869501529,
               "threshold": 0.08,
               "note": null
             }
@@ -334,7 +334,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.01890076321206426,
+              "value": 0.34979493485080415,
               "threshold": 2,
               "note": null
             },
@@ -343,25 +343,25 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.351672395551039,
+              "value": 1.0194762429255424,
               "threshold": 2.5,
               "note": null
             },
             {
               "id": "OI_CHANGE",
-              "available": false,
+              "available": true,
               "triggered": false,
               "direction": 0,
-              "value": null,
+              "value": -0.005448567082573685,
               "threshold": 0.04,
-              "note": "no_data"
+              "note": null
             },
             {
               "id": "FUNDING_EXTREME",
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": -0.0000402968,
+              "value": 0.0001,
               "threshold": 0.0005,
               "note": null
             },
@@ -370,7 +370,7 @@
               "available": true,
               "triggered": false,
               "direction": 0,
-              "value": 0.47533861867570165,
+              "value": 0.4210044195432474,
               "threshold": 0.08,
               "note": null
             }
@@ -383,14 +383,14 @@
   "sources": [
     {
       "id": "binance-vision",
-      "lastOkAt": 1798230124900,
+      "lastOkAt": 1798244351672,
       "lastErrorAt": null,
       "lastError": null,
       "okThisRun": true
     },
     {
       "id": "hyperliquid",
-      "lastOkAt": 1798230124900,
+      "lastOkAt": 1798244351672,
       "lastErrorAt": null,
       "lastError": null,
       "okThisRun": true
