@@ -1,6 +1,305 @@
 {
-  "updatedAt": 1798333680145,
+  "updatedAt": 1798355230854,
   "signals": [
+    {
+      "id": "sig_33d8d68e58d5694a",
+      "kind": "CONSENSUS",
+      "createdAt": 1798355230,
+      "tradeKey": "tx:0xef5433edb30ec219e7957e77b22ef1fe6eee6d0dc0e97549630bdc4f67625f56:0x5268527977f700f9bf9b6d5cd843859e4e70135d:628076419611314102379605940169221251526965969463649108724084927505092313088:BUY",
+      "txHash": "0xef5433edb30ec219e7957e77b22ef1fe6eee6d0dc0e97549630bdc4f67625f56",
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "walletName": "HomeRunHazard",
+      "walletCategory": "EXPERT",
+      "walletScore": 94,
+      "walletStats": {
+        "realizedPnl": 2093437.3,
+        "winRate": 1,
+        "closedMarkets": 999,
+        "roi": 0.9402024174140309,
+        "leaderboardPnl": 3452703.964965
+      },
+      "market": {
+        "conditionId": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000",
+        "marketId": "7788302",
+        "question": "Buccaneers vs. Falcons",
+        "slug": "nfl-tb-atl-2026-12-27",
+        "eventSlug": "nfl-tb-atl-2026-12-27",
+        "category": "Sports",
+        "endDate": "2026-12-27T05:00:00Z",
+        "url": "https://polymarket.com/event/nfl-tb-atl-2026-12-27"
+      },
+      "outcome": "Buccaneers",
+      "outcomeIndex": 0,
+      "tokenId": "628076419611314102379605940169221251526965969463649108724084927505092313088",
+      "side": "BUY",
+      "entryPrice": 0.61,
+      "sizeShares": 12807.69,
+      "usd": 7812.69,
+      "tradeTimestamp": 1798352249,
+      "context": {
+        "midpoint": 0.615,
+        "bestBid": 0.61,
+        "bestAsk": 0.62,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 802592.64836406
+      },
+      "score": 83.3,
+      "tier": "VERY_STRONG",
+      "components": {
+        "walletQuality": {
+          "value": 94,
+          "normalized": 0.94,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 7812.6909000000005,
+          "normalized": 0.41027720624292036,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 18.61560670502877,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.61,
+          "normalized": 1,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 802592.64836406,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 56.3,
+          "normalized": 0.563,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 49.68333333333333,
+          "normalized": 0.8994685990338165,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": 0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000:i0",
+        "conditionId": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000",
+        "outcomeIndex": 0,
+        "outcome": "Buccaneers",
+        "participants": [
+          {
+            "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+            "name": "HomeRunHazard",
+            "category": "EXPERT",
+            "walletScore": 94,
+            "usd": 7812.6909000000005,
+            "trades": 1,
+            "avgPrice": 0.61,
+            "firstTs": 1798352249,
+            "lastTs": 1798352249
+          },
+          {
+            "wallet": "0x9703676286b93c2eca71ca96e8757104519a69c2",
+            "name": "AnonymousUsername",
+            "category": "ELITE",
+            "walletScore": 82.1,
+            "usd": 7422.32843879,
+            "trades": 1,
+            "avgPrice": 0.61,
+            "firstTs": 1798352249,
+            "lastTs": 1798352249
+          }
+        ],
+        "uniqueWallets": 2,
+        "combinedUsd": 15235.02,
+        "avgWalletScore": 88.1,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 56.3,
+        "level": "EMERGING",
+        "components": {
+          "count": 0.333,
+          "quality": 0.881,
+          "volume": 0.285,
+          "timing": 1,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [
+        "tx:0xef5433edb30ec219e7957e77b22ef1fe6eee6d0dc0e97549630bdc4f67625f56:0x9703676286b93c2eca71ca96e8757104519a69c2:628076419611314102379605940169221251526965969463649108724084927505092313088:BUY"
+      ],
+      "notified": true,
+      "presentation": {
+        "sport": "Американский футбол",
+        "league": "NFL",
+        "eventTitle": "Tampa Bay Buccaneers vs. Atlanta Falcons",
+        "outcomeLabel": "Победа Tampa Bay Buccaneers",
+        "outcomeCertain": true,
+        "outcomeRaw": "Buccaneers",
+        "startTime": "2026-12-27T18:00:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1798355230
+      }
+    },
+    {
+      "id": "sig_d033ae9bc31c2bde",
+      "kind": "TRADE",
+      "createdAt": 1798355230,
+      "tradeKey": "tx:0x21dd61eaa3e281c34cafdb139749b9e3f3490f54a3bd34978264318c20de6f09:0x821dab0565ebf5b327f51db06223fdcfe01acf16:902635653404215541117995079618198539463752753890095183624525497161217998849:BUY",
+      "txHash": "0x21dd61eaa3e281c34cafdb139749b9e3f3490f54a3bd34978264318c20de6f09",
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "walletName": "Flaznorp",
+      "walletCategory": "EXPERT",
+      "walletScore": 64.2,
+      "walletStats": {
+        "realizedPnl": 5751.97,
+        "winRate": 0.6337760910815939,
+        "closedMarkets": 664,
+        "roi": 0.005000167933809321,
+        "leaderboardPnl": 5932540.647553
+      },
+      "market": {
+        "conditionId": "0x01fedfa92ca34cc1f298922bea94be02bc000000000000000000000000000000",
+        "marketId": "7926673",
+        "question": "Spread: Manchester United FC (-1.5)",
+        "slug": "epl-mun-not-2026-12-27-spread-home-1pt5",
+        "eventSlug": "epl-mun-not-2026-12-27-more-markets",
+        "category": "Sports",
+        "endDate": "2026-12-27T16:30:00Z",
+        "url": "https://polymarket.com/event/epl-mun-not-2026-12-27-more-markets/epl-mun-not-2026-12-27-spread-home-1pt5"
+      },
+      "outcome": "Nottingham Forest FC",
+      "outcomeIndex": 1,
+      "tokenId": "902635653404215541117995079618198539463752753890095183624525497161217998849",
+      "side": "BUY",
+      "entryPrice": 0.75,
+      "sizeShares": 2711,
+      "usd": 2033.25,
+      "tradeTimestamp": 1798349269,
+      "context": {
+        "midpoint": 0.745,
+        "bestBid": 0.74,
+        "bestAsk": 0.75,
+        "spread": 0.010000000000000009,
+        "liquidityUsd": 345048.66991055
+      },
+      "score": 60.3,
+      "tier": "MODERATE",
+      "components": {
+        "walletQuality": {
+          "value": 64.2,
+          "normalized": 0.642,
+          "weight": 30
+        },
+        "tradeSize": {
+          "value": 2033.25,
+          "normalized": 0.14162585309309386,
+          "weight": 12
+        },
+        "relativeSize": {
+          "value": 15.583340169038088,
+          "normalized": 1,
+          "weight": 8
+        },
+        "priceZone": {
+          "value": 0.75,
+          "normalized": 0.8,
+          "weight": 8
+        },
+        "spread": {
+          "value": 0.010000000000000009,
+          "normalized": 0.8999999999999999,
+          "weight": 8
+        },
+        "liquidity": {
+          "value": 345048.66991055,
+          "normalized": 1,
+          "weight": 9
+        },
+        "consensus": {
+          "value": 0,
+          "normalized": 0,
+          "weight": 15
+        },
+        "freshness": {
+          "value": 99.35,
+          "normalized": 0.7555072463768115,
+          "weight": 5
+        },
+        "priceDrift": {
+          "value": -0.0050000000000000044,
+          "normalized": 1,
+          "weight": 5
+        }
+      },
+      "consensus": {
+        "groupKey": "0x01fedfa92ca34cc1f298922bea94be02bc000000000000000000000000000000:i1",
+        "conditionId": "0x01fedfa92ca34cc1f298922bea94be02bc000000000000000000000000000000",
+        "outcomeIndex": 1,
+        "outcome": "Nottingham Forest FC",
+        "participants": [
+          {
+            "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+            "name": "Flaznorp",
+            "category": "EXPERT",
+            "walletScore": 64.2,
+            "usd": 2033.25,
+            "trades": 1,
+            "avgPrice": 0.75,
+            "firstTs": 1798349269,
+            "lastTs": 1798349269
+          }
+        ],
+        "uniqueWallets": 1,
+        "combinedUsd": 2033.25,
+        "avgWalletScore": 64.2,
+        "spanSec": 0,
+        "opposing": {
+          "uniqueWallets": 0,
+          "combinedUsd": 0,
+          "qualitySum": 0
+        },
+        "score": 0,
+        "level": "NONE",
+        "components": {
+          "count": 0,
+          "quality": 0.642,
+          "volume": 0,
+          "timing": 0,
+          "oppositionShare": 0
+        }
+      },
+      "relatedTradeKeys": [],
+      "notified": false,
+      "presentation": {
+        "sport": "Футбол",
+        "league": "Premier League",
+        "eventTitle": "Manchester United FC vs. Nottingham Forest FC",
+        "outcomeLabel": "Nottingham Forest FC с форой +1,5",
+        "outcomeCertain": true,
+        "outcomeRaw": "Nottingham Forest FC",
+        "startTime": "2026-12-27T16:30:00.000Z",
+        "status": "upcoming",
+        "score": null,
+        "builtAt": 1798355230
+      }
+    },
     {
       "id": "sig_3eedd1160ee6fa77",
       "kind": "CONSENSUS",
@@ -333,9 +632,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Clippers",
         "startTime": "2026-12-27T03:30:00.000Z",
-        "status": "upcoming",
+        "status": "started",
         "score": null,
-        "builtAt": 1798333680
+        "builtAt": 1798355230
       }
     },
     {
@@ -3058,9 +3357,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Grizzlies",
         "startTime": "2026-12-27T03:30:00.000Z",
-        "status": "upcoming",
+        "status": "started",
         "score": null,
-        "builtAt": 1798333680
+        "builtAt": 1798355230
       }
     },
     {
@@ -3201,9 +3500,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-27T03:30:00.000Z",
-        "status": "upcoming",
+        "status": "started",
         "score": null,
-        "builtAt": 1798333680
+        "builtAt": 1798355230
       }
     },
     {
@@ -8946,9 +9245,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hawks",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -9351,9 +9650,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Yes",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -9507,9 +9806,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -9698,9 +9997,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hornets",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -9876,9 +10175,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Illinois",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "14-7",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "35-14",
+        "builtAt": 1798355230
       }
     },
     {
@@ -10459,9 +10758,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "14-7",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "35-14",
+        "builtAt": 1798355230
       }
     },
     {
@@ -10630,9 +10929,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T21:30:00.000Z",
-        "status": "live",
-        "score": "7-6",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "41-23",
+        "builtAt": 1798355230
       }
     },
     {
@@ -10941,9 +11240,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Manchester City FC",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -11084,9 +11383,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Newcastle United FC",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -11238,9 +11537,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hawks",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -11678,9 +11977,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hawks",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -11975,9 +12274,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "North Carolina",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "14-7",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "35-14",
+        "builtAt": 1798355230
       }
     },
     {
@@ -12415,9 +12714,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T21:30:00.000Z",
-        "status": "live",
-        "score": "7-6",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "41-23",
+        "builtAt": 1798355230
       }
     },
     {
@@ -12734,9 +13033,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -12877,9 +13176,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -13735,9 +14034,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -13894,9 +14193,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -14037,9 +14336,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hornets",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -14180,9 +14479,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "North Carolina",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "14-7",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "35-14",
+        "builtAt": 1798355230
       }
     },
     {
@@ -14323,9 +14622,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Illinois",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "14-7",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "35-14",
+        "builtAt": 1798355230
       }
     },
     {
@@ -14466,9 +14765,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -14609,9 +14908,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "North Carolina",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "14-7",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "35-14",
+        "builtAt": 1798355230
       }
     },
     {
@@ -15082,9 +15381,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hawks",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -15236,9 +15535,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hawks",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -15544,9 +15843,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -15720,9 +16019,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -15896,9 +16195,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -16072,9 +16371,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -16248,9 +16547,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -16424,9 +16723,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -16600,9 +16899,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -16754,9 +17053,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -16930,9 +17229,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -17084,9 +17383,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -17260,9 +17559,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -17414,9 +17713,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "0-0",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -17590,9 +17889,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -17766,9 +18065,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -17942,9 +18241,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -18096,9 +18395,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -18272,9 +18571,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -18426,9 +18725,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hornets",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -18580,9 +18879,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hornets",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -18723,9 +19022,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Hawks",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -18877,9 +19176,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -19031,9 +19330,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -19174,9 +19473,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Newcastle United FC",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -19328,9 +19627,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -19482,9 +19781,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -19625,9 +19924,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -19768,9 +20067,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -20520,9 +20819,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T21:30:00.000Z",
-        "status": "live",
-        "score": "7-6",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "41-23",
+        "builtAt": 1798355230
       }
     },
     {
@@ -21606,9 +21905,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T23:00:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1798333680
+        "status": "live",
+        "score": "89-90",
+        "builtAt": 1798355230
       }
     },
     {
@@ -21760,9 +22059,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -21903,9 +22202,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-27T00:00:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1798333680
+        "status": "live",
+        "score": "47-40",
+        "builtAt": 1798355230
       }
     },
     {
@@ -22343,9 +22642,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Grizzlies",
         "startTime": "2026-12-27T03:30:00.000Z",
-        "status": "upcoming",
+        "status": "started",
         "score": null,
-        "builtAt": 1798308830
+        "builtAt": 1798355230
       }
     },
     {
@@ -22486,9 +22785,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -22629,9 +22928,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Boston Bruins",
         "startTime": "2026-12-27T00:00:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1798333680
+        "status": "live",
+        "score": "1-2",
+        "builtAt": 1798355230
       }
     },
     {
@@ -22772,9 +23071,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-27T03:30:00.000Z",
-        "status": "upcoming",
+        "status": "started",
         "score": null,
-        "builtAt": 1798308830
+        "builtAt": 1798355230
       }
     },
     {
@@ -22915,9 +23214,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -23201,9 +23500,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Vegas Golden Knights",
         "startTime": "2026-12-27T03:00:00.000Z",
-        "status": "upcoming",
-        "score": null,
-        "builtAt": 1798308830
+        "status": "ended",
+        "score": "3-4",
+        "builtAt": 1798355230
       }
     },
     {
@@ -23344,9 +23643,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -23487,9 +23786,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Tampa Bay Lightning",
         "startTime": "2026-12-26T23:00:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1798333680
+        "status": "live",
+        "score": "1-3",
+        "builtAt": 1798355230
       }
     },
     {
@@ -23630,9 +23929,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -23773,9 +24072,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -23916,9 +24215,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -24059,9 +24358,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "James Madison",
         "startTime": "2026-12-26T19:00:00.000Z",
-        "status": "live",
-        "score": "28-17",
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "31-17",
+        "builtAt": 1798355230
       }
     },
     {
@@ -24488,9 +24787,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T22:00:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "118-114",
+        "builtAt": 1798355230
       }
     },
     {
@@ -25214,9 +25513,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Over",
         "startTime": "2026-12-26T22:00:00.000Z",
-        "status": "started",
-        "score": null,
-        "builtAt": 1798333680
+        "status": "ended",
+        "score": "118-114",
+        "builtAt": 1798355230
       }
     },
     {
@@ -26072,9 +26371,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "Under",
         "startTime": "2026-12-26T20:30:00.000Z",
-        "status": "live",
-        "score": "67-68",
-        "builtAt": 1798322050
+        "status": "ended",
+        "score": "111-107",
+        "builtAt": 1798355230
       }
     },
     {
@@ -26677,9 +26976,9 @@
         "outcomeCertain": true,
         "outcomeRaw": "No",
         "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
+        "status": "ended",
         "score": "1-2",
-        "builtAt": 1798322050
+        "builtAt": 1798355230
       }
     },
     {
@@ -30032,328 +30331,6 @@
         "startTime": "2026-12-26T12:30:00.000Z",
         "status": "ended",
         "score": "2-0",
-        "builtAt": 1798322050
-      }
-    },
-    {
-      "id": "sig_cb818f6b5dc44eb2",
-      "kind": "CONSENSUS",
-      "createdAt": 1798291147,
-      "tradeKey": "tx:0xc080acd61f92cdc33857834846e72dc0f511e6b5c4e24a0d198accc00cbc4973:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:809517986107706487308933014501505199465230443811055942699251603940644487168:BUY",
-      "txHash": "0xc080acd61f92cdc33857834846e72dc0f511e6b5c4e24a0d198accc00cbc4973",
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "walletName": "keeptheblueflagflyinghigh",
-      "walletCategory": "EXPERT",
-      "walletScore": 92.3,
-      "walletStats": {
-        "realizedPnl": 2188027.01,
-        "winRate": 0.9909456740442656,
-        "closedMarkets": 996,
-        "roi": 0.9410960206146118,
-        "leaderboardPnl": 682725.661249
-      },
-      "market": {
-        "conditionId": "0x01ca2bc2ee7f2c180665a4da198fc35c1f000000000000000000000000000000",
-        "marketId": "7899848",
-        "question": "Aston Villa FC vs. Leeds United FC: O/U 2.5",
-        "slug": "epl-ast-lee-2026-12-26-total-2pt5",
-        "eventSlug": "epl-ast-lee-2026-12-26-more-markets",
-        "category": "Sports",
-        "endDate": "2026-12-26T12:30:00Z",
-        "url": "https://polymarket.com/event/epl-ast-lee-2026-12-26-more-markets/epl-ast-lee-2026-12-26-total-2pt5"
-      },
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "tokenId": "809517986107706487308933014501505199465230443811055942699251603940644487168",
-      "side": "BUY",
-      "entryPrice": 0.53,
-      "sizeShares": 21638.264152,
-      "usd": 11468.28,
-      "tradeTimestamp": 1798283960,
-      "context": {
-        "midpoint": 0.815,
-        "bestBid": 0.81,
-        "bestAsk": 0.82,
-        "spread": 0.009999999999999898,
-        "liquidityUsd": 544480.1317018999
-      },
-      "score": 77.4,
-      "tier": "STRONG",
-      "components": {
-        "walletQuality": {
-          "value": 92.3,
-          "normalized": 0.9229999999999999,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 11468.28000056,
-          "normalized": 0.48688136740104104,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 40.179728342567756,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.53,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.009999999999999898,
-          "normalized": 0.900000000000001,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 544480.1317018999,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 54.4,
-          "normalized": 0.544,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 119.78333333333333,
-          "normalized": 0.696280193236715,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.2849999999999999,
-          "normalized": 0,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x01ca2bc2ee7f2c180665a4da198fc35c1f000000000000000000000000000000:i0",
-        "conditionId": "0x01ca2bc2ee7f2c180665a4da198fc35c1f000000000000000000000000000000",
-        "outcomeIndex": 0,
-        "outcome": "Over",
-        "participants": [
-          {
-            "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-            "name": "keeptheblueflagflyinghigh",
-            "category": "EXPERT",
-            "walletScore": 92.3,
-            "usd": 19725.30000116,
-            "trades": 2,
-            "avgPrice": 0.5299999999999999,
-            "firstTs": 1798283960,
-            "lastTs": 1798283980
-          },
-          {
-            "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
-            "name": "Substantial-Service",
-            "category": "ELITE",
-            "walletScore": 99.2,
-            "usd": 7650,
-            "trades": 1,
-            "avgPrice": 0.51,
-            "firstTs": 1798288438,
-            "lastTs": 1798288438
-          },
-          {
-            "wallet": "0x2d6ac4f70307102ac46e9e6ded67f3838ddf8add",
-            "name": "GC-P",
-            "category": "EXPERT",
-            "walletScore": 89.3,
-            "usd": 43.5,
-            "trades": 1,
-            "avgPrice": 0.87,
-            "firstTs": 1798289944,
-            "lastTs": 1798289944
-          }
-        ],
-        "uniqueWallets": 3,
-        "combinedUsd": 27418.8,
-        "avgWalletScore": 93.6,
-        "spanSec": 5984,
-        "opposing": {
-          "uniqueWallets": 1,
-          "combinedUsd": 376.2,
-          "qualitySum": 0.821
-        },
-        "score": 54.4,
-        "level": "EMERGING",
-        "components": {
-          "count": 0.667,
-          "quality": 0.936,
-          "volume": 0.435,
-          "timing": 0.98,
-          "oppositionShare": 0.226
-        }
-      },
-      "relatedTradeKeys": [
-        "tx:0xb07294c83a9ca2f853359dfd9a8be55348a0467feb6ff38e8b4163b8eabc0a6c:0x2c335066fe58fe9237c3d3dc7b275c2a034a0563:809517986107706487308933014501505199465230443811055942699251603940644487168:BUY",
-        "tx:0x66dce14ada5a3a9a63f1e0c72dddaa9d4c29d0bfe7b53be1758a59ab5b8a393d:0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98:809517986107706487308933014501505199465230443811055942699251603940644487168:BUY"
-      ],
-      "notified": true,
-      "presentation": {
-        "sport": "Футбол",
-        "league": "Premier League",
-        "eventTitle": "Aston Villa FC vs. Leeds United FC",
-        "outcomeLabel": "Тотал больше 2,5",
-        "outcomeCertain": true,
-        "outcomeRaw": "Over",
-        "startTime": "2026-12-26T12:30:00.000Z",
-        "status": "ended",
-        "score": "2-0",
-        "builtAt": 1798322050
-      }
-    },
-    {
-      "id": "sig_ce89aa3ed9696923",
-      "kind": "CONSENSUS",
-      "createdAt": 1798291147,
-      "tradeKey": "tx:0xd062531ff4c0dab3bbeb3e382e59d63f4e001d53383752063a3b741fd897ddce:0x9703676286b93c2eca71ca96e8757104519a69c2:1345599140420814031698883637682130666570034791301749480637948505089430782465:BUY",
-      "txHash": "0xd062531ff4c0dab3bbeb3e382e59d63f4e001d53383752063a3b741fd897ddce",
-      "wallet": "0x9703676286b93c2eca71ca96e8757104519a69c2",
-      "walletName": "AnonymousUsername",
-      "walletCategory": "ELITE",
-      "walletScore": 82.1,
-      "walletStats": {
-        "realizedPnl": 369254.53,
-        "winRate": 0.8363636363636363,
-        "closedMarkets": 886,
-        "roi": 0.1356173144926373,
-        "leaderboardPnl": 301288.076179
-      },
-      "market": {
-        "conditionId": "0x02f995061480828c01525cf1afc6acfb21000300000000000000000000000200",
-        "marketId": "7909054",
-        "question": "Will Manchester City FC win on 2026-12-26?",
-        "slug": "epl-new-mac-2026-12-26-mac",
-        "eventSlug": "epl-new-mac-2026-12-26",
-        "category": "Sports",
-        "endDate": "2026-12-26T20:00:00Z",
-        "url": "https://polymarket.com/event/epl-new-mac-2026-12-26/epl-new-mac-2026-12-26-mac"
-      },
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "tokenId": "1345599140420814031698883637682130666570034791301749480637948505089430782465",
-      "side": "BUY",
-      "entryPrice": 0.51,
-      "sizeShares": 5461,
-      "usd": 2785.11,
-      "tradeTimestamp": 1798291130,
-      "context": {
-        "midpoint": 0.515,
-        "bestBid": 0.51,
-        "bestAsk": 0.52,
-        "spread": 0.010000000000000009,
-        "liquidityUsd": 585664.46848564
-      },
-      "score": 77,
-      "tier": "STRONG",
-      "components": {
-        "walletQuality": {
-          "value": 82.1,
-          "normalized": 0.821,
-          "weight": 30
-        },
-        "tradeSize": {
-          "value": 2785.11,
-          "normalized": 0.20442265497014125,
-          "weight": 12
-        },
-        "relativeSize": {
-          "value": 8.700750390869288,
-          "normalized": 1,
-          "weight": 8
-        },
-        "priceZone": {
-          "value": 0.51,
-          "normalized": 1,
-          "weight": 8
-        },
-        "spread": {
-          "value": 0.010000000000000009,
-          "normalized": 0.8999999999999999,
-          "weight": 8
-        },
-        "liquidity": {
-          "value": 585664.46848564,
-          "normalized": 1,
-          "weight": 9
-        },
-        "consensus": {
-          "value": 51.4,
-          "normalized": 0.514,
-          "weight": 15
-        },
-        "freshness": {
-          "value": 0.2833333333333333,
-          "normalized": 1,
-          "weight": 5
-        },
-        "priceDrift": {
-          "value": 0.0050000000000000044,
-          "normalized": 1,
-          "weight": 5
-        }
-      },
-      "consensus": {
-        "groupKey": "0x02f995061480828c01525cf1afc6acfb21000300000000000000000000000200:i1",
-        "conditionId": "0x02f995061480828c01525cf1afc6acfb21000300000000000000000000000200",
-        "outcomeIndex": 1,
-        "outcome": "No",
-        "participants": [
-          {
-            "wallet": "0x9703676286b93c2eca71ca96e8757104519a69c2",
-            "name": "AnonymousUsername",
-            "category": "ELITE",
-            "walletScore": 82.1,
-            "usd": 2785.11,
-            "trades": 1,
-            "avgPrice": 0.51,
-            "firstTs": 1798291130,
-            "lastTs": 1798291130
-          },
-          {
-            "wallet": "0x2d6ac4f70307102ac46e9e6ded67f3838ddf8add",
-            "name": "GC-P",
-            "category": "EXPERT",
-            "walletScore": 89.3,
-            "usd": 413.304,
-            "trades": 1,
-            "avgPrice": 0.51,
-            "firstTs": 1798291130,
-            "lastTs": 1798291130
-          }
-        ],
-        "uniqueWallets": 2,
-        "combinedUsd": 3198.41,
-        "avgWalletScore": 85.7,
-        "spanSec": 0,
-        "opposing": {
-          "uniqueWallets": 0,
-          "combinedUsd": 0,
-          "qualitySum": 0
-        },
-        "score": 51.4,
-        "level": "EMERGING",
-        "components": {
-          "count": 0.333,
-          "quality": 0.857,
-          "volume": 0,
-          "timing": 1,
-          "oppositionShare": 0
-        }
-      },
-      "relatedTradeKeys": [],
-      "notified": true,
-      "presentation": {
-        "sport": "Футбол",
-        "league": "Premier League",
-        "eventTitle": "Newcastle United FC vs. Manchester City FC",
-        "outcomeLabel": "Manchester City FC не побеждает (ничья или поражение)",
-        "outcomeCertain": true,
-        "outcomeRaw": "No",
-        "startTime": "2026-12-26T20:00:00.000Z",
-        "status": "live",
-        "score": "1-2",
         "builtAt": 1798322050
       }
     }
