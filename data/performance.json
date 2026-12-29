@@ -1,116 +1,6 @@
 {
-  "updatedAt": 1798514247887,
+  "updatedAt": 1798543150108,
   "records": [
-    {
-      "signalId": "sig_1da68996f9b1af03",
-      "conditionId": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
-      "tokenId": "841883987648331373691778493982273670976558338810721373577935858914111258625",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.46,
-      "referencePrice": 0.46499999999999997,
-      "entryTs": 1797961431,
-      "tradeTs": 1797960164,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 4369.15,
-      "signalScore": 73.8,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1797978586,
-          "price": 0.9995,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1797994204,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1797994204,
-          "price": 1,
-          "changePp": 53.5,
-          "returnPct": 115.05,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1797994204,
-          "price": 1,
-          "changePp": 53.5,
-          "returnPct": 115.05,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_8c77dff1973d4f3b",
-      "conditionId": "0x0126b97ffdf6fc48c38c70ad18a8d75cc9000000000000000000000000000000",
-      "tokenId": "520733310777841702882957017959758164066191201510378870842888573554811469824",
-      "outcome": "Delaware",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.5,
-      "referencePrice": 0.495,
-      "entryTs": 1797961431,
-      "tradeTs": 1797959178,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 3600,
-      "signalScore": 73.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1797978586,
-          "price": 0.0005,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1797994204,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1797994204,
-          "price": 0,
-          "changePp": -49.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1797994204,
-          "price": 0,
-          "changePp": -49.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
     {
       "signalId": "sig_18e7a9f54cae8b67",
       "conditionId": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
@@ -46838,9 +46728,17 @@
           "changePp": 47.15,
           "returnPct": 93.37,
           "source": "midpoint"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 49.5,
+          "returnPct": 98.02,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_cb1fba8b73677d79",
@@ -46885,9 +46783,17 @@
           "changePp": -31,
           "returnPct": -68.13,
           "source": "midpoint"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -45.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_fad9177582c55dd0",
@@ -50546,6 +50452,14 @@
           "changePp": null,
           "returnPct": null,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0.91,
+          "changePp": 6.5,
+          "returnPct": 7.69,
+          "source": "midpoint"
         }
       },
       "status": "OPEN"
@@ -50640,6 +50554,14 @@
           "changePp": null,
           "returnPct": null,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0.9845,
+          "changePp": 2.3,
+          "returnPct": 2.39,
+          "source": "midpoint"
         }
       },
       "status": "OPEN"
@@ -50679,9 +50601,25 @@
           "changePp": null,
           "returnPct": null,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.8,
+          "returnPct": 6.16,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.8,
+          "returnPct": 6.16,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_05b7a1d1e185e7ab",
@@ -50717,6 +50655,14 @@
           "price": 0.959,
           "changePp": null,
           "returnPct": null,
+          "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0.959,
+          "changePp": 2.45,
+          "returnPct": 2.62,
           "source": "midpoint"
         }
       },
@@ -50812,9 +50758,25 @@
           "changePp": -28,
           "returnPct": -48.7,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 42.5,
+          "returnPct": 73.91,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 42.5,
+          "returnPct": 73.91,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_7aa622dff2791279",
@@ -50945,9 +50907,25 @@
           "changePp": -1,
           "returnPct": -1.98,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_bdd52c6657edf359",
@@ -50984,9 +50962,25 @@
           "changePp": 0,
           "returnPct": 0,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -55.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -55.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_a7e22979240cfaae",
@@ -51023,9 +51017,25 @@
           "changePp": -2,
           "returnPct": -4.12,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -48.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -48.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_d735fbe373db4f2a",
@@ -51062,9 +51072,25 @@
           "changePp": -2,
           "returnPct": -3.74,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -53.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -53.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_4ff03d950ff5012b",
@@ -51101,9 +51127,25 @@
           "changePp": 4,
           "returnPct": 7.77,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -51.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -51.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_062a7f9b9c162e9b",
@@ -51140,9 +51182,25 @@
           "changePp": -2,
           "returnPct": -4.12,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -48.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -48.5,
+          "returnPct": -100,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_00e57c2ba2dd2be0",
@@ -51179,9 +51237,25 @@
           "changePp": 46.45,
           "returnPct": 86.82,
           "source": "midpoint"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 46.5,
+          "returnPct": 86.92,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 46.5,
+          "returnPct": 86.92,
+          "source": "resolution"
         }
       },
-      "status": "OPEN"
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_f4e42eae33c1247c",
@@ -51743,8 +51817,41 @@
       "consensusLevel": "VERY_STRONG",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -68.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -68.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -68.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_c5dbd2758736e3f6",
@@ -51765,8 +51872,41 @@
       "consensusLevel": "VERY_STRONG",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.5,
+          "returnPct": 5.82,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.5,
+          "returnPct": 5.82,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.5,
+          "returnPct": 5.82,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_cc773c4112f527dd",
@@ -51787,8 +51927,41 @@
       "consensusLevel": "VERY_STRONG",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 31,
+          "returnPct": 44.93,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 31,
+          "returnPct": 44.93,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 31,
+          "returnPct": 44.93,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_37117cb6a4f32a9b",
@@ -51809,8 +51982,41 @@
       "consensusLevel": "VERY_STRONG",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 3.5,
+          "returnPct": 3.63,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 3.5,
+          "returnPct": 3.63,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 3.5,
+          "returnPct": 3.63,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_50f3866039dc0258",
@@ -51831,8 +52037,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 9.5,
+          "returnPct": 10.5,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 9.5,
+          "returnPct": 10.5,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 9.5,
+          "returnPct": 10.5,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_52ac2d48ac2d892d",
@@ -51853,8 +52092,41 @@
       "consensusLevel": "STRONG",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -26,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -26,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -26,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_5ebe9679b6e7336c",
@@ -51875,8 +52147,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 14.5,
+          "returnPct": 16.96,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 14.5,
+          "returnPct": 16.96,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 14.5,
+          "returnPct": 16.96,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_be2957c4846853d8",
@@ -51897,8 +52202,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 46.5,
+          "returnPct": 86.92,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 46.5,
+          "returnPct": 86.92,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 46.5,
+          "returnPct": 86.92,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_79d82996c4f63875",
@@ -51919,8 +52257,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 57.5,
+          "returnPct": 135.29,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 57.5,
+          "returnPct": 135.29,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 57.5,
+          "returnPct": 135.29,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_5cc7546495a92879",
@@ -51941,8 +52312,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 45.5,
+          "returnPct": 83.49,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 45.5,
+          "returnPct": 83.49,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 45.5,
+          "returnPct": 83.49,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_8e5322a60e9a9c15",
@@ -51963,8 +52367,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -49.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -49.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -49.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_3eefc403f86f63ab",
@@ -51985,8 +52422,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -20,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -20,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -20,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_db33e138bccc726b",
@@ -52007,8 +52477,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_fcf824175d658486",
@@ -52029,8 +52532,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -17.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -17.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -17.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_a3ade5f8aa3f6558",
@@ -52051,8 +52587,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_367d039f6d5d194d",
@@ -52073,8 +52642,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 2.45,
+          "returnPct": 2.51,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 2.45,
+          "returnPct": 2.51,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 2.45,
+          "returnPct": 2.51,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_8ce3ee03db239c6b",
@@ -52095,8 +52697,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -49.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -49.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -49.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_1478694a28e01206",
@@ -52117,8 +52752,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 45.5,
+          "returnPct": 83.49,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 45.5,
+          "returnPct": 83.49,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 45.5,
+          "returnPct": 83.49,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_22330a9b02cdb20e",
@@ -52139,8 +52807,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 49.5,
+          "returnPct": 98.02,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 49.5,
+          "returnPct": 98.02,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 49.5,
+          "returnPct": 98.02,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_d6937c65e1680104",
@@ -52161,8 +52862,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -14.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -14.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -14.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_9ac04dede9bc644c",
@@ -52183,8 +52917,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 28.5,
+          "returnPct": 39.86,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 28.5,
+          "returnPct": 39.86,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 28.5,
+          "returnPct": 39.86,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_327444fdee5eeb0c",
@@ -52205,8 +52972,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -43.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -43.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -43.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_cf529f727f6bc0ae",
@@ -52227,8 +53027,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -9.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -9.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -9.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_5f97f5fe10311ca8",
@@ -52249,8 +53082,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -11.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -11.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -11.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_aa1b583798c54411",
@@ -52271,8 +53137,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -11.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -11.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -11.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_4a4cbec638ee86bc",
@@ -52293,8 +53192,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 31.5,
+          "returnPct": 45.99,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 31.5,
+          "returnPct": 45.99,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 31.5,
+          "returnPct": 45.99,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_0430450c6c1f95f5",
@@ -52315,8 +53247,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 13.5,
+          "returnPct": 15.61,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 13.5,
+          "returnPct": 15.61,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 13.5,
+          "returnPct": 15.61,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_77fdbd5dc5a5a9c7",
@@ -52337,8 +53302,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 17.5,
+          "returnPct": 21.21,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 17.5,
+          "returnPct": 21.21,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 17.5,
+          "returnPct": 21.21,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_be02776499544cd4",
@@ -52359,8 +53357,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 26.5,
+          "returnPct": 36.05,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 26.5,
+          "returnPct": 36.05,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 26.5,
+          "returnPct": 36.05,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_ef8471b4d0a84b25",
@@ -52381,8 +53412,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 81,
+          "returnPct": 426.32,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 81,
+          "returnPct": 426.32,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 81,
+          "returnPct": 426.32,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_6ba18cb9a988e8cb",
@@ -52403,8 +53467,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 58,
+          "returnPct": 138.1,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 58,
+          "returnPct": 138.1,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 58,
+          "returnPct": 138.1,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_6fd74220678e39d6",
@@ -52425,8 +53522,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -74.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -74.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -74.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_776f13b9a161c4f2",
@@ -52447,8 +53577,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -14,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -14,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -14,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_b7e7221a9ee11603",
@@ -52469,8 +53632,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -67.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -67.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -67.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_bd9f241dede81e3b",
@@ -52491,8 +53687,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -71.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -71.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -71.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_ee77e93d6114fb07",
@@ -52513,8 +53742,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -19.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -19.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -19.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_d485b5c1767069ba",
@@ -52535,8 +53797,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -26,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -26,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -26,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_c7c77c253ded211a",
@@ -52557,8 +53852,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -19.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -19.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -19.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_e6f0b7310668d42f",
@@ -52579,8 +53907,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -81,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -81,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -81,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_61c7c8f8714c99c6",
@@ -52601,8 +53962,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 13.5,
+          "returnPct": 15.61,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 13.5,
+          "returnPct": 15.61,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 13.5,
+          "returnPct": 15.61,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_25155127fd8b4f1a",
@@ -52623,8 +54017,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 11.5,
+          "returnPct": 12.99,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 11.5,
+          "returnPct": 12.99,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 11.5,
+          "returnPct": 12.99,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_e662403bebdfaf40",
@@ -52645,8 +54072,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -72.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -72.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -72.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_6541774286602cb9",
@@ -52667,8 +54127,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 40.5,
+          "returnPct": 68.07,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 40.5,
+          "returnPct": 68.07,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 40.5,
+          "returnPct": 68.07,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_987f4ffcef7582a9",
@@ -52689,8 +54182,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 4,
+          "returnPct": 4.17,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 4,
+          "returnPct": 4.17,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 4,
+          "returnPct": 4.17,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_bda0dff39511bfb5",
@@ -52711,8 +54237,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 44.15,
+          "returnPct": 79.04,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 44.15,
+          "returnPct": 79.04,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 44.15,
+          "returnPct": 79.04,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_bc9e4ef18c0324e2",
@@ -52733,8 +54292,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 6,
+          "returnPct": 6.38,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 6,
+          "returnPct": 6.38,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 6,
+          "returnPct": 6.38,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_21c903c9d8c7e7ea",
@@ -52755,8 +54347,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 53,
+          "returnPct": 112.77,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 53,
+          "returnPct": 112.77,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 53,
+          "returnPct": 112.77,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_1c765523449ea1a5",
@@ -52777,8 +54402,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 53,
+          "returnPct": 112.77,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 53,
+          "returnPct": 112.77,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 53,
+          "returnPct": 112.77,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_910bf8cf2e25f3e0",
@@ -52799,8 +54457,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -72.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -72.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -72.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_237285f2c391383e",
@@ -52821,8 +54512,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 0,
+          "changePp": -50.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_63a0e553456f21f3",
@@ -52843,6 +54567,83 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798543150,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.9,
+          "returnPct": 6.27,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.9,
+          "returnPct": 6.27,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798543150,
+          "price": 1,
+          "changePp": 5.9,
+          "returnPct": 6.27,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
+    },
+    {
+      "signalId": "sig_3a7bc017cc0dedad",
+      "conditionId": "0x01299df032eb52675447ce8d165f69a9bb000000000000000000000000000000",
+      "tokenId": "525843628165246774252557242214013842439290522304636298593551761778885525505",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.79,
+      "referencePrice": 0.795,
+      "entryTs": 1798543150,
+      "tradeTs": 1798542888,
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "usd": 16118.46,
+      "signalScore": 83.9,
+      "signalTier": "VERY_STRONG",
+      "consensusScore": 57,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_f4853b8a4d7d3720",
+      "conditionId": "0x0131b822a8e29c7afc5ea20d27a1c416a7000000000000000000000000000000",
+      "tokenId": "540159210509090829517204440469318010608515408523840008522730372466460327936",
+      "outcome": "76ers",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.75,
+      "referencePrice": 0.755,
+      "entryTs": 1798543150,
+      "tradeTs": 1798540172,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2373,
+      "signalScore": 70.1,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
       "observations": {},
       "status": "OPEN"
     }
@@ -52859,27 +54660,27 @@
         "sufficient": false
       },
       "h6": {
-        "count": 825,
-        "avgChangePp": 0,
-        "medianChangePp": 1.55,
-        "avgReturnPct": -12.15,
-        "positiveShare": 0.528,
+        "count": 876,
+        "avgChangePp": -0.22,
+        "medianChangePp": 1.75,
+        "avgReturnPct": -12.23,
+        "positiveShare": 0.529,
         "sufficient": true
       },
       "h24": {
-        "count": 932,
-        "avgChangePp": 0.67,
-        "medianChangePp": 5.5,
-        "avgReturnPct": -10.06,
-        "positiveShare": 0.545,
+        "count": 993,
+        "avgChangePp": 0.22,
+        "medianChangePp": 4.65,
+        "avgReturnPct": -10.58,
+        "positiveShare": 0.544,
         "sufficient": true
       },
       "close": {
-        "count": 907,
-        "avgChangePp": 0.27,
+        "count": 967,
+        "avgChangePp": -0.17,
         "medianChangePp": 6.5,
-        "avgReturnPct": -11.52,
-        "positiveShare": 0.541,
+        "avgReturnPct": -11.98,
+        "positiveShare": 0.539,
         "sufficient": true
       }
     },
@@ -52894,27 +54695,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 501,
-          "avgChangePp": -0.99,
+          "count": 532,
+          "avgChangePp": -1.03,
           "medianChangePp": 0,
-          "avgReturnPct": -13.13,
+          "avgReturnPct": -13.04,
           "positiveShare": 0.483,
           "sufficient": true
         },
         "h24": {
-          "count": 583,
-          "avgChangePp": -0.32,
-          "medianChangePp": 1,
-          "avgReturnPct": -11.32,
-          "positiveShare": 0.506,
+          "count": 619,
+          "avgChangePp": -0.81,
+          "medianChangePp": 0.45,
+          "avgReturnPct": -12.1,
+          "positiveShare": 0.501,
           "sufficient": true
         },
         "close": {
-          "count": 573,
-          "avgChangePp": -0.8,
-          "medianChangePp": 0.55,
-          "avgReturnPct": -12.59,
-          "positiveShare": 0.503,
+          "count": 611,
+          "avgChangePp": -1.26,
+          "medianChangePp": -1.05,
+          "avgReturnPct": -13.26,
+          "positiveShare": 0.498,
           "sufficient": true
         }
       },
@@ -52928,27 +54729,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 257,
-          "avgChangePp": 0.22,
-          "medianChangePp": 6.5,
-          "avgReturnPct": -15.04,
-          "positiveShare": 0.599,
+          "count": 273,
+          "avgChangePp": -0.2,
+          "medianChangePp": 6,
+          "avgReturnPct": -15.19,
+          "positiveShare": 0.597,
           "sufficient": true
         },
         "h24": {
-          "count": 273,
-          "avgChangePp": 0.59,
+          "count": 293,
+          "avgChangePp": 0.23,
           "medianChangePp": 6.5,
-          "avgReturnPct": -13.27,
-          "positiveShare": 0.608,
+          "avgReturnPct": -13.26,
+          "positiveShare": 0.611,
           "sufficient": true
         },
         "close": {
-          "count": 258,
-          "avgChangePp": 0.22,
-          "medianChangePp": 6.63,
-          "avgReturnPct": -15.81,
-          "positiveShare": 0.605,
+          "count": 275,
+          "avgChangePp": -0.17,
+          "medianChangePp": 6.5,
+          "avgReturnPct": -15.83,
+          "positiveShare": 0.604,
           "sufficient": true
         }
       },
@@ -52962,27 +54763,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 67,
-          "avgChangePp": 6.56,
-          "medianChangePp": 16.5,
-          "avgReturnPct": 6.21,
-          "positiveShare": 0.597,
+          "count": 71,
+          "avgChangePp": 5.78,
+          "medianChangePp": 12.5,
+          "avgReturnPct": 5.22,
+          "positiveShare": 0.606,
           "sufficient": true
         },
         "h24": {
-          "count": 76,
-          "avgChangePp": 8.48,
-          "medianChangePp": 23,
-          "avgReturnPct": 11.09,
-          "positiveShare": 0.618,
+          "count": 81,
+          "avgChangePp": 8.13,
+          "medianChangePp": 22.5,
+          "avgReturnPct": 10.75,
+          "positiveShare": 0.63,
           "sufficient": true
         },
         "close": {
-          "count": 76,
-          "avgChangePp": 8.48,
-          "medianChangePp": 23,
-          "avgReturnPct": 11.09,
-          "positiveShare": 0.618,
+          "count": 81,
+          "avgChangePp": 8.13,
+          "medianChangePp": 22.5,
+          "avgReturnPct": 10.75,
+          "positiveShare": 0.63,
           "sufficient": true
         }
       }
@@ -52998,27 +54799,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 517,
-          "avgChangePp": -0.48,
+          "count": 547,
+          "avgChangePp": -0.53,
           "medianChangePp": 3,
-          "avgReturnPct": -10.01,
-          "positiveShare": 0.551,
+          "avgReturnPct": -10,
+          "positiveShare": 0.548,
           "sufficient": true
         },
         "h24": {
-          "count": 586,
-          "avgChangePp": 0.74,
-          "medianChangePp": 7.38,
-          "avgReturnPct": -7.3,
-          "positiveShare": 0.573,
+          "count": 623,
+          "avgChangePp": 0.27,
+          "medianChangePp": 6.5,
+          "avgReturnPct": -8.07,
+          "positiveShare": 0.567,
           "sufficient": true
         },
         "close": {
-          "count": 575,
-          "avgChangePp": 0.42,
+          "count": 613,
+          "avgChangePp": -0.03,
           "medianChangePp": 9.5,
-          "avgReturnPct": -8.32,
-          "positiveShare": 0.572,
+          "avgReturnPct": -9.04,
+          "positiveShare": 0.564,
           "sufficient": true
         }
       },
@@ -53032,27 +54833,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 306,
-          "avgChangePp": 0.94,
+          "count": 327,
+          "avgChangePp": 0.42,
           "medianChangePp": 0,
-          "avgReturnPct": -15.63,
-          "positiveShare": 0.49,
+          "avgReturnPct": -15.82,
+          "positiveShare": 0.495,
           "sufficient": true
         },
         "h24": {
-          "count": 343,
-          "avgChangePp": 0.65,
-          "medianChangePp": -0.3,
-          "avgReturnPct": -14.67,
-          "positiveShare": 0.496,
+          "count": 367,
+          "avgChangePp": 0.24,
+          "medianChangePp": 0.55,
+          "avgReturnPct": -14.73,
+          "positiveShare": 0.504,
           "sufficient": true
         },
         "close": {
-          "count": 330,
-          "avgChangePp": 0.11,
-          "medianChangePp": -6.5,
-          "avgReturnPct": -16.95,
-          "positiveShare": 0.488,
+          "count": 352,
+          "avgChangePp": -0.3,
+          "medianChangePp": -3.37,
+          "avgReturnPct": -16.98,
+          "positiveShare": 0.494,
           "sufficient": true
         }
       },
@@ -53102,27 +54903,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 802,
-          "avgChangePp": -0.07,
-          "medianChangePp": 1.33,
-          "avgReturnPct": -12.58,
+          "count": 853,
+          "avgChangePp": -0.29,
+          "medianChangePp": 1.55,
+          "avgReturnPct": -12.63,
           "positiveShare": 0.524,
           "sufficient": true
         },
         "h24": {
-          "count": 894,
-          "avgChangePp": 0.39,
-          "medianChangePp": 6.25,
-          "avgReturnPct": -11.08,
-          "positiveShare": 0.536,
+          "count": 951,
+          "avgChangePp": -0.07,
+          "medianChangePp": 5.5,
+          "avgReturnPct": -11.62,
+          "positiveShare": 0.533,
           "sufficient": true
         },
         "close": {
-          "count": 889,
-          "avgChangePp": 0.19,
-          "medianChangePp": 6.5,
-          "avgReturnPct": -11.71,
-          "positiveShare": 0.535,
+          "count": 948,
+          "avgChangePp": -0.26,
+          "medianChangePp": 5.95,
+          "avgReturnPct": -12.18,
+          "positiveShare": 0.533,
           "sufficient": true
         }
       },
@@ -53144,19 +54945,19 @@
           "sufficient": true
         },
         "h24": {
-          "count": 27,
-          "avgChangePp": 10.08,
-          "medianChangePp": 6.95,
-          "avgReturnPct": 19.59,
-          "positiveShare": 0.926,
+          "count": 30,
+          "avgChangePp": 9.56,
+          "medianChangePp": 6.65,
+          "avgReturnPct": 18.17,
+          "positiveShare": 0.933,
           "sufficient": true
         },
         "close": {
-          "count": 17,
-          "avgChangePp": 9.35,
-          "medianChangePp": 12,
-          "avgReturnPct": 3.47,
-          "positiveShare": 0.882,
+          "count": 18,
+          "avgChangePp": 9.16,
+          "medianChangePp": 10.25,
+          "avgReturnPct": 3.62,
+          "positiveShare": 0.889,
           "sufficient": true
         }
       },
@@ -53178,11 +54979,11 @@
           "sufficient": false
         },
         "h24": {
-          "count": 11,
-          "avgChangePp": 0.21,
+          "count": 12,
+          "avgChangePp": 0.4,
           "medianChangePp": 0,
-          "avgReturnPct": -0.08,
-          "positiveShare": 0.364,
+          "avgReturnPct": 0.14,
+          "positiveShare": 0.417,
           "sufficient": true
         },
         "close": {
@@ -53205,27 +55006,27 @@
         "sufficient": false
       },
       "h6": {
-        "count": 146,
-        "avgChangePp": 3.54,
-        "medianChangePp": 7,
-        "avgReturnPct": 0.65,
-        "positiveShare": 0.582,
+        "count": 156,
+        "avgChangePp": 3.39,
+        "medianChangePp": 6.1,
+        "avgReturnPct": 0.1,
+        "positiveShare": 0.59,
         "sufficient": true
       },
       "h24": {
-        "count": 161,
-        "avgChangePp": 2.56,
-        "medianChangePp": 10,
-        "avgReturnPct": -0.27,
-        "positiveShare": 0.602,
+        "count": 172,
+        "avgChangePp": 2.71,
+        "medianChangePp": 8.82,
+        "avgReturnPct": -0.29,
+        "positiveShare": 0.61,
         "sufficient": true
       },
       "close": {
-        "count": 157,
-        "avgChangePp": 2.58,
+        "count": 168,
+        "avgChangePp": 2.74,
         "medianChangePp": 10,
-        "avgReturnPct": -0.32,
-        "positiveShare": 0.599,
+        "avgReturnPct": -0.33,
+        "positiveShare": 0.607,
         "sufficient": true
       }
     },
@@ -53239,31 +55040,31 @@
         "sufficient": false
       },
       "h6": {
-        "count": 679,
-        "avgChangePp": -0.76,
+        "count": 720,
+        "avgChangePp": -1,
         "medianChangePp": 1,
-        "avgReturnPct": -14.91,
-        "positiveShare": 0.517,
+        "avgReturnPct": -14.9,
+        "positiveShare": 0.515,
         "sufficient": true
       },
       "h24": {
-        "count": 771,
-        "avgChangePp": 0.27,
-        "medianChangePp": 3.35,
-        "avgReturnPct": -12.11,
-        "positiveShare": 0.533,
+        "count": 821,
+        "avgChangePp": -0.3,
+        "medianChangePp": 2.65,
+        "avgReturnPct": -12.73,
+        "positiveShare": 0.53,
         "sufficient": true
       },
       "close": {
-        "count": 750,
-        "avgChangePp": -0.22,
-        "medianChangePp": 6.25,
-        "avgReturnPct": -13.87,
-        "positiveShare": 0.529,
+        "count": 799,
+        "avgChangePp": -0.78,
+        "medianChangePp": 5.5,
+        "avgReturnPct": -14.43,
+        "positiveShare": 0.524,
         "sufficient": true
       }
     },
-    "unavailableObservations": 1073,
-    "resolvedSignals": 907
+    "unavailableObservations": 1120,
+    "resolvedSignals": 967
   }
 }
