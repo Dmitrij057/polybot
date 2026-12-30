@@ -1,6 +1,291 @@
 {
-  "updatedAt": 1798145361062,
+  "updatedAt": 1798610971837,
   "signals": [
+    {
+      "id": "cs_e830464b771474f6",
+      "key": "BTC:1h:BULLISH",
+      "asset": "BTC",
+      "direction": "BULLISH",
+      "timeframe": "1h",
+      "detectedAt": 1798610971837,
+      "detectedPrice": 48769.2,
+      "priceSource": "hyperliquid",
+      "windowEnd": 1798610699999,
+      "factors": [
+        {
+          "id": "PRICE_MOVE",
+          "direction": 1,
+          "strength": 0.813,
+          "points": 16.3,
+          "role": "support",
+          "value": 3.875151998982171,
+          "threshold": 2,
+          "metrics": {
+            "returnPct": 0.015037923763341121,
+            "sigmaPct": 0.0038806023008364342,
+            "z": 3.875151998982171,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Цена за 1 час: +1,50% — это 3,9σ при обычном колебании 0,39% (порог 2,0σ, выборка 82 окон)."
+        },
+        {
+          "id": "VOLUME_SPIKE",
+          "direction": 0,
+          "strength": 0.618,
+          "points": 15.4,
+          "role": "neutral",
+          "value": 3.3839886964335464,
+          "threshold": 2.5,
+          "metrics": {
+            "ratio": 3.3839886964335464,
+            "volume": 2167.4285,
+            "medianVolume": 640.495195,
+            "robustZ": 2.181641398998828,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Объём за 1 час в 3,4 раза выше медианы собственных 82 предыдущих окон (порог ×2,5)."
+        }
+      ],
+      "unavailableFactors": [
+        "OI_CHANGE"
+      ],
+      "score": 32,
+      "strength": "WEAK",
+      "explanation": [
+        "BTC: бычий сигнал на интервале 1 час — совпали 2 фактора, оценка 32 из 100.",
+        "Цена за 1 час: +1,50% — это 3,9σ при обычном колебании 0,39% (порог 2,0σ, выборка 82 окон).",
+        "Объём за 1 час в 3,4 раза выше медианы собственных 82 предыдущих окон (порог ×2,5).",
+        "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
+      ],
+      "status": "ACTIVE",
+      "statusReason": null,
+      "validUntil": 1798618171837,
+      "endedAt": null,
+      "lastConfirmedAt": 1798610971837,
+      "confirmations": 1,
+      "invalidationPrice": 48390.69226054009,
+      "outcomes": [
+        {
+          "horizon": "1h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "4h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "24h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        }
+      ],
+      "sources": [
+        "binance-vision",
+        "hyperliquid"
+      ]
+    },
+    {
+      "id": "cs_8fb8e1542995d446",
+      "key": "ETH:1h:BULLISH",
+      "asset": "ETH",
+      "direction": "BULLISH",
+      "timeframe": "1h",
+      "detectedAt": 1798610971837,
+      "detectedPrice": 1577.6,
+      "priceSource": "hyperliquid",
+      "windowEnd": 1798610699999,
+      "factors": [
+        {
+          "id": "PRICE_MOVE",
+          "direction": 1,
+          "strength": 0.888,
+          "points": 17.8,
+          "role": "support",
+          "value": 4.329907658612283,
+          "threshold": 2,
+          "metrics": {
+            "returnPct": 0.018910057827344007,
+            "sigmaPct": 0.004367312034872494,
+            "z": 4.329907658612283,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Цена за 1 час: +1,89% — это 4,3σ при обычном колебании 0,44% (порог 2,0σ, выборка 82 окон)."
+        },
+        {
+          "id": "VOLUME_SPIKE",
+          "direction": 0,
+          "strength": 0.67,
+          "points": 16.8,
+          "role": "neutral",
+          "value": 3.7764362872252857,
+          "threshold": 2.5,
+          "metrics": {
+            "ratio": 3.7764362872252857,
+            "volume": 32062.884600000005,
+            "medianVolume": 8490.249049999999,
+            "robustZ": 2.858092907956203,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Объём за 1 час в 3,8 раза выше медианы собственных 82 предыдущих окон (порог ×2,5)."
+        }
+      ],
+      "unavailableFactors": [
+        "OI_CHANGE"
+      ],
+      "score": 35,
+      "strength": "WEAK",
+      "explanation": [
+        "ETH: бычий сигнал на интервале 1 час — совпали 2 фактора, оценка 35 из 100.",
+        "Цена за 1 час: +1,89% — это 4,3σ при обычном колебании 0,44% (порог 2,0σ, выборка 82 окон).",
+        "Объём за 1 час в 3,8 раза выше медианы собственных 82 предыдущих окон (порог ×2,5).",
+        "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
+      ],
+      "status": "ACTIVE",
+      "statusReason": null,
+      "validUntil": 1798618171837,
+      "endedAt": null,
+      "lastConfirmedAt": 1798610971837,
+      "confirmations": 1,
+      "invalidationPrice": 1563.82025706757,
+      "outcomes": [
+        {
+          "horizon": "1h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "4h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "24h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        }
+      ],
+      "sources": [
+        "binance-vision",
+        "hyperliquid"
+      ]
+    },
+    {
+      "id": "cs_22ab7e2159209f51",
+      "key": "SOL:1h:BULLISH",
+      "asset": "SOL",
+      "direction": "BULLISH",
+      "timeframe": "1h",
+      "detectedAt": 1798610971837,
+      "detectedPrice": 60.278,
+      "priceSource": "hyperliquid",
+      "windowEnd": 1798610699999,
+      "factors": [
+        {
+          "id": "VOLUME_SPIKE",
+          "direction": 0,
+          "strength": 0.681,
+          "points": 17,
+          "role": "neutral",
+          "value": 3.8591915000356476,
+          "threshold": 2.5,
+          "metrics": {
+            "ratio": 3.8591915000356476,
+            "volume": 225047.199,
+            "medianVolume": 58314.59749999999,
+            "robustZ": 3.9205771735744777,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Объём за 1 час в 3,9 раза выше медианы собственных 82 предыдущих окон (порог ×2,5)."
+        },
+        {
+          "id": "PRICE_MOVE",
+          "direction": 1,
+          "strength": 0.814,
+          "points": 16.3,
+          "role": "support",
+          "value": 3.8865402194931478,
+          "threshold": 2,
+          "metrics": {
+            "returnPct": 0.017709563164108655,
+            "sigmaPct": 0.004556639623921915,
+            "z": 3.8865402194931478,
+            "samples": 82
+          },
+          "note": null,
+          "source": "binance-vision",
+          "explanation": "Цена за 1 час: +1,77% — это 3,9σ при обычном колебании 0,46% (порог 2,0σ, выборка 82 окон)."
+        }
+      ],
+      "unavailableFactors": [
+        "OI_CHANGE"
+      ],
+      "score": 33,
+      "strength": "WEAK",
+      "explanation": [
+        "SOL: бычий сигнал на интервале 1 час — совпали 2 фактора, оценка 33 из 100.",
+        "Объём за 1 час в 3,9 раза выше медианы собственных 82 предыдущих окон (порог ×2,5).",
+        "Цена за 1 час: +1,77% — это 3,9σ при обычном колебании 0,46% (порог 2,0σ, выборка 82 окон).",
+        "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
+      ],
+      "status": "ACTIVE",
+      "statusReason": null,
+      "validUntil": 1798618171837,
+      "endedAt": null,
+      "lastConfirmedAt": 1798610971837,
+      "confirmations": 1,
+      "invalidationPrice": 59.728669753498465,
+      "outcomes": [
+        {
+          "horizon": "1h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "4h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        },
+        {
+          "horizon": "24h",
+          "price": null,
+          "measuredAt": null,
+          "changePct": null,
+          "missed": false
+        }
+      ],
+      "sources": [
+        "binance-vision",
+        "hyperliquid"
+      ]
+    },
     {
       "id": "cs_8098d699ee46bc23",
       "key": "BTC:1h:BULLISH",
