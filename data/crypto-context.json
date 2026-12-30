@@ -2,192 +2,192 @@
   "version": 1,
   "status": {
     "derivatives": {
-      "updatedAt": 1798570643179,
+      "updatedAt": 1798589319688,
       "error": null
     },
     "macro": {
-      "updatedAt": 1798570643179,
+      "updatedAt": 1798589319688,
       "error": null
     },
     "onchain": {
-      "updatedAt": 1798570643179,
+      "updatedAt": 1798589319688,
       "error": null
     },
     "news": {
-      "updatedAt": 1798570643179,
+      "updatedAt": 1798589319688,
       "error": null
     },
     "crossVenue": {
-      "updatedAt": 1798570643179,
+      "updatedAt": 1798589319688,
       "error": null
     },
     "orderflow": {
-      "updatedAt": 1798570643179,
+      "updatedAt": 1798589319688,
       "error": null
     }
   },
   "derivatives": {
     "BTC": {
       "okx": {
-        "oiUsd": 1632972796.8519971,
-        "oiChange1hPct": -0.30150212078875294,
-        "oiChange4hPct": -1.1011971815066035,
-        "funding8h": 0.0000943069261089,
-        "nextFundingTime": 1798588800000,
-        "longShortRatio": 1.94,
-        "takerBuyShare1h": 0.47000683204406596,
+        "oiUsd": 1633133400.8717074,
+        "oiChange1hPct": 0.1557191582416192,
+        "oiChange4hPct": -0.10311471590161432,
+        "funding8h": 0.000061223521062,
+        "nextFundingTime": 1798617600000,
+        "longShortRatio": 2.03,
+        "takerBuyShare1h": 0.457481235596319,
         "liquidations1h": {
-          "longUsd": 488292.5816700001,
+          "longUsd": 0,
           "shortUsd": 0,
-          "count": 100,
-          "coveredMinutes": 36
-        }
-      },
-      "hyperliquid": {
-        "funding1h": 0.0000125,
-        "oiUsd": 2623396438.24368,
-        "markPx": 47976,
-        "premium": -0.00027297865556967195
-      }
-    },
-    "ETH": {
-      "okx": {
-        "oiUsd": 1050947796.7825227,
-        "oiChange1hPct": -0.04993009563542712,
-        "oiChange4hPct": -1.0810661909617778,
-        "funding8h": 0.0000668512678062,
-        "nextFundingTime": 1798588800000,
-        "longShortRatio": 2.73,
-        "takerBuyShare1h": 0.4583741883540174,
-        "liquidations1h": {
-          "longUsd": 490288.54821000004,
-          "shortUsd": 601.2888,
-          "count": 100,
-          "coveredMinutes": 56
-        }
-      },
-      "hyperliquid": {
-        "funding1h": 0.0000026711,
-        "oiUsd": 1034264567.6171,
-        "markPx": 1534.3,
-        "premium": -0.0005211386880333233
-      }
-    },
-    "SOL": {
-      "okx": {
-        "oiUsd": 164201215.33200014,
-        "oiChange1hPct": -0.46858520297236295,
-        "oiChange4hPct": -2.5645846005661275,
-        "funding8h": 0.0001,
-        "nextFundingTime": 1798588800000,
-        "longShortRatio": 3.08,
-        "takerBuyShare1h": 0.44678507641658083,
-        "liquidations1h": {
-          "longUsd": 82190.22129999999,
-          "shortUsd": 25725.9454,
-          "count": 35,
+          "count": 0,
           "coveredMinutes": 60
         }
       },
       "hyperliquid": {
         "funding1h": 0.0000125,
-        "oiUsd": 290106303.7440002,
-        "markPx": 59.2,
-        "premium": -0.00033772374197899393
+        "oiUsd": 2674013343.2559953,
+        "markPx": 48140,
+        "premium": -0.0004339619899130094
+      }
+    },
+    "ETH": {
+      "okx": {
+        "oiUsd": 1056083850.5414425,
+        "oiChange1hPct": 0.6114090216396904,
+        "oiChange4hPct": 0.0813813086701368,
+        "funding8h": 0.0000634673663434,
+        "nextFundingTime": 1798617600000,
+        "longShortRatio": 2.96,
+        "takerBuyShare1h": 0.5004728064375613,
+        "liquidations1h": {
+          "longUsd": 0,
+          "shortUsd": 0,
+          "count": 0,
+          "coveredMinutes": 60
+        }
+      },
+      "hyperliquid": {
+        "funding1h": 0.0000023928,
+        "oiUsd": 1018867424.0203797,
+        "markPx": 1538.9,
+        "premium": -0.0005195817367019253
+      }
+    },
+    "SOL": {
+      "okx": {
+        "oiUsd": 167112118.3224001,
+        "oiChange1hPct": 0.766910754009823,
+        "oiChange4hPct": 1.8143993364285547,
+        "funding8h": 0.0001,
+        "nextFundingTime": 1798617600000,
+        "longShortRatio": 3.08,
+        "takerBuyShare1h": 0.5124792134868472,
+        "liquidations1h": {
+          "longUsd": 0,
+          "shortUsd": 0,
+          "count": 0,
+          "coveredMinutes": 60
+        }
+      },
+      "hyperliquid": {
+        "funding1h": 0.0000125,
+        "oiUsd": 290313226.17828006,
+        "markPx": 59.418,
+        "premium": -0.0002860267519139061
       }
     }
   },
   "orderflow": {
     "BTC": {
-      "bidUsd05": 9399154.94833691,
-      "askUsd05": 10529718.206683692,
-      "bidUsd1": 9475228.238194304,
-      "askUsd1": 10530910.988098891,
-      "imbalance1": -0.052767939779062925,
-      "spreadBps": 0.0020838193396900194,
+      "bidUsd05": 9887205.8778954,
+      "askUsd05": 10201057.986643622,
+      "bidUsd1": 10162057.54460651,
+      "askUsd1": 10201057.986643622,
+      "imbalance1": -0.0019152492641540707,
+      "spreadBps": 0.0020765225560782606,
       "trades": {
-        "windowSec": 87,
-        "buyShare": 0.5425505488519399,
+        "windowSec": 182,
+        "buyShare": 0.5514547630876561,
         "largeCount": 0,
         "largeBuyUsd": 0,
         "largeSellUsd": 0,
         "largeThresholdUsd": 250000
       },
-      "cvd1hUsd": -1693443.7948023998,
+      "cvd1hUsd": -1799826.3934525007,
       "absorption": null
     },
     "ETH": {
-      "bidUsd05": 4777927.416371,
-      "askUsd05": 5140495.120059999,
-      "bidUsd1": 8333067.108315003,
-      "askUsd1": 5851999.7881040005,
-      "imbalance1": 0.17490698763199658,
-      "spreadBps": 0.06514679200903524,
+      "bidUsd05": 6570596.503578998,
+      "askUsd05": 5799676.036440999,
+      "bidUsd1": 8517285.598614994,
+      "askUsd1": 7119827.469276005,
+      "imbalance1": 0.08936803892583647,
+      "spreadBps": 0.06494624074916076,
       "trades": {
-        "windowSec": 225,
-        "buyShare": 0.4684382202384254,
+        "windowSec": 436,
+        "buyShare": 0.6872309053568963,
         "largeCount": 0,
         "largeBuyUsd": 0,
         "largeSellUsd": 0,
         "largeThresholdUsd": 100000
       },
-      "cvd1hUsd": -905205.387818,
+      "cvd1hUsd": -284025.72393099987,
       "absorption": null
     },
     "SOL": {
-      "bidUsd05": 1499648.2590299998,
-      "askUsd05": 1853711.18148,
-      "bidUsd1": 2092318.9004000002,
-      "askUsd1": 2038973.7177099998,
-      "imbalance1": 0.012912467748267358,
-      "spreadBps": 1.688761293590815,
+      "bidUsd05": 1839050.66867,
+      "askUsd05": 1377077.9556099998,
+      "bidUsd1": 2174621.5344799994,
+      "askUsd1": 2264419.7305499995,
+      "imbalance1": -0.0202291870493331,
+      "spreadBps": 1.6827934371052606,
       "trades": {
-        "windowSec": 1006,
-        "buyShare": 0.5495887262443069,
-        "largeCount": 1,
+        "windowSec": 1835,
+        "buyShare": 0.5401499955297734,
+        "largeCount": 0,
         "largeBuyUsd": 0,
-        "largeSellUsd": 62713.99543,
+        "largeSellUsd": 0,
         "largeThresholdUsd": 50000
       },
-      "cvd1hUsd": -176988.47118999984,
+      "cvd1hUsd": -112700.21234000007,
       "absorption": null
     }
   },
   "crossVenue": {
     "BTC": {
-      "binance": 47950.52,
-      "coinbaseUsd": 47932,
-      "usdtUsd": 0.99887,
-      "coinbasePremiumBps": 7.446099356165737,
-      "hyperliquidMark": 47976,
-      "maxDivergencePct": 0.16632605831415492
+      "binance": 48176.36,
+      "coinbaseUsd": 48113.6,
+      "usdtUsd": 0.999,
+      "coinbasePremiumBps": -3.0301662969644494,
+      "hyperliquidMark": 48140,
+      "maxDivergencePct": 0.054870140667090915
     },
     "ETH": {
-      "binance": 1533.86,
-      "coinbaseUsd": 1533.12,
-      "usdtUsd": 0.99887,
-      "coinbasePremiumBps": 6.48289580251663,
-      "hyperliquidMark": 1534.3,
-      "maxDivergencePct": 0.1418460853018805
+      "binance": 1540.37,
+      "coinbaseUsd": 1538,
+      "usdtUsd": 0.999,
+      "coinbasePremiumBps": -5.391305079042128,
+      "hyperliquidMark": 1538.9,
+      "maxDivergencePct": 0.05851755526658589
     },
     "SOL": {
-      "binance": 59.15,
-      "coinbaseUsd": 59.16,
-      "usdtUsd": 0.99887,
-      "coinbasePremiumBps": 13.005313079011472,
-      "hyperliquidMark": 59.2,
-      "maxDivergencePct": 0.19775431613886776
+      "binance": 59.45,
+      "coinbaseUsd": 59.37,
+      "usdtUsd": 0.999,
+      "coinbasePremiumBps": -3.460146437439487,
+      "hyperliquidMark": 59.418,
+      "maxDivergencePct": 0.08084891359272667
     }
   },
   "macro": {
-    "totalMarketCapUsd": 1777589910654.292,
-    "marketCapChange24hPct": -3.6460440074703824,
-    "btcDominance": 54.16852372446592,
-    "ethDominance": 10.53235866603849,
+    "totalMarketCapUsd": 1781699595417.7053,
+    "marketCapChange24hPct": -4.232295527970353,
+    "btcDominance": 54.2652502472858,
+    "ethDominance": 10.547116365569337,
     "fearGreed": {
-      "value": 12,
+      "value": 10,
       "label": "Extreme Fear",
-      "date": 1798502400000
+      "date": 1798588800000
     },
     "dollarIndex": {
       "value": 125.3748,
@@ -196,27 +196,109 @@
     },
     "us10y": {
       "value": 5.04,
-      "date": "2026-12-24",
-      "change5": 0.04999999999999982
+      "date": "2026-12-28",
+      "change5": 0.05999999999999961
     },
     "ethBtc": {
-      "value": 0.0321205686561882,
-      "change7dPct": -2.723302882026342
+      "value": 0.03198649276609163,
+      "change7dPct": -0.6696554391281906
     },
     "correlations": {
-      "ETH": 0.8825608485028881,
-      "SOL": 0.8695374874016517
+      "ETH": 0.8823350276910757,
+      "SOL": 0.8688899639050452
     }
   },
   "onchain": {
-    "btcFeeSatVb": 5,
-    "ethGasGwei": 0.1896507,
-    "solTps": 3356.173333333333,
-    "stablecoinsUsd": 280536402430.01904,
-    "stablecoinsChange1dPct": 0.24101391077655668,
-    "stablecoinsChange7dPct": 0.3295476070210178
+    "btcFeeSatVb": 1,
+    "ethGasGwei": 0.120287597,
+    "solTps": 2392.1366666666668,
+    "stablecoinsUsd": 280434504999.3444,
+    "stablecoinsChange1dPct": 0.19979074579566033,
+    "stablecoinsChange7dPct": 0.28852905385874245
   },
   "news": [
+    {
+      "title": "21Shares to shutter 9 US crypto ETFs in January",
+      "link": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798585360000,
+      "assets": [],
+      "tags": [
+        "etf"
+      ]
+    },
+    {
+      "title": "Here’s what happened in crypto today",
+      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798582786000,
+      "assets": [],
+      "tags": []
+    },
+    {
+      "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+      "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798582363000,
+      "assets": [
+        "BTC"
+      ],
+      "tags": []
+    },
+    {
+      "title": "Polygon’s $1T stablecoin year follows shift toward payments",
+      "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798582194000,
+      "assets": [],
+      "tags": []
+    },
+    {
+      "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+      "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798581585000,
+      "assets": [
+        "SOL"
+      ],
+      "tags": [
+        "hack"
+      ]
+    },
+    {
+      "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
+      "link": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798579513000,
+      "assets": [],
+      "tags": []
+    },
+    {
+      "title": "Ethereum to pause attester slashing amid AI security concerns",
+      "link": "https://cointelegraph.com/news/ethereum-to-pause-attester-slashing-over-ai-security-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798576554000,
+      "assets": [
+        "ETH"
+      ],
+      "tags": []
+    },
+    {
+      "title": "Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial",
+      "link": "https://www.coindesk.com/policy/2026/12/29/judge-blocks-u-s-approval-of-single-stock-bets-on-kalshi-coinbase-and-bitnomial",
+      "source": "CoinDesk",
+      "publishedAt": 1798571501000,
+      "assets": [],
+      "tags": []
+    },
+    {
+      "title": "Argentina rules out crypto payments for citizenship amid economic recession",
+      "link": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source": "Cointelegraph",
+      "publishedAt": 1798571230000,
+      "assets": [],
+      "tags": []
+    },
     {
       "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
       "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -265,14 +347,6 @@
       "assets": [
         "BTC"
       ],
-      "tags": []
-    },
-    {
-      "title": "Here’s what happened in crypto today",
-      "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798550908000,
-      "assets": [],
       "tags": []
     },
     {
@@ -426,84 +500,6 @@
       "tags": [
         "hack"
       ]
-    },
-    {
-      "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
-      "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798491372000,
-      "assets": [
-        "ETH"
-      ],
-      "tags": [
-        "hack"
-      ]
-    },
-    {
-      "title": "Crypto, tokenized assets could be coming to a brokerage account near you under SEC proposal",
-      "link": "https://www.coindesk.com/tokenization/2026/12/28/crypto-tokenized-assets-could-be-coming-to-a-brokerage-account-near-you-under-sec-proposal",
-      "source": "CoinDesk",
-      "publishedAt": 1798490064000,
-      "assets": [],
-      "tags": [
-        "regulation"
-      ]
-    },
-    {
-      "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
-      "link": "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798486806000,
-      "assets": [
-        "ETH"
-      ],
-      "tags": []
-    },
-    {
-      "title": "Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses",
-      "link": "https://cointelegraph.com/news/gold-worst-year-since-2013-bitcoin-braces-back-to-back-annual-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798485430000,
-      "assets": [
-        "BTC"
-      ],
-      "tags": []
-    },
-    {
-      "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
-      "link": "https://cointelegraph.com/markets/bitcoin-holds-48k-us-strikes-cuba-weigh-stocks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798476209000,
-      "assets": [
-        "BTC"
-      ],
-      "tags": []
-    },
-    {
-      "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
-      "link": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798467423000,
-      "assets": [
-        "BTC"
-      ],
-      "tags": []
-    },
-    {
-      "title": "Vietnam grants first crypto exchange license to SCEX",
-      "link": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798465721000,
-      "assets": [],
-      "tags": []
-    },
-    {
-      "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
-      "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source": "Cointelegraph",
-      "publishedAt": 1798462944000,
-      "assets": [],
-      "tags": []
     }
   ],
   "history": [
@@ -3674,10 +3670,76 @@
       "bookDepthUsd1": 4131292.61811,
       "largeTradeNetUsd": -62713.99543,
       "totalMarketCapUsd": 1777589910654.292
+    },
+    {
+      "t": 1798588800000,
+      "asset": "BTC",
+      "price": 48176.36,
+      "okxOiUsd": 1633133400.8717074,
+      "okxFunding8h": 0.000061223521062,
+      "okxLongShort": 2.03,
+      "okxTakerBuyShare": 0.457481235596319,
+      "liqLongUsd1h": 0,
+      "liqShortUsd1h": 0,
+      "hlFunding1h": 0.0000125,
+      "hlOiUsd": 2674013343.2559953,
+      "bookImbalance1": -0.0019152492641540707,
+      "spreadBps": 0.0020765225560782606,
+      "coinbasePremiumBps": -3.0301662969644494,
+      "btcDominance": 54.2652502472858,
+      "fearGreed": 10,
+      "stablecoinsUsd": 280434504999.3444,
+      "bookDepthUsd1": 20363115.531250134,
+      "largeTradeNetUsd": 0,
+      "totalMarketCapUsd": 1781699595417.7053
+    },
+    {
+      "t": 1798588800000,
+      "asset": "ETH",
+      "price": 1540.37,
+      "okxOiUsd": 1056083850.5414425,
+      "okxFunding8h": 0.0000634673663434,
+      "okxLongShort": 2.96,
+      "okxTakerBuyShare": 0.5004728064375613,
+      "liqLongUsd1h": 0,
+      "liqShortUsd1h": 0,
+      "hlFunding1h": 0.0000023928,
+      "hlOiUsd": 1018867424.0203797,
+      "bookImbalance1": 0.08936803892583647,
+      "spreadBps": 0.06494624074916076,
+      "coinbasePremiumBps": -5.391305079042128,
+      "btcDominance": 54.2652502472858,
+      "fearGreed": 10,
+      "stablecoinsUsd": 280434504999.3444,
+      "bookDepthUsd1": 15637113.067891,
+      "largeTradeNetUsd": 0,
+      "totalMarketCapUsd": 1781699595417.7053
+    },
+    {
+      "t": 1798588800000,
+      "asset": "SOL",
+      "price": 59.45,
+      "okxOiUsd": 167112118.3224001,
+      "okxFunding8h": 0.0001,
+      "okxLongShort": 3.08,
+      "okxTakerBuyShare": 0.5124792134868472,
+      "liqLongUsd1h": 0,
+      "liqShortUsd1h": 0,
+      "hlFunding1h": 0.0000125,
+      "hlOiUsd": 290313226.17828006,
+      "bookImbalance1": -0.0202291870493331,
+      "spreadBps": 1.6827934371052606,
+      "coinbasePremiumBps": -3.460146437439487,
+      "btcDominance": 54.2652502472858,
+      "fearGreed": 10,
+      "stablecoinsUsd": 280434504999.3444,
+      "bookDepthUsd1": 4439041.2650299985,
+      "largeTradeNetUsd": 0,
+      "totalMarketCapUsd": 1781699595417.7053
     }
   ],
   "okxContracts": {
-    "fetchedAt": 1798490986327,
+    "fetchedAt": 1798589319688,
     "ctVal": {
       "BTC": 0.01,
       "ETH": 0.1,
