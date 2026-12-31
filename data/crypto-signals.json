@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798734093781,
+  "updatedAt": 1798754414735,
   "signals": [
     {
       "id": "cs_0b8eb38758d791db",
@@ -79,10 +79,10 @@
         "Доля агрессивных покупок 41,0% объёма (норма 50%, порог отклонения 8%).",
         "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
       ],
-      "status": "ACTIVE",
-      "statusReason": null,
+      "status": "EXPIRED",
+      "statusReason": "time",
       "validUntil": 1798741293781,
-      "endedAt": null,
+      "endedAt": 1798741293781,
       "lastConfirmedAt": 1798734093781,
       "confirmations": 1,
       "invalidationPrice": 50017.95783173112,
@@ -92,14 +92,14 @@
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "4h",
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "24h",
@@ -174,10 +174,10 @@
         "Цена за 1 час: −1,65% — это 2,3σ при обычном колебании 0,73% (порог 2,0σ, выборка 82 окон).",
         "Нет актуальных данных для: Изменение Open Interest — эти факторы не учтены, максимальная оценка снижена."
       ],
-      "status": "ACTIVE",
-      "statusReason": null,
+      "status": "EXPIRED",
+      "statusReason": "time",
       "validUntil": 1798741293781,
-      "endedAt": null,
+      "endedAt": 1798741293781,
       "lastConfirmedAt": 1798734093781,
       "confirmations": 1,
       "invalidationPrice": 60.252936308045406,
@@ -187,14 +187,14 @@
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "4h",
           "price": null,
           "measuredAt": null,
           "changePct": null,
-          "missed": false
+          "missed": true
         },
         {
           "horizon": "24h",
