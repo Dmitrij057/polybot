@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1798887143322,
+  "updatedAt": 1798909947330,
   "summary": {
     "minSample": 10,
     "horizons": {
@@ -12,31 +12,65 @@
         "sufficient": false
       },
       "h6": {
-        "count": 827,
-        "avgChangePp": 2.85,
-        "medianChangePp": 5.65,
-        "avgReturnPct": -2.28,
-        "positiveShare": 0.571,
+        "count": 782,
+        "avgChangePp": 1.85,
+        "medianChangePp": 5.5,
+        "avgReturnPct": -3.55,
+        "positiveShare": 0.565,
         "sufficient": true
       },
       "h24": {
-        "count": 951,
-        "avgChangePp": 2.83,
+        "count": 897,
+        "avgChangePp": 1.93,
         "medianChangePp": 7.5,
-        "avgReturnPct": -1.69,
-        "positiveShare": 0.584,
+        "avgReturnPct": -2.89,
+        "positiveShare": 0.581,
         "sufficient": true
       },
       "close": {
-        "count": 915,
-        "avgChangePp": 2.9,
-        "medianChangePp": 9.5,
-        "avgReturnPct": -1.69,
-        "positiveShare": 0.581,
+        "count": 861,
+        "avgChangePp": 1.97,
+        "medianChangePp": 8.5,
+        "avgReturnPct": -2.93,
+        "positiveShare": 0.578,
         "sufficient": true
       }
     },
     "byTier": {
+      "STRONG": {
+        "h1": {
+          "count": 0,
+          "avgChangePp": null,
+          "medianChangePp": null,
+          "avgReturnPct": null,
+          "positiveShare": null,
+          "sufficient": false
+        },
+        "h6": {
+          "count": 455,
+          "avgChangePp": -0.49,
+          "medianChangePp": 1,
+          "avgReturnPct": -7.88,
+          "positiveShare": 0.505,
+          "sufficient": true
+        },
+        "h24": {
+          "count": 540,
+          "avgChangePp": 0.35,
+          "medianChangePp": 4,
+          "avgReturnPct": -5.22,
+          "positiveShare": 0.515,
+          "sufficient": true
+        },
+        "close": {
+          "count": 531,
+          "avgChangePp": 0.21,
+          "medianChangePp": 5.7,
+          "avgReturnPct": -5.58,
+          "positiveShare": 0.514,
+          "sufficient": true
+        }
+      },
       "MODERATE": {
         "h1": {
           "count": 0,
@@ -47,27 +81,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 283,
-          "avgChangePp": 4.21,
-          "medianChangePp": 6,
-          "avgReturnPct": -3.03,
-          "positiveShare": 0.636,
+          "count": 267,
+          "avgChangePp": 3.96,
+          "medianChangePp": 5.95,
+          "avgReturnPct": 0.44,
+          "positiveShare": 0.648,
           "sufficient": true
         },
         "h24": {
-          "count": 312,
-          "avgChangePp": 3.35,
-          "medianChangePp": 7.2,
-          "avgReturnPct": -4.56,
-          "positiveShare": 0.673,
+          "count": 291,
+          "avgChangePp": 3.01,
+          "medianChangePp": 7.6,
+          "avgReturnPct": -1.73,
+          "positiveShare": 0.687,
           "sufficient": true
         },
         "close": {
-          "count": 285,
-          "avgChangePp": 3.81,
-          "medianChangePp": 8.5,
-          "avgReturnPct": -4.26,
-          "positiveShare": 0.674,
+          "count": 264,
+          "avgChangePp": 3.47,
+          "medianChangePp": 10.5,
+          "avgReturnPct": -1.11,
+          "positiveShare": 0.689,
           "sufficient": true
         }
       },
@@ -81,61 +115,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 66,
-          "avgChangePp": 10.22,
+          "count": 60,
+          "avgChangePp": 10.25,
           "medianChangePp": 22.25,
-          "avgReturnPct": 13.69,
-          "positiveShare": 0.636,
+          "avgReturnPct": 11.48,
+          "positiveShare": 0.65,
           "sufficient": true
         },
         "h24": {
-          "count": 72,
+          "count": 66,
           "avgChangePp": 10.07,
-          "medianChangePp": 23.5,
-          "avgReturnPct": 13.15,
-          "positiveShare": 0.639,
+          "medianChangePp": 23,
+          "avgReturnPct": 11.1,
+          "positiveShare": 0.652,
           "sufficient": true
         },
         "close": {
-          "count": 72,
+          "count": 66,
           "avgChangePp": 10.07,
-          "medianChangePp": 23.5,
-          "avgReturnPct": 13.15,
-          "positiveShare": 0.639,
-          "sufficient": true
-        }
-      },
-      "STRONG": {
-        "h1": {
-          "count": 0,
-          "avgChangePp": null,
-          "medianChangePp": null,
-          "avgReturnPct": null,
-          "positiveShare": null,
-          "sufficient": false
-        },
-        "h6": {
-          "count": 478,
-          "avgChangePp": 1.02,
-          "medianChangePp": 1.5,
-          "avgReturnPct": -4.04,
-          "positiveShare": 0.523,
-          "sufficient": true
-        },
-        "h24": {
-          "count": 567,
-          "avgChangePp": 1.63,
-          "medianChangePp": 7,
-          "avgReturnPct": -2,
-          "positiveShare": 0.527,
-          "sufficient": true
-        },
-        "close": {
-          "count": 558,
-          "avgChangePp": 1.52,
-          "medianChangePp": 7.5,
-          "avgReturnPct": -2.29,
-          "positiveShare": 0.527,
+          "medianChangePp": 23,
+          "avgReturnPct": 11.1,
+          "positiveShare": 0.652,
           "sufficient": true
         }
       }
@@ -151,27 +151,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 285,
-          "avgChangePp": 9.59,
-          "medianChangePp": 12.5,
-          "avgReturnPct": 8.09,
-          "positiveShare": 0.593,
+          "count": 252,
+          "avgChangePp": 9.06,
+          "medianChangePp": 12,
+          "avgReturnPct": 10.85,
+          "positiveShare": 0.603,
           "sufficient": true
         },
         "h24": {
-          "count": 319,
-          "avgChangePp": 9.46,
+          "count": 283,
+          "avgChangePp": 9.08,
           "medianChangePp": 13,
-          "avgReturnPct": 8.89,
-          "positiveShare": 0.63,
+          "avgReturnPct": 11.57,
+          "positiveShare": 0.647,
           "sufficient": true
         },
         "close": {
-          "count": 300,
-          "avgChangePp": 10.16,
-          "medianChangePp": 17.5,
-          "avgReturnPct": 10.12,
-          "positiveShare": 0.627,
+          "count": 264,
+          "avgChangePp": 9.85,
+          "medianChangePp": 18,
+          "avgReturnPct": 13.16,
+          "positiveShare": 0.644,
           "sufficient": true
         }
       },
@@ -185,27 +185,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 528,
-          "avgChangePp": -1.03,
-          "medianChangePp": 3.35,
-          "avgReturnPct": -8.43,
-          "positiveShare": 0.557,
+          "count": 511,
+          "avgChangePp": -1.84,
+          "medianChangePp": 1.65,
+          "avgReturnPct": -11.12,
+          "positiveShare": 0.546,
           "sufficient": true
         },
         "h24": {
-          "count": 614,
-          "avgChangePp": -0.33,
-          "medianChangePp": 6.5,
-          "avgReturnPct": -6.86,
-          "positiveShare": 0.56,
+          "count": 594,
+          "avgChangePp": -1,
+          "medianChangePp": 5.65,
+          "avgReturnPct": -9.15,
+          "positiveShare": 0.552,
           "sufficient": true
         },
         "close": {
-          "count": 602,
-          "avgChangePp": -0.44,
+          "count": 582,
+          "avgChangePp": -1.13,
           "medianChangePp": 6.5,
-          "avgReturnPct": -7.21,
-          "positiveShare": 0.56,
+          "avgReturnPct": -9.56,
+          "positiveShare": 0.552,
           "sufficient": true
         }
       },
@@ -219,27 +219,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 14,
-          "avgChangePp": 11.79,
-          "medianChangePp": 2.17,
-          "avgReturnPct": 18.84,
-          "positiveShare": 0.643,
+          "count": 19,
+          "avgChangePp": 5.66,
+          "medianChangePp": 1,
+          "avgReturnPct": 8.89,
+          "positiveShare": 0.579,
           "sufficient": true
         },
         "h24": {
-          "count": 18,
-          "avgChangePp": -6.84,
-          "medianChangePp": 0.05,
-          "avgReturnPct": -13.02,
-          "positiveShare": 0.556,
+          "count": 20,
+          "avgChangePp": -12.33,
+          "medianChangePp": -0.3,
+          "avgReturnPct": -21.71,
+          "positiveShare": 0.5,
           "sufficient": true
         },
         "close": {
-          "count": 13,
-          "avgChangePp": -9.69,
-          "medianChangePp": 3.35,
-          "avgReturnPct": -18.27,
-          "positiveShare": 0.538,
+          "count": 15,
+          "avgChangePp": -16.63,
+          "medianChangePp": -38.5,
+          "avgReturnPct": -29.17,
+          "positiveShare": 0.467,
           "sufficient": true
         }
       }
@@ -255,27 +255,27 @@
           "sufficient": false
         },
         "h6": {
-          "count": 797,
-          "avgChangePp": 2.99,
-          "medianChangePp": 6.5,
-          "avgReturnPct": -2.33,
-          "positiveShare": 0.577,
+          "count": 750,
+          "avgChangePp": 1.96,
+          "medianChangePp": 5.93,
+          "avgReturnPct": -3.68,
+          "positiveShare": 0.571,
           "sufficient": true
         },
         "h24": {
-          "count": 913,
-          "avgChangePp": 2.92,
-          "medianChangePp": 8.5,
-          "avgReturnPct": -1.81,
-          "positiveShare": 0.577,
+          "count": 859,
+          "avgChangePp": 1.98,
+          "medianChangePp": 7.5,
+          "avgReturnPct": -3.07,
+          "positiveShare": 0.574,
           "sufficient": true
         },
         "close": {
-          "count": 904,
-          "avgChangePp": 2.89,
-          "medianChangePp": 9.25,
-          "avgReturnPct": -1.96,
-          "positiveShare": 0.579,
+          "count": 850,
+          "avgChangePp": 1.94,
+          "medianChangePp": 8.5,
+          "avgReturnPct": -3.24,
+          "positiveShare": 0.575,
           "sufficient": true
         }
       },
@@ -289,11 +289,11 @@
           "sufficient": false
         },
         "h6": {
-          "count": 22,
-          "avgChangePp": -0.84,
+          "count": 24,
+          "avgChangePp": -0.56,
           "medianChangePp": -2.35,
-          "avgReturnPct": -1.2,
-          "positiveShare": 0.227,
+          "avgReturnPct": -0.87,
+          "positiveShare": 0.292,
           "sufficient": true
         },
         "h24": {
@@ -392,27 +392,27 @@
         "sufficient": false
       },
       "h6": {
-        "count": 146,
-        "avgChangePp": 7.28,
-        "medianChangePp": 10.75,
-        "avgReturnPct": 8.13,
-        "positiveShare": 0.658,
+        "count": 134,
+        "avgChangePp": 4.91,
+        "medianChangePp": 8.75,
+        "avgReturnPct": 1,
+        "positiveShare": 0.634,
         "sufficient": true
       },
       "h24": {
-        "count": 158,
-        "avgChangePp": 6.07,
-        "medianChangePp": 12,
-        "avgReturnPct": 6.13,
-        "positiveShare": 0.646,
+        "count": 145,
+        "avgChangePp": 3.85,
+        "medianChangePp": 9.5,
+        "avgReturnPct": -0.54,
+        "positiveShare": 0.628,
         "sufficient": true
       },
       "close": {
-        "count": 155,
-        "avgChangePp": 6.14,
-        "medianChangePp": 13,
-        "avgReturnPct": 6.21,
-        "positiveShare": 0.652,
+        "count": 142,
+        "avgChangePp": 3.89,
+        "medianChangePp": 10.5,
+        "avgReturnPct": -0.58,
+        "positiveShare": 0.634,
         "sufficient": true
       }
     },
@@ -426,3371 +426,34 @@
         "sufficient": false
       },
       "h6": {
-        "count": 681,
-        "avgChangePp": 1.9,
-        "medianChangePp": 5.5,
-        "avgReturnPct": -4.51,
-        "positiveShare": 0.552,
+        "count": 648,
+        "avgChangePp": 1.22,
+        "medianChangePp": 4,
+        "avgReturnPct": -4.5,
+        "positiveShare": 0.551,
         "sufficient": true
       },
       "h24": {
-        "count": 793,
-        "avgChangePp": 2.19,
-        "medianChangePp": 6.5,
-        "avgReturnPct": -3.25,
-        "positiveShare": 0.571,
+        "count": 752,
+        "avgChangePp": 1.55,
+        "medianChangePp": 6.85,
+        "avgReturnPct": -3.34,
+        "positiveShare": 0.572,
         "sufficient": true
       },
       "close": {
-        "count": 760,
-        "avgChangePp": 2.24,
-        "medianChangePp": 7.75,
-        "avgReturnPct": -3.3,
+        "count": 719,
+        "avgChangePp": 1.59,
+        "medianChangePp": 8,
+        "avgReturnPct": -3.4,
         "positiveShare": 0.567,
         "sufficient": true
       }
     },
-    "unavailableObservations": 1137,
-    "resolvedSignals": 915
+    "unavailableObservations": 1092,
+    "resolvedSignals": 861
   },
   "records": [
-    {
-      "signalId": "sig_16584283bddafcc6",
-      "conditionId": "0x016b9c60cdcb1be1a8f7e991434ffd2772000000000000000000000000000000",
-      "tokenId": "642444766772106838207450338882128378839939441617103581085086801194490265600",
-      "outcome": "Ravens",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.25,
-      "referencePrice": 0.315,
-      "entryTs": 1798770933,
-      "tradeTs": 1798769462,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 25000,
-      "signalScore": 69.6,
-      "signalTier": "STRONG",
-      "consensusScore": 5.9,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -31.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -31.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -31.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_11abd819086b600e",
-      "conditionId": "0x010403feefffe750f26c206d371fc2da69000000000000000000000000000000",
-      "tokenId": "459407815182784088760463874933837632853067207739453185901010204630204809217",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.52,
-      "referencePrice": 0.20500000000000002,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766025,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 17471.24,
-      "signalScore": 69.6,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_8bb3043331fb2dcf",
-      "conditionId": "0x01368b98df608c6688ce9c0d4ea877012d000000000000000000000000000000",
-      "tokenId": "548686054259755203843558855399698072371147156041634319082879258511145959425",
-      "outcome": "Ravens",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.7,
-      "referencePrice": 0.695,
-      "entryTs": 1798770933,
-      "tradeTs": 1798770521,
-      "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-      "usd": 5292,
-      "signalScore": 69.4,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 30.5,
-          "returnPct": 43.88,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 30.5,
-          "returnPct": 43.88,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 30.5,
-          "returnPct": 43.88,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_9b79ef4e4d8f4aa1",
-      "conditionId": "0x01afa2aec1696043b4f5ac76242e022c89000000000000000000000000000000",
-      "tokenId": "762633879227005279311691771776429075197341041628772099712859032115885375488",
-      "outcome": "Thunder",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.53,
-      "referencePrice": 0.625,
-      "entryTs": 1798770933,
-      "tradeTs": 1798764486,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 5532.43,
-      "signalScore": 69.4,
-      "signalTier": "STRONG",
-      "consensusScore": 54.1,
-      "consensusLevel": "EMERGING",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 37.5,
-          "returnPct": 60,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 37.5,
-          "returnPct": 60,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 37.5,
-          "returnPct": 60,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_4ba765407390f48c",
-      "conditionId": "0x010403feefffe750f26c206d371fc2da69000000000000000000000000000000",
-      "tokenId": "459407815182784088760463874933837632853067207739453185901010204630204809217",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.52,
-      "referencePrice": 0.20500000000000002,
-      "entryTs": 1798770933,
-      "tradeTs": 1798765885,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 16409.62,
-      "signalScore": 69.3,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_1fc6b1f8f1e16522",
-      "conditionId": "0x01c26e24e85781bdaf350f3644151338a4000000000000000000000000000000",
-      "tokenId": "795841366274949804655144847033433407290193352966713317915267515513472811009",
-      "outcome": "Knicks",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.58,
-      "referencePrice": 0.5,
-      "entryTs": 1798770933,
-      "tradeTs": 1798768803,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 3455.06,
-      "signalScore": 69.2,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -50,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -50,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -50,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_034e411bcf23aa61",
-      "conditionId": "0x01520cde823f6b0d168e019900a0674992000000000000000000000000000000",
-      "tokenId": "597283127676102135822979652346144811255963968256781108550666726122643783680",
-      "outcome": "Lakers",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.8885084824,
-      "referencePrice": 0.985,
-      "entryTs": 1798770933,
-      "tradeTs": 1798768958,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 4565.7,
-      "signalScore": 69.2,
-      "signalTier": "STRONG",
-      "consensusScore": 41.9,
-      "consensusLevel": "EMERGING",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 1.5,
-          "returnPct": 1.52,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 1.5,
-          "returnPct": 1.52,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 1.5,
-          "returnPct": 1.52,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_88990c3424f5c3af",
-      "conditionId": "0x01e75a6610b006842f8ad8a5652ed95f32000000000000000000000000000000",
-      "tokenId": "861078429390253707203672222621043850556280070238488345071789130677028388865",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.65,
-      "referencePrice": 0.595,
-      "entryTs": 1798770933,
-      "tradeTs": 1798770704,
-      "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-      "usd": 5156.44,
-      "signalScore": 69.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -59.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -59.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -59.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_aceb56d137b5171b",
-      "conditionId": "0x01368b98df608c6688ce9c0d4ea877012d000000000000000000000000000000",
-      "tokenId": "548686054259755203843558855399698072371147156041634319082879258511145959425",
-      "outcome": "Ravens",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.68,
-      "referencePrice": 0.695,
-      "entryTs": 1798770933,
-      "tradeTs": 1798770907,
-      "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-      "usd": 4409.8,
-      "signalScore": 68.2,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 30.5,
-          "returnPct": 43.88,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 30.5,
-          "returnPct": 43.88,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 30.5,
-          "returnPct": 43.88,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_e4716a3f4bab9b10",
-      "conditionId": "0x010403feefffe750f26c206d371fc2da69000000000000000000000000000000",
-      "tokenId": "459407815182784088760463874933837632853067207739453185901010204630204809217",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.52,
-      "referencePrice": 0.20500000000000002,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766032,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 10454.25,
-      "signalScore": 66.9,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_e1841ece699c1007",
-      "conditionId": "0x01a19d2265ff1ace97a2479c7fa9c172e5000000000000000000000000000000",
-      "tokenId": "737859727568704518316278835299286657587193678509934963866027465513199730689",
-      "outcome": "Suns",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.47,
-      "referencePrice": 0.555,
-      "entryTs": 1798770933,
-      "tradeTs": 1798768682,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 2674.84,
-      "signalScore": 66.3,
-      "signalTier": "STRONG",
-      "consensusScore": 39.7,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 44.5,
-          "returnPct": 80.18,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 44.5,
-          "returnPct": 80.18,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 44.5,
-          "returnPct": 80.18,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_d5ddabc74ac3d3b7",
-      "conditionId": "0x0111f407cee2faa9fc178e788d3a43efcd000000000000000000000000000000",
-      "tokenId": "484033485300448382328817777678364383447602136217035838637503634316462129153",
-      "outcome": "Baylor",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.4,
-      "referencePrice": 0.165,
-      "entryTs": 1798770933,
-      "tradeTs": 1798765669,
-      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029",
-      "usd": 2000,
-      "signalScore": 66.2,
-      "signalTier": "STRONG",
-      "consensusScore": 38.3,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -16.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -16.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -16.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_7d05f25406ad099e",
-      "conditionId": "0x010403feefffe750f26c206d371fc2da69000000000000000000000000000000",
-      "tokenId": "459407815182784088760463874933837632853067207739453185901010204630204809217",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.52,
-      "referencePrice": 0.20500000000000002,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766026,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 8121.12,
-      "signalScore": 65.6,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_775ed3f1e7fbef7b",
-      "conditionId": "0x01d6b16086792ec1b3012dc61d0dfb90dc000000000000000000000000000000",
-      "tokenId": "831642331865801342621426544701777576207031008092366341103399725315760586753",
-      "outcome": "Winnipeg Jets",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.75,
-      "referencePrice": 0.185,
-      "entryTs": 1798770933,
-      "tradeTs": 1798763917,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 5838,
-      "signalScore": 65.4,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -18.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -18.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -18.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_98cc2e4ef867b09d",
-      "conditionId": "0x01f862ae4186f864b5da08aa6ff6807f4a000000000000000000000000000000",
-      "tokenId": "891171989721833775503092704884571901129907078391597626483378844034909863937",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.46,
-      "referencePrice": 0.16999999999999998,
-      "entryTs": 1798770933,
-      "tradeTs": 1798765470,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 3066.36,
-      "signalScore": 65.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -17,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -17,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -17,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_de6e352bf7a23b69",
-      "conditionId": "0x01e60f20cbecd6a8e724b6fc59dfcc34d3000000000000000000000000000000",
-      "tokenId": "858792083871614914016010658192376077462622584397318560496259398316163334144",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.48,
-      "referencePrice": 0.785,
-      "entryTs": 1798770933,
-      "tradeTs": 1798764660,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 3839.79,
-      "signalScore": 64.9,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 21.5,
-          "returnPct": 27.39,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 21.5,
-          "returnPct": 27.39,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 21.5,
-          "returnPct": 27.39,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_34f309c9d952870b",
-      "conditionId": "0x01b64560b911751b064887fd2fbe97f865000000000000000000000000000000",
-      "tokenId": "774357842515696466158924094996051729493420100698519089200692676725594652673",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.53,
-      "referencePrice": 0.64,
-      "entryTs": 1798770933,
-      "tradeTs": 1798763986,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 18709.19,
-      "signalScore": 64,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 36,
-          "returnPct": 56.25,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 36,
-          "returnPct": 56.25,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 36,
-          "returnPct": 56.25,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_83d43d18ffe51c50",
-      "conditionId": "0x010403feefffe750f26c206d371fc2da69000000000000000000000000000000",
-      "tokenId": "459407815182784088760463874933837632853067207739453185901010204630204809217",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.52,
-      "referencePrice": 0.20500000000000002,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766037,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 4238.29,
-      "signalScore": 63.9,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_84a6ce5e45c34578",
-      "conditionId": "0x01ebfec8b9998230822db4d05812a11470000000000000000000000000000000",
-      "tokenId": "869280363913528653594587590980898115476496999736737225471526573260215943169",
-      "outcome": "Pelicans",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.58,
-      "referencePrice": 0.435,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766890,
-      "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-      "usd": 5357.44,
-      "signalScore": 63.7,
-      "signalTier": "MODERATE",
-      "consensusScore": 32.6,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 56.5,
-          "returnPct": 129.89,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 56.5,
-          "returnPct": 129.89,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 56.5,
-          "returnPct": 129.89,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_be5e690d57c7228f",
-      "conditionId": "0x010403feefffe750f26c206d371fc2da69000000000000000000000000000000",
-      "tokenId": "459407815182784088760463874933837632853067207739453185901010204630204809217",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.52,
-      "referencePrice": 0.20500000000000002,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766025,
-      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
-      "usd": 3154.32,
-      "signalScore": 63.1,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -20.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_6a95fc5d43eaeb5b",
-      "conditionId": "0x017e2d8813da0a54e067046729aed9cbe3000000000000000000000000000000",
-      "tokenId": "675249825974325263994178028811460125950590141546632785110181069296647536640",
-      "outcome": "Lakers",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.6,
-      "referencePrice": 0.85,
-      "entryTs": 1798770933,
-      "tradeTs": 1798764738,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 2895.33,
-      "signalScore": 63.1,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -85,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -85,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -85,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_b21884471c3a8b76",
-      "conditionId": "0x01d833fdeaf5f1140574abd087041e1135000000000000000000000000000000",
-      "tokenId": "834310649249841313751124844838652655317329182969133863676853156006770769921",
-      "outcome": "Irina-Camelia Begu",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.72,
-      "referencePrice": 0.72,
-      "entryTs": 1798770933,
-      "tradeTs": 1798768118,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 5169.89,
-      "signalScore": 63,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 28,
-          "returnPct": 38.89,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 28,
-          "returnPct": 38.89,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 28,
-          "returnPct": 38.89,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_a67f35fdbe7c2191",
-      "conditionId": "0x019d7673f682ae613a30da2c2a3b06ab16000000000000000000000000000000",
-      "tokenId": "730525370176843603071807053155843415343315715051151588119336922484442136576",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.46,
-      "referencePrice": 0.75,
-      "entryTs": 1798770933,
-      "tradeTs": 1798764660,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 5726,
-      "signalScore": 62.9,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -75,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -75,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -75,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_b82536f5ea0a9f9a",
-      "conditionId": "0x01ebfec8b9998230822db4d05812a11470000000000000000000000000000000",
-      "tokenId": "869280363913528653594587590980898115476496999736737225471526573260215943168",
-      "outcome": "Lakers",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.42,
-      "referencePrice": 0.565,
-      "entryTs": 1798770933,
-      "tradeTs": 1798766890,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 3645.58,
-      "signalScore": 60.9,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -56.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -56.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -56.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_d989c934c9b61003",
-      "conditionId": "0x01192cad56f4864449ba41b3d96c384c90000000000000000000000000000000",
-      "tokenId": "496792375270206818321393174575155206237489176875215210970807836764908027904",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.51,
-      "referencePrice": 0.8049999999999999,
-      "entryTs": 1798770933,
-      "tradeTs": 1798764660,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 6555.62,
-      "signalScore": 60.8,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 19.5,
-          "returnPct": 24.22,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 19.5,
-          "returnPct": 24.22,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 1,
-          "changePp": 19.5,
-          "returnPct": 24.22,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_ecd1e9bab43981a7",
-      "conditionId": "0x0142e067ed5ac0b45e863e67cc59d0df89000000000000000000000000000000",
-      "tokenId": "570473547911174199218427802617766795946118516747402169973299240095440699393",
-      "outcome": "Drake Bulldogs",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.92,
-      "referencePrice": 0.915,
-      "entryTs": 1798770933,
-      "tradeTs": 1798770251,
-      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
-      "usd": 2006.33,
-      "signalScore": 56.1,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": 0.9745,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0.9745,
-          "changePp": 5.95,
-          "returnPct": 6.5,
-          "source": "midpoint"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 1,
-          "changePp": 8.5,
-          "returnPct": 9.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 1,
-          "changePp": 8.5,
-          "returnPct": 9.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_8ac04c222c737e5c",
-      "conditionId": "0x017f163d795e1cbddad4976116acbfa6d7000000000000000000000000000000",
-      "tokenId": "676855921568000121818395804509625929895851242120250630652277111862604070912",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.43,
-      "referencePrice": 0.315,
-      "entryTs": 1798770933,
-      "tradeTs": 1798765162,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 2866.38,
-      "signalScore": 55.5,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798798267,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -31.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -31.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798798267,
-          "price": 0,
-          "changePp": -31.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_a2c00b6cab8627a6",
-      "conditionId": "0x0107f13c9f6997cb26dbc8802d56947ab3000000000000000000000000000000",
-      "tokenId": "466345733291184426370984771259376375021920331012387740527306660926384504833",
-      "outcome": "Cowboys",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.58,
-      "referencePrice": 0.585,
-      "entryTs": 1798798267,
-      "tradeTs": 1798792786,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 3338.74,
-      "signalScore": 79.3,
-      "signalTier": "STRONG",
-      "consensusScore": 49.8,
-      "consensusLevel": "EMERGING",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": 0.585,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0.585,
-          "changePp": 0,
-          "returnPct": 0,
-          "source": "midpoint"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798887143,
-          "price": 0.585,
-          "changePp": 0,
-          "returnPct": 0,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_32f799fed6ac94d5",
-      "conditionId": "0x012a7bc1e94e0841f17b2ab269503ff8cb000000000000000000000000000000",
-      "tokenId": "527374567944185096713812231283141569497663478656693125290840287115011424256",
-      "outcome": "Up",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.72,
-      "referencePrice": 0.775,
-      "entryTs": 1798798267,
-      "tradeTs": 1798794553,
-      "wallet": "0xb55fa1296e6ec55d0ce53d93b9237389f11764d4",
-      "usd": 2856.86,
-      "signalScore": 61.7,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Crypto",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -77.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -77.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -77.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_1ed6f2fa19f10eac",
-      "conditionId": "0x01f6e351113b5ac1454731dd33bb5ad786000000000000000000000000000000",
-      "tokenId": "888526108509876418821658787164753383795007028726813446263340879656964325377",
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.88,
-      "referencePrice": 0.915,
-      "entryTs": 1798798267,
-      "tradeTs": 1798791593,
-      "wallet": "0xcc500cbcc8b7cf5bd21975ebbea34f21b5644c82",
-      "usd": 2640,
-      "signalScore": 59.8,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Crypto",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": 0.925,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0.925,
-          "changePp": 1,
-          "returnPct": 1.09,
-          "source": "midpoint"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798887143,
-          "price": 0.515,
-          "changePp": -40,
-          "returnPct": -43.72,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_a4292932ce266d32",
-      "conditionId": "0x023ac38a443773da5100e2cb6b6a1c34ec000300000000000000000000000000",
-      "tokenId": "1008452395117990983983843468479822237232921056592181931386131968271734276097",
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.48,
-      "referencePrice": 0.48,
-      "entryTs": 1798798267,
-      "tradeTs": 1798792507,
-      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
-      "usd": 5135.06,
-      "signalScore": 58.2,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -48,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -48,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -48,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_15bfcc63424fbf67",
-      "conditionId": "0x01ff037f758a37ef5dc09ce3f6967ad6c6000000000000000000000000000000",
-      "tokenId": "902882991632419408807004714847608235390083071604061503563811849381135515649",
-      "outcome": "Macarthur FC",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.5999999999,
-      "referencePrice": 0.5999999999,
-      "entryTs": 1798798267,
-      "tradeTs": 1798795271,
-      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
-      "usd": 2055.68,
-      "signalScore": 56.4,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -60,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -60,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -60,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_ef475af46c7aff18",
-      "conditionId": "0x023ac38a443773da5100e2cb6b6a1c34ec000300000000000000000000000000",
-      "tokenId": "1008452395117990983983843468479822237232921056592181931386131968271734276097",
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.4799999999,
-      "referencePrice": 0.4799999999,
-      "entryTs": 1798798267,
-      "tradeTs": 1798792508,
-      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
-      "usd": 2011.25,
-      "signalScore": 55.5,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -48,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -48,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 0,
-          "changePp": -48,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_5202f4da5fe78470",
-      "conditionId": "0x01425ea3856a1cecdd91aeeec8fd52c4b7000000000000000000000000000000",
-      "tokenId": "569577927536731956457351710392963318414112540174571635360437061105886429184",
-      "outcome": "Yes",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.72,
-      "referencePrice": 0.77,
-      "entryTs": 1798798267,
-      "tradeTs": 1798796786,
-      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7",
-      "usd": 3542.4,
-      "signalScore": 54.4,
-      "signalTier": "MODERATE",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Crypto",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798827149,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 1,
-          "changePp": 23,
-          "returnPct": 29.87,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 1,
-          "changePp": 23,
-          "returnPct": 29.87,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798827149,
-          "price": 1,
-          "changePp": 23,
-          "returnPct": 29.87,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_32d239ed34cd08c6",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160129",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.57,
-      "referencePrice": 0.575,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825396,
-      "wallet": "0x076daa87c4fe1a85402a9b6b8e0a866224388d4c",
-      "usd": 20280.77,
-      "signalScore": 86.9,
-      "signalTier": "VERY_STRONG",
-      "consensusScore": 65.2,
-      "consensusLevel": "STRONG",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -57.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -57.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -57.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_3a6511eea3b14636",
-      "conditionId": "0x01831c54eecf62bd038f83a0453c4f82fc000000000000000000000000000000",
-      "tokenId": "683965352752103856334380985909086636465566388878463047818351406941573480448",
-      "outcome": "Georgia",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.5,
-      "referencePrice": 0.505,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825565,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 14980.72,
-      "signalScore": 84.7,
-      "signalTier": "VERY_STRONG",
-      "consensusScore": 66.4,
-      "consensusLevel": "STRONG",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.355,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 0,
-          "changePp": -50.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 0,
-          "changePp": -50.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_f9dc4a22a3063276",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160128",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.43,
-      "referencePrice": 0.425,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825537,
-      "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-      "usd": 64533.14,
-      "signalScore": 80.4,
-      "signalTier": "VERY_STRONG",
-      "consensusScore": 7.1,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_63f481856ff4aad5",
-      "conditionId": "0x018473fe3f9b3987629f14582df3bfc38c000000000000000000000000000000",
-      "tokenId": "686337216488877612987128602662132245156761252974487580525872576741534334977",
-      "outcome": "Notre Dame",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.79,
-      "referencePrice": 0.905,
-      "entryTs": 1798827149,
-      "tradeTs": 1798822558,
-      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
-      "usd": 197500,
-      "signalScore": 78.8,
-      "signalTier": "STRONG",
-      "consensusScore": 42.5,
-      "consensusLevel": "EMERGING",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 9.5,
-          "returnPct": 10.5,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 9.5,
-          "returnPct": 10.5,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 9.5,
-          "returnPct": 10.5,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_d0d1a6bffac27879",
-      "conditionId": "0x011bd3c7666ce614dd435839319a9d8161000000000000000000000000000000",
-      "tokenId": "501479363627494437166615512632828243293700556118185017508840894006445473792",
-      "outcome": "Notre Dame",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.5,
-      "referencePrice": 0.395,
-      "entryTs": 1798827149,
-      "tradeTs": 1798824622,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 2498.05,
-      "signalScore": 77.2,
-      "signalTier": "STRONG",
-      "consensusScore": 52.7,
-      "consensusLevel": "EMERGING",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -39.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -39.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -39.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_88f30c5750b914f4",
-      "conditionId": "0x012929d44a2fe724cc386a9edaea75b465000000000000000000000000000000",
-      "tokenId": "525042273160907690630272010688381003513160561960954930356117014709977219073",
-      "outcome": "Wizards",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.49,
-      "referencePrice": 0.455,
-      "entryTs": 1798827149,
-      "tradeTs": 1798823827,
-      "wallet": "0x8c0b024c17831a0dde038547b7e791ae6a0d7aa5",
-      "usd": 3325.27,
-      "signalScore": 75.8,
-      "signalTier": "STRONG",
-      "consensusScore": 50.5,
-      "consensusLevel": "EMERGING",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.1,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 0,
-          "changePp": -45.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 0,
-          "changePp": -45.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_91711841fa4c93f1",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160128",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.44,
-      "referencePrice": 0.425,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825187,
-      "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-      "usd": 26310.43,
-      "signalScore": 75.6,
-      "signalTier": "STRONG",
-      "consensusScore": 7.1,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_a3a55bfd2ab9c550",
-      "conditionId": "0x01833320fd4afbd9d80ed8ed91216e9474000000000000000000000000000000",
-      "tokenId": "684122692526070738455691551732727760746614631661142660737304316880051240960",
-      "outcome": "Browns",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.55,
-      "referencePrice": 0.545,
-      "entryTs": 1798827149,
-      "tradeTs": 1798826723,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 7082,
-      "signalScore": 75.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.545,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.545,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_bb38e3de56c8fcb2",
-      "conditionId": "0x018438d2479410a8a181599171d97c6051000000000000000000000000000000",
-      "tokenId": "685928828056316639695114994598168334624198547640460236886739137128564785152",
-      "outcome": "Notre Dame",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.82,
-      "referencePrice": 0.675,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825685,
-      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
-      "usd": 39112.21,
-      "signalScore": 75.1,
-      "signalTier": "STRONG",
-      "consensusScore": 31.2,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 32.5,
-          "returnPct": 48.15,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 32.5,
-          "returnPct": 48.15,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 32.5,
-          "returnPct": 48.15,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_2432a1403c529c50",
-      "conditionId": "0x018473fe3f9b3987629f14582df3bfc38c000000000000000000000000000000",
-      "tokenId": "686337216488877612987128602662132245156761252974487580525872576741534334976",
-      "outcome": "Iowa",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.21,
-      "referencePrice": 0.095,
-      "entryTs": 1798827149,
-      "tradeTs": 1798822558,
-      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
-      "usd": 52500,
-      "signalScore": 75.1,
-      "signalTier": "STRONG",
-      "consensusScore": 15.9,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -9.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -9.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -9.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_ff6fef061013e142",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160128",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.43,
-      "referencePrice": 0.425,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825396,
-      "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-      "usd": 19119.97,
-      "signalScore": 73.9,
-      "signalTier": "STRONG",
-      "consensusScore": 7.1,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_e8e72ae787250eb0",
-      "conditionId": "0x01d53647599e9a1c734f113a0853b52169000000000000000000000000000000",
-      "tokenId": "829025891278041344275320093328403639423389947061223063853850139651202875393",
-      "outcome": "Under",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.5,
-      "referencePrice": 0.495,
-      "entryTs": 1798827149,
-      "tradeTs": 1798822618,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 5249,
-      "signalScore": 73.5,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.495,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.505,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798887143,
-          "price": 1,
-          "changePp": 50.5,
-          "returnPct": 102.02,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798887143,
-          "price": 1,
-          "changePp": 50.5,
-          "returnPct": 102.02,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_70f35a784637075f",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160128",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.44,
-      "referencePrice": 0.425,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825090,
-      "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-      "usd": 16962.66,
-      "signalScore": 73.2,
-      "signalTier": "STRONG",
-      "consensusScore": 7.1,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_8d70d37f31174c3b",
-      "conditionId": "0x01f206586aa89c604cd7a1f68dd49802d8000000000000000000000000000000",
-      "tokenId": "879933632445488243866900222070534201119089671565155106154075320166566068225",
-      "outcome": "Wake Forest",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.39,
-      "referencePrice": 0.385,
-      "entryTs": 1798827149,
-      "tradeTs": 1798824686,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 8316.14,
-      "signalScore": 73.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.385,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.385,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_92bc46712a9be24d",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160128",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.43,
-      "referencePrice": 0.425,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825396,
-      "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-      "usd": 15151,
-      "signalScore": 72.7,
-      "signalTier": "STRONG",
-      "consensusScore": 7.1,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_5c27dbc5cfa2ea47",
-      "conditionId": "0x02a1fcdd5133232d4cd2528180de75a47d000300000000000000000000000000",
-      "tokenId": "1190833281374789651619151505295306184882640116188153368937718699055575465985",
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.55,
-      "referencePrice": 0.555,
-      "entryTs": 1798827149,
-      "tradeTs": 1798821739,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 3850,
-      "signalScore": 72.5,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.555,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.565,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_85d83b8906d3e88e",
-      "conditionId": "0x01e12941087c22e7ab40c9ae3a5fe994e1000000000000000000000000000000",
-      "tokenId": "850138163048719705164971376721782209084371236716168489734612745135438430208",
-      "outcome": "Raptors",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.5199999999,
-      "referencePrice": 0.505,
-      "entryTs": 1798827149,
-      "tradeTs": 1798826461,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 2715,
-      "signalScore": 72.3,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.485,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 1,
-          "changePp": 49.5,
-          "returnPct": 98.02,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 1,
-          "changePp": 49.5,
-          "returnPct": 98.02,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_bce854030b760b82",
-      "conditionId": "0x019e2f805c18bf62e8715d3d830b687137000000000000000000000000000000",
-      "tokenId": "731802527468635071100481846492016587909547587602755640181266981712436396032",
-      "outcome": "Texas",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.48,
-      "referencePrice": 0.475,
-      "entryTs": 1798827149,
-      "tradeTs": 1798824509,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 5435,
-      "signalScore": 72.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.465,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.48,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_2cc400bd3b2bf899",
-      "conditionId": "0x01ef73bbd69296883cebd8f86bcff18a6e000000000000000000000000000000",
-      "tokenId": "875388062002341144448651123296921533585778927364119393557786464829938073601",
-      "outcome": "Wizards",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.5398974033,
-      "referencePrice": 0.525,
-      "entryTs": 1798827149,
-      "tradeTs": 1798823750,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 8882.81,
-      "signalScore": 72.1,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.145,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 0,
-          "changePp": -52.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798861357,
-          "price": 0,
-          "changePp": -52.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_d7d0f9f37028eb9f",
-      "conditionId": "0x01ff4790e15ea2dfc31a52aba090c0007b000000000000000000000000000000",
-      "tokenId": "903352780058893303201282942703969396811860614327756024610393170742196830208",
-      "outcome": "Notre Dame",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.7299999999999999,
-      "referencePrice": 0.76,
-      "entryTs": 1798827149,
-      "tradeTs": 1798824089,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 7068.59,
-      "signalScore": 71.7,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 24,
-          "returnPct": 31.58,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 24,
-          "returnPct": 31.58,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 24,
-          "returnPct": 31.58,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_fd20169b5164d6be",
-      "conditionId": "0x018473fe3f9b3987629f14582df3bfc38c000000000000000000000000000000",
-      "tokenId": "686337216488877612987128602662132245156761252974487580525872576741534334976",
-      "outcome": "Iowa",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.21,
-      "referencePrice": 0.095,
-      "entryTs": 1798827149,
-      "tradeTs": 1798822567,
-      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
-      "usd": 15750,
-      "signalScore": 71.5,
-      "signalTier": "STRONG",
-      "consensusScore": 15.9,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -9.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -9.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -9.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_f60c5e06e42ea72b",
-      "conditionId": "0x018b834a9d7efd2af2d46d4bd30baea266000000000000000000000000000000",
-      "tokenId": "698810730981214753625637176560206758547736595170257416724222608212467122176",
-      "outcome": "Jaguars",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.44,
-      "referencePrice": 0.445,
-      "entryTs": 1798827149,
-      "tradeTs": 1798822076,
-      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
-      "usd": 2328.26,
-      "signalScore": 71.4,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.445,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.445,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_f1d99c853e509b78",
-      "conditionId": "0x01a73d6c5d04b8ad51aadac733671df635000000000000000000000000000000",
-      "tokenId": "747800236398636242348228472714038374784089359265450026428018589239592615937",
-      "outcome": "Browns",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.7200000001,
-      "referencePrice": 0.725,
-      "entryTs": 1798827149,
-      "tradeTs": 1798826956,
-      "wallet": "0x9703676286b93c2eca71ca96e8757104519a69c2",
-      "usd": 2473.77,
-      "signalScore": 71,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.725,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.725,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_4152dd87b8b241cd",
-      "conditionId": "0xd7cffbb2e632275f07a1a9d7fd66b7882820dcaca38bcb0b2d49229300049351",
-      "tokenId": "107838135712548288887728034152088613893694201451698612799415852504927332719119",
-      "outcome": "No",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.3,
-      "referencePrice": 0.295,
-      "entryTs": 1798827149,
-      "tradeTs": 1798826300,
-      "wallet": "0xf68a281980f8c13828e84e147e3822381d6e5b1b",
-      "usd": 7500,
-      "signalScore": 70.7,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": 0.325,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        },
-        "h6": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798861357,
-          "price": 0.315,
-          "changePp": null,
-          "returnPct": null,
-          "source": "midpoint"
-        }
-      },
-      "status": "OPEN"
-    },
-    {
-      "signalId": "sig_6f0e174b734753a2",
-      "conditionId": "0x01d524a92c2110647025265e5cfa84d20b000000000000000000000000000000",
-      "tokenId": "828904297127876046812127585423498205769640567765012577585489340893210083328",
-      "outcome": "Notre Dame",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.55,
-      "referencePrice": 0.28500000000000003,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825085,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 2141.7,
-      "signalScore": 70.7,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -28.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -28.5,
-          "returnPct": -100,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 0,
-          "changePp": -28.5,
-          "returnPct": -100,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_fef0dc8a3053c2bc",
-      "conditionId": "0x019d2353ffe6d14133b7b61bc93c46e305000000000000000000000000000000",
-      "tokenId": "729951663500770918212592340108003978652842998813119957869825570210238693377",
-      "outcome": "Iowa",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.7413392440503966,
-      "referencePrice": 0.74,
-      "entryTs": 1798827149,
-      "tradeTs": 1798826668,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 3177.38,
-      "signalScore": 69.7,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 26,
-          "returnPct": 35.14,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 26,
-          "returnPct": 35.14,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 26,
-          "returnPct": 35.14,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_8ecafb899c8b0206",
-      "conditionId": "0x015751ce5ccbf5cf645f5675cc7bd825ee000000000000000000000000000000",
-      "tokenId": "606593148194724485178990426135470915080087945943004047393462186527978160128",
-      "outcome": "Over",
-      "outcomeIndex": 0,
-      "side": "BUY",
-      "walletEntryPrice": 0.44,
-      "referencePrice": 0.425,
-      "entryTs": 1798827149,
-      "tradeTs": 1798825109,
-      "wallet": "0xf0318c32136c2db7fec88b84869aee6a1106c80c",
-      "usd": 8487.75,
-      "signalScore": 69.6,
-      "signalTier": "STRONG",
-      "consensusScore": 7.1,
-      "consensusLevel": "NONE",
-      "walletCategory": "ELITE",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 57.5,
-          "returnPct": 135.29,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_bfa1cba8a42cb7ca",
-      "conditionId": "0x01f7dbe24ed7500a0832c1a54d2976298a000000000000000000000000000000",
-      "tokenId": "890241657284354465413494838702447091379804489593437849162811138672754163713",
-      "outcome": "Iowa",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.5,
-      "referencePrice": 0.515,
-      "entryTs": 1798827149,
-      "tradeTs": 1798827008,
-      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
-      "usd": 2000,
-      "signalScore": 69.5,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 48.5,
-          "returnPct": 94.17,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 48.5,
-          "returnPct": 94.17,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 48.5,
-          "returnPct": 94.17,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
-    {
-      "signalId": "sig_aed01f97768b4d81",
-      "conditionId": "0x019d2353ffe6d14133b7b61bc93c46e305000000000000000000000000000000",
-      "tokenId": "729951663500770918212592340108003978652842998813119957869825570210238693377",
-      "outcome": "Iowa",
-      "outcomeIndex": 1,
-      "side": "BUY",
-      "walletEntryPrice": 0.75,
-      "referencePrice": 0.74,
-      "entryTs": 1798827149,
-      "tradeTs": 1798826597,
-      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
-      "usd": 3214.5,
-      "signalScore": 69.5,
-      "signalTier": "STRONG",
-      "consensusScore": 0,
-      "consensusLevel": "NONE",
-      "walletCategory": "EXPERT",
-      "marketCategory": "Sports",
-      "observations": {
-        "h1": {
-          "status": "UNAVAILABLE",
-          "observedAt": 1798846783,
-          "price": null,
-          "changePp": null,
-          "returnPct": null,
-          "source": "none"
-        },
-        "h6": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 26,
-          "returnPct": 35.14,
-          "source": "resolution"
-        },
-        "h24": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 26,
-          "returnPct": 35.14,
-          "source": "resolution"
-        },
-        "close": {
-          "status": "OK",
-          "observedAt": 1798846783,
-          "price": 1,
-          "changePp": 26,
-          "returnPct": 35.14,
-          "source": "resolution"
-        }
-      },
-      "status": "RESOLVED"
-    },
     {
       "signalId": "sig_7ecb1280d5132ba5",
       "conditionId": "0x01ef73bbd69296883cebd8f86bcff18a6e000000000000000000000000000000",
@@ -9971,8 +6634,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 23.5,
+          "returnPct": 30.72,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 23.5,
+          "returnPct": 30.72,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 23.5,
+          "returnPct": 30.72,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_9c0232463f765723",
@@ -9993,7 +6689,24 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.505,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.505,
+          "changePp": -4,
+          "returnPct": -7.34,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10015,7 +6728,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.395,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.395,
+          "changePp": -1,
+          "returnPct": -2.47,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10037,8 +6767,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 43.5,
+          "returnPct": 76.99,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 43.5,
+          "returnPct": 76.99,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 43.5,
+          "returnPct": 76.99,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_5e3a1200436901ed",
@@ -10059,8 +6822,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -40.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -40.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -40.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_fa769f7fe4d435d9",
@@ -10081,8 +6877,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 43.5,
+          "returnPct": 76.99,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 43.5,
+          "returnPct": 76.99,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 43.5,
+          "returnPct": 76.99,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_8622dac5f1c18249",
@@ -10103,7 +6932,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.455,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.455,
+          "changePp": -7,
+          "returnPct": -13.33,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10125,7 +6971,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "PROFESSIONAL",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.9995,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.9995,
+          "changePp": 36.45,
+          "returnPct": 57.4,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10147,7 +7010,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.945,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.945,
+          "changePp": 0,
+          "returnPct": 0,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10169,8 +7049,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "PROFESSIONAL",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -57.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -57.5,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -57.5,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_cc0ea873422781c8",
@@ -10191,7 +7104,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "PROFESSIONAL",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.9995,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.9995,
+          "changePp": 36.45,
+          "returnPct": 57.4,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10213,8 +7143,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 1.25,
+          "returnPct": 1.27,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 1.25,
+          "returnPct": 1.27,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 1,
+          "changePp": 1.25,
+          "returnPct": 1.27,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_cac39c34746325c3",
@@ -10235,7 +7198,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "PROFESSIONAL",
       "marketCategory": "Sports",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.655,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.655,
+          "changePp": -7,
+          "returnPct": -9.66,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10257,7 +7237,24 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Politics",
-      "observations": {},
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.945,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.945,
+          "changePp": 1,
+          "returnPct": 1.07,
+          "source": "midpoint"
+        }
+      },
       "status": "OPEN"
     },
     {
@@ -10279,8 +7276,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -42,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -42,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -42,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_856e600651ab7525",
@@ -10301,8 +7331,41 @@
       "consensusLevel": "NONE",
       "walletCategory": "EXPERT",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -54,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -54,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -54,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_9e3fc8b14c8d3ef7",
@@ -10323,8 +7386,41 @@
       "consensusLevel": "EMERGING",
       "walletCategory": "PROFESSIONAL",
       "marketCategory": "Sports",
-      "observations": {},
-      "status": "OPEN"
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": null,
+          "changePp": null,
+          "returnPct": null,
+          "source": "none"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -66,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "h24": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -66,
+          "returnPct": -100,
+          "source": "resolution"
+        },
+        "close": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0,
+          "changePp": -66,
+          "returnPct": -100,
+          "source": "resolution"
+        }
+      },
+      "status": "RESOLVED"
     },
     {
       "signalId": "sig_57a559984043b3c7",
@@ -10345,6 +7441,1409 @@
       "consensusLevel": "NONE",
       "walletCategory": "ELITE",
       "marketCategory": "Politics",
+      "observations": {
+        "h1": {
+          "status": "UNAVAILABLE",
+          "observedAt": 1798909947,
+          "price": 0.935,
+          "changePp": null,
+          "returnPct": null,
+          "source": "midpoint"
+        },
+        "h6": {
+          "status": "OK",
+          "observedAt": 1798909947,
+          "price": 0.935,
+          "changePp": 4,
+          "returnPct": 4.47,
+          "source": "midpoint"
+        }
+      },
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_9dee5ae8d78b0f7c",
+      "conditionId": "0x01351b3b51294642facff7bd5e38114dd7000000000000000000000000000000",
+      "tokenId": "546143689352012417918636215752144977560522483527894251042735262601125560321",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.6,
+      "referencePrice": 0.605,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908781,
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "usd": 253715.99,
+      "signalScore": 96.3,
+      "signalTier": "VERY_STRONG",
+      "consensusScore": 81.2,
+      "consensusLevel": "STRONG",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_7706c9b774ca6386",
+      "conditionId": "0x02a1fcdd5133232d4cd2528180de75a47d000300000000000000000000000200",
+      "tokenId": "1190833281374789651619151505295306184882640116188153368937718699055575466497",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.68,
+      "referencePrice": 0.675,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909694,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 13980.54,
+      "signalScore": 89.1,
+      "signalTier": "VERY_STRONG",
+      "consensusScore": 89.1,
+      "consensusLevel": "VERY_STRONG",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_5739a54fb7027f4b",
+      "conditionId": "0x02c5420c4f314277a669f647e51bdcd83b000300000000000000000000000000",
+      "tokenId": "1253150416046057954301893588571382030880814191889795174299658027643554496513",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.73,
+      "referencePrice": 0.73,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904902,
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "usd": 29200,
+      "signalScore": 82.1,
+      "signalTier": "VERY_STRONG",
+      "consensusScore": 71.3,
+      "consensusLevel": "STRONG",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_3578b938709362b0",
+      "conditionId": "0x01aa21d30ad27a3251b0a0140a93076f81000000000000000000000000000000",
+      "tokenId": "752910296913490850036919871649275584067397781360127679849551598045687185409",
+      "outcome": "Hornets",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.49,
+      "referencePrice": 0.505,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909835,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 14488.35,
+      "signalScore": 80.6,
+      "signalTier": "VERY_STRONG",
+      "consensusScore": 40.8,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_6c1b3c52943d49fe",
+      "conditionId": "0x019e2f805c18bf62e8715d3d830b687137000000000000000000000000000000",
+      "tokenId": "731802527468635071100481846492016587909547587602755640181266981712436396032",
+      "outcome": "Texas",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.47,
+      "referencePrice": 0.475,
+      "entryTs": 1798909947,
+      "tradeTs": 1798902941,
+      "wallet": "0x2c335066fe58fe9237c3d3dc7b275c2a034a0563",
+      "usd": 42506.77,
+      "signalScore": 79.6,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_cfe90012c4737d81",
+      "conditionId": "0x01b9561212f5a4bbc6ffe13d72bfac50ae000000000000000000000000000000",
+      "tokenId": "779773593028804607250160406643758080962043332948306143355342886175531597825",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.49,
+      "referencePrice": 0.485,
+      "entryTs": 1798909947,
+      "tradeTs": 1798902862,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 8308.57,
+      "signalScore": 78.8,
+      "signalTier": "STRONG",
+      "consensusScore": 56.8,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_271ef2f1272e2f02",
+      "conditionId": "0x0190ce46a3ef39c36dd514f672c7b8e77c000000000000000000000000000000",
+      "tokenId": "708162490119374549989522255554657461490628339203669864405179090465550499841",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.47,
+      "referencePrice": 0.455,
+      "entryTs": 1798909947,
+      "tradeTs": 1798906493,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 4191.93,
+      "signalScore": 77.7,
+      "signalTier": "STRONG",
+      "consensusScore": 52.4,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_7b747356eec1a1aa",
+      "conditionId": "0x019e2f805c18bf62e8715d3d830b687137000000000000000000000000000000",
+      "tokenId": "731802527468635071100481846492016587909547587602755640181266981712436396033",
+      "outcome": "Wake Forest",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.53,
+      "referencePrice": 0.525,
+      "entryTs": 1798909947,
+      "tradeTs": 1798902941,
+      "wallet": "0x8a260ebadf8ef07e693dd1b0be120b3330dd73c3",
+      "usd": 53000,
+      "signalScore": 76.8,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_308010eaa2f2dc47",
+      "conditionId": "0x0246c457668f164620790b05d065a4237a000300000000000000000000000100",
+      "tokenId": "1029660090301067003372871166197080852121537830078827001067279123095689888001",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.55,
+      "referencePrice": 0.55,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907927,
+      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+      "usd": 3561.16,
+      "signalScore": 75.6,
+      "signalTier": "STRONG",
+      "consensusScore": 69.3,
+      "consensusLevel": "STRONG",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_fb10b5803689f233",
+      "conditionId": "0x0170250bb586fc21b281d3ff3776967fd1000000000000000000000000000000",
+      "tokenId": "650455400129744377391430398779001853993189745445337641408178868432706469888",
+      "outcome": "AS Roma",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.5,
+      "referencePrice": 0.46499999999999997,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907972,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 10825.25,
+      "signalScore": 72.9,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_0661a80f94051e60",
+      "conditionId": "0x0170250bb586fc21b281d3ff3776967fd1000000000000000000000000000000",
+      "tokenId": "650455400129744377391430398779001853993189745445337641408178868432706469888",
+      "outcome": "AS Roma",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.5,
+      "referencePrice": 0.46499999999999997,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907983,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 7880.03,
+      "signalScore": 72.2,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_1cd6dbdd8ff2cc0a",
+      "conditionId": "0x0100a88c07401744788c53a489187a3daa000000000000000000000000000000",
+      "tokenId": "453476117125612108149992088088516236766211204182773366412318543212678479873",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.46,
+      "referencePrice": 0.445,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908247,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 3885.73,
+      "signalScore": 72,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_32c3cdd5bee1d995",
+      "conditionId": "0x0284197e29eefe84204ddd6883da0822f5000300000000000000000000000000",
+      "tokenId": "1138025454745349804531166546492901863803462894979827658323240317386414358528",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.72,
+      "referencePrice": 0.72,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907912,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 8278.54,
+      "signalScore": 71.9,
+      "signalTier": "STRONG",
+      "consensusScore": 46.5,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_8d9a096cd62c0072",
+      "conditionId": "0x01eb125699307e8c23018850e2945c895c000000000000000000000000000000",
+      "tokenId": "867648474928572344751863149741813214933499830638210343901176036848843096065",
+      "outcome": "Washington Capitals",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.56,
+      "referencePrice": 0.565,
+      "entryTs": 1798909947,
+      "tradeTs": 1798906120,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2156,
+      "signalScore": 71.5,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_aff14602ad56ec37",
+      "conditionId": "0x025330a54ec99357c5789660b6e8d480a7000300000000000000000000000100",
+      "tokenId": "1051609744056266828014609141925574798449862410226948814448999827488425115905",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.77,
+      "referencePrice": 0.77,
+      "entryTs": 1798909947,
+      "tradeTs": 1798905917,
+      "wallet": "0x7c1ee865a785de4c00ee90ed86a38489fb8bbab3",
+      "usd": 2310,
+      "signalScore": 71.3,
+      "signalTier": "STRONG",
+      "consensusScore": 71.1,
+      "consensusLevel": "STRONG",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_850021cf902eef84",
+      "conditionId": "0x012a1d36fe438f3246ca84c2b7899b809b000000000000000000000000000000",
+      "tokenId": "526722058562249875580071036196613663927723964857137613603698652983408459776",
+      "outcome": "Over",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.49,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908746,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 6257,
+      "signalScore": 70.6,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_8d13a92bc064e84f",
+      "conditionId": "0x014b16a937b4410ef9f16812582eac484c000000000000000000000000000000",
+      "tokenId": "584982778958589645784505392888379349240829826061842208739162065624159485952",
+      "outcome": "Over",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.515,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909840,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2564,
+      "signalScore": 70.2,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_31687effcaae3d86",
+      "conditionId": "0x017e45826191e5d7977b1c6b3d2c3eb3a7000000000000000000000000000000",
+      "tokenId": "675415314311649266541576114761923669166281778426376954405003988244463878144",
+      "outcome": "Wisconsin",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.41,
+      "referencePrice": 0.405,
+      "entryTs": 1798909947,
+      "tradeTs": 1798903981,
+      "wallet": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029",
+      "usd": 4999.99,
+      "signalScore": 69.8,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_53e8a7a911637afe",
+      "conditionId": "0x01cb973812437756cc9ec512b9eaea7a36000000000000000000000000000000",
+      "tokenId": "812026478112032364690912899866321041238393681942752262465339154421400993793",
+      "outcome": "Bulls",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.47,
+      "referencePrice": 0.46499999999999997,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904930,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2456,
+      "signalScore": 69.7,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_d1da0e099459a561",
+      "conditionId": "0x01163a83a9e519658d4662e7566176d57e000000000000000000000000000000",
+      "tokenId": "491587334941541331852877981536520014971861744918466559965935386040547147777",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.5499999999,
+      "referencePrice": 0.5499999999,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907686,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 2539,
+      "signalScore": 69.7,
+      "signalTier": "STRONG",
+      "consensusScore": 49,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_4e1ab03885eba39d",
+      "conditionId": "0x0181e433170351d428fba1473dece11916000000000000000000000000000000",
+      "tokenId": "681811095487574570642591780235897927617446633972698597069000735872264437761",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.52,
+      "referencePrice": 0.505,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908460,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2614.04,
+      "signalScore": 69.5,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_e7aca101c347aec5",
+      "conditionId": "0x0181e433170351d428fba1473dece11916000000000000000000000000000000",
+      "tokenId": "681811095487574570642591780235897927617446633972698597069000735872264437761",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.505,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908496,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2516.69,
+      "signalScore": 69.4,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_48a4cba30efcb3e4",
+      "conditionId": "0x025330a54ec99357c5789660b6e8d480a7000300000000000000000000000000",
+      "tokenId": "1051609744056266828014609141925574798449862410226948814448999827488425115648",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.89,
+      "referencePrice": 0.89,
+      "entryTs": 1798909947,
+      "tradeTs": 1798906393,
+      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+      "usd": 5517.11,
+      "signalScore": 69.1,
+      "signalTier": "STRONG",
+      "consensusScore": 69.7,
+      "consensusLevel": "STRONG",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_708ccdf653e4781c",
+      "conditionId": "0x01acc1adca7b6b334003dfa99867a74b53000000000000000000000000000000",
+      "tokenId": "757547266164706935192060189878816833049003098355577328936926637848250023937",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.49,
+      "referencePrice": 0.485,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908461,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2450.96,
+      "signalScore": 69,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_51f419eb74167b1c",
+      "conditionId": "0x01538a5f7c51dfdaed6c3af759d9b98f58000000000000000000000000000000",
+      "tokenId": "599916170243068120442667482195069221243447409265400291083056641438992302080",
+      "outcome": "George Mason Patriots",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.5152240857,
+      "referencePrice": 0.525,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907497,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 5477.72,
+      "signalScore": 69,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_1acd8514350c5975",
+      "conditionId": "0x028565e2f8b43a9c7619b9644c986ec225000300000000000000000000000000",
+      "tokenId": "1140319552302620738980241176547898660508254396034279818460524506446701789184",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.33,
+      "referencePrice": 0.33,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908089,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 2635.02,
+      "signalScore": 68.1,
+      "signalTier": "STRONG",
+      "consensusScore": 46,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_02dff755d0fd5fcf",
+      "conditionId": "0x010217ddfd51dbd5676e561395dc91eeed000000000000000000000000000000",
+      "tokenId": "456011267704697298712202152381660008945743125331121757404082177328168304641",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.44,
+      "referencePrice": 0.44,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908496,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2284.07,
+      "signalScore": 67.8,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_0d02741ac24831f2",
+      "conditionId": "0x01a3e15638fbaaa722a532d148fdbdad5c000000000000000000000000000000",
+      "tokenId": "741864137626602258906719233982485235932853209716577413301520590490677805057",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.39,
+      "referencePrice": 0.565,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909265,
+      "wallet": "0x2005d16a84ceefa912d4e380cd32e7ff827875ea",
+      "usd": 9302.75,
+      "signalScore": 67.4,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_b2c4d247eeadfb6e",
+      "conditionId": "0x01166780d265a5d32e6990bc904028880e000000000000000000000000000000",
+      "tokenId": "491897836912680377829322633996999827540970251223695770627073008493251264513",
+      "outcome": "Hornets",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.59,
+      "referencePrice": 0.61,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904243,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2298.05,
+      "signalScore": 66.3,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_cc6aed497641865b",
+      "conditionId": "0x01c0a39f2212c7676b48d49a5fcd443fbc000000000000000000000000000000",
+      "tokenId": "792676759895106235584180696536982632881148380054936555611966743405058326529",
+      "outcome": "Cincinnati Bearcats",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.35,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908331,
+      "wallet": "0x5268527977f700f9bf9b6d5cd843859e4e70135d",
+      "usd": 2653,
+      "signalScore": 65.6,
+      "signalTier": "STRONG",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_a78ae7e23cffb45d",
+      "conditionId": "0x01cf57b68531d5d37b164f18e1d1198d2c000000000000000000000000000000",
+      "tokenId": "818655563661891973098288131925661424886065218912009670838852242817490616321",
+      "outcome": "Sunderland AFC",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.91,
+      "referencePrice": 0.91,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908080,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 5736.55,
+      "signalScore": 65,
+      "signalTier": "STRONG",
+      "consensusScore": 54.3,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_0bd7480d0d26564f",
+      "conditionId": "0x01aa21d30ad27a3251b0a0140a93076f81000000000000000000000000000000",
+      "tokenId": "752910296913490850036919871649275584067397781360127679849551598045687185408",
+      "outcome": "Cavaliers",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.495,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909835,
+      "wallet": "0xa2cced8bfae7d645f7f437fb76becf2fcbb70cbc",
+      "usd": 15079.71,
+      "signalScore": 64.5,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_9d3e5ec9c0459fb3",
+      "conditionId": "0x0239657804da24c61ba1adca9e94ef3fcf000300000000000000000000000000",
+      "tokenId": "1006036291944514846913697787755663477685598048928931032797460754069320630272",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.72,
+      "referencePrice": 0.675,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909744,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 4475.52,
+      "signalScore": 63.4,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_8eaee06f784043d0",
+      "conditionId": "0x01b8fe23214c605bdbe85c4917b99e05c5000000000000000000000000000000",
+      "tokenId": "779166699179432312803169089396329504573915282544327647819173031913008922624",
+      "outcome": "Chiefs",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.47,
+      "referencePrice": 0.475,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908818,
+      "wallet": "0x67542c3219b37fd1610aad290676ff91cdbfe3bc",
+      "usd": 10203.78,
+      "signalScore": 62.7,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_4193d675eded2f5b",
+      "conditionId": "0x010139c59dba0cfdf7823789da2cc94f01000000000000000000000000000000",
+      "tokenId": "454478422909871894825910024609792965145280604206397081754804413208845090817",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.48,
+      "referencePrice": 0.475,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909952,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 2652,
+      "signalScore": 62.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_d408a9da6a5bdb84",
+      "conditionId": "0x01e85e7b355bb175a604aabaf581759c12000000000000000000000000000000",
+      "tokenId": "862873453461161778999443163642723536431517735733936717033256504785081729025",
+      "outcome": "Ipswich Town FC",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.67,
+      "referencePrice": 0.67,
+      "entryTs": 1798909947,
+      "tradeTs": 1798906220,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 4762.83,
+      "signalScore": 62.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_a932026d85c55dff",
+      "conditionId": "0x01e85e7b355bb175a604aabaf581759c12000000000000000000000000000000",
+      "tokenId": "862873453461161778999443163642723536431517735733936717033256504785081729024",
+      "outcome": "Arsenal FC",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.5399607464,
+      "referencePrice": 0.5399607464,
+      "entryTs": 1798909947,
+      "tradeTs": 1798906643,
+      "wallet": "0x076daa87c4fe1a85402a9b6b8e0a866224388d4c",
+      "usd": 2613.59,
+      "signalScore": 61.4,
+      "signalTier": "MODERATE",
+      "consensusScore": 29.9,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_453a408038a7b4e0",
+      "conditionId": "0x019f89b31189b90cb87ae22b477e7e173e000000000000000000000000000000",
+      "tokenId": "734191898809958076821039259106440553391283558580134189714613669206666772480",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.69,
+      "referencePrice": 0.655,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909304,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3232.45,
+      "signalScore": 61.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_a9347da0e9dc545d",
+      "conditionId": "0x028565e2f8b43a9c7619b9644c986ec225000300000000000000000000000000",
+      "tokenId": "1140319552302620738980241176547898660508254396034279818460524506446701789185",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.53,
+      "referencePrice": 0.53,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907741,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 2539,
+      "signalScore": 60.8,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_52c0e885445e3824",
+      "conditionId": "0x0129c15b6eb3eb8c8c2aaca79e85cabc44000000000000000000000000000000",
+      "tokenId": "526088080297624360558371314458152989325657099400331434068253651120716513280",
+      "outcome": "Over",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.75,
+      "referencePrice": 0.735,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909630,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 2644.05,
+      "signalScore": 60.6,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_bc235df1eaa9eece",
+      "conditionId": "0x025330a54ec99357c5789660b6e8d480a7000300000000000000000000000000",
+      "tokenId": "1051609744056266828014609141925574798449862410226948814448999827488425115649",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.31,
+      "referencePrice": 0.31,
+      "entryTs": 1798909947,
+      "tradeTs": 1798905979,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 2653.55,
+      "signalScore": 60.4,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_4a94e4b29da8e2ca",
+      "conditionId": "0x01aa21d30ad27a3251b0a0140a93076f81000000000000000000000000000000",
+      "tokenId": "752910296913490850036919871649275584067397781360127679849551598045687185408",
+      "outcome": "Cavaliers",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.495,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909834,
+      "wallet": "0xa2cced8bfae7d645f7f437fb76becf2fcbb70cbc",
+      "usd": 6722.63,
+      "signalScore": 60.2,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_c18d88a238da9276",
+      "conditionId": "0x01b8fe23214c605bdbe85c4917b99e05c5000000000000000000000000000000",
+      "tokenId": "779166699179432312803169089396329504573915282544327647819173031913008922624",
+      "outcome": "Chiefs",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.47,
+      "referencePrice": 0.475,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908401,
+      "wallet": "0x67542c3219b37fd1610aad290676ff91cdbfe3bc",
+      "usd": 5775.73,
+      "signalScore": 59.6,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_03e868007c63f445",
+      "conditionId": "0x01c0a39f2212c7676b48d49a5fcd443fbc000000000000000000000000000000",
+      "tokenId": "792676759895106235584180696536982632881148380054936555611966743405058326528",
+      "outcome": "Texas Tech Red Raiders",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.4899999999,
+      "referencePrice": 0.65,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908331,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 2569.44,
+      "signalScore": 59.4,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_a0309cc6990fe564",
+      "conditionId": "0x0246c457668f164620790b05d065a4237a000300000000000000000000000000",
+      "tokenId": "1029660090301067003372871166197080852121537830078827001067279123095689887745",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.66,
+      "referencePrice": 0.66,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904342,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3668.94,
+      "signalScore": 59.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 50.5,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_8e3924ffc067efc5",
+      "conditionId": "0x014ad5c786e9bd80e580ae64e9c8e44665000000000000000000000000000000",
+      "tokenId": "584534982586122226263930139786904072781849530084572890421554504344298061825",
+      "outcome": "Frosinone Calcio",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.69,
+      "referencePrice": 0.74,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909301,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 2053.06,
+      "signalScore": 58.6,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_cb32d062eed64022",
+      "conditionId": "0x0110fa73e716cba9bf1724a3cd02dcfcb6000000000000000000000000000000",
+      "tokenId": "482310962936801825357769655520693485031542518471534744598016126476066226176",
+      "outcome": "Syracuse Orange",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.49,
+      "referencePrice": 0.42500000000000004,
+      "entryTs": 1798909947,
+      "tradeTs": 1798905479,
+      "wallet": "0x0d6a1ada6d7ff785ab4b7263d9ce8e2baa85aa98",
+      "usd": 4759.44,
+      "signalScore": 57.5,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_d40064153db7b9ec",
+      "conditionId": "0x025330a54ec99357c5789660b6e8d480a7000300000000000000000000000200",
+      "tokenId": "1051609744056266828014609141925574798449862410226948814448999827488425116161",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.945500130605137,
+      "referencePrice": 0.945500130605137,
+      "entryTs": 1798909947,
+      "tradeTs": 1798903780,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 10859.07,
+      "signalScore": 57.2,
+      "signalTier": "MODERATE",
+      "consensusScore": 75.5,
+      "consensusLevel": "STRONG",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_f5e778240e208156",
+      "conditionId": "0x01c1e507afff0bcc8e4ee89f198a115c33000000000000000000000000000000",
+      "tokenId": "794895039253107191008064943332907547051946900376914800788862980969017114625",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.82,
+      "referencePrice": 0.855,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909802,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3983.87,
+      "signalScore": 57.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_fb48923f7ed018b6",
+      "conditionId": "0x02c5420c4f314277a669f647e51bdcd83b000300000000000000000000000200",
+      "tokenId": "1253150416046057954301893588571382030880814191889795174299658027643554497025",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.85,
+      "referencePrice": 0.85,
+      "entryTs": 1798909947,
+      "tradeTs": 1798906660,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 7446.85,
+      "signalScore": 57,
+      "signalTier": "MODERATE",
+      "consensusScore": 55.5,
+      "consensusLevel": "EMERGING",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_f9cf2cf6a7956e60",
+      "conditionId": "0x02c5420c4f314277a669f647e51bdcd83b000300000000000000000000000000",
+      "tokenId": "1253150416046057954301893588571382030880814191889795174299658027643554496512",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.27,
+      "referencePrice": 0.27,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904902,
+      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
+      "usd": 18034.57,
+      "signalScore": 56.9,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_a912c19f8298e3ff",
+      "conditionId": "0x02af291d72f212ebea8e6202e71755a7e3000300000000000000000000000200",
+      "tokenId": "1214107699046606476596021853474596478736513808439921104820690679580640412160",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.8058089997,
+      "referencePrice": 0.8058089997,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908242,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 2539,
+      "signalScore": 56.8,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_28fbc53c2618f0f2",
+      "conditionId": "0x028565e2f8b43a9c7619b9644c986ec225000300000000000000000000000200",
+      "tokenId": "1140319552302620738980241176547898660508254396034279818460524506446701789697",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.92,
+      "referencePrice": 0.92,
+      "entryTs": 1798909947,
+      "tradeTs": 1798907275,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 5667.2,
+      "signalScore": 56.8,
+      "signalTier": "MODERATE",
+      "consensusScore": 72.6,
+      "consensusLevel": "STRONG",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_220e0f2baa5d9776",
+      "conditionId": "0x0129c87d063be24cd969bc87e7a1e97ac0000000000000000000000000000000",
+      "tokenId": "526137298158380245094218030418501218432947719381166608941893252100671930369",
+      "outcome": "AS Roma",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.95,
+      "referencePrice": 0.955,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909763,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 5827.3,
+      "signalScore": 56.7,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_5681d0c649d8f9f3",
+      "conditionId": "0x01aa21d30ad27a3251b0a0140a93076f81000000000000000000000000000000",
+      "tokenId": "752910296913490850036919871649275584067397781360127679849551598045687185408",
+      "outcome": "Cavaliers",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.51,
+      "referencePrice": 0.495,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909832,
+      "wallet": "0xa2cced8bfae7d645f7f437fb76becf2fcbb70cbc",
+      "usd": 3190.1,
+      "signalScore": 56.3,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_978c016f3c72bf65",
+      "conditionId": "0x02e81b805bd2e0074c62cda9b5798c6b63000300000000000000000000000000",
+      "tokenId": "1314724023889822212746799325107573349311980915229908145762249372945140940801",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.93,
+      "referencePrice": 0.935,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909274,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3728.37,
+      "signalScore": 56.3,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_d851cd829a2d1b22",
+      "conditionId": "0x0126ee8c9f2ee95838bd5ae7aeee3977b2000000000000000000000000000000",
+      "tokenId": "521099443831867196218774423507203234760598092724017369957457152876730122241",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.94,
+      "referencePrice": 0.915,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904378,
+      "wallet": "0xf705fa045201391d9632b7f3cde06a5e24453ca7",
+      "usd": 9400,
+      "signalScore": 55.9,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Crypto",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_58b53a084f3ef330",
+      "conditionId": "0x0242bef53f9a1112706f2ca6056b9585ce002500000000000000000000000200",
+      "tokenId": "1022555547132783535792941488889764665998957390145239669919858336514304901633",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.949,
+      "referencePrice": 0.942,
+      "entryTs": 1798909947,
+      "tradeTs": 1798909576,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3850.33,
+      "signalScore": 54.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_e416e84821f8bea7",
+      "conditionId": "0x02c5420c4f314277a669f647e51bdcd83b000300000000000000000000000000",
+      "tokenId": "1253150416046057954301893588571382030880814191889795174299658027643554496512",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.2610034197,
+      "referencePrice": 0.2610034197,
+      "entryTs": 1798909947,
+      "tradeTs": 1798904902,
+      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
+      "usd": 5738.8,
+      "signalScore": 53.2,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_d62e51f9d614ebeb",
+      "conditionId": "0x02c5420c4f314277a669f647e51bdcd83b000300000000000000000000000000",
+      "tokenId": "1253150416046057954301893588571382030880814191889795174299658027643554496512",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "side": "BUY",
+      "walletEntryPrice": 0.41,
+      "referencePrice": 0.41,
+      "entryTs": 1798909947,
+      "tradeTs": 1798902802,
+      "wallet": "0x5fdd66ffd0325d4e8d1d86fbec50caa31770a747",
+      "usd": 3364.18,
+      "signalScore": 52.6,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "ELITE",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_4cd5e8e1a0440b72",
+      "conditionId": "0x022ba60da7fca04deed8a69459ae3ee719000300000000000000000000000000",
+      "tokenId": "981746179015954304506456869690035703837713033102555959714555025109257551873",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.49,
+      "referencePrice": 0.605,
+      "entryTs": 1798909947,
+      "tradeTs": 1798905692,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 2883.74,
+      "signalScore": 52.1,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_94e0ff2bd454463c",
+      "conditionId": "0x0284197e29eefe84204ddd6883da0822f5000300000000000000000000000100",
+      "tokenId": "1138025454745349804531166546492901863803462894979827658323240317386414358785",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.94,
+      "referencePrice": 0.94,
+      "entryTs": 1798909947,
+      "tradeTs": 1798908779,
+      "wallet": "0x2559b5bae55fc693e15896e816aae2761d8eb2e3",
+      "usd": 2539,
+      "signalScore": 51.8,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "EXPERT",
+      "marketCategory": "Sports",
+      "observations": {},
+      "status": "OPEN"
+    },
+    {
+      "signalId": "sig_70b3ee070d2dd33f",
+      "conditionId": "0x01d435fa38b2e72f014583b6f6048a6cc5000000000000000000000000000000",
+      "tokenId": "827256964830415337768845549039668957029961475283901047024314988819428409345",
+      "outcome": "Under",
+      "outcomeIndex": 1,
+      "side": "BUY",
+      "walletEntryPrice": 0.67,
+      "referencePrice": 0.67,
+      "entryTs": 1798909947,
+      "tradeTs": 1798905917,
+      "wallet": "0x821dab0565ebf5b327f51db06223fdcfe01acf16",
+      "usd": 3828.72,
+      "signalScore": 50.6,
+      "signalTier": "MODERATE",
+      "consensusScore": 0,
+      "consensusLevel": "NONE",
+      "walletCategory": "PROFESSIONAL",
+      "marketCategory": "Sports",
       "observations": {},
       "status": "OPEN"
     }
